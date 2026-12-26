@@ -6,21 +6,6 @@ AgentServer\AgentMainProcess.obj
   WORD, 2 bytes
 AgentServer\XTrap.obj
   BYTE, 1 bytes
-AgentServer\fw\CertArch.obj
-  BYTE, 1 bytes
-  CERT_CONTENT, 65 bytes
-  CERT_DIVISION, 291 bytes
-  CERT_FARM, 290 bytes
-  CERT_FARM_CONTENT, 6 bytes
-  CERT_MACHINE, 71 bytes
-  CERT_MODULE, 65 bytes
-  CERT_SHARD, 559 bytes
-  SERVER_BODY, 40 bytes
-  SERVER_CORD, 17 bytes
-AgentServer\fw\ServerApp.obj
-  DWORD, 4 bytes
-AgentServer\fw\ServerConfig.obj
-  char, 1 bytes
 BSLib\CrashReport.obj
   char, 1 bytes
 BSLib\StringCheck.obj
@@ -44,57 +29,12 @@ CertificationServer\CertificationMainProcess.obj
   WORD, 2 bytes
   char, 1 bytes
   int, 4 bytes
-CertificationServer\fw\CertArch.obj
-  BYTE, 1 bytes
-  CERT_CONTENT, 65 bytes
-  CERT_DIVISION, 291 bytes
-  CERT_FARM, 290 bytes
-  CERT_FARM_CONTENT, 6 bytes
-  CERT_MACHINE, 71 bytes
-  CERT_MODULE, 65 bytes
-  CERT_SHARD, 559 bytes
-  SERVER_BODY, 40 bytes
-  SERVER_CORD, 17 bytes
-CertificationServer\fw\ServerApp.obj
-  DWORD, 4 bytes
-CertificationServer\fw\ServerConfig.obj
-  char, 1 bytes
 DownloadServer\DownloadServerMainProcess.obj
   BYTE, 1 bytes
   DWORD, 4 bytes
   MODULE_VERSION, 332 bytes
   MODULE_VERSION_FILE, 550 bytes
   WORD, 2 bytes
-DownloadServer\fw\CertArch.obj
-  BYTE, 1 bytes
-  CERT_CONTENT, 65 bytes
-  CERT_DIVISION, 291 bytes
-  CERT_FARM, 290 bytes
-  CERT_FARM_CONTENT, 6 bytes
-  CERT_MACHINE, 71 bytes
-  CERT_MODULE, 65 bytes
-  CERT_SHARD, 559 bytes
-  SERVER_BODY, 40 bytes
-  SERVER_CORD, 17 bytes
-DownloadServer\fw\ServerApp.obj
-  DWORD, 4 bytes
-DownloadServer\fw\ServerConfig.obj
-  char, 1 bytes
-FarmManager\fw\CertArch.obj
-  BYTE, 1 bytes
-  CERT_CONTENT, 65 bytes
-  CERT_DIVISION, 291 bytes
-  CERT_FARM, 290 bytes
-  CERT_FARM_CONTENT, 6 bytes
-  CERT_MACHINE, 71 bytes
-  CERT_MODULE, 65 bytes
-  CERT_SHARD, 559 bytes
-  SERVER_BODY, 40 bytes
-  SERVER_CORD, 17 bytes
-FarmManager\fw\ServerApp.obj
-  DWORD, 4 bytes
-FarmManager\fw\ServerConfig.obj
-  char, 1 bytes
 GatewayServer\ArticleManager.obj
   BYTE, 1 bytes
   DWORD, 4 bytes
@@ -196,39 +136,9 @@ GlobalManager\StandardBillingMgr.obj
   DWORD, 4 bytes
   WORD, 2 bytes
   char, 1 bytes
-GlobalManager\fw\CertArch.obj
-  BYTE, 1 bytes
-  CERT_CONTENT, 65 bytes
-  CERT_DIVISION, 291 bytes
-  CERT_FARM, 290 bytes
-  CERT_FARM_CONTENT, 6 bytes
-  CERT_MACHINE, 71 bytes
-  CERT_MODULE, 65 bytes
-  CERT_SHARD, 559 bytes
-  SERVER_BODY, 40 bytes
-  SERVER_CORD, 17 bytes
-GlobalManager\fw\ServerApp.obj
-  DWORD, 4 bytes
-GlobalManager\fw\ServerConfig.obj
-  char, 1 bytes
 MachineManager\MachineManagerMainProcess.obj
   BYTE, 1 bytes
   long, 4 bytes
-MachineManager\fw\CertArch.obj
-  BYTE, 1 bytes
-  CERT_CONTENT, 65 bytes
-  CERT_DIVISION, 291 bytes
-  CERT_FARM, 290 bytes
-  CERT_FARM_CONTENT, 6 bytes
-  CERT_MACHINE, 71 bytes
-  CERT_MODULE, 65 bytes
-  CERT_SHARD, 559 bytes
-  SERVER_BODY, 40 bytes
-  SERVER_CORD, 17 bytes
-MachineManager\fw\ServerApp.obj
-  DWORD, 4 bytes
-MachineManager\fw\ServerConfig.obj
-  char, 1 bytes
 Replacer\ReplacerDlg.obj
   SVersionFile, 1024 bytes
 SMC\FrameWindow.obj
@@ -754,21 +664,6 @@ SR_ShardManager\UserCharacter.obj
 SR_ShardManager\Vote.obj
   BYTE, 1 bytes
   DWORD, 4 bytes
-SR_ShardManager\fw\CertArch.obj
-  BYTE, 1 bytes
-  CERT_CONTENT, 65 bytes
-  CERT_DIVISION, 291 bytes
-  CERT_FARM, 290 bytes
-  CERT_FARM_CONTENT, 6 bytes
-  CERT_MACHINE, 71 bytes
-  CERT_MODULE, 65 bytes
-  CERT_SHARD, 559 bytes
-  SERVER_BODY, 40 bytes
-  SERVER_CORD, 17 bytes
-SR_ShardManager\fw\ServerApp.obj
-  DWORD, 4 bytes
-SR_ShardManager\fw\ServerConfig.obj
-  char, 1 bytes
 ServerCommon\GameWorldCommon.obj
   BYTE, 1 bytes
   DWORD, 4 bytes
@@ -1633,27 +1528,6 @@ cl\SilkroadOnline\Client\client\client.obj
   char, 1 bytes
 gfx\CPFileManager.obj
   BYTE, 1 bytes
-gs\Common\Framework\MassiveMsg.obj
-  BYTE, 1 bytes
-  WORD, 2 bytes
-  char, 1 bytes
-gs\JMX_Library\BSLib\CrashReport.obj
-  char, 1 bytes
-gs\JMX_Library\BSLib\Util\StringCheck.obj
-  wchar_t, 2 bytes
-gs\JMX_Library\BSNet\Msg.obj
-  BYTE, 1 bytes
-  WORD, 2 bytes
-  char, 1 bytes
-  wchar_t, 2 bytes
-gs\JMX_Library\BSNet\Session.obj
-  DWORD, 4 bytes
-gs\JMX_Library\BSNet\SockStream.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-  KEYEXCHANGE_CHALLENGE, 12 bytes
-  KEYEXCHANGE_SERVER_PARAM, 20 bytes
-  unsigned __int64, 8 bytes
 gs\JMX_Library\GFXFileManager\JArchiveFm.obj
   BYTE, 1 bytes
   UINT, 4 bytes
@@ -1708,58 +1582,6 @@ gs\JMX_Library\NavMesh_new\RTNavMeshTerrain.obj
   int, 4 bytes
 gs\JMX_Library\NavMesh_new\RegionManagerBody.obj
   char, 1 bytes
-gs\JMX_ServerFramework\ServerFramework\CertArch.obj
-  BYTE, 1 bytes
-  CERT_CONTENT, 65 bytes
-  CERT_DIVISION, 291 bytes
-  CERT_FARM, 290 bytes
-  CERT_FARM_CONTENT, 6 bytes
-  CERT_MACHINE, 71 bytes
-  CERT_MODULE, 65 bytes
-  CERT_SHARD, 559 bytes
-  SERVER_BODY, 40 bytes
-  SERVER_CORD, 17 bytes
-gs\JMX_ServerFramework\ServerFramework\CertData.obj
-  BYTE, 1 bytes
-  CERT_DATA_GROUP, 289 bytes
-  CERT_DATA_GROUP_IP, 5 bytes
-  CERT_DATA_SETTING, 324 bytes
-gs\JMX_ServerFramework\ServerFramework\FileTransMgr.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-gs\JMX_ServerFramework\ServerFramework\LogQueue.obj
-  DWORD, 4 bytes
-gs\JMX_ServerFramework\ServerFramework\ModuleVersion.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-  WORD, 2 bytes
-  char, 1 bytes
-gs\JMX_ServerFramework\ServerFramework\OverlapJob.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-  WORD, 2 bytes
-gs\JMX_ServerFramework\ServerFramework\ServerApp.obj
-  DWORD, 4 bytes
-gs\JMX_ServerFramework\ServerFramework\ServerBody.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-  WORD, 2 bytes
-  int, 4 bytes
-gs\JMX_ServerFramework\ServerFramework\ServerConfig.obj
-  char, 1 bytes
-gs\JMX_ServerFramework\ServerFramework\ServerConsole.obj
-  char, 1 bytes
-gs\JMX_ServerFramework\ServerFramework\ServerProcess.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-  WORD, 2 bytes
-gs\JMX_ServerFramework\ServerFramework\ServerProcessMain.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-  SERVER_CORD, 17 bytes
-  UINT, 4 bytes
-  WORD, 2 bytes
-  int, 4 bytes
 gs\SilkroadOnline\Server\SR_GameServer\AISkill.obj
   BYTE, 1 bytes
   int, 4 bytes
@@ -2192,85 +2014,6 @@ gs\SilkroadOnline\Server\SR_GameServer\skill\SkillGlobal.obj
   Vector3i, 12 bytes
   WORD, 2 bytes
   int, 4 bytes
-gs\SilkroadOnline\Server\ServerCommon\GameWorldCommon.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-  WORD, 2 bytes
-  float, 4 bytes
-gs\SilkroadOnline\Server\ServerCommon\GuildCommon.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-  WORD, 2 bytes
-  char, 1 bytes
-  int, 4 bytes
-gs\SilkroadOnline\Server\ServerCommon\InstanceRecords.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-  WORD, 2 bytes
-  __int64, 8 bytes
-  char, 1 bytes
-  int, 4 bytes
-  short, 2 bytes
-gs\SilkroadOnline\Server\ServerCommon\PartyInfo.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-  WORD, 2 bytes
-  short, 2 bytes
-gs\SilkroadOnline\Server\ServerCommon\RefDataDrop.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-  WORD, 2 bytes
-  float, 4 bytes
-  int, 4 bytes
-gs\SilkroadOnline\Server\ServerCommon\RefDataGacha.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-  WORD, 2 bytes
-  int, 4 bytes
-gs\SilkroadOnline\Server\ServerCommon\RefDataMisc.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-gs\SilkroadOnline\Server\ServerCommon\RefDataObj.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-  WORD, 2 bytes
-  float, 4 bytes
-  int, 4 bytes
-gs\SilkroadOnline\Server\ServerCommon\RefDataQuest.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-  WORD, 2 bytes
-  float, 4 bytes
-gs\SilkroadOnline\Server\ServerCommon\RefDataShop.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-  WORD, 2 bytes
-  __int64, 8 bytes
-  int, 4 bytes
-  tagTIMESTAMP_STRUCT, 16 bytes
-  unsigned __int64, 8 bytes
-gs\SilkroadOnline\Server\ServerCommon\RefDataTeleport.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-  WORD, 2 bytes
-  __int64, 8 bytes
-  float, 4 bytes
-  int, 4 bytes
-  short, 2 bytes
-gs\SilkroadOnline\Server\ServerCommon\ReferenceData.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-  WORD, 2 bytes
-  float, 4 bytes
-  int, 4 bytes
-  short, 2 bytes
-  tagTIMESTAMP_STRUCT, 16 bytes
-gs\SilkroadOnline\Server\ServerCommon\TrainingCampCommon.obj
-  BYTE, 1 bytes
-  DWORD, 4 bytes
-  WORD, 2 bytes
-  int, 4 bytes
-  tagTIMESTAMP_STRUCT, 16 bytes
 ln\BSLib\CrashReport.obj
   char, 1 bytes
 ln\BSLib\StringCheck.obj

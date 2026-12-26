@@ -5,6 +5,7 @@
 #include <map>
 #include <sql.h>
 
+#include "BSLib/PointerMap.h"
 #include "BSLib/ChunkAllocator.h"
 #include "GlobalManagerMainFwd.h"
 
@@ -57,7 +58,7 @@ struct PUNISHMENT_ACTIVE_ENTRY
 // The size of the buffer the caller of GetActive passes (cleared by GetActive).
 const int PUNISHMENT_ACTIVE_BUFFER = 0x110;
 
-typedef std::multimap<DWORD, _Punishment_Info_Internal*> PunishmentMap;
+typedef CPointerMultiMap<DWORD, _Punishment_Info_Internal> PunishmentMap;
 
 // Sets g_pPunishmentManager (0x459820 is this constructor on its own; the dynamic initializer
 // 0x458E70 inlines it before the members are built).

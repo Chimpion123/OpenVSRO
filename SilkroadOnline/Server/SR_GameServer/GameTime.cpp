@@ -82,7 +82,7 @@ typedef stdext::hash_map<std::string, const BYTE*> RefByNameMap;
 // The parameters of the world references: group name -> parameter record (RefGameWorldConfig:
 // name +0x20, value +0x3C, type +0x58, std::string each; the original reads their buffers at
 // +0x24 / +0x40 / +0x5C).
-typedef std::multimap<std::string, const BYTE*> RefParamMap;
+typedef CPointerMultiMap<std::string, const BYTE> RefParamMap;
 
 inline const std::string& RefParam_Name(const BYTE* pParam)
 {

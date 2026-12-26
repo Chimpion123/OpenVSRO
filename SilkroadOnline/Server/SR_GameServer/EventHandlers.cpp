@@ -34,7 +34,7 @@ namespace
 
 typedef CPointerMap<DWORD, const BYTE> RefByIDMap;
 
-typedef std::multimap<DWORD, const BYTE*> RefByIDMultiMap;
+typedef CPointerMultiMap<DWORD, const BYTE> RefByIDMultiMap;
 
 typedef std::vector<const BYTE*> RefVector;
 

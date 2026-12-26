@@ -133,3 +133,15 @@ using hash_multiset =
     std::unordered_multiset<K, detail::HashOf<K, Tr>, detail::EquivalentOf<K, Tr>, A>;
 
 } // namespace stdext
+
+// One copy in PointerContainers.cpp, see CPointerTable.
+template <class K>
+using CPointerHash = std::unordered_map<K, void*,
+    stdext::detail::HashOf<K, stdext::hash_compare<K, std::less<K> > >,
+    stdext::detail::EquivalentOf<K, stdext::hash_compare<K, std::less<K> > >,
+    std::allocator<std::pair<const K, void*> > >;
+
+extern template class CPointerTable<CPointerHash<unsigned short> >;
+extern template class CPointerTable<CPointerHash<unsigned long> >;
+extern template class CPointerTable<CPointerHash<int> >;
+extern template class CPointerTable<CPointerHash<std::string> >;

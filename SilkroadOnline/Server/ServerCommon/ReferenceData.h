@@ -1427,7 +1427,7 @@ public:
     typedef CRefOwnerMap<CPointerMap<DWORD, RefShopTabGroupRow> >  RefShopTabGroupMap;
     typedef CRefOwnerMap<CPointerMap<DWORD, RefShopSlot36Row> >  RefShopSlot36Map;
     typedef CRefOwnerMap<CPointerMap<DWORD, RefShopItemStockPeriodRow> > RefShopItemStockPeriodMap;
-    typedef std::multimap<unsigned __int64, RefScrapItemRuleRow*> RefScrapItemRuleMap;
+    typedef CPointerMultiMap<unsigned __int64, RefScrapItemRuleRow> RefScrapItemRuleMap;
     typedef std::vector<RefMappingShopGroupRow*>                RefMappingShopGroupVector;
     typedef std::vector<RefMappingShopWithTabRow*>              RefMappingShopWithTabVector;
     // Two-level indexes by an int key, then by code name (FindShopGroup 0x49e870 ...).
@@ -1440,7 +1440,7 @@ public:
     typedef CRefOwnerMap<CPointerMap<DWORD, RefTacticsRow> >     RefTacticsMap;
     typedef CRefOwnerMap<CPointerMap<DWORD, RefNestRow> >        RefNestMap;
     typedef CRefOwnerMap<CPointerMap<DWORD, RefHiveRow> >        RefHiveMap;
-    typedef std::multimap<DWORD, RefAISkill*>                   RefAISkillMap;
+    typedef CPointerMultiMap<DWORD, RefAISkill>                   RefAISkillMap;
     typedef std::vector<RefMonsterAssignedItemRndDropRow*>      RefMonsterAssignedItemRndDropVector;
     typedef std::map<DWORD, std::vector<RefDropItemGroupRow*> > RefDropItemGroupMap;
     typedef std::vector<RefMagicOptGroup*>                   RefMagicOptGroupVector;
@@ -1463,37 +1463,37 @@ public:
     typedef std::map<std::string, RefObjVector>                 RefObjListByCodeNameMap;
     typedef std::map<DWORD, RefObjVector>                       RefObjListByIDMap;
     typedef CPointerMap<std::string, RefShardContentConfig>     RefShardContentConfigMap;
-    typedef std::multimap<std::string, RefUIString*>            RefUIStringMap;
-    typedef std::multimap<DWORD, RefTriggerBind*>               RefTriggerBindMap;
+    typedef CPointerMultiMap<std::string, RefUIString>            RefUIStringMap;
+    typedef CPointerMultiMap<DWORD, RefTriggerBind>               RefTriggerBindMap;
     typedef CPointerMap<DWORD, RefTriggerBind>                  RefTriggerBindUniqueMap;
     typedef CPointerMap<DWORD, RefTriggerCategory>              RefTriggerCategoryMap;
     typedef CPointerMap<DWORD, RefTrigger>                      RefTriggerMap;
-    typedef std::multimap<DWORD, RefTriggerVariable*>           RefTriggerVariableMap;
+    typedef CPointerMultiMap<DWORD, RefTriggerVariable>           RefTriggerVariableMap;
     typedef CPointerMap<DWORD, RefTriggerCommon>                RefTriggerCommonMap;
     typedef CPointerMap<DWORD, RefTriggerEvent>                 RefTriggerEventMap;
     typedef CPointerMap<DWORD, RefTriggerCondition>             RefTriggerConditionMap;
     typedef CPointerMap<DWORD, RefTriggerAction>                RefTriggerActionMap;
-    typedef std::multimap<std::string, RefTriggerConditionParam*> RefTriggerConditionParamMap;
-    typedef std::multimap<std::string, RefTriggerActionParam*>  RefTriggerActionParamMap;
+    typedef CPointerMultiMap<std::string, RefTriggerConditionParam> RefTriggerConditionParamMap;
+    typedef CPointerMultiMap<std::string, RefTriggerActionParam>  RefTriggerActionParamMap;
     typedef CPointerMap<DWORD, RefGameWorldGroup>               RefGameWorldGroupMap;
-    typedef std::multimap<std::string, RefGameWorldGroupConfig*> RefGameWorldGroupConfigMap;
+    typedef CPointerMultiMap<std::string, RefGameWorldGroupConfig> RefGameWorldGroupConfigMap;
     typedef std::vector<RefSiegeFortress*>                      RefSiegeFortressVector;
-    typedef std::multimap<DWORD, RefSiegeFortressGuardData*>    RefSiegeFortressGuardMap;
-    typedef std::multimap<DWORD, RefSiegeFortressItemForgeData*> RefSiegeFortressItemForgeMap;
+    typedef CPointerMultiMap<DWORD, RefSiegeFortressGuardData>    RefSiegeFortressGuardMap;
+    typedef CPointerMultiMap<DWORD, RefSiegeFortressItemForgeData> RefSiegeFortressItemForgeMap;
     typedef std::vector<RefSiegeFortressBattleRank*>            RefSiegeFortressBattleRankVector;
     typedef std::vector<RefSiegeStructUpgrade*>                 RefSiegeStructUpgradeVector;
     typedef std::vector<RefSiegeLvlSummonMonsterData*>          RefSiegeSummonByLevelVector;
     typedef CPointerMap<DWORD, RefSiegeSummonByLevelVector>     RefSiegeLvlSummonMonsterMap;
-    typedef std::multimap<DWORD, RefSiegeFortressRewardsData*>  RefSiegeFortressRewardsMap;
+    typedef CPointerMultiMap<DWORD, RefSiegeFortressRewardsData>  RefSiegeFortressRewardsMap;
     typedef CPointerMap<DWORD, RefSiegeBlessBuffData>           RefSiegeBlessBuffMap;
     typedef CPointerMap<DWORD, RefSiegeDungeonData>             RefSiegeDungeonMap;
-    typedef std::multimap<DWORD, RefSiegeQuest*>                RefSiegeQuestMap;
-    typedef std::multimap<DWORD, RefSiegeQuestRewardData*>      RefSiegeQuestRewardMap;
+    typedef CPointerMultiMap<DWORD, RefSiegeQuest>                RefSiegeQuestMap;
+    typedef CPointerMultiMap<DWORD, RefSiegeQuestRewardData>      RefSiegeQuestRewardMap;
     typedef std::vector<RefGameWorldNPCEntry>                   RefGameWorldNPCVector;
     typedef std::map<std::string, RefGameWorldNPCVector>        RefGameWorldNPCMap;
     typedef CPointerMap<DWORD, RefObjCharExtraSkill>            RefObjCharExtraSkillMap;
     // A multimap: a group has many values (the readers walk lower_bound .. upper_bound).
-    typedef std::multimap<std::string, RefGameWorldConfig*>     RefGameWorldConfigMap;
+    typedef CPointerMultiMap<std::string, RefGameWorldConfig>     RefGameWorldConfigMap;
     typedef std::vector<RefObjCommonRow*>                       RefSpecialItemVector;
     // Per game world: the positions by index.
     typedef CPointerMap<BYTE, RefGameWorldPositionRow>          RefGameWorldPositionMap;

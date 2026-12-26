@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 
+#include "BSLib/PointerMap.h"
 #include "BSLib/DB/Database.h"
 
 // The shop tables of the SR_ShardManager reference data: shops, shop groups, tab groups, tabs and
@@ -318,7 +319,7 @@ struct RefShop
     RefParam               aParam[4];        // +28
     std::vector<RefShopTab*>   m_vecRefShopTabs; // +A8  not owned
     std::vector<RefAccessPermissionOfShop*> m_vecAccessPermission; // +B8
-    std::multimap<DWORD, RefTreatItemOfShop*> m_mmapTreatItem; // +C8
+    CPointerMultiMap<DWORD, RefTreatItemOfShop> m_mmapTreatItem; // +C8
 
     // Former free functions (R4b2, RefShop placeholders): the address of each body,
     // "rewrite helper" where the original has no function of its own.

@@ -520,7 +520,7 @@ def describe(b, o):
     # is registered by the host process).
     GFX_SRC, GFX_OBJ = 'JMX_Library\\gfx\\GFXFileManager', OBJ + '\\gfx'
     GFX_CFLAGS = CFLAGS + ['/D_CRT_SECURE_NO_DEPRECATE', '/DOPENVSRO_STL_CHECKS_INVALID_PARAMETER']
-    cc = b.compiler(GFX_CFLAGS, GFX_OBJ, {GFX_SRC: ''})
+    cc = b.compiler(GFX_CFLAGS, GFX_OBJ, {GFX_SRC: '', 'JMX_Library\\BSLib': ''})
     res = GFX_OBJ + '\\GFXFileManager.res'
     b.command(res, [GFX_SRC + '\\GFXFileManager.rc', GFX_SRC + '\\resource.h'],
               'rc /c949 /fo%s %s\\GFXFileManager.rc' % (res, GFX_SRC), 'RC')
@@ -814,6 +814,7 @@ BSLIB = files(r"""
     JMX_Library\BSLib\NewSchedule\ScheduleManager.cpp
     JMX_Library\BSLib\NewSchedule\ScheduleExecutor.cpp
     JMX_Library\BSLib\CrashReport.cpp           # not in the original (crash reporting)
+    JMX_Library\BSLib\PointerContainers.cpp     # not in the original
     JMX_Library\BSLib\WirePtr.cpp               # not in the original
 """)
 
@@ -1604,6 +1605,7 @@ GS = files(r"""
     JMX_Library\NavMesh_new\RTNavEdge.cpp
     JMX_Library\BSLib\CrashReport.cpp           # not in the original (crash reporting)
     JMX_Library\BSLib\WirePtr.cpp               # not in the original
+    JMX_Library\BSLib\PointerContainers.cpp     # not in the original
 """)
 
 GS_LUA = files(r"""
@@ -1729,6 +1731,7 @@ GFX = files(r"""
     JMX_Library\gfx\GFXFileManager\CFMFile.cpp
     JMX_Library\gfx\GFXFileManager\FileDialog.cpp
     JMX_Library\gfx\GFXFileManager\GFXFileManager.cpp
+    JMX_Library\BSLib\PointerContainers.cpp     # not in the original
 """)
 
 CLIENT = files(r"""
@@ -2795,6 +2798,7 @@ CLIENT = files(r"""
     SilkroadOnline\Client\client\CStreamingMusicPlayer.cpp
     JMX_Library\BSLib\CrashReport.cpp           # not in the original (crash reporting)
     JMX_Library\BSLib\WirePtr.cpp               # not in the original
+    JMX_Library\BSLib\PointerContainers.cpp     # not in the original
 """)
 
 CL_OGG = files(r"""

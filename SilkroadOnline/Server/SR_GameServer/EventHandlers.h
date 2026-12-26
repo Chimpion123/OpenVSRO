@@ -6,6 +6,7 @@
 #include <set>
 #include <string>
 #include <vector>
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
 
 #include "ServerCommon/RefDataDrop.h"     // the drop helpers, g_nRandLow / g_nRandHigh
@@ -61,7 +62,7 @@ public:
     // The handlers of one kind by event (sub_63D750 / sub_63DA70 insert without a duplicate
     // check) and the links of the handlers to their handler tables (the list of a handler,
     // CEVENTHandler::m_pList; sub_63C330 / sub_63C820 insert, keyed by the table).
-    typedef std::multimap<int, CEVENTHandler*>              HandlerMap;
+    typedef CPointerMultiMap<int, CEVENTHandler>              HandlerMap;
     typedef CEventHandlerLinks                              LinkMap;
 
     // sub_63CE10 (__stdcall)

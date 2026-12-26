@@ -13,7 +13,7 @@
 // The binary's BuildFromTable is a switch over the table slot (GS 0x6BD920, SM 0x4AC550); the
 // rewrite keeps it as a table of member function pointers (s_apfnBuild, ReferenceData.cpp). The
 // per-row builders of the binary are one instance per loader (GS 0x6DFAC0 ..): BuildLoaded takes
-// its loader as a template argument (a direct call), BuildQuestRows / BuildShopTable /
+// its loader as a template argument and hands it to the one row loop (LoadRows), BuildQuestRows / BuildShopTable /
 // BuildTeleportRows take it as a member function pointer argument (the rewrite's shape).
 class CRefInstanceGenerator : public CReferenceData
 {
@@ -121,7 +121,8 @@ public:
     void BuildHunterMonsterList();                          // SM address at the definition
     int BuildItemOptLevel(RefTableEntry*, unsigned int);    // SM address at the definition
     template <class T, class TMap, TMap CReferenceData::*pMap, class TKey, TKey T::*pKey>
-    int BuildKeyed(RefTableEntry* pTable, unsigned int);    // SM address at the definition
+    int LoadKeyed(CDBRecord* pRecord);                      // SM address at the definition
+    int LoadRows(RefTableEntry* pTable, PFN_REF_LOAD pfnLoad);
     template <PFN_REF_LOAD pfnLoad>
     int BuildLoaded(RefTableEntry* pTable, unsigned int);   // SM address at the definition
     int BuildMagicOpt(RefTableEntry* pTable, unsigned int); // SM address at the definition
@@ -197,7 +198,7 @@ public:
     int LoadQuestReward(CDBRecord* pRecord);                // SM address at the definition
     int LoadServerEvent(CDBRecord* pRecord);                // SM address at the definition
     int LoadServerEventReward(CDBRecord* pRecord);          // SM address at the definition
-    template <class TRec, class T, std::multimap<DWORD, T*> CReferenceData::*pMap>
+    template <class TRec, class T, CPointerMultiMap<DWORD, T> CReferenceData::*pMap>
     int LoadSiegeByFortress(CDBRecord* pRecord);            // SM address at the definition
     int LoadSiegeFortressRewards(CDBRecord* pRecord);       // SM address at the definition
     int LoadSiegeLvlSummonMonster(CDBRecord* pRecord);      // SM address at the definition

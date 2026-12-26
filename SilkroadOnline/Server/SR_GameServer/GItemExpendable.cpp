@@ -140,7 +140,7 @@ typedef CPointerMap<std::string, const BYTE> RefByNameMap;
 
 typedef CPointerMap<DWORD, const BYTE> RefByIDMap;
 
-typedef std::multimap<DWORD, const BYTE*> RefByIDMultiMap;
+typedef CPointerMultiMap<DWORD, const BYTE> RefByIDMultiMap;
 
 typedef CPointerMap<int, std::vector<DWORD_PTR> > RefListByIDMap;
 
@@ -148,7 +148,7 @@ typedef std::vector<const BYTE*> RefVector;
 
 // The parameters of the world references: group name -> parameter record (std::string name
 // +0x20, value +0x3C, type +0x58).
-typedef std::multimap<std::string, const BYTE*> RefParamMap;
+typedef CPointerMultiMap<std::string, const BYTE> RefParamMap;
 
 // CompareStringA(0x400, dwFlags) == CSTR_EQUAL, the length of psz2 taken first.
 inline BOOL IsSameString(const char* psz1, const char* psz2, DWORD dwFlags)

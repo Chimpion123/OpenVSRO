@@ -514,46 +514,30 @@ int RefRec_Read(const CRefSiegeQuestReward& rec, RefSiegeQuestRewardData& r)
 // ---------------------------------------------------------------------------------------------
 // Table builders
 
-// The builder of a table whose rows go into a map / multimap of the object, keyed by a column
+// The loader of a table whose rows go into a map / multimap of the object, keyed by a column
 // of the row (RefData_Build<Table> + CRefInstanceGenerator::Load<Table>, e.g. 0x4d0b40 /
-// 0x4a7b10, or the builders that read the row themselves, 0x4d0a90 / 0x4d0fc0): FALSE for an
-// empty table; a row the reader rejects is freed.
+// 0x4a7b10, or the builders that read the row themselves, 0x4d0a90 / 0x4d0fc0): a row the
+// reader rejects is freed.
 template <class T, class TMap, TMap CReferenceData::*pMap, class TKey, TKey T::*pKey>
-int CRefInstanceGenerator::BuildKeyed(RefTableEntry* pTable, unsigned int)
+int CRefInstanceGenerator::LoadKeyed(CDBRecord* pRecord)
 {
     CReferenceData* pData = this;
-    if (pTable->m_listRows.size() == 0)
-        return 0;
-    for (CDBRecordList::iterator it = pTable->m_listRows.begin(); it != pTable->m_listRows.end();
-         ++it)
-    {
-        CRefRow row(static_cast<CDBRecStream*>(*it));
-        T* pRow = new T;
-        if (row.Read(*pRow))
-        {
-            // A row whose key is already in a map is not inserted and is freed (the original
-            // leaks it).
-            size_t nOld = (pData->*pMap).size();
-            (pData->*pMap).insert(typename TMap::value_type(pRow->*pKey, pRow));
-            if ((pData->*pMap).size() == nOld)
-                delete pRow;
-        }
-        else
-        {
-            delete pRow;
-        }
-    }
+    CRefRow row(static_cast<CDBRecStream*>(pRecord));
+    T* pRow = new T;
+    // A row whose key is already in a map is not inserted and is freed (the original leaks it).
+    if (!row.Read(*pRow)
+        || !(pData->*pMap).insert(typename TMap::value_type(pRow->*pKey, pRow)).second)
+        delete pRow;
     return 1;
 }
 
 #define REF_KEYED(T, map_type, member, key_type, key)                                           \
-    &CRefInstanceGenerator::BuildKeyed<T, CReferenceData::map_type, &CReferenceData::member,       \
-                                       key_type, &T::key>
+    &CRefInstanceGenerator::BuildLoaded<&CRefInstanceGenerator::LoadKeyed<T,                    \
+        CReferenceData::map_type, &CReferenceData::member, key_type, &T::key> >
 
 // The builder of a table with a loader per row (RefData_BuildRef<Table>, e.g. 0x4cfc70): FALSE
 // for an empty table; a row the loader fails asserts and stops the build (FALSE).
-template <CRefInstanceGenerator::PFN_REF_LOAD pfnLoad>
-int CRefInstanceGenerator::BuildLoaded(RefTableEntry* pTable, unsigned int)
+int CRefInstanceGenerator::LoadRows(RefTableEntry* pTable, PFN_REF_LOAD pfnLoad)
 {
     if (pTable->m_listRows.size() == 0)
         return 0;
@@ -567,6 +551,12 @@ int CRefInstanceGenerator::BuildLoaded(RefTableEntry* pTable, unsigned int)
         }
     }
     return 1;
+}
+
+template <CRefInstanceGenerator::PFN_REF_LOAD pfnLoad>
+int CRefInstanceGenerator::BuildLoaded(RefTableEntry* pTable, unsigned int)
+{
+    return LoadRows(pTable, pfnLoad);
 }
 
 // A variadic macro: the loader may be a template instance with commas (VC2005 has __VA_ARGS__);
@@ -592,7 +582,7 @@ int CRefInstanceGenerator::LoadSiegeVector(CDBRecord* pRecord)
 
 // LoadSiegeFortressGuard (0x4a4b50), LoadSiegeFortressItemForge (0x4a4bf0): keyed by
 // FortressID; a row without one is freed.
-template <class TRec, class T, std::multimap<DWORD, T*> CReferenceData::*pMap>
+template <class TRec, class T, CPointerMultiMap<DWORD, T> CReferenceData::*pMap>
 int CRefInstanceGenerator::LoadSiegeByFortress(CDBRecord* pRecord)
 {
     CReferenceData* pData = this;
@@ -2190,7 +2180,7 @@ CReferenceData::~CReferenceData()
     RefData_DeleteElements(m_vecInstanceWorldStartPos);
     RefData_DeleteElements(m_vecHWANLevel);
 
-    // BuildKeyed allocates one row per insert. Tactics only borrows the AI skill rows.
+    // LoadKeyed allocates one row per insert. Tactics only borrows the AI skill rows.
     RefData_DeleteValues(m_mmapAISkill);
     RefData_DeleteValues(m_mapShardContentConfig);
     RefData_DeleteValues(m_mapObjCharExtraSkill);

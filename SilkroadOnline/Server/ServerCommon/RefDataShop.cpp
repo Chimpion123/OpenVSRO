@@ -91,7 +91,7 @@ RefShop::~RefShop()
             delete *it;
     }
     m_vecAccessPermission.clear();
-    for (std::multimap<DWORD, RefTreatItemOfShop*>::iterator it = m_mmapTreatItem.begin();
+    for (CPointerMultiMap<DWORD, RefTreatItemOfShop>::iterator it = m_mmapTreatItem.begin();
          it != m_mmapTreatItem.end(); ++it)
     {
         if (it->second)

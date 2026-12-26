@@ -83,7 +83,7 @@ class CGameTriggerVariable;
 
 // The trigger events of a game world layer by event type (CGameWorldLayer +0xD0; filled by
 // CGameTrigger::LoadEvents, fired by CGameTrigger::FireEvents).
-typedef std::multimap<DWORD, CGameTriggerEvent*> GameTriggerEventMap;
+typedef CPointerMultiMap<DWORD, CGameTriggerEvent> GameTriggerEventMap;
 
 // The trigger variables by CodeName128 (CGameTrigger +0x160, CGameWorldLayer +0xE8, CGameWorld
 // +0x40; CGameTriggerVariable::LoadVariables).

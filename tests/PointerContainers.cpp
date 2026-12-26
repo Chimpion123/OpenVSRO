@@ -1,4 +1,4 @@
-// CPointerMap, CPointerList and the hash map of pointers against the containers of the library: the same
+// CPointerMap, CPointerMultiMap, CPointerList and the hash map of pointers against the containers of the library: the same
 // random calls on both, the same contents, order and results.
 #include <list>
 #include <map>
@@ -127,6 +127,50 @@ static void TestOrdered()
     CHECK(con.find(3)->second == &s_aItem[3]);
 }
 
+// Entries with the same key stay in the order in which they came.
+template <class TKey>
+static void TestMulti(TKey MakeKey)
+{
+    typedef decltype(MakeKey(0)) K;
+    std::mt19937 rnd(99);
+    std::multimap<K, ITEM*> ref;
+    CPointerMultiMap<K, ITEM> map;
+    for (int i = 0; i < 20000; ++i)
+    {
+        const K key = MakeKey(rnd() % 60);
+        ITEM* p = &s_aItem[rnd() % 64];
+        switch (rnd() % 4)
+        {
+        case 0: case 1:
+            ref.insert(std::make_pair(key, p));
+            CHECK(map.insert(std::make_pair(key, p)).second);
+            break;
+        case 2:
+        {
+            auto a = ref.equal_range(key);
+            auto b = map.equal_range(key);
+            CHECK(map.count(key) == ref.count(key));
+            for (; a.first != a.second; ++a.first, ++b.first)
+                CHECK(b.first != b.second && b.first->first == key && b.first->second == a.first->second);
+            CHECK(b.first == b.second && map.lower_bound(key) == map.equal_range(key).first);
+            break;
+        }
+        default:
+            if (rnd() % 3 == 0)
+                CHECK(map.erase(key) == ref.erase(key));
+            else if (ref.lower_bound(key) != ref.end())
+            {
+                ref.erase(ref.lower_bound(key));
+                map.erase(map.lower_bound(key));
+            }
+        }
+        CHECK(map.size() == ref.size());
+    }
+    auto r = ref.begin();
+    for (auto it = map.begin(); it != map.end(); ++it, ++r)
+        CHECK(it->first == r->first && it->second == r->second);
+}
+
 static void TestList()
 {
     std::mt19937 rnd(815);
@@ -185,6 +229,8 @@ int main()
     TestMap<CPointerMap<std::string, ITEM> >([](unsigned n) { return std::to_string(n) + " a longer name of an entry"; }, true);
     TestMap<stdext::hash_map<int, ITEM*> >([](unsigned n) { return (int)n; }, false);
     TestMap<stdext::hash_map<std::string, ITEM*> >([](unsigned n) { return std::to_string(n); }, false);
+    TestMulti([](unsigned n) { return (unsigned long)n; });
+    TestMulti([](unsigned n) { return std::to_string(n); });
     TestOrdered();
     TestList();
     printf("PointerContainers: %s\n", s_nErrors ? "WRONG" : "right");

@@ -18,6 +18,7 @@
 
 #include <list>
 #include <map>
+#include <set>
 #include <string>
 #include <type_traits>
 #include <utility>
@@ -112,6 +113,16 @@
     BS_SHARED M::mapped_type& M::operator[](const M::key_type&);                                        \
     BS_SHARED M::mapped_type& M::operator[](M::key_type&&);
 
+#define BS_SHARED_SET(M)                                                                                \
+    BS_SHARED_TREE(M, BS_ARG(std::_Tset_traits<M::key_type, M::key_compare, M::allocator_type, false>)) \
+    BS_SHARED M::set();                                                                                 \
+    BS_SHARED M::set(const M&);                                                                         \
+    BS_SHARED M& M::operator=(const M&);                                                                \
+    BS_SHARED std::pair<M::iterator, bool> std::_Tree<std::_Tset_traits<M::key_type, M::key_compare,    \
+        M::allocator_type, false> >::insert(const M::value_type&);                                      \
+    BS_SHARED std::pair<M::iterator, bool> std::_Tree<std::_Tset_traits<M::key_type, M::key_compare,    \
+        M::allocator_type, false> >::insert(M::value_type&&);
+
 // CPointerMap::insert (PointerMap.h).
 #define BS_SHARED_POINTER_MAP(M)                                                                        \
     BS_SHARED_MAP(M)                                                                                    \
@@ -157,15 +168,34 @@
 
 namespace shared_stl
 {
+typedef std::allocator<std::_Container_proxy>   ProxyAllocator;
+typedef std::_Container_proxy_ptr12<ProxyAllocator> ProxyPtr;
 typedef std::map<unsigned long, void*>          MapDwordPtr;        // CPointerMap (PointerMap.h)
 typedef std::map<int, void*>                    MapIntPtr;
 typedef std::map<unsigned long, unsigned long>  MapDwordDword;
 typedef std::map<std::string, void*>            MapStringPtr;
 typedef std::map<std::wstring, void*>           MapWStringPtr;
 typedef std::map<std::wstring, unsigned long>   MapWStringDword;
+typedef std::map<unsigned char, void*>          MapBytePtr;
+typedef std::map<unsigned short, void*>         MapWordPtr;
+typedef std::map<unsigned short, unsigned long> MapWordDword;
+typedef std::map<int, unsigned long>            MapIntDword;
+typedef std::map<std::string, unsigned long>    MapStringDword;
+typedef std::set<unsigned long>                 SetDword;
+typedef std::set<unsigned char>                 SetByte;
 typedef std::list<void*>                        ListPtr;            // CPointerList (PointerList.h)
 typedef std::list<unsigned long>                ListDword;
+typedef std::list<std::string>                  ListString;
+typedef std::list<std::wstring>                 ListWString;
 }
+
+// The memory of every container, and the block a container shares with its iterators.
+BS_SHARED void* std::_Allocate<16, std::_Default_allocate_traits>(size_t);
+BS_SHARED void std::_Deallocate<16>(void*, size_t) noexcept;
+BS_SHARED void std::_Container_base12::_Alloc_proxy(shared_stl::ProxyAllocator&&);
+BS_SHARED shared_stl::ProxyPtr::_Container_proxy_ptr12(shared_stl::ProxyAllocator&, std::_Container_base12&);
+BS_SHARED shared_stl::ProxyPtr::~_Container_proxy_ptr12();
+BS_SHARED void std::_Delete_plain_internal(shared_stl::ProxyAllocator&, std::_Container_proxy* const) noexcept;
 
 BS_SHARED_STRING(std::string, char)
 BS_SHARED_STRING(std::wstring, wchar_t)
@@ -175,9 +205,21 @@ BS_SHARED_MAP(shared_stl::MapDwordDword)
 BS_SHARED_POINTER_MAP(shared_stl::MapStringPtr)
 BS_SHARED_POINTER_MAP(shared_stl::MapWStringPtr)
 BS_SHARED_MAP(shared_stl::MapWStringDword)
+BS_SHARED_POINTER_MAP(shared_stl::MapBytePtr)
+BS_SHARED_POINTER_MAP(shared_stl::MapWordPtr)
+BS_SHARED_MAP(shared_stl::MapWordDword)
+BS_SHARED_MAP(shared_stl::MapIntDword)
+BS_SHARED_MAP(shared_stl::MapStringDword)
+BS_SHARED_SET(shared_stl::SetDword)
+BS_SHARED_SET(shared_stl::SetByte)
 BS_SHARED_LIST(shared_stl::ListPtr)
 BS_SHARED_LIST(shared_stl::ListDword)
+BS_SHARED_LIST(shared_stl::ListString)
+BS_SHARED_LIST(shared_stl::ListWString)
 BS_SHARED_VECTOR(unsigned long)
+BS_SHARED_VECTOR(unsigned short)
+BS_SHARED_VECTOR(unsigned char)
+BS_SHARED_VECTOR(int)
 BS_SHARED_VECTOR(std::string)
 BS_SHARED_VECTOR(std::wstring)
 

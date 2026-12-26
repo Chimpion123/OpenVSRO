@@ -1,6 +1,5 @@
 r"""Writes the checked C++ library headers of the v145 build: <OUT>\stl\{vector,deque,list,xstring,
-xtree,
-xhash}, copies of the installed MSVC library's headers with two changes. tools\gen_ninja.py runs
+xtree,xhash}, copies of the installed MSVC library's headers with two changes. tools\gen_ninja.py runs
 it; targets.py puts the folder in front of the include path.
 
 Why: VC++ 2005 (_SECURE_SCL=1, _SECURE_SCL_THROWS=1) threw std::out_of_range from every failed
@@ -18,6 +17,9 @@ up. The current library makes the same checks at _ITERATOR_DEBUG_LEVEL=1, but
    changes the container layouts. Their checks are switched on from level 1 on: dereferencing,
    incrementing or erasing end(), decrementing begin(), comparing iterators of two containers.
    VC++ 2005 checked the same.
+
+xmemory is copied too, with one change: a program with BS_SHARED_STL (BSLib\SharedStl.h) compiles the
+function that throws bad_array_new_length once and not in every source with a container.
 
 What a failed check does is _MSVC_STL_DOOM_FUNCTION, BSLib\Toolset.h. Nothing of the library is in
 the repository: the copies are made from the compiler that builds. A header that no longer has
@@ -101,14 +103,31 @@ def check_erase(name, text):
     return text
 
 
+THROW = ('[[noreturn]] inline void _Throw_bad_array_new_length() {\n'
+         '    _THROW(bad_array_new_length{});\n'
+         '}\n')
+
+
+def shared_throw(text):
+    if text.count(THROW) != 1:
+        sys.exit('gen_stl: <xmemory>: _Throw_bad_array_new_length not found: the C++ library '
+                 'changed its shape, tools\\gen_stl.py needs an update')
+    return text.replace(THROW, '#if defined(BS_SHARED_STL) && !defined(BS_SHARED_STL_DEFINE)\n'
+                        '[[noreturn]] void _Throw_bad_array_new_length();\n#else\n%s#endif\n' % THROW)
+
+
 def write(tools_dir, out_dir):
     """tools_dir: the MSVC folder (VCToolsInstallDir). Writes only what changed."""
     inc = os.path.join(tools_dir, 'include')
     os.makedirs(out_dir, exist_ok=True)
-    for name in HEADERS:
+    for name in HEADERS + ('xmemory',):
         with open(os.path.join(inc, name), encoding='utf-8', newline='') as f:
             text = f.read().replace('\r\n', '\n')
-        text, stripped, levels = convert(name, text)
+        stripped, levels = 0, 0
+        if name == 'xmemory':
+            text = shared_throw(text)
+        else:
+            text, stripped, levels = convert(name, text)
         if name in ERASE:
             text = check_erase(name, text)
         text = ('// Made by tools\\gen_stl.py from <%s> of %s: the checks throw. Do not edit.\n'

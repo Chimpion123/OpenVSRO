@@ -135,6 +135,52 @@ CSOItem::~CSOItem()
 {
 }
 
+CSOItem::CSOItem(const CSOItem& other) = default;
+CSOItem& CSOItem::operator=(const CSOItem& other) = default;
+
+CSOItem::TimedEffectVec::TimedEffectVec()
+{
+}
+
+CSOItem::TimedEffectVec::TimedEffectVec(const TimedEffectVec& other) : Base(other)
+{
+    AddRefs();
+}
+
+CSOItem::TimedEffectVec::~TimedEffectVec()
+{
+    ReleaseEntries();
+}
+
+CSOItem::TimedEffectVec& CSOItem::TimedEffectVec::operator=(const TimedEffectVec& other)
+{
+    if (this != &other)
+    {
+        other.AddRefs();
+        ReleaseEntries();
+        Base::operator=(other);
+    }
+    return *this;
+}
+
+void CSOItem::TimedEffectVec::clear()
+{
+    ReleaseEntries();
+    Base::clear();
+}
+
+void CSOItem::TimedEffectVec::AddRefs() const
+{
+    for (const_iterator it = begin(); it != end(); ++it)
+        ++(*it)->wRefs;
+}
+
+void CSOItem::TimedEffectVec::ReleaseEntries()
+{
+    for (iterator it = begin(); it != end(); ++it)
+        Release(*it);
+}
+
 // 0x5D2CB0 (slot 2): scalar deleting destructor emitted from the virtual ~CSOItem: ~CSOItem, then
 // MemCacheFree (0xB96130) of this when flags bit 0 is set.
 

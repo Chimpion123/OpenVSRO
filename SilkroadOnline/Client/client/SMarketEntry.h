@@ -30,6 +30,12 @@ struct SMarketEntry
 {
     // 0x5D5AA0
     SMarketEntry();
+    // The compiler's, generated once in SMarketEntry.cpp.
+    ~SMarketEntry();
+    SMarketEntry(const SMarketEntry& other);
+    SMarketEntry(SMarketEntry&& other);
+    SMarketEntry& operator=(const SMarketEntry& other);
+    SMarketEntry& operator=(SMarketEntry&& other);
 
     // 0x5E9980 (CNIFOpenMarketSearchSlot::IsShowing 0x5F44A0, CNIFOpenMarketSearchWnd::RemovePurchased
     // Item): the same search result: dwReserved28, the seller, wReserved4A, byReserved4C, the price,

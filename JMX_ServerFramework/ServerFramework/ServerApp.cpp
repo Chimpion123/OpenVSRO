@@ -30,11 +30,6 @@
 
 #include <strsafe.h>
 
-// The module this file is compiled for (targets.py module_fw).
-#ifndef SERVER_MODULE_NAME
-#define SERVER_MODULE_NAME "GatewayServer"
-#endif
-
 using namespace ServerFramework;
 
 // ---------------------------------------------------------------------------------------------
@@ -91,7 +86,7 @@ static void ConfigureCrashReport()
     std::map<std::string, std::string>::const_iterator itEnv =
         g_ServerGlobals.mapExtra.find(std::string("CrashReportEnvironment"));
     CrashReport_Configure(itURL == g_ServerGlobals.mapExtra.end() ? NULL : itURL->second.c_str(),
-                          SERVER_MODULE_NAME,
+                          g_ServerModule.pszName,
                           itEnv == g_ServerGlobals.mapExtra.end() ? NULL : itEnv->second.c_str(),
                           g_ServerGlobals.szModuleDir);
 }
@@ -756,8 +751,8 @@ int CServerApp::RunConsoleMode()
 
 static int StartupError(HANDLE* phSemaphore, const char* pszBoxFormat, const char* pszFileText)
 {
-    BSMessageBoxPrintf(pszBoxFormat, SERVER_MODULE_NAME);
-    CServerApp::WriteStartupErrorFile(SERVER_MODULE_NAME, pszFileText);
+    BSMessageBoxPrintf(pszBoxFormat, g_ServerModule.pszName);
+    CServerApp::WriteStartupErrorFile(g_ServerModule.pszName, pszFileText);
     SingleInstance_Close(phSemaphore);
     return -1;
 }
@@ -773,7 +768,7 @@ int CServerApp::Startup(HINSTANCE hInstance, const char* pszCmdLine)
     g_ServerGlobals.hInstance = hInstance;
     // AgentServer 0x433e40: the service name is copied with its field size and the semaphore
     // lives in the global namespace.
-    if (StringCchCopyA(g_ServerGlobals.szServiceName, 64, SERVER_MODULE_NAME)
+    if (StringCchCopyA(g_ServerGlobals.szServiceName, 64, g_ServerModule.pszName)
         || StringCchCopyA(g_ServerGlobals.szCommandLine, MAX_PATH, pszCmdLine))
     {
         BSAssertFail();
@@ -781,7 +776,7 @@ int CServerApp::Startup(HINSTANCE hInstance, const char* pszCmdLine)
     }
 
     std::string strSemaphore("Global\\");
-    strSemaphore.append(SERVER_MODULE_NAME);
+    strSemaphore.append(g_ServerModule.pszName);
     HANDLE hSemaphore = SingleInstance_CreateSemaphore(strSemaphore.c_str());
 
     char szPath[MAX_PATH];
@@ -803,7 +798,7 @@ int CServerApp::Startup(HINSTANCE hInstance, const char* pszCmdLine)
     g_ServerGlobals.bDumpMsgPool = FALSE;
     g_ServerGlobals.nMaxSendQueDepth = -1;
     g_ServerGlobals.bPromptAtClose = FALSE;
-    g_ServerGlobals.dw2B4 = SERVER_CERTIFICATION_KEEP_ALIVE;
+    g_ServerGlobals.dw2B4 = g_ServerModule.bCertificationKeepAlive;
     g_ServerGlobals.bWritePerfLogToText = FALSE;
 
     // Server.cfg comes before everything that can fail: it says whether an error may show a

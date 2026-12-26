@@ -9,7 +9,7 @@
 typedef std::set<SERVER_BODY*>  ServerBodySet;
 typedef std::set<SERVER_CORD*>  ServerCordSet;
 
-// 0 when this module is the certification server (compares SERVER_MODULE_NAME).
+// 0 when this module is the certification server (compares g_ServerModule.pszName).
 int ServerName_CompareCertification();
 
 CERT_MODULE* CertModule_FindByName(const char* pszName);

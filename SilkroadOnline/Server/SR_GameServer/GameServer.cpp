@@ -12,6 +12,7 @@
 #include "BSNet/IBSNet.h"
 #include "ServerFramework/LogQueue.h"
 #include "ServerFramework/ServerBody.h"
+#include "ServerFramework/ServerConfig.h"
 #include "ServerFramework/ServerDataExtern.h"
 #include "ServerFramework/ServerProcess.h"
 #include "ServerCommon/ShardDB.h"
@@ -37,6 +38,7 @@ HANDLE g_hGameServerWatchdogThread;
 // handle and the command line. The CRT entry WinMainCRTStartup (0x9DEEB7 -> 0x9DECD7) calls it.
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR lpCmdLine, int)
 {
+    g_ServerModule.pszName = "SR_GameServer";
     g_pServerApp = &g_GameServer;
     int nResult = ServerFramework::CServerApp::Startup(hInstance, lpCmdLine);
     // Not in the original, which returns here: the server is down and everything is saved, and the

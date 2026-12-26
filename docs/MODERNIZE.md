@@ -54,7 +54,7 @@ SR_GameServer, SR_ShardManager, the client, the launcher and the plugins of the 
 compiled in groups of up to 12 neighbouring sources (`build\unity`). `tools\unity.py` makes the groups:
 it starts a new one when a file-local name (`static`, unnamed namespace, macro) repeats, and it keeps
 the order of the sources, which is the order of the static constructors. A source that cannot share a
-translation unit is listed in `GS_ALONE` or `CLIENT_ALONE` in `targets.py`.
+translation unit is listed in `CLIENT_ALONE` in `targets.py`.
 
 Both hide an `#include` that a source forgot. `build.cmd PCH=0 UNITY=0 OUT=build\nopch <targets>` shows
 it, and CI runs that build.

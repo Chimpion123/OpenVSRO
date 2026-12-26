@@ -7,16 +7,11 @@
 #include "BSNet/IBSNet.h"
 #include "ServerFramework/ServerConsole.h"
 
-// Name of the module's own block in Server.cfg (besides "common"): the module this file is
-// compiled for (targets.py module_fw).
-#ifndef SERVER_CONFIG_MODULE_NAME
-#define SERVER_CONFIG_MODULE_NAME   "GatewayServer"
-#endif
-
 // StrCmpI_Locale (0x41f430, server application layer): 0 when the strings are equal.
 int StrCmpI_Locale(const char* psz1, const char* psz2);
 
 SERVER_GLOBALS g_ServerGlobals;
+SERVER_MODULE g_ServerModule = { "GatewayServer", 0 };
 
 const SERVER_DEBUG_OPTION g_aServerDebugOption[9] =
 {
@@ -242,7 +237,7 @@ static bool ServerConfig_Parse(char* pText, char* szToken)
     char* p = Cfg_ReadNextToken(pText, szToken);
     while (p)
     {
-        if (CfgIs(szToken, "common") || CfgIs(szToken, SERVER_CONFIG_MODULE_NAME))
+        if (CfgIs(szToken, "common") || CfgIs(szToken, g_ServerModule.pszName))
         {
             p = Cfg_ReadNextToken(p, szToken);
             if (!p || !CfgIs(szToken, "{"))

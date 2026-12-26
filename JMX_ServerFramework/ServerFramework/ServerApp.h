@@ -12,14 +12,6 @@
 
 class CMsg;
 
-// Value CServerApp::Startup gives g_ServerGlobals.dw2B4: with 1 the certification server is
-// reached through a keep-alive target (reconnected by the engine) instead of a single connect
-// (RequestServerCertification). A compile-time setting of the module like SERVER_MODULE_NAME:
-// 0 in GatewayServer and DownloadServer, 1 in MachineManager.
-#ifndef SERVER_CERTIFICATION_KEEP_ALIVE
-#define SERVER_CERTIFICATION_KEEP_ALIVE 0
-#endif
-
 // Server application: the object every server module derives its application class from
 // (CGatewayServer, CMachineManager, ...). The module's WinMain stores its single instance in
 // g_pServerApp and calls CServerApp::Startup.

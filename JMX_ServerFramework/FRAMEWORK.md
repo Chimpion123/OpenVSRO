@@ -3,12 +3,11 @@
 Every program here uses one version of JMX_Library (BSLib, BSNet) and JMX_ServerFramework: the
 August 2011 one of SR_ShardManager and SR_GameServer, the newest of the originals. `targets.py`
 builds the three libraries once (`LIBS`) and every server and service manager plugin links them.
-SR_GameServer compiles the same sources into the exe, the launcher and the client compile them
-with their own container allocator.
+SR_GameServer links the same objects in the order of its original. The launcher and the client
+compile the sources with their own container allocator.
 
-`CertArch.cpp`, `ServerApp.cpp` and `ServerConfig.cpp` name the module (`SERVER_MODULE_NAME`,
-`SERVER_CONFIG_MODULE_NAME`). They are compiled again for each server and linked before the
-libraries (`module_fw` in `targets.py`).
+The framework learns from `g_ServerModule` (`ServerConfig.h`) which program it is in: `WinMain`
+sets the name of the module before `CServerApp::Startup`. The originals had it as a define.
 
 The originals were built on different versions:
 

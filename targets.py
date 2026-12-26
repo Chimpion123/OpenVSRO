@@ -43,6 +43,7 @@ target at the place its code has in the original (the end of the list when that 
 a source folder new to a target also needs an entry in that target's compiler. A new target: a
 compiler (or an existing one), the source list, a b.link / b.lib and a b.alias.
 """
+import itertools
 import os
 
 # Every option and its default (None = not set). Undocumented names on the command line are an
@@ -146,6 +147,11 @@ def describe(b, o):
     CFLAGS += ['/std:c++20', '/Zc:implicitNoexcept-', '/D_ITERATOR_DEBUG_LEVEL=1',
                '/D_CRT_SECURE_NO_WARNINGS', '/D_CRT_NONSTDC_NO_WARNINGS',
                '/D_WINSOCK_DEPRECATED_NO_WARNINGS', '/I' + b.stl]
+    # /Zc:inline: an inline function that nothing in the object calls is not generated (the small
+    # functions of the C++ library are nearly all inlined; four of five functions were of this
+    # kind). Not in the packet check, whose marks are such functions.
+    if not wire:
+        CFLAGS.append('/Zc:inline')
     CFLAGS += ['/FIBSLib\\Toolset.h', '/IJMX_Library', '/IJMX_ServerFramework',
                '/IJMX_CommonServers', '/I.']
     if noui:
@@ -242,19 +248,13 @@ def describe(b, o):
         b.lib(libs[2], cc(BSLIB))
         b.lib(libs[1], cc(BSNET))
         b.lib(libs[0], cc(server_files(SRVFW)))
-        return libs
+        return libs, cc
 
-    LIBS = framework(OBJ, LIBDIR)
+    LIBS, cc_fw = framework(OBJ, LIBDIR)
+    # CertArch, ServerApp and ServerConfig in front of the rest of the program: the order of the
+    # static objects of the originals, which compiled these once per program.
+    FW_OBJS = cc_fw(FW_MODULE)
     b.alias('all', LIBS)
-
-    def module_fw(name, folder, extra=()):
-        """The framework files that name the module (service, semaphore and startup error name,
-        the certification check, the Server.cfg block), compiled for one server. Linked before
-        the libraries, they take the place of the library's objects."""
-        return b.compiler(CFLAGS + list(extra), OBJ,
-                          {'JMX_ServerFramework\\ServerFramework': folder + '\\fw'}, pch=FW_PCH,
-                          defines=[r'/DSERVER_MODULE_NAME=\"%s\"' % name,
-                                   r'/DSERVER_CONFIG_MODULE_NAME=\"%s\"' % name])(FW_MODULE)
 
     # ------------------------------------------------------------------ GatewayServer
     # GUI exe like the original; it keeps the framework's NT service code as well (the 12
@@ -280,28 +280,27 @@ def describe(b, o):
                                        'advapi32.lib', 'ole32.lib', 'comctl32.lib'])
     b.link(BIN + '\\DownloadServer.exe', LDFLAGS,
            cc(['JMX_CommonServers\\DownloadServer\\WinMain.cpp']) + cc(DOWNLOAD) +
-           module_fw('DownloadServer', 'DownloadServer') +
+           FW_OBJS +
            LIBS + DOWNLOAD_SYSLIBS, manifest=1)
     b.alias('download', BIN + '\\DownloadServer.exe')
 
     # ------------------------------------------------------------------ MachineManager
-    # Like DownloadServer it gets its own build of the framework files that name the module;
-    # MachineManager also reaches the certification server through a keep-alive target. GUI exe
+    # MachineManager reaches the certification server through a keep-alive target. GUI exe
     # like the original; it keeps the framework's NT service code as well.
     cc = b.compiler(CFLAGS, OBJ, {'JMX_CommonServers\\MachineManager': 'MachineManager'}, pch=FW_PCH)
     MACHINE_SYSLIBS = server_syslibs(['kernel32.lib', 'user32.lib', 'pdh.lib', 'iphlpapi.lib', 'ws2_32.lib',
                                       'gdi32.lib', 'advapi32.lib', 'ole32.lib', 'comctl32.lib'])
     b.link(BIN + '\\MachineManager.exe', LDFLAGS,
            cc(['JMX_CommonServers\\MachineManager\\WinMain.cpp']) + cc(MACHINE) +
-           module_fw('MachineManager', 'MachineManager', ['/DSERVER_CERTIFICATION_KEEP_ALIVE=1']) +
+           FW_OBJS +
            LIBS + MACHINE_SYSLIBS, manifest=1)
     b.alias('machine', BIN + '\\MachineManager.exe')
 
     # ------------------------------------------------------------------ CertificationServer
     # The certification root module (module "Certification" of SRO_CERTIFICATION), built on
-    # the base framework like DownloadServer: the framework files that name the module are
-    # compiled again for it (SERVER_MODULE_NAME "Certification" makes Startup skip the
-    # certification address check and CertArch treat it as the root). It loads the
+    # the base framework like DownloadServer: the module name "Certification"
+    # (g_ServerModule) makes Startup skip the certification address check and CertArch treat it
+    # as the root. It loads the
     # architecture from the database in RequestServerCertification instead of certifying
     # itself, and serves the billing pages on its own listener. ServerFrameworkRes.dll
     # (menu and architecture icons) is generated from res\ServerFrameworkRes.rc because the
@@ -316,7 +315,7 @@ def describe(b, o):
     b.link(BIN + '\\ServerFrameworkRes.dll', DLLFLAGS + ['/DLL', '/NOENTRY'], [CERT_RES], manifest=2)
     b.link(BIN + '\\CertificationServer.exe', LDFLAGS,
            cc(['JMX_CommonServers\\CertificationServer\\WinMain.cpp']) + cc(CERT) +
-           module_fw('Certification', 'CertificationServer') + LIBS + GATEWAY_SYSLIBS, manifest=1)
+           FW_OBJS + LIBS + GATEWAY_SYSLIBS, manifest=1)
     b.alias('cert', [BIN + '\\CertificationServer.exe', BIN + '\\ServerFrameworkRes.dll'])
 
     # ------------------------------------------------------------------ the runtime DLLs
@@ -374,7 +373,7 @@ def describe(b, o):
                                    'advapi32.lib', 'ole32.lib', 'comctl32.lib'])
     b.link(BIN + '\\FarmManager.exe', LDFLAGS,
            cc(['JMX_CommonServers\\FarmManager\\WinMain.cpp']) + cc(FARM) +
-           module_fw('FarmManager', 'FarmManager') + LIBS + FARM_SYSLIBS, manifest=1)
+           FW_OBJS + LIBS + FARM_SYSLIBS, manifest=1)
     b.alias('farm', BIN + '\\FarmManager.exe')
 
     # ------------------------------------------------------------------ AgentServer
@@ -385,7 +384,7 @@ def describe(b, o):
                     {'JMX_CommonServers\\AgentServer': 'AgentServer'}, pch=FW_PCH)
     b.link(BIN + '\\AgentServer.exe', LDFLAGS,
            cc(['JMX_CommonServers\\AgentServer\\WinMain.cpp']) + cc(AGENT) +
-           module_fw('AgentServer', 'AgentServer') + LIBS + DOWNLOAD_SYSLIBS, manifest=1)
+           FW_OBJS + LIBS + DOWNLOAD_SYSLIBS, manifest=1)
     b.alias('agent', BIN + '\\AgentServer.exe')
 
     # ------------------------------------------------------------------ GlobalManager
@@ -405,7 +404,7 @@ def describe(b, o):
     b.link(BIN + '\\GlobalManager.exe', LDFLAGS,
            cc(['JMX_CommonServers\\GlobalManager\\WinMain.cpp']) + cc(GLOBAL_APP) +
            cc(GLOBAL_MAIN) + cc(GLOBAL_EXE) +
-           module_fw('GlobalManager', 'GlobalManager') + LIBS + GLOBAL_SYSLIBS, manifest=1)
+           FW_OBJS + LIBS + GLOBAL_SYSLIBS, manifest=1)
     b.alias('global', BIN + '\\GlobalManager.exe')
 
     # ------------------------------------------------------------------ SR_ShardManager
@@ -425,7 +424,7 @@ def describe(b, o):
     b.link(BIN + '\\SR_ShardManager.exe', LDFLAGS_ICF,
            cc(['SilkroadOnline\\Server\\SR_ShardManager\\WinMain.cpp']) +
            sum((shard[name] for name, _ in SHARD_PARTS), []) +
-           module_fw('SR_ShardManager', 'SR_ShardManager') + LIBS + SHARD_SYSLIBS,
+           FW_OBJS + LIBS + SHARD_SYSLIBS,
            manifest=1)
     b.alias('shard', BIN + '\\SR_ShardManager.exe')
     # The parts compile on their own: "build.cmd shard_social" etc.
@@ -440,19 +439,27 @@ def describe(b, o):
 
     # ------------------------------------------------------------------ SR_GameServer
     # SilkroadOnline\Server\SR_GameServer, the August 2011 game server (not part of "servers";
-    # WinMain (0x401110) is in GameServer.cpp, the first object). Every source - the shared
-    # libraries, ServerCommon, the game server and its quest scripts, Lua 5.1.4 - is compiled
-    # directly into the exe with GS_DEFS (no .lib; work\plan\README.md decision 4), into
-    # obj\gs\<source folder>. GS is the link order of the original (the address order of the
+    # WinMain (0x401110) is in GameServer.cpp, the first object). ServerCommon, the game server
+    # and its quest scripts, the navigation and Lua 5.1.4 are compiled with GS_DEFS into
+    # obj\gs\<source folder>; the objects of BSLib, BSNet and the framework are those of the
+    # libraries (gs_objects). GS is the link order of the original (the address order of the
     # objs, work\LINKGAP_engine_objs.txt section A; the Quest\ objects in their
     # work\plan\files.tsv address order).
-    GS_DEFS = ['/DSR_GAMESERVER', r'/DSERVER_MODULE_NAME=\"SR_GameServer\"',
-               r'/DSERVER_CONFIG_MODULE_NAME=\"SR_GameServer\"']
+    GS_DEFS = ['/DSR_GAMESERVER']
     # The game's sources have a PCH with the game's headers, the shared libraries the plain one.
     GS_PCH = ('SR_GameServer\\Pch.h', 'SilkroadOnline\\Server\\SR_GameServer\\Pch.cpp')
     cc_gs = b.compiler(CFLAGS + GS_DEFS + ['/ISilkroadOnline\\Server'], OBJ + '\\gs',
                        pch=lambda src: GS_PCH if src.startswith('SilkroadOnline\\') else True,
-                       unity=True, alone=GS_ALONE)
+                       unity=True)
+    shared = set(BSLIB + BSNET + SRVFW)
+
+    def gs_objects():
+        """The objects of GS in its order, the ones of the libraries from there."""
+        objs = []
+        for own, sources in itertools.groupby(server_files(GS), lambda src: src not in shared):
+            objs += (cc_gs if own else cc_fw)(list(sources))
+        return objs
+
     lua = b.compiler(CFLAGS + GS_DEFS, OBJ + '\\gs')
     # The DLLs of the original's import table: ADVAPI32 GDI32 iphlpapi KERNEL32 ODBC32 ole32
     # SHELL32 (ShellExecuteA of the endless loop checker) USER32 WININET WS2_32. Unlike
@@ -463,7 +470,7 @@ def describe(b, o):
     GS_SYSLIBS = server_syslibs(['kernel32.lib', 'user32.lib', 'gdi32.lib', 'shell32.lib', 'wininet.lib',
                                  'iphlpapi.lib', 'ws2_32.lib', 'advapi32.lib', 'ole32.lib', 'odbc32.lib'])
     b.link(BIN + '\\SR_GameServer.exe', LDFLAGS_ICF + ['/LARGEADDRESSAWARE'],
-           cc_gs(server_files(GS)) + lua(GS_LUA) + GS_SYSLIBS, manifest=1)
+           gs_objects() + lua(GS_LUA) + GS_SYSLIBS, manifest=1)
     b.alias('gameserver', BIN + '\\SR_GameServer.exe')
 
     # ------------------------------------------------------------------ the tests
@@ -496,7 +503,7 @@ def describe(b, o):
 
     # The game server with another main: the objects of SR_GameServer.exe and tests\GameMath.cpp.
     gm = b.compiler(CFLAGS + GS_DEFS + ['/ISilkroadOnline\\Server'], TEST_OBJ, {'tests': ''})
-    b.alias('gamemath', test('GameMath', gm(['tests\\GameMath.cpp']) + cc_gs(server_files(GS)) + lua(GS_LUA) +
+    b.alias('gamemath', test('GameMath', gm(['tests\\GameMath.cpp']) + gs_objects() + lua(GS_LUA) +
                              GS_SYSLIBS, TEST + '\\GameMath.txt', link=['/LARGEADDRESSAWARE']))
 
     # ------------------------------------------------------------------ GFXFileManager.dll
@@ -772,13 +779,8 @@ def describe(b, o):
 
 
 # ---------------------------------------------------------------------- the source lists
-# In link order (see the top). The framework module files of DownloadServer / MachineManager.
+# In link order (see the top).
 # Sources that are compiled on their own (compiler(..., alone=...)).
-GS_ALONE = files(r"""
-    JMX_ServerFramework\ServerFramework\CrashDump.cpp       # its own minidump types
-    JMX_Library\BSLib\BSDebug.cpp       # dbghelp.h has to come before BSDebug.h
-""")
-
 CLIENT_ALONE = files(r"""
 """)
 
@@ -1582,7 +1584,7 @@ GS = files(r"""
     JMX_Library\BSLib\thread\ServiceObject.cpp
     JMX_Library\BSNet\Proactor.cpp
     JMX_Library\BSNet\Maintainer.cpp
-    JMX_Library\BSLib\thread\threadmanager.cpp
+    JMX_Library\BSLib\thread\ThreadManager.cpp
     JMX_Library\BSNet\NetSocket.cpp
     JMX_Library\BSLib\thread\SimpleThread.cpp
     JMX_Library\BSLib\Util\StringCheck.cpp

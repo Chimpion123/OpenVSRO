@@ -37,7 +37,7 @@ struct SERVER_GLOBALS
     BOOL        bReportConnectionLog;           // +2A8 0x53B6A8
     LONG        nMaxSendQueDepth;               // +2AC 0x53B6AC default -1
     BOOL        bPromptAtClose;                 // +2B0 0x53B6B0
-    DWORD       dw2B4;                          // +2B4 0x53B6B4 SERVER_CERTIFICATION_KEEP_ALIVE
+    DWORD       dw2B4;                          // +2B4 0x53B6B4 g_ServerModule.bCertificationKeepAlive
     BOOL        bWritePerfLogToText;            // +2B8 0x53B6B8
     // Keys of the module's Server.cfg block that are not options above, with their value.
     std::map<std::string, std::string> mapExtra;    // +2BC 0x53B6BC
@@ -46,6 +46,21 @@ struct SERVER_GLOBALS
 };
 
 extern SERVER_GLOBALS g_ServerGlobals;
+
+// What the framework has to know about the program it is linked into. WinMain sets it before
+// CServerApp::Startup (the originals compiled the framework once per program for it).
+struct SERVER_MODULE
+{
+    // The service, the semaphore and the startup error file, the module's own block in
+    // Server.cfg (besides "common") and the module of the certification.
+    const char* pszName;
+    // Value CServerApp::Startup gives g_ServerGlobals.dw2B4: with 1 the certification server is
+    // reached through a keep-alive target (reconnected by the engine) instead of a single connect
+    // (RequestServerCertification). 1 in MachineManager only.
+    BOOL        bCertificationKeepAlive;
+};
+
+extern SERVER_MODULE g_ServerModule;
 
 // Size of the token buffer ServerConfig_Load passes to Cfg_ReadNextToken.
 enum { SERVER_CONFIG_TOKEN_SIZE = 1024 };

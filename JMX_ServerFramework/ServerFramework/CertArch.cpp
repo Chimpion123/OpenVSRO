@@ -5,20 +5,16 @@
 #include "ServerFramework/CertData.h"
 #include "ServerFramework/ModuleVersion.h"
 #include "ServerFramework/ServerApp.h"
+#include "ServerFramework/ServerConfig.h"
 #include "ServerDataExtern.h"
-
-// The module this file is compiled for (targets.py module_fw).
-#ifndef SERVER_MODULE_NAME
-#define SERVER_MODULE_NAME "GatewayServer"
-#endif
 
 using ServerFramework::CMassiveMsg;
 
 int ServerName_CompareCertification()
 {
     int nCertLen = lstrlenA("Certification");
-    int nNameLen = lstrlenA(SERVER_MODULE_NAME);
-    return CompareStringA(0x400, 0, SERVER_MODULE_NAME, nNameLen, "Certification", nCertLen) - 2;
+    int nNameLen = lstrlenA(g_ServerModule.pszName);
+    return CompareStringA(0x400, 0, g_ServerModule.pszName, nNameLen, "Certification", nCertLen) - 2;
 }
 
 CERT_MODULE* CertModule_FindByName(const char* pszName)

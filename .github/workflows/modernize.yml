@@ -95,7 +95,7 @@ jobs:
           - config: v145-x64
             options: ARCH=x64
             out: build/x64
-            targets: servers gameserver gfxfilemanager client smc_all
+            targets: servers gameserver gfxfilemanager client launcher replacer smc_all
             tests: tests gamemath
           - config: v145-x86-noui
             options: NO_UI=1

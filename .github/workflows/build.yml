@@ -173,7 +173,7 @@ jobs:
               build/bin/SMPlugins/ServerControl.dll
               build/bin/SMPlugins/UserControl.dll
               build/bin/SMPlugins/UserStatistics.dll
-          # 64-bit (docs/MODERNIZE.md); the launcher and Replacer.exe are 32-bit only
+          # 64-bit (docs/MODERNIZE.md)
           - target: servers
             group: Servers-x64
             arch: x64
@@ -196,6 +196,14 @@ jobs:
             group: Client-x64
             arch: x64
             files: build/x64/bin/GFXFileManager.dll
+          - target: launcher
+            group: Client-x64
+            arch: x64
+            files: build/x64/bin/Silkroad.exe
+          - target: replacer
+            group: Client-x64
+            arch: x64
+            files: build/x64/bin/Replacer.exe
           - target: client
             group: Client-x64
             arch: x64
@@ -352,9 +360,9 @@ jobs:
             echo
             echo "The zips with \`-x64\` hold the 64-bit builds. 32-bit and 64-bit programs work together, but"
             echo "a program and its DLLs must be of the same kind. The 64-bit client needs D3DX9_43.dll"
-            echo "(64-bit), which the DirectX End-User Runtimes of June 2010 install. The launcher and"
-            echo "Replacer.exe are 32-bit only. There is no 64-bit XTrap4Server.dll or billing DLL: with"
-            echo "those DLLs use the 32-bit AgentServer and GlobalManager. See docs/MODERNIZE.md."
+            echo "(64-bit), which the DirectX End-User Runtimes of June 2010 install. There is no 64-bit"
+            echo "XTrap4Server.dll or billing DLL: with those DLLs use the 32-bit AgentServer and"
+            echo "GlobalManager. See docs/MODERNIZE.md."
             echo
             echo "No key is compiled in. Before starting the servers, put the keys of your setup into"
             echo "Server.cfg: \`SilkDataHashKey\` in the \`SR_GameServer\` block and \`CertifyUserKey\` in the"

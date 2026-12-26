@@ -85,7 +85,9 @@ void CClientProcessBase<TDerived, TData>::Notify(UINT uMsg, WPARAM wParam, LPARA
         return;
     }
     CMsg* pMsg = g_pClientNet->AllocMsg((WORD)(uMsg - WM_USER), FALSE);
-    // (4 bytes each for the reader of the queue; an x64 client runs below 2 GB, targets.py)
+    // 4 bytes each for the reader of the queue. sro_client has the queue; the notifications with a
+    // pointer in lParam belong to the launcher's download, which has a window. Only
+    // CLIENT_WM_PEER_CHANGED could carry one here, and sro_client does not read it.
     DWORD dwWParam = (DWORD)wParam;
     DWORD dwLParam = (DWORD)lParam;
     pMsg->WriteBytes(&dwWParam, 4);

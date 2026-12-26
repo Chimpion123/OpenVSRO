@@ -4,8 +4,8 @@ What the branch `modernize` adds to the rewrite, how it was checked and what is 
 
 1. Visual Studio 2026 (MSVC v145) is the default compiler, VC++ 2005 SP1 stays selectable.
 2. The servers run with their window or as console programs; `NO_UI=1` leaves the window code out.
-3. The servers, the service manager, `GFXFileManager.dll` and the [client](#64-bit-client) also build
-   as 64-bit programs. The default is still 32-bit.
+3. Every program also builds as a 64-bit one: the servers, the service manager, `GFXFileManager.dll`,
+   the [client](#64-bit-client), the launcher and `Replacer.exe`. The default is still 32-bit.
 4. The code is compiled as C++20, with precompiled headers and in parallel.
 
 One source tree serves all of it. The bytes of the packets, to the client and between the servers,
@@ -16,7 +16,7 @@ are the same in every build, so servers of different builds work in one farm.
 ```bat
 build.cmd servers gameserver gfxfilemanager client launcher
 build.cmd TOOLSET=vc80 servers gameserver gfxfilemanager client launcher
-build.cmd ARCH=x64 servers gameserver gfxfilemanager smc_all client
+build.cmd ARCH=x64 servers gameserver gfxfilemanager smc_all client launcher replacer
 build.cmd NO_UI=1 servers gameserver gfxfilemanager
 ```
 
@@ -204,7 +204,7 @@ All end with 0 errors.
 | v145 x64 | 8 servers, `GFXFileManager.dll`; no C4302, C4311 or C4312 | here and in CI |
 | v145 x86 and x64, `NO_UI=1` | 8 servers, `GFXFileManager.dll`; no window DLL imported | here and in CI |
 | v145 x86 and vc80 | service manager and its plugins (`smc_all`) | here |
-| v145 x64 | client, service manager and its plugins; no C4302, C4311 or C4312 | here |
+| v145 x64 | client, launcher, `Replacer.exe`, service manager and its plugins; no C4302, C4311 or C4312 | here |
 
 CI is `.github\workflows\modernize.yml`. It also runs the tests, compares the game math of the
 three compilers and checks the packet types.
@@ -215,8 +215,8 @@ three compilers and checks the packet types.
 |---|---|
 | `StlChecks`, `ThreadDep`, `CrtRuntime` | pass on vc80 x86, v145 x86 and v145 x64 |
 | `GameMath`, 1,819,834 lines | vc80 and v145 x86 are identical byte for byte. x64: 361 integers 1 off, none more; sight and navigation identical |
-| Packet and file types, servers, service manager and client | 159 types in 2,549 objects, no difference between x86 and x64 |
-| Fields of these structures | 92 structures, no difference between x86 and x64 |
+| Packet and file types, servers, service manager, client and launcher | 160 types in 2,554 objects, no difference between x86 and x64 |
+| Fields of these structures | 93 structures, no difference between x86 and x64 |
 
 ### Farm
 
@@ -270,6 +270,20 @@ A character that was given skills without skill point costs (38 of the 247 that 
 learns) ends every client when it enters the world: the skill window of the original checks
 `pSkill->pSkillData->GetData()->m_nReq_Sp`. The vc80 client stops at the same line.
 
+### Launcher and Replacer.exe
+
+The whole way with a patch of eight packed files, against the x64 gateway and download server:
+`Replacer.exe` writes version 187 into `Media.pk2` and starts the launcher, the launcher downloads
+the files into `Media.pk2` and `Data.pk2`, starts `Replacer.exe`, which writes version 188 and
+starts the launcher again. All eight files were in the pk2 files byte for byte.
+
+| Build | Seen |
+|---|---|
+| v145 x64 | the patch; the options written to `silkcfg.dat`; Start runs the client, which closes the launcher; Exit |
+| v145 x86 | the patch; the same bytes in `silkcfg.dat`; Exit |
+
+A patch with files outside the pk2 files was not tried.
+
 ### Other comparisons
 
 `world_play.py` gives the same 127 results on x86 and x64 servers, `world_survey.py` the same
@@ -285,7 +299,7 @@ answers for all items and monsters.
   toolchain on the machine).
 - **Linux.** Nothing was compiled or run there. [LINUX.md](LINUX.md) lists what is missing.
 - **Launcher.** It builds here with the MFC of toolset 14.44, because the MFC component of 14.51 is
-  not installed; CI uses the runner's. It was not started against a patch server.
+  not installed; CI uses the runner's.
 - **Service manager.** It builds. `tests\service_manager.py` talks to the servers in its place; the
   program itself was not clicked through.
 - **Load and time.** The longest run was some hours with a handful of clients. Nothing was tested

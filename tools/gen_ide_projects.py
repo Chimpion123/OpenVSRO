@@ -37,8 +37,7 @@ Two configurations on two platforms, all the same build:
     Debug|x64       build.cmd FAST=1 ARCH=x64 <target> as Debug, 64-bit, output in build\x64\fast\bin
 
 The x64 platform is the ARCH=x64 option of targets.py. A project whose target a platform does
-not define (the launcher on x64, for example) is there for
-navigation only on that platform and is not built there.
+not define is there for navigation only on that platform and is not built there.
 
 FAST=1 is the FAST option of targets.py: the code
 generation runs in the parallel compile instead of the single threaded LTCG link, which turns

@@ -48,8 +48,8 @@ OPTIONS = {
     # original binaries were built with. vc80 is the reference: same flags, same code layout as
     # the originals, x86 only; its output goes to build\vc80.
     'TOOLSET': 'v145',
-    # x86 (the originals) or x64: 64-bit servers, service manager, client and GFXFileManager.dll,
-    # with v145 only, below build\x64 (docs\MODERNIZE.md). The launcher stays x86.
+    # x86 (the originals) or x64: every program and DLL as a 64-bit one, with v145 only, below
+    # build\x64 (docs\MODERNIZE.md).
     'ARCH': 'x86',
     # Not for the originals' code layout: compiles without /GL and links without /LTCG, so the
     # code generation runs in the parallel compile instead of the single-threaded LTCG link
@@ -626,8 +626,7 @@ def describe(b, o):
            deps=[GFX_SRC + '\\GFXFileManager.def'])
     b.alias('gfxfilemanager', BIN + '\\GFXFileManager.dll')
 
-    # The rest are programs with windows. In an x64 build only the client is tried out
-    # (docs\MODERNIZE.md); the launcher and the service manager stay x86.
+    # The rest are programs with windows.
     if noui:
         return
 

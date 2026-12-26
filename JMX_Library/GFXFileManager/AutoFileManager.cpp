@@ -40,7 +40,7 @@ bool CAutoFileManager::FreeDll()
 }
 
 IFileManager* CAutoFileManager::CreateObject(AUTOFM_STRING strName, DWORD dwType, int nMode,
-                                                DWORD dwOption, const char* pszKey)
+                                                DWORD_PTR dwOption, const char* pszKey)
 {
     if (!m_hDll)
         return NULL;
@@ -50,7 +50,7 @@ IFileManager* CAutoFileManager::CreateObject(AUTOFM_STRING strName, DWORD dwType
         (PFN_GFXDLL_CREATE_OBJECT)GetProcAddress(m_hDll, "GFXDllCreateObject");
     pfnCreate(dwType, &pObject, GFXDLL_INTERFACE_VERSION);
     if (dwOption)
-        pObject->SetCallback((PFN_FM_CALLBACK)(DWORD_PTR)dwOption);   // slot 41
+        pObject->SetCallback((PFN_FM_CALLBACK)dwOption);   // slot 41
     else if (pObject && BSDebugIsHeadless())
         pObject->SetCallback(LogFileManagerError);
     ++m_nRef;
@@ -109,7 +109,7 @@ bool CAutoFileManager::LoadDll(AUTOFM_STRING strPath)
     return m_hDll != NULL;
 }
 
-IFileManager* CAutoFileManager::CreateObject(DWORD dwOption, AUTOFM_STRING strName,
+IFileManager* CAutoFileManager::CreateObject(DWORD_PTR dwOption, AUTOFM_STRING strName,
                                                 DWORD dwType, int nMode, const char* pszKey)
 {
     if (!m_hDll)
@@ -120,7 +120,7 @@ IFileManager* CAutoFileManager::CreateObject(DWORD dwOption, AUTOFM_STRING strNa
         (PFN_GFXDLL_CREATE_OBJECT)GetProcAddress(m_hDll, "GFXDllCreateObject");
     pfnCreate(dwType, &pObject, GFXDLL_INTERFACE_VERSION);
     if (dwOption)
-        pObject->SetCallback((PFN_FM_CALLBACK)(DWORD_PTR)dwOption);   // slot 41
+        pObject->SetCallback((PFN_FM_CALLBACK)dwOption);   // slot 41
     else if (pObject && BSDebugIsHeadless())
         pObject->SetCallback(LogFileManagerError);
     ++m_nRef;

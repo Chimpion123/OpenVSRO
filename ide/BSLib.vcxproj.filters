@@ -78,7 +78,6 @@
     <ClInclude Include="..\JMX_Library\BSLib\NewSchedule\Schedule.h"><Filter>NewSchedule</Filter></ClInclude>
     <ClInclude Include="..\JMX_Library\BSLib\NewSchedule\ScheduleExecutor.h"><Filter>NewSchedule</Filter></ClInclude>
     <ClInclude Include="..\JMX_Library\BSLib\NewSchedule\ScheduleManager.h"><Filter>NewSchedule</Filter></ClInclude>
-    <ClInclude Include="..\JMX_Library\BSLib\thread\EventHandler.h"><Filter>thread</Filter></ClInclude>
     <ClInclude Include="..\JMX_Library\BSLib\thread\ScriptState.h"><Filter>thread</Filter></ClInclude>
     <ClInclude Include="..\JMX_Library\BSLib\thread\ServiceObject.h"><Filter>thread</Filter></ClInclude>
     <ClInclude Include="..\JMX_Library\BSLib\thread\SimpleThread.h"><Filter>thread</Filter></ClInclude>

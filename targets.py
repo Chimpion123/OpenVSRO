@@ -30,6 +30,8 @@ How it is written: describe() gets the builder b (tools\gen_ninja.py) and the op
   windows.h), pch=(header, source) with another one than BSLib\Pch.h; a function gets the
   source path and returns one of these. defines=[...] are /D options that no header of the
   precompiled header looks at: compilers that differ only in them share one.
+- b.source_flags[source] = function(flags) changes the flags of one source in every compiler; it is
+  compiled on its own, without the precompiled header.
 - b.lib(path, objects), b.link(path, flags, inputs, ...), b.command(...) add the other steps;
   the inputs of a link are written in their order, which is the link order.
 - b.alias(name, targets) names targets ("gateway" = bin\GatewayServer.exe); "all" is the default.
@@ -204,6 +206,11 @@ def describe(b, o):
     DLLFLAGS = [f for f in LDFLAGS if not f.startswith('/ENTRY:')]
     LDFLAGS_ICF = ['/nologo', '/DEBUG', '/INCREMENTAL:NO', '/RELEASE'] + PEFLAGS + \
                   ['/OPT:REF', '/OPT:ICF']
+    # Asio needs Windows 7 and defines of its own; no other source sees its headers.
+    b.source_flags['JMX_Library\\BSNet\\NetSocket.cpp'] = lambda flags: [
+        '/D_WIN32_WINNT=0x0601' if f.startswith('/D_WIN32_WINNT=') else f for f in flags] + [
+        '/DASIO_STANDALONE', '/DASIO_NO_DEPRECATED', '/IThirdParty\\asio-1.40.0\\include']
+
     def server_files(sources):
         """The source list without the window code in a NO_UI build."""
         return [f for f in sources if f not in WINDOW_FILES] if noui else sources
@@ -818,7 +825,7 @@ BSNET = files(r"""
     JMX_Library\BSNet\security\Security.cpp
     JMX_Library\BSNet\security\SecurityConstants.cpp
     JMX_Library\BSNet\Proactor.cpp
-    JMX_Library\BSNet\PeerProcess.cpp
+    JMX_Library\BSNet\NetSocket.cpp
     JMX_Library\BSNet\Maintainer.cpp
     JMX_Library\BSNet\NetEngineGlobals.cpp
     JMX_Library\BSNet\BaseSocket.cpp
@@ -1576,7 +1583,7 @@ GS = files(r"""
     JMX_Library\BSNet\Proactor.cpp
     JMX_Library\BSNet\Maintainer.cpp
     JMX_Library\BSLib\thread\threadmanager.cpp
-    JMX_Library\BSNet\PeerProcess.cpp
+    JMX_Library\BSNet\NetSocket.cpp
     JMX_Library\BSLib\thread\SimpleThread.cpp
     JMX_Library\BSLib\Util\StringCheck.cpp
     JMX_Library\NavMesh_new\IRegionManager.cpp
@@ -2761,7 +2768,7 @@ CLIENT = files(r"""
     JMX_Library\BSNet\MsgPool.cpp
     JMX_Library\BSNet\NetEngineLog.cpp
     JMX_Library\BSNet\Proactor.cpp
-    JMX_Library\BSNet\PeerProcess.cpp
+    JMX_Library\BSNet\NetSocket.cpp
     JMX_Library\BSNet\Maintainer.cpp
     JMX_Library\BSNet\NetEngineGlobals.cpp
     JMX_Library\BSNet\BaseSocket.cpp

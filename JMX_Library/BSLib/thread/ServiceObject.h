@@ -5,7 +5,6 @@
 #include "BSLib/thread/SynchObject.h"
 
 class CBase;
-class CEventHandler;
 class CMsg;
 template <class T> class IQue;
 
@@ -102,19 +101,4 @@ public:
     void*               m_pOwner;       // +8   not initialised by the constructor
     void*               m_pParam;       // +C   not initialised by the constructor
     CCriticalSectionBS  m_cs;           // +10
-};
-
-// Base of the objects that dispatch socket I/O (proactors and peer processes).
-class CServiceObjectSock : public CServiceObject
-{
-    BS_DECLARE_RUNTIME_CLASS(CServiceObjectSock)        // 0
-
-public:
-    CServiceObjectSock();
-    virtual ~CServiceObjectSock();                      // 1
-
-    // Registers hHandle so that its completions reach pHandler.
-    virtual BOOL AssociateHandle(HANDLE hHandle, CEventHandler* pHandler) = 0;  // 6
-    // Called when a handler has to be closed. dwParam is a reason code.
-    virtual int CloseHandler(CEventHandler* pHandler, DWORD dwParam) = 0;      // 7
 };

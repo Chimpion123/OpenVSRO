@@ -3,7 +3,8 @@
 // An echo server task and a client task run on one engine, as in a server module that listens and
 // connects. Every echoed message is checked: its order on the connection, its size and its content,
 // plain and encrypted. The phases: connect and handshake, small messages, large messages, one
-// message at a time (latency), then connections that open and close. At the end no session and no
+// message at a time (latency), connections that open and close, connections that the server closes
+// right after a pile of messages (all of them must arrive), datagrams. At the end no session and no
 // message may be left. The exit code is 0 when everything was right; the rates are for comparing
 // two builds on the same machine.
 //
@@ -36,7 +37,11 @@ enum
 
     MSG_ECHO    = 0x7001,
     MSG_KICK    = 0x7002,       // in the process only
+    MSG_LAST    = 0x7003,       // to the server: send LAST_COUNT of them, then close
+    MSG_DATAGRAM = 0x7004,
     PORT        = 15999,
+    LAST_COUNT  = 200,
+    LAST_SIZE   = 1500,
 };
 
 struct ECHO_HEAD
@@ -68,6 +73,9 @@ volatile LONG g_nOutstanding;
 volatile LONG g_bRunning;               // the client task answers an echo with the next message
 volatile LONG g_bLatency;
 volatile LONG g_bChurn;                 // the client task closes after the first echo
+volatile LONG g_bLast;                  // the client task asks for the last messages
+volatile LONG g_nLast;
+volatile LONG g_nDatagrams;
 int g_nFill;
 
 __int64 Now()
@@ -166,6 +174,30 @@ public:
         case SESSION_EVENT_CLOSED:
             InterlockedIncrement(&g_nServerClosed);
             break;
+        case MSG_LAST:
+            for (DWORD i = 0; i < LAST_COUNT; ++i)
+            {
+                BYTE aData[LAST_SIZE];
+                memset(aData, (BYTE)i, sizeof(aData));
+                CMsg* pReply = g_pNet->AllocMsg((i & 3) == 1);
+                pReply->SetOpcode(MSG_LAST);
+                pReply->Write(i);
+                pReply->WriteBytes(aData, sizeof(aData));
+                if (g_pNet->SendMsg(dwSession, pReply))
+                    Fail("send last", dwSession, i);
+                g_pNet->ReleaseMsg(pReply);
+            }
+            g_pNet->DisconnectSession(dwSession, 1);
+            break;
+        case MSG_DATAGRAM:
+        {
+            DWORD dwNumber = 0;
+            pMsg->Read(dwNumber);
+            if (pMsg->GetUnreadSize() != dwNumber * 10)
+                Fail("datagram", dwNumber, pMsg->GetUnreadSize());
+            InterlockedIncrement(&g_nDatagrams);
+            break;
+        }
         case MSG_ECHO:
         {
             BYTE aData[8192];
@@ -199,7 +231,10 @@ public:
                 EnterCriticalSection(&g_csClient);      // until Connect has stored the session
                 int nClient = g_mapSession[dwSession];
                 LeaveCriticalSection(&g_csClient);
-                SendEcho(nClient);
+                if (g_bLast)
+                    AskForLast(dwSession);
+                else
+                    SendEcho(nClient);
             }
             break;
         case SESSION_EVENT_CLOSED:
@@ -215,10 +250,28 @@ public:
                 SendEcho(nClient);
             break;
         }
+        case MSG_LAST:
+        {
+            DWORD dwSeq = 0;
+            pMsg->Read(dwSeq);
+            CLIENT& c = g_aClient[g_mapSession[dwSession]];
+            if (dwSeq != c.dwRecvSeq++ || pMsg->GetUnreadSize() != LAST_SIZE)
+                Fail("last message", dwSeq, pMsg->GetUnreadSize());
+            InterlockedIncrement(&g_nLast);
+            break;
+        }
         case MSG_ECHO:
             OnEcho(pMsg);
             break;
         }
+    }
+
+    void AskForLast(DWORD dwSession)
+    {
+        CMsg* pMsg = g_pNet->AllocMsg(FALSE);
+        pMsg->SetOpcode(MSG_LAST);
+        g_pNet->SendMsg(dwSession, pMsg);
+        g_pNet->ReleaseMsg(pMsg);
     }
 
     void OnEcho(CMsg* pMsg)
@@ -340,6 +393,43 @@ void Phase(const char* pszName, int nClients, int nWindow, int nFill, int nSecon
     fflush(stdout);
 }
 
+// Datagrams of different sizes to the engine's own socket, a bad one before each: it must not stop
+// the socket.
+void Datagrams()
+{
+    const int nCount = 200;
+    if (!g_pNet->RegisterDatagramProactor(TASK_SERVER) || g_pNet->OpenDatagramSocket(PORT))
+    {
+        Fail("datagram socket", WSAGetLastError(), 0);
+        return;
+    }
+    sockaddr_in to;
+    memset(&to, 0, sizeof(to));
+    to.sin_family = AF_INET;
+    to.sin_port = htons(PORT);
+    to.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    SOCKET hSocket = socket(AF_INET, SOCK_DGRAM, 0);
+    for (int i = 0; i < nCount && !g_nErrors; ++i)
+    {
+        const char aBad[8] = { (char)0xFF, 0x7F, 1, 2, 3, 4, 5, 6 };
+        sendto(hSocket, aBad, 1 + i % 8, 0, (sockaddr*)&to, sizeof(to));
+
+        BYTE aFill[4000];
+        memset(aFill, 1, sizeof(aFill));
+        CMsg* pMsg = g_pNet->AllocMsg(FALSE);
+        pMsg->SetOpcode(MSG_DATAGRAM);
+        DWORD dwNumber = i;
+        pMsg->Write(dwNumber);
+        pMsg->WriteBytes(aFill, i * 10);
+        if (g_pNet->SendDatagram((sockaddr*)&to, pMsg))
+            Fail("send datagram", i, 0);
+        if (!WaitFor(&g_nDatagrams, i + 1, 2000))
+            Fail("datagrams", g_nDatagrams, i + 1);
+    }
+    closesocket(hSocket);
+    printf("NetBench: %ld datagrams\n", g_nDatagrams);
+}
+
 } // namespace
 
 int main(int argc, char** argv)
@@ -356,6 +446,7 @@ int main(int argc, char** argv)
     param.nSendFileType = 1;
     param.nRecvFileType = 1;
     param.aSocket[0].dwSessionParam = TASK_SERVER;
+    param.aSocket[0].dwSendMode = 0;        // as the servers
     param.aSocket[1].dwSessionParam = TASK_CLIENT;
     param.dw8C = 0;
     param.dw90 = 0;
@@ -414,6 +505,20 @@ int main(int argc, char** argv)
     if (!WaitFor(&g_nClosed, nTotal, 20000) || !WaitFor(&g_nServerClosed, nTotal, 20000))
         Fail("closed connections", g_nClosed, g_nServerClosed);
     printf("NetBench: open, echo, close: %.0f/s\n", (nTotal - nClients) / Seconds(Now() - nStart));
+
+    // the last messages before the server closes
+    g_bLast = 1;
+    const LONG nLastClients = nClients < 100 ? nClients : 100;
+    for (int i = 0; i < nLastClients && !g_nErrors; ++i)
+        Connect(i);
+    nTotal += nLastClients;
+    if (!g_nErrors && (!WaitFor(&g_nClosed, nTotal, 20000) || !WaitFor(&g_nServerClosed, nTotal, 20000)))
+        Fail("closed connections", g_nClosed, g_nServerClosed);
+    if (!g_nErrors && g_nLast != nLastClients * LAST_COUNT)
+        Fail("last messages", g_nLast, nLastClients * LAST_COUNT);
+    printf("NetBench: %ld messages before the close\n", g_nLast);
+
+    Datagrams();
 
     // Nothing may be left: the last messages are released right after their events.
     NETENGINE_STATISTICS stats;

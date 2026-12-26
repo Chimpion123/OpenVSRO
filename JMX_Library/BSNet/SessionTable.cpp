@@ -112,7 +112,7 @@ int CSessionTable::Close(DWORD dwSessionID, DWORD dwReason)
     CSockStream* pSock = pSession->m_pSocket;
     if (pSock && pSock->m_nRole == SOCK_ROLE_ACCEPTED && dwReason != 6)
     {
-        BYTE bResult = pSock->DisconnectReuse(dwReason);
+        BYTE bResult = pSock->Disconnect(dwReason);
         if (bResult == 1 || bResult == 2)
             return 1;
     }
@@ -139,7 +139,7 @@ int CSessionTable::ReapExpiredSessions(DWORD dwTimeout)
 
         // An accepted socket whose disconnect could be issued is closed when it completes.
         CSockStream* pSock = pSession->m_pSocket;
-        if (pSock && pSock->m_nRole == SOCK_ROLE_ACCEPTED && pSock->DisconnectReuse(2) == 1)
+        if (pSock && pSock->m_nRole == SOCK_ROLE_ACCEPTED && pSock->Disconnect(2) == 1)
             continue;
 
         DWORD dwID = pSession->m_dwID;

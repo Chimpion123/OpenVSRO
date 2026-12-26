@@ -91,7 +91,6 @@
     <ClInclude Include="..\JMX_Library\BSLib\NewSchedule\Schedule.h" />
     <ClInclude Include="..\JMX_Library\BSLib\NewSchedule\ScheduleExecutor.h" />
     <ClInclude Include="..\JMX_Library\BSLib\NewSchedule\ScheduleManager.h" />
-    <ClInclude Include="..\JMX_Library\BSLib\thread\EventHandler.h" />
     <ClInclude Include="..\JMX_Library\BSLib\thread\ScriptState.h" />
     <ClInclude Include="..\JMX_Library\BSLib\thread\ServiceObject.h" />
     <ClInclude Include="..\JMX_Library\BSLib\thread\SimpleThread.h" />

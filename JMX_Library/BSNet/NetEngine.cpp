@@ -8,7 +8,6 @@
 #include "BSLib/thread/System.h"
 #include "BSLib/thread/Task.h"
 #include "BSNet/Maintainer.h"
-#include "BSNet/PeerProcess.h"
 #include "BSNet/Proactor.h"
 #include "BSNet/SockListener.h"
 #include "BSNet/SockPool.h"
@@ -71,7 +70,7 @@ void NETENGINE_DATAGRAM::ReleaseSocket()
     if (pSocket)
     {
         if (g_pNetEngine)
-            pSocket->ReleaseToPool(g_pNetEngine);
+            pSocket->CloseAndRelease();
         pSocket = NULL;
     }
 }
@@ -80,7 +79,7 @@ BOOL CNetEngineDatagram::RegisterPeerProcessClass(DWORD dwTaskIDArg)
 {
     dwTaskID = dwTaskIDArg;
     return g_pNetEngine->RegisterProactor(g_dwNetDatagramTaskID, NULL,
-                                          &CPeerProcessIOCP::classCPeerProcessIOCP, NULL) != FALSE;
+                                          &CProactor::classCProactor, NULL) != FALSE;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -141,8 +140,8 @@ int CNetEngine::Shutdown()
 
 BOOL CNetEngine::Initialize(BSNET_INIT_PARAM param)
 {
-    if (!CSystem::GetInstance()->m_pSockSystem->Initialize(param.bWinsockLow,
-                                                           param.bWinsockHigh))
+    if (!CSystem::GetInstance()->m_pSockSystem->Startup(param.bWinsockLow,
+                                                        param.bWinsockHigh))
     {
         return FALSE;
     }
@@ -151,13 +150,12 @@ BOOL CNetEngine::Initialize(BSNET_INIT_PARAM param)
     if (param.pfnDumpMsgPool)
         m_MsgPool.m_dw4 = (DWORD_PTR)param.pfnDumpMsgPool;
 
-    CRuntimeClass* pIoClass = &CProactorIOCP::classCProactorIOCP;
     if ((param.dwFlags & BSNET_FLAG_SERVER)
-        && !RegisterProactor(NETENGINE_TASK_LISTEN, NULL, pIoClass, NULL))
+        && !RegisterProactor(NETENGINE_TASK_LISTEN, NULL, &CProactor::classCProactor, NULL))
     {
         return FALSE;
     }
-    if (!RegisterProactor(NETENGINE_TASK_IO, NULL, pIoClass, NULL))
+    if (!RegisterProactor(NETENGINE_TASK_IO, NULL, &CProactor::classCProactor, NULL))
         return FALSE;
     // The maintainer copies the configuration in its Initialize, so the address of the
     // parameter copy is enough.
@@ -200,12 +198,12 @@ DWORD CNetEngine::ConnectSockAddr(const sockaddr* pTo, const sockaddr* pBind, DW
 {
     DWORD dwSessionID = 0;
     CSingleLockBS tableLock(&m_SessionTable.m_cs);
-    CSockStream* pSock = m_ConnectPool.Alloc();
+    CSockStream* pSock = AllocConnectSocket();
     if (pSock)
     {
         if (!pSock->Connect(pBind, pTo))
         {
-            pSock->ReleaseToConnectPool(this);
+            pSock->CloseAndRelease();
             dwSessionID = 0;
         }
         else
@@ -218,7 +216,7 @@ DWORD CNetEngine::ConnectSockAddr(const sockaddr* pTo, const sockaddr* pBind, DW
                 tableLock.Lock();
             dwSessionID = m_SessionTable.CreateNewSession(pSock, dwTaskID);
             if (!dwSessionID)
-                pSock->ReleaseToConnectPool(this);
+                pSock->CloseAndRelease();
         }
     }
 
@@ -272,9 +270,7 @@ BOOL CNetEngine::ListenSockAddr(const sockaddr* pAddr)
         return FALSE;
     }
 
-    CTask* pTask = CSystem::GetInstance()->m_pTaskManager->FindTask(NETENGINE_TASK_LISTEN);
-    return m_pListener->ListenAndPostAccepts(static_cast<CServiceObjectSock*>(pTask->GetJob()))
-        != FALSE;
+    return m_pListener->ListenAndPostAccepts() != FALSE;
 }
 
 BOOL CNetEngine::Listen(const char* pszIP, u_short wPort)
@@ -467,7 +463,7 @@ BOOL CNetEngine::StartHandshake(DWORD dwSessionID, SECURITY_HANDSHAKE_PARAM* pPa
     CSockStream* pSock = pSession->m_pSocket;
     if (!pSock)
         return FALSE;
-    BYTE bDisconnect = pSock->DisconnectReuse(6);
+    BYTE bDisconnect = pSock->Disconnect(6);
     if (bDisconnect)
         return bDisconnect;
     DWORD dwCloseState = pSock->m_dwCloseState;
@@ -715,20 +711,10 @@ DWORD CNetEngine::CreateNewSession(CSockStream* pSock, DWORD dwTaskID)
     return m_SessionTable.CreateNewSession(pSock, dwTaskID);
 }
 
-BOOL CSockListener::PostOneAccept(IBSNet* pEngine)
-{
-    CSockStream* pSock = NetEngine_GetAcceptPool(pEngine)->Alloc();
-    if (!pSock)
-        return FALSE;
-    if (!pSock->PrepareAccept(NetEngine_GetListener(pEngine)->m_hSocket))
-    {
-        pSock->ReleaseToAcceptPool(g_pNetEngine);
-        return FALSE;
-    }
-    return TRUE;
-}
-
 CSockStream* CNetEngine::AllocConnectSocket()
 {
-    return m_ConnectPool.Alloc();
+    CSockStream* pSock = m_ConnectPool.Alloc();
+    if (pSock)
+        pSock->m_pPool = &m_ConnectPool;
+    return pSock;
 }

@@ -28,13 +28,10 @@ Wine may run these exes as they are. That was not tried.
 
 ## The large items
 
-1. **The network engine** (`JMX_Library\BSNet`). Built on completion ports and overlapped sockets
-   (`Proactor.cpp`, `PeerProcess.cpp`, `SockStream.cpp`, `SockListener.cpp`, `SockDatagram.cpp`,
-   `SockSystem.cpp`: `AcceptEx`, `WSARecv`, `WSASend`, `WSAIoctl`, `WSAWaitForMultipleEvents`).
-   Windows hands back a finished read; epoll only reports that a read is possible. Either
-   `io_uring`, which has the same completion model, or a reactor on `epoll` that does the read and
-   then calls the same completion functions. Everything above `CProactor` only sees `CMsg`
-   objects and can stay.
+1. **The network engine** (`JMX_Library\BSNet`). Done: its sockets go through Asio
+   (`NetSocket.cpp`, `ThirdParty\asio-1.40.0`), which uses completion ports on Windows and `epoll`
+   on Linux. `NetSocket.cpp` still reports errors with `WSASetLastError`; `SockSystem.cpp`
+   (`WSAStartup`) and `UdpPing.cpp` (plain sockets) are left.
 2. **The completion port as a message queue.** The framework and the game server post `CMsg`
    pointers to a port as their main loop (`ServerApp.cpp`, `LogQueue.cpp`, `ServerFramework.cpp`,
    `ServerConsole.cpp`, `GlobalManager\IOCP.cpp`). A queue with a mutex and a condition variable
@@ -64,7 +61,7 @@ Wine may run these exes as they are. That was not tried.
 | BSLib `Util\StringUtil`, `lstrcmpiA`, `IsDBCSLeadByte` in many files | the ANSI code page of the system | `iconv` with a code page from `Server.cfg`; `strcasecmp` |
 | BSLib `Util\Registry` | registry | no server needs it; leave it out |
 | BSLib `BSDebug`, `CrashReport`; framework `CrashDump` | `dbghelp.dll` (minidumps, stack walk), `SetUnhandledExceptionFilter`, `wininet.dll` for the upload | core dumps or Breakpad, `backtrace()`, libcurl |
-| **BSNet** | see above; `GetAdaptersInfo`, `CoCreateGuid` (random numbers for the key exchange), `mswsock.dll`, `GlobalMemoryStatus` | `getifaddrs`, `getrandom`, nothing, `sysconf` |
+| **BSNet** | see above; `GetAdaptersInfo`, `CoCreateGuid` (random numbers for the key exchange), `GlobalMemoryStatus` | `getifaddrs`, `getrandom`, `sysconf` |
 | BSNet `UdpPing` | a receive thread that is suspended and resumed | a flag |
 | **ServerFramework** `ServerApp`, `ServerProcess` | named semaphore (one instance), `GetIpAddrTable`, timer queue | lock file, `getifaddrs`, a timer thread or `timerfd` |
 | ServerFramework `ServerConsole` | console functions, named event, `RegisterWaitForSingleObject` | standard input and output, `SIGINT` and `SIGTERM` |

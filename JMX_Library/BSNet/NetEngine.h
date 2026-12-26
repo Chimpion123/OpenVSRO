@@ -66,7 +66,7 @@ public:
     ~CNetEngineDatagram();
 
     // NetEngine_RegisterPeerProcessClass: stores dwTaskIDArg and registers the peer process
-    // class of the I/O model as task g_dwNetDatagramTaskID.
+    // class as task g_dwNetDatagramTaskID.
     BOOL RegisterPeerProcessClass(DWORD dwTaskIDArg);
 };
 
@@ -146,6 +146,7 @@ public:
 
 public:
     // Offsets of 2008; the 2011 framework has bigger engine parameters and chunk allocators.
+    CNetIoContext           m_IoContext;        // first: it outlives the sockets of the pools
     DWORD                   m_dw4;              // +4    0
     BSNET_INIT_PARAM        m_Config;           // +8
     CCriticalSectionBS      m_csKeepAlive;      // +9C   keep-alive list, session cleanup
@@ -190,17 +191,10 @@ inline BYTE NetEngine_GetSecurityMode(IBSNet* pEngine)
     return NetEngine_Cast(pEngine)->m_Config.bSecurityMode;
 }
 
-// +0x10: number of AcceptEx calls kept pending (at least 10 are used).
+// +0x10: number of accepts kept pending (at least 10 are used).
 inline int NetEngine_GetAcceptCount(IBSNet* pEngine)
 {
     return NetEngine_Cast(pEngine)->m_Config.nAcceptCount;
-}
-
-// +0x14: an AcceptEx socket connected longer than this (seconds) is dropped; -1 disables the
-// check.
-inline DWORD NetEngine_GetMaxConnectTime(IBSNet* pEngine)
-{
-    return NetEngine_Cast(pEngine)->m_Config.dwMaxConnectTime;
 }
 
 inline NETENGINE_SOCKET_CONFIG* NetEngine_GetSocketConfig(IBSNet* pEngine, int nRole)
@@ -214,7 +208,7 @@ inline DWORD NetEngine_GetAcceptSessionParam(IBSNet* pEngine)
     return NetEngine_Cast(pEngine)->m_Config.aSocket[0].dwSessionParam;
 }
 
-// +0x114: the listener. When it exists, handler closes go through it.
+// +0x114: the listener.
 inline CSockListener* NetEngine_GetListener(IBSNet* pEngine)
 {
     return NetEngine_Cast(pEngine)->m_pListener;
@@ -239,12 +233,6 @@ inline CSockDatagramPool* NetEngine_GetDatagramPool(IBSNet* pEngine)
 inline int NetEngine_CloseSession(DWORD dwSessionID, DWORD dwReason)
 {
     return g_pNetEngine->DisconnectSession(dwSessionID, dwReason);
-}
-
-// Engine slot 19 (+0x4C): returns a CMsg to the pool.
-inline void NetEngine_ReleaseMsg(LPOVERLAPPED pOverlapped)
-{
-    g_pNetEngine->ReleaseMsg((CMsg*)pOverlapped);
 }
 
 // The engine jobs and the session creation (CNetEngine::ReapExpiredSessions, CreateNewSession,

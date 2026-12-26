@@ -52,7 +52,7 @@ struct NETENGINE_SOCKET_CONFIG
     DWORD   dw8[4];             // +8   0, 0, 1, 1
     LONG    nSendQueueLimit;    // +18  -1: unlimited
     DWORD   dwSessionParam;     // +1C  task that receives the sessions' messages and events
-    DWORD   dwSendMode;         // +20  0: one WSASend per message, 1: queued and coalesced
+    DWORD   dwSendMode;         // +20  1: nSendQueueLimit applies, 0: no limit
 };
 
 // The 148-byte block passed by value to CNetEngine::Initialize and copied to CNetEngine +8. The
@@ -82,8 +82,8 @@ struct BSNET_INIT_PARAM
     BYTE                        bWinsockHigh;       // +2
     BYTE                        b3;                 // +3   not initialised
     DWORD                       dwFlags;            // +4   BSNET_FLAG_*
-    int                         nAcceptCount;       // +8   pending AcceptEx calls (at least 10)
-    DWORD                       dwMaxConnectTime;   // +C   seconds; -1 disables the check
+    int                         nAcceptCount;       // +8   pending accepts (at least 10)
+    DWORD                       dwMaxConnectTime;   // +C   not used (the age limit of an AcceptEx)
     DWORD                       dwFileCacheLimit;   // +10  CFileSystem cache, at most half the
                                                     //      available physical memory
     int                         nSendFileType;      // +14  FILE_TYPE_* when SendFile gets -1

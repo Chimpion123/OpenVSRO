@@ -92,6 +92,7 @@ class Builder:
         self.names = Names(ROOT, 'build\\unity_names.json')   # tools\unity.py
         self.unity_files = {}   # path -> text of the generated unity files
         self.pch_sets = {}   # the flags of a compiler -> its C++ objects (finish_pch)
+        self.source_flags = {}   # source -> function(flags), its own flags (targets.py)
 
     def _add(self, output, edge):
         key = output.lower()
@@ -111,7 +112,7 @@ class Builder:
 
         def pch_kind(src):
             """What the sources of one unity file have in common, None: compiled on its own."""
-            if not src.lower().endswith('.cpp') or src in alone:
+            if not src.lower().endswith('.cpp') or src in alone or src in self.source_flags:
                 return None
             return (pch(src) if callable(pch) else pch) or None
 
@@ -154,11 +155,13 @@ class Builder:
                 if not os.path.isfile(os.path.join(ROOT, src)):
                     fail('%s does not exist' % src)
                 out = odir + '\\' + os.path.splitext(name)[0] + '.obj'
-                cmd = ' '.join(['cl'] + flags + ['/Fo%s\\' % odir, '/Fd%s\\' % odir])
+                special = self.source_flags.get(src)
+                cmd = ' '.join(['cl'] + (special(flags) if special else flags) +
+                               ['/Fo%s\\' % odir, '/Fd%s\\' % odir])
                 if self._add(out, {'kind': 'cc', 'out': out, 'ins': [src],
                                    'cmd': cmd + ' /showIncludes ' + src}):
                     self.compiles.append((src, out, cmd + ' ' + src))
-                    use = pch(src) if callable(pch) else pch
+                    use = not special and (pch(src) if callable(pch) else pch)
                     if use and self.pch and name.lower().endswith('.cpp'):
                         key = (base,) + (self.pch if use is True else use)
                         self.pch_sets.setdefault(key, []).append(out)

@@ -7,7 +7,6 @@
 #include "SR_GameServer/GObjChar.h"
 #include "SR_GameServer/GObjPC.h"
 #include "SR_GameServer/QuestManager.h"
-#include "JMX_Library/BSLib/thread/EventHandler.h"
 
 // The pools, in the order of their dynamic initializers (0xACBE20, 0xACBE40, 0xACBE60).
 CChunkAllocatorST<sEventHandler> sEventHandler::s_Pool(NULL, 0, 500, "sEventHandler");

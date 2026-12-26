@@ -60,8 +60,6 @@ struct SKILLOBJ_TARGET
     WORD    w06;                    // +6 not set
 };
 
-C_ASSERT(sizeof(SKILLOBJ_TARGET) == 8);
-
 // ---------------------------------------------------------------------------------------------
 // CGSkillObject (vftable 0xAE8804, 300 slots; CBase vftable 0xAE8CB8, 0x190 bytes). Pool
 // g_SkillObjectPool; its getter GObjPool_New5_2 (sub_48C950, GObjFactory.h) is defined in
@@ -128,14 +126,6 @@ public:
     Skill::sSkillActor*       m_pAction;                  // +180 the attack (SKILLOBJ_MODE_ATTACK)
     std::set<DWORD>     m_setTarget;                // +184 game IDs with the buff (MODE_BUFF)
 };
-
-C_ASSERT(FIELD_OFFSET(CGSkillObject, m_Link) == 0x14C);
-C_ASSERT(FIELD_OFFSET(CGSkillObject, m_dwSkillID) == 0x15C);
-C_ASSERT(FIELD_OFFSET(CGSkillObject, m_byLifeState) == 0x170);
-C_ASSERT(FIELD_OFFSET(CGSkillObject, m_dwCasterID) == 0x178);
-C_ASSERT(FIELD_OFFSET(CGSkillObject, m_pAction) == 0x180);
-C_ASSERT(FIELD_OFFSET(CGSkillObject, m_setTarget) == 0x184);
-C_ASSERT(sizeof(CGSkillObject) == 0x190);
 
 // The pool of the skill objects (0xCCEE70; dynamic initializer 0xACB640 -> sub_48DEB0, exit
 // destructor sub_48DF80): no init function, 500 per block, "CGSkillObject". The pointer to

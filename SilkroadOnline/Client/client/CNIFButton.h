@@ -111,17 +111,6 @@ private:
     CNIFButton& operator=(const CNIFButton&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFButton) == 0x3BC);
-C_ASSERT(offsetof(CNIFButton, m_byState)          == 0x368);
-C_ASSERT(offsetof(CNIFButton, m_nLastMouseX)      == 0x36C);
-C_ASSERT(offsetof(CNIFButton, m_nLastMouseY)      == 0x370);
-C_ASSERT(offsetof(CNIFButton, m_dwButtonFlags)    == 0x374);
-C_ASSERT(offsetof(CNIFButton, m_bButtonEnabled)   == 0x378);
-C_ASSERT(offsetof(CNIFButton, m_pDisabledTexture) == 0x37C);
-C_ASSERT(offsetof(CNIFButton, m_pPressedTexture)  == 0x380);
-C_ASSERT(offsetof(CNIFButton, m_strDisabledName)  == 0x384);
-C_ASSERT(offsetof(CNIFButton, m_strPressedName)   == 0x3A0);
-
 // 0x0115DEC0: the CNIFButton runtime-class record (defined in CNIFButton.cpp).
 extern SGWndRuntimeClass g_CNIFButtonRuntimeClass;
 

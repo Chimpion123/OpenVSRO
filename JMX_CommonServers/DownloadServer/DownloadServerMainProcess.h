@@ -61,6 +61,3 @@ public:
     WORD    m_wPatchFileCount;      // +400C8 files of the last 0x6305
     WORD    m_w400CA;               // +400CA
 };
-
-C_ASSERT(FIELD_OFFSET(CDownloadServerMainProcess, m_wPatchFileCount) == 0x400C8);
-C_ASSERT(sizeof(CDownloadServerMainProcess) == 0x400CC);

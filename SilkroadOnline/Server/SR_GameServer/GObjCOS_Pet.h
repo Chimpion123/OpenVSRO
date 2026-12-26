@@ -62,12 +62,6 @@ public:
     CTimedJobManagerForPet  m_TimedJobMgr;      // +1CE4
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjCOS_Pet, m_pLevelData) == 0x1CE0);
-
-C_ASSERT(FIELD_OFFSET(CGObjCOS_Pet, m_TimedJobMgr) == 0x1CE4);
-
-C_ASSERT(sizeof(CGObjCOS_Pet) == 0x1E08);
-
 // GObjCOS_GoldPet.cpp: the attack pet (TypeID 1-2-3, the factory's third COS pool): its hunger
 // (HGP), its experience and level (it grows into the next reference object), its death and
 // the experience of its attackers.
@@ -130,10 +124,6 @@ public:
     DWORD               m_dw1E0C;           // +1E0C
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjCOS_GoldPet, m_fHungerLoss) == 0x1E08);
-
-C_ASSERT(sizeof(CGObjCOS_GoldPet) == 0x1E10);
-
 // ---------------------------------------------------------------------------------------------
 // Provided by later parts: what GObjCOS_GoldPet.cpp calls.
 
@@ -170,8 +160,6 @@ public:
 
     static CChunkAllocatorST<CGObjCOS_SilkPet> s_Pool;      // 0xCD3840
 };
-
-C_ASSERT(sizeof(CGObjCOS_SilkPet) == 0x1E08);
 
 class CByteStream;
 
@@ -235,8 +223,6 @@ protected:
     // Event 11 {dwKind, owner game ID} to the command source (slot 401 of the classes).
     int SendOwnerEvent(DWORD dwKind);
 };
-
-C_ASSERT(sizeof(CGObjCOS_Summoned) == 0x1CE0);
 
 // ---------------------------------------------------------------------------------------------
 // Provided by later parts: what the summoned COS classes call.

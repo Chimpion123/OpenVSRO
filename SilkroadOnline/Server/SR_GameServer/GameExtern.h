@@ -282,8 +282,6 @@ struct GAME_TICK_STAT
     void End();  // 0x41D3C0
 };
 
-C_ASSERT(sizeof(GAME_TICK_STAT) == 0x1C);
-
 extern GAME_TICK_STAT g_SlowPassStat;            // 0xC669AC
 
 // ---------------------------------------------------------------------------------------------

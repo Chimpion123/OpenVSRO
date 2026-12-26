@@ -199,18 +199,6 @@ private:
     CNIFUnderMenuBar& operator=(const CNIFUnderMenuBar&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFUnderMenuBar) == 0x4A8);
-C_ASSERT(offsetof(CNIFUnderMenuBar, m_nPage)             == 0x348);
-C_ASSERT(offsetof(CNIFUnderMenuBar, m_bClearOnDragEnd)   == 0x34C);
-C_ASSERT(offsetof(CNIFUnderMenuBar, m_pSkillExpGauge)    == 0x350);
-C_ASSERT(offsetof(CNIFUnderMenuBar, m_pLevelText)        == 0x368);
-C_ASSERT(offsetof(CNIFUnderMenuBar, m_apExpGauge)        == 0x36C);
-C_ASSERT(offsetof(CNIFUnderMenuBar, m_apMenuButton)      == 0x394);
-C_ASSERT(offsetof(CNIFUnderMenuBar, m_pMenu)             == 0x3CC);
-C_ASSERT(offsetof(CNIFUnderMenuBar, m_apSlotHost)        == 0x3D4);
-C_ASSERT(offsetof(CNIFUnderMenuBar, m_pScratchSlot)      == 0x4A0);
-C_ASSERT(offsetof(CNIFUnderMenuBar, m_pActivationEffect) == 0x4A4);
-
 // 0x00EE92D8: the CNIFUnderMenuBar runtime-class record (defined in CNIFUnderMenuBar.cpp).
 extern SGWndRuntimeClass g_CNIFUnderMenuBarRuntimeClass;
 

@@ -99,13 +99,6 @@ private:
     CIFAlchemyBox& operator=(const CIFAlchemyBox&); // not defined
 };
 
-C_ASSERT(sizeof(CIFAlchemyBox) == 0x390);
-C_ASSERT(offsetof(CIFAlchemyBox, m_byTab) == 0x36C);
-C_ASSERT(offsetof(CIFAlchemyBox, m_pProcess) == 0x370);
-C_ASSERT(offsetof(CIFAlchemyBox, m_pTitle) == 0x37C);
-C_ASSERT(offsetof(CIFAlchemyBox, m_ppTabs) == 0x388);
-C_ASSERT(offsetof(CIFAlchemyBox, m_ppTabLamps) == 0x38C);
-
 // 0x00EEB5F0: the CIFAlchemyBox runtime-class record (defined in CIFAlchemyBox.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFAlchemyBoxRuntimeClass;

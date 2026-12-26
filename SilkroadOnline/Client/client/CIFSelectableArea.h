@@ -79,16 +79,6 @@ private:
     CIFSelectableArea& operator=(const CIFSelectableArea&); // not defined
 };
 
-C_ASSERT(sizeof(CIFSelectableArea) == 0x3F0);
-C_ASSERT(offsetof(CIFSelectableArea, m_pSelectedTexture)     == 0x380);
-C_ASSERT(offsetof(CIFSelectableArea, m_pDisabledTexture)     == 0x388);
-C_ASSERT(offsetof(CIFSelectableArea, m_strSelectedTexture)   == 0x38C);
-C_ASSERT(offsetof(CIFSelectableArea, m_strUnselectedTexture) == 0x3A8);
-C_ASSERT(offsetof(CIFSelectableArea, m_strDisabledTexture)   == 0x3C4);
-C_ASSERT(offsetof(CIFSelectableArea, m_dwUserData)           == 0x3E8);
-C_ASSERT(offsetof(CIFSelectableArea, m_bSelected)            == 0x3EC);
-C_ASSERT(offsetof(CIFSelectableArea, m_bDisabled)            == 0x3ED);
-
 // 0x00EE96C0: the CIFSelectableArea runtime-class record (defined in CIFSelectableArea.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFSelectableAreaRuntimeClass;

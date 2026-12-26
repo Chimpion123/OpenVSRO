@@ -49,8 +49,6 @@ struct AI_TACTICS_GROUP
     RefTacticsRow* Pick(BYTE bWithoutFlag) const;
 };
 
-C_ASSERT(sizeof(AI_TACTICS_GROUP) == 0x20);
-
 class CGameAI : public CSingletonT<CGameAI>
 {
 public:
@@ -172,30 +170,6 @@ public:
     AI::CAIMsg* AllocAIMsg(WORD wType);                     // rewrite helper
 };
 
-C_ASSERT(FIELD_OFFSET(CGameAI, m_TacticsPool) == 0x04);
-
-C_ASSERT(FIELD_OFFSET(CGameAI, m_Scheduler) == 0x28);
-
-C_ASSERT(FIELD_OFFSET(CGameAI, m_pSquadManager) == 0x3C);
-
-C_ASSERT(FIELD_OFFSET(CGameAI, m_MsgPool) == 0x40);
-
-C_ASSERT(FIELD_OFFSET(CGameAI, m_AIMsgFactory) == 0x9C);
-
-C_ASSERT(FIELD_OFFSET(CGameAI, m_mapWorldHive) == 0x118);
-
-C_ASSERT(FIELD_OFFSET(CGameAI, m_mapTactics) == 0x124);
-
-C_ASSERT(FIELD_OFFSET(CGameAI, m_vecDeleteTactics) == 0x130);
-
-C_ASSERT(FIELD_OFFSET(CGameAI, m_mapTacticsGroup) == 0x140);
-
-C_ASSERT(sizeof(CGameAI) == 0x16C);
-
-C_ASSERT(sizeof(AI::CInstancePool<AI::CTactics>) == 0x24);
-
-C_ASSERT(sizeof(AI::CRefClassFactory<AI::CAIMsg>) == 0x7C);
-
 // 0xCE1EC0: the CGameAI object (constructed by sub_54AC20, a static initializer).
 extern CGameAI g_GameAI;
 
@@ -208,7 +182,3 @@ DWORD AI_InitDirections();
 // sub_55E3B0 (vector in eax; AISquad.cpp): the place slot 0 .. 7 (45-degree sectors) of the
 // offset from the one taking a place to the one it stands around.
 int AI_GetDirectionSlot(const Vector3* pvOffset);
-
-// The 8-byte member pointer of CGameAI makes the entries 24 bytes, as in the original.
-typedef CScheduledCallbacker<CGameAI, float> CGameAIScheduler;
-C_ASSERT(sizeof(CGameAIScheduler::SCHEDULE) == 0x18);

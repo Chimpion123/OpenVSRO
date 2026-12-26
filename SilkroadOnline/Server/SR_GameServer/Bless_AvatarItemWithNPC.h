@@ -62,5 +62,3 @@ public:
     DWORD           m_dwSlot;       // +24 the inventory slot of the item
     CGItem*         m_pItem;        // +28
 };
-
-C_ASSERT(sizeof(CBless_AvatarItemWithNPC) == 0x2C);

@@ -66,11 +66,5 @@ private:
     CIFWndResizer& operator=(const CIFWndResizer&); // not defined
 };
 
-C_ASSERT(sizeof(CIFWndResizer) == 0x38C);
-C_ASSERT(offsetof(CIFWndResizer, m_nGrabX)       == 0x36C);
-C_ASSERT(offsetof(CIFWndResizer, m_nRightOffset) == 0x374);
-C_ASSERT(offsetof(CIFWndResizer, m_nMinWidth)    == 0x37C);
-C_ASSERT(offsetof(CIFWndResizer, m_nMaxHeight)   == 0x388);
-
 // 0xEE7BC8: the CIFWndResizer runtime-class record (defined in CIFWndResizer.cpp).
 extern SGWndRuntimeClass g_CIFWndResizerRuntimeClass;

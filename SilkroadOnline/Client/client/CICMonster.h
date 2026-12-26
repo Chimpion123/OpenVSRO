@@ -108,14 +108,6 @@ private:
     CICMonster& operator=(const CICMonster&);   // not defined
 };
 
-C_ASSERT(sizeof(CClassLink<CICMonster>) == 0x10);
-C_ASSERT(offsetof(CICMonster, m_monsterLink)   == 0x79C);
-C_ASSERT(offsetof(CICMonster, m_byRarity)      == 0x7AC);
-C_ASSERT(offsetof(CICMonster, m_byMarker)      == 0x7AD);
-C_ASSERT(offsetof(CICMonster, m_dwSubstituted) == 0x7B0);
-C_ASSERT(offsetof(CICMonster, m_dwEventData)   == 0x7B4);
-C_ASSERT(sizeof(CICMonster) == 0x7B8);
-
 // 0x00EF1A84: the CICMonster runtime-class record (defined in CICMonster.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CICMonsterRuntimeClass;

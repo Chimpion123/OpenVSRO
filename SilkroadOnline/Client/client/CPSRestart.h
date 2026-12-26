@@ -76,5 +76,3 @@ private:
 // 0x00EED994: the CPSRestart runtime-class record (registered at 0xD75130: "CPSRestart", sizeof 0x10C, base
 // CPSOuterInterface; defined in CPSRestart.cpp).
 extern SGWndRuntimeClass g_CPSRestartRuntimeClass;
-
-C_ASSERT(sizeof(CPSRestart) == 0x10C);

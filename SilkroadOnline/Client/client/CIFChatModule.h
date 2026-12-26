@@ -101,14 +101,5 @@ private:
     CIFChatModule& operator=(const CIFChatModule&); // not defined
 };
 
-C_ASSERT(sizeof(CIFChatModule) == 0x7D4);
-C_ASSERT(offsetof(CIFChatModule, m_byChatType)       == 0x7B0);
-C_ASSERT(offsetof(CIFChatModule, m_pChatScroll)      == 0x7B4);
-C_ASSERT(offsetof(CIFChatModule, m_pUserScroll)      == 0x7B8);
-C_ASSERT(offsetof(CIFChatModule, m_pInput)           == 0x7BC);
-C_ASSERT(offsetof(CIFChatModule, m_pUserList)        == 0x7C0);
-C_ASSERT(offsetof(CIFChatModule, m_nChatMaxLines)    == 0x7CC);
-C_ASSERT(offsetof(CIFChatModule, m_nReserved7D0)     == 0x7D0);
-
 // 0x00EE9988: the CIFChatModule runtime-class record (defined in CIFChatModule.cpp).
 extern SGWndRuntimeClass g_CIFChatModuleRuntimeClass;

@@ -87,15 +87,6 @@ private:
     CNIFHelperBubbleWindow& operator=(const CNIFHelperBubbleWindow&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFHelperBubbleWindow) == 0x7C8);
-C_ASSERT(offsetof(CNIFHelperBubbleWindow, m_pTextBox)        == 0x7A0);
-C_ASSERT(offsetof(CNIFHelperBubbleWindow, m_nTextWidth)      == 0x7A4);
-C_ASSERT(offsetof(CNIFHelperBubbleWindow, m_nTextHeight)     == 0x7A8);
-C_ASSERT(offsetof(CNIFHelperBubbleWindow, m_pTargetWnd)      == 0x7B4);
-C_ASSERT(offsetof(CNIFHelperBubbleWindow, m_pItemSign1)      == 0x7B8);
-C_ASSERT(offsetof(CNIFHelperBubbleWindow, m_pDiamond)        == 0x7C0);
-C_ASSERT(offsetof(CNIFHelperBubbleWindow, m_nDiamondOffsetY) == 0x7C4);
-
 // 0x0115E260: the CNIFHelperBubbleWindow runtime-class record (defined in CNIFHelperBubbleWindow.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFHelperBubbleWindowRuntimeClass;

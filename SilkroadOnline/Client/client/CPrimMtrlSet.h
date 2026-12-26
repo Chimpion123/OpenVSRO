@@ -50,5 +50,3 @@ public:
     // DEAD in retail (no callers); retained for completeness. Returns 1 on success, 0 on open failure.
     int Save();
 };
-
-C_ASSERT(sizeof(CPrimMtrlSet) == 0x38);

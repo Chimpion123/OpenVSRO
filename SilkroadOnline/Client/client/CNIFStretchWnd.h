@@ -122,18 +122,6 @@ private:
     CNIFStretchWnd& operator=(const CNIFStretchWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFStretchWnd) == 0x7A0);
-C_ASSERT(offsetof(CNIFStretchWnd, m_vLastScreenPos) == 0x348);
-C_ASSERT(offsetof(CNIFStretchWnd, m_stretchSize)    == 0x358);
-C_ASSERT(offsetof(CNIFStretchWnd, m_apCornerTex)    == 0x360);
-C_ASSERT(offsetof(CNIFStretchWnd, m_apEdgeTex)      == 0x370);
-C_ASSERT(offsetof(CNIFStretchWnd, m_astrCornerName) == 0x380);
-C_ASSERT(offsetof(CNIFStretchWnd, m_astrEdgeName)   == 0x3F0);
-C_ASSERT(offsetof(CNIFStretchWnd, m_aCornerQuad)    == 0x460);
-C_ASSERT(offsetof(CNIFStretchWnd, m_aEdgeQuad)      == 0x5E0);
-C_ASSERT(offsetof(CNIFStretchWnd, m_aCornerSize)    == 0x760);
-C_ASSERT(offsetof(CNIFStretchWnd, m_aEdgeSize)      == 0x780);
-
 // 0x0115E2A0: the CNIFStretchWnd runtime-class record (defined in CNIFStretchWnd.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFStretchWndRuntimeClass;

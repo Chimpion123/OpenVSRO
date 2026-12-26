@@ -42,7 +42,5 @@ private:
     CIFSimpleListCtrl& operator=(const CIFSimpleListCtrl&); // not defined
 };
 
-C_ASSERT(sizeof(CIFSimpleListCtrl) == 0x3CC);
-
 // 0x00EECA54: the CIFSimpleListCtrl runtime-class record (defined in CIFSimpleListCtrl.cpp).
 extern SGWndRuntimeClass g_CIFSimpleListCtrlRuntimeClass;

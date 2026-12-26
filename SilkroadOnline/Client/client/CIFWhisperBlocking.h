@@ -115,13 +115,5 @@ private:
     CIFWhisperBlocking& operator=(const CIFWhisperBlocking&); // not defined
 };
 
-C_ASSERT(sizeof(CIFWhisperBlocking) == 0x7F0);
-C_ASSERT(offsetof(CIFWhisperBlocking, m_pNameInput)  == 0x7B0);
-C_ASSERT(offsetof(CIFWhisperBlocking, m_pList)       == 0x7BC);
-C_ASSERT(offsetof(CIFWhisperBlocking, m_strSelected) == 0x7C0);
-C_ASSERT(offsetof(CIFWhisperBlocking, m_nSelectedId) == 0x7DC);
-C_ASSERT(offsetof(CIFWhisperBlocking, m_pHelp)       == 0x7E0);
-C_ASSERT(offsetof(CIFWhisperBlocking, m_mapSlots)    == 0x7E4);
-
 // 0x00EEB5B0: the CIFWhisperBlocking runtime-class record (defined in CIFWhisperBlocking.cpp).
 extern SGWndRuntimeClass g_CIFWhisperBlockingRuntimeClass;

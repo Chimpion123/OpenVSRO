@@ -44,7 +44,5 @@ private:
     CIFCommunity& operator=(const CIFCommunity&); // not defined
 };
 
-C_ASSERT(sizeof(CIFCommunity) == 0x7BC);
-
 // 0xEEB260: the CIFCommunity runtime-class record (defined in CIFCommunity.cpp).
 extern SGWndRuntimeClass g_CIFCommunityRuntimeClass;

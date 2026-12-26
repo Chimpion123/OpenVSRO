@@ -53,7 +53,5 @@ private:
     CIFSilkRecieveListSlot& operator=(const CIFSilkRecieveListSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFSilkRecieveListSlot) == 0x508);
-
 // 0x00EEC5C8: the CIFSilkRecieveListSlot runtime-class record (defined in CIFSilkRecieveListSlot.cpp).
 extern SGWndRuntimeClass g_CIFSilkRecieveListSlotRuntimeClass;

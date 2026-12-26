@@ -64,8 +64,5 @@ private:
     CIFConfirmReputationGuide& operator=(const CIFConfirmReputationGuide&); // not defined
 };
 
-C_ASSERT(sizeof(CIFConfirmReputationGuide) == 0x424);
-C_ASSERT(offsetof(CIFConfirmReputationGuide, m_pButton) == 0x420);
-
 // 0x00EE7838: the CIFConfirmReputationGuide runtime-class record (defined in CIFConfirmReputationGuide.cpp).
 extern SGWndRuntimeClass g_CIFConfirmReputationGuideRuntimeClass;

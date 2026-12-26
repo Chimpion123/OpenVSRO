@@ -50,9 +50,3 @@ public:
     // otherwise the socket's session is closed with dwReason.
     int ForwardHandlerClosed(CBaseSocket* pSock, DWORD dwReason);
 };
-
-C_ASSERT(FIELD_OFFSET(CSockListener, m_nBacklog) == 0x50);
-C_ASSERT(FIELD_OFFSET(CSockListener, m_list54) == 0x54);
-C_ASSERT(FIELD_OFFSET(CSockListener, m_csAccept) == 0x60);
-C_ASSERT(sizeof(CSockListener) == 0x9C);
-

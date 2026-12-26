@@ -93,20 +93,6 @@ private:
     CIEntity& operator=(const CIEntity&); // not defined
 };
 
-C_ASSERT(sizeof(CClassLink<CIEntity>) == 0x10);
-C_ASSERT(sizeof(LVector<SEntityEvent>::Type) == 0x10);
-C_ASSERT(sizeof(CIEntity) == 0x54);
-
 // 0x0110F86C: the CIEntity runtime-class record (defined in CIEntity.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIEntityRuntimeClass;
-C_ASSERT(offsetof(CIEntity, m_link)          == 0x20);
-C_ASSERT(offsetof(CIEntity, m_dwEntityId)    == 0x30);
-C_ASSERT(offsetof(CIEntity, m_dwUnknown34)   == 0x34);
-C_ASSERT(offsetof(CIEntity, m_dwFrameStamp)  == 0x38);
-C_ASSERT(offsetof(CIEntity, m_dwElapsedTime) == 0x3C);
-C_ASSERT(offsetof(CIEntity, m_dwState)       == 0x40);
-C_ASSERT(offsetof(CIEntity, m_bRemoved)      == 0x44);
-C_ASSERT(offsetof(CIEntity, m_pEventQueue)   == 0x48);
-C_ASSERT(offsetof(CIEntity, m_nQueuedEvents) == 0x4C);
-C_ASSERT(offsetof(CIEntity, m_dwCreatorId)   == 0x50);

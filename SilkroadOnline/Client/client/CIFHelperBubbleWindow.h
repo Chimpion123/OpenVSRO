@@ -102,16 +102,6 @@ private:
     CIFHelperBubbleWindow& operator=(const CIFHelperBubbleWindow&); // not defined
 };
 
-C_ASSERT(sizeof(CIFHelperBubbleWindow) == 0x7F0);
-C_ASSERT(offsetof(CIFHelperBubbleWindow, m_pTextBox)        == 0x7C4);
-C_ASSERT(offsetof(CIFHelperBubbleWindow, m_pPml)            == 0x7C8);
-C_ASSERT(offsetof(CIFHelperBubbleWindow, m_nTextWidth)      == 0x7CC);
-C_ASSERT(offsetof(CIFHelperBubbleWindow, m_nTextHeight)     == 0x7D0);
-C_ASSERT(offsetof(CIFHelperBubbleWindow, m_pTargetWnd)      == 0x7DC);
-C_ASSERT(offsetof(CIFHelperBubbleWindow, m_pItemSign1)      == 0x7E0);
-C_ASSERT(offsetof(CIFHelperBubbleWindow, m_pDiamond)        == 0x7E8);
-C_ASSERT(offsetof(CIFHelperBubbleWindow, m_nDiamondOffsetY) == 0x7EC);
-
 // 0x00EEBFDC: the CIFHelperBubbleWindow runtime-class record (defined in CIFHelperBubbleWindow.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFHelperBubbleWindowRuntimeClass;

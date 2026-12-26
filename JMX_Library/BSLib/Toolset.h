@@ -5,8 +5,6 @@
 
 #ifdef __cplusplus
 
-// C_ASSERT records the layouts of the originals next to the classes, for comparing with their code.
-// The originals are 32-bit: a class with a pointer has another layout here, so it checks nothing.
 // BS_WIRE_ASSERT checks what has to stay the same: the structures that go over the network, come
 // out of a file or are a row of the database. (The check of all packet types is
 // tools\check_packets.py.)
@@ -14,12 +12,8 @@
 #ifndef STRSAFE_NO_DEPRECATE
 #define STRSAFE_NO_DEPRECATE
 #endif
-#include <strsafe.h>            // it defines C_ASSERT again, as <intsafe.h> does
+#include <strsafe.h>
 #include <intsafe.h>
-#undef C_ASSERT
-// (The expression is still compiled: a sizeof lays a class template out with the packing in effect
-// at the assert, and GObjPC_QuestManager.h depends on that.)
-#define C_ASSERT(e) static_assert((e) || true, "layout of the original")
 #define BS_WIRE_ASSERT(e) static_assert(e, #e)
 
 // What a failed check of the C++ library's checked iterators and subscripts does.

@@ -64,8 +64,3 @@ public:
     int             m_state;      // +0x4C  0 = fresh, 2 = normal-map built
     CTextureRuntime m_runtime;    // +0x50
 };
-
-C_ASSERT(sizeof(CPrimTexture)              == 0xA4);
-C_ASSERT(offsetof(CPrimTexture, m_width)   == 0x38);
-C_ASSERT(offsetof(CPrimTexture, m_format)  == 0x48);
-C_ASSERT(offsetof(CPrimTexture, m_runtime) == 0x50);

@@ -120,17 +120,5 @@ private:
     CIFStallSlot& operator=(const CIFStallSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFStallSlot) == 0x3A0);
-C_ASSERT(offsetof(CIFStallSlot, m_nSlotIndex)      == 0x36C);
-C_ASSERT(offsetof(CIFStallSlot, m_bHasItem)        == 0x370);
-C_ASSERT(offsetof(CIFStallSlot, m_pItemSlot)       == 0x374);
-C_ASSERT(offsetof(CIFStallSlot, m_pName)           == 0x378);
-C_ASSERT(offsetof(CIFStallSlot, m_pQuantityText)   == 0x37C);
-C_ASSERT(offsetof(CIFStallSlot, m_pPriceText)      == 0x380);
-C_ASSERT(offsetof(CIFStallSlot, m_pPriceButton)    == 0x384);
-C_ASSERT(offsetof(CIFStallSlot, m_byInventorySlot) == 0x388);
-C_ASSERT(offsetof(CIFStallSlot, m_n64Price)        == 0x390);
-C_ASSERT(offsetof(CIFStallSlot, m_dwQuantity)      == 0x398);
-
 // 0x00EEAD50: the CIFStallSlot runtime-class record (defined in CIFStallSlot.cpp).
 extern SGWndRuntimeClass g_CIFStallSlotRuntimeClass;

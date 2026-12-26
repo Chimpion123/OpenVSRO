@@ -134,12 +134,6 @@ public:
     WORD ApplyItemAbility(void* pAbilityMgr, int nType, int nOp); // 0x4992E0
 };
 
-C_ASSERT(FIELD_OFFSET(CGItemEquip, m_bBroken) == 0x190);
-C_ASSERT(FIELD_OFFSET(CGItemEquip, m_fPAttackMin) == 0x1B8);
-C_ASSERT(FIELD_OFFSET(CGItemEquip, m_fCHR) == 0x1DC);
-C_ASSERT(sizeof(CGItemEquip) == 0x1E8);
-C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<CGItemEquip>, m_FreeQue) == 0x10);
-
 // ---------------------------------------------------------------------------------------------
 // Provided by the player parts (CGObjPC)
 

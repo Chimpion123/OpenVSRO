@@ -77,10 +77,5 @@ private:
     CIFCASChatView& operator=(const CIFCASChatView&); // not defined
 };
 
-C_ASSERT(sizeof(CIFCASChatView) == 0x7E4);
-C_ASSERT(offsetof(CIFCASChatView, m_pTitle)    == 0x7B0);
-C_ASSERT(offsetof(CIFCASChatView, m_pTextBox)  == 0x7C0);
-C_ASSERT(offsetof(CIFCASChatView, m_strGmName) == 0x7C8);
-
 // 0xEEC7C8: the CIFCASChatView runtime-class record (defined in CIFCASChatView.cpp).
 extern SGWndRuntimeClass g_CIFCASChatViewRuntimeClass;

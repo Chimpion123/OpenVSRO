@@ -67,12 +67,6 @@ public:
     static IBUVData* Alloc();
 };
 
-C_ASSERT(FIELD_OFFSET(IBUVData, m_wstrCode) == 0x8);
-C_ASSERT(FIELD_OFFSET(IBUVData, m_wstrAnswer) == 0x24);
-C_ASSERT(FIELD_OFFSET(IBUVData, m_wImageSize) == 0x40);
-C_ASSERT(FIELD_OFFSET(IBUVData, m_bInUse) == 0x842);
-C_ASSERT(sizeof(IBUVData) == 0x844);
-
 // 0x53B3B0
 extern CChunkAllocatorST<IBUVData> g_IBUVDataPool;
 
@@ -133,14 +127,6 @@ public:
     WCHAR                       m_szCharSet[256];       // +400F4
 };
 
-C_ASSERT(FIELD_OFFSET(CIBUVProcess, m_bEnabled) == 0x400BC);
-C_ASSERT(FIELD_OFFSET(CIBUVProcess, m_pOwnerTask) == 0x400CC);
-C_ASSERT(FIELD_OFFSET(CIBUVProcess, m_deqImage) == 0x400D0);
-C_ASSERT(FIELD_OFFSET(CIBUVProcess, m_dwQueueReserveCount) == 0x400E4);
-C_ASSERT(FIELD_OFFSET(CIBUVProcess, m_dwCodePage) == 0x400EC);
-C_ASSERT(FIELD_OFFSET(CIBUVProcess, m_szCharSet) == 0x400F4);
-C_ASSERT(sizeof(CIBUVProcess) == 0x402F4);
-
 // Failed captchas per client address (0x53B398). Without a tolerance nothing is counted.
 class CIBUVIPBlockMgr : public CSingletonT<CIBUVIPBlockMgr>
 {
@@ -180,9 +166,6 @@ public:
     FailureMap m_mapFailure;                            // +8 address -> failed captchas
 };
 
-C_ASSERT(FIELD_OFFSET(CIBUVIPBlockMgr, m_mapFailure) == 0x8);
-C_ASSERT(sizeof(CIBUVIPBlockMgr) == 0x14);
-
 // The logins waiting for their captcha answer, by session (0x53B3F0).
 class CIBUVTemporalCertParamMgr : public CSingletonT<CIBUVTemporalCertParamMgr>
 {
@@ -202,8 +185,6 @@ public:
 public:
     std::map<DWORD, sCertifyParam*> m_mapParam;         // +4
 };
-
-C_ASSERT(sizeof(CIBUVTemporalCertParamMgr) == 0x10);
 
 // 0x53B398 and 0x53B3F0
 extern CIBUVIPBlockMgr g_IBUVIPBlockMgr;

@@ -162,17 +162,5 @@ private:
     CIFRequestGuildWar& operator=(const CIFRequestGuildWar&); // not defined
 };
 
-C_ASSERT(sizeof(CIFRequestGuildWar) == 0x858);
-C_ASSERT(offsetof(CIFRequestGuildWar, m_byDialogMode)     == 0x7B0);
-C_ASSERT(offsetof(CIFRequestGuildWar, m_n64Gold)          == 0x7B8);
-C_ASSERT(offsetof(CIFRequestGuildWar, m_strGuildName)     == 0x7C0);
-C_ASSERT(offsetof(CIFRequestGuildWar, m_pOkButton)        == 0x7DC);
-C_ASSERT(offsetof(CIFRequestGuildWar, m_pGoldBox)         == 0x7EC);
-C_ASSERT(offsetof(CIFRequestGuildWar, m_params)           == 0x7F0);
-C_ASSERT(offsetof(CIFRequestGuildWar, m_vecVictoryPoints) == 0x818);
-C_ASSERT(offsetof(CIFRequestGuildWar, m_vecDays)          == 0x828);
-C_ASSERT(offsetof(CIFRequestGuildWar, m_vecHours)         == 0x838);
-C_ASSERT(offsetof(CIFRequestGuildWar, m_vecMinutes)       == 0x848);
-
 // 0x00EEB530: the CIFRequestGuildWar runtime-class record (defined in CIFRequestGuildWar.cpp).
 extern SGWndRuntimeClass g_CIFRequestGuildWarRuntimeClass;

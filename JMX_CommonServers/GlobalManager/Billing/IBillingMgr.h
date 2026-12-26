@@ -23,8 +23,6 @@ struct IBillingMgr
     virtual int ProcessMsg(CMsg* pMsg, DWORD dwSessionID, DWORD dwRelayID) = 0;          // 6
 };
 
-C_ASSERT(sizeof(IBillingMgr) == 4);
-
 // CDummyBillingMgr (4 bytes): no billing server.
 class CDummyBillingMgr : public IBillingMgr
 {

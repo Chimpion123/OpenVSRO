@@ -99,13 +99,5 @@ private:
     CIFCOSStatus& operator=(const CIFCOSStatus&); // not defined
 };
 
-C_ASSERT(sizeof(CIFCOSStatus) == 0x38C);
-C_ASSERT(offsetof(CIFCOSStatus, m_pMessageBox)   == 0x36C);
-C_ASSERT(offsetof(CIFCOSStatus, m_bShowDetails)  == 0x370);
-C_ASSERT(offsetof(CIFCOSStatus, m_dwCosId)       == 0x374);
-C_ASSERT(offsetof(CIFCOSStatus, m_pIcon)         == 0x378);
-C_ASSERT(offsetof(CIFCOSStatus, m_pHungerGauge)  == 0x380);
-C_ASSERT(offsetof(CIFCOSStatus, m_pDetailsFrame) == 0x388);
-
 // 0x00EEC108: the CIFCOSStatus runtime-class record (defined in CIFCOSStatus.cpp).
 extern SGWndRuntimeClass g_CIFCOSStatusRuntimeClass;

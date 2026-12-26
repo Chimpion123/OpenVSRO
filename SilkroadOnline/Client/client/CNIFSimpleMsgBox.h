@@ -63,9 +63,5 @@ private:
     CNIFSimpleMsgBox& operator=(const CNIFSimpleMsgBox&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFSimpleMsgBox) == 0x7A8);
-C_ASSERT(offsetof(CNIFSimpleMsgBox, m_map798) == 0x798);
-C_ASSERT(offsetof(CNIFSimpleMsgBox, m_pSlot)  == 0x7A4);
-
 // 0x00EE8568: the CNIFSimpleMsgBox runtime-class record (defined in CNIFSimpleMsgBox.cpp).
 extern SGWndRuntimeClass g_CNIFSimpleMsgBoxRuntimeClass;

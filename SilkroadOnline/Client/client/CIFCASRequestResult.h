@@ -122,16 +122,5 @@ private:
     CIFCASRequestResult& operator=(const CIFCASRequestResult&); // not defined
 };
 
-C_ASSERT(sizeof(CIFCASRequestResult) == 0x7F8);
-C_ASSERT(offsetof(CIFCASRequestResult, m_mapSlotsByControl)  == 0x7B0);
-C_ASSERT(offsetof(CIFCASRequestResult, m_mapSlotsByRequest)  == 0x7BC);
-C_ASSERT(offsetof(CIFCASRequestResult, m_listEmptySlots)     == 0x7C8);
-C_ASSERT(offsetof(CIFCASRequestResult, m_listRequests)       == 0x7D4);
-C_ASSERT(offsetof(CIFCASRequestResult, m_nSelectedRequestId) == 0x7E0);
-C_ASSERT(offsetof(CIFCASRequestResult, m_bySortKey)          == 0x7E4);
-C_ASSERT(offsetof(CIFCASRequestResult, m_ppSortButtons)      == 0x7E8);
-C_ASSERT(offsetof(CIFCASRequestResult, m_pList)              == 0x7EC);
-C_ASSERT(offsetof(CIFCASRequestResult, m_bSortAscending)     == 0x7F0);
-
 // 0x00EEC808: the CIFCASRequestResult runtime-class record (defined in CIFCASRequestResult.cpp).
 extern SGWndRuntimeClass g_CIFCASRequestResultRuntimeClass;

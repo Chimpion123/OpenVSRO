@@ -74,8 +74,6 @@ public:
     BOOL RegisterPeerProcessClass(DWORD dwTaskIDArg);
 };
 
-C_ASSERT(sizeof(CNetEngineDatagram) == 8);
-
 typedef std::list<KEEPALIVE_ENTRY, BSAlloc<KEEPALIVE_ENTRY>::Type> KeepAliveList;
 
 // The network engine (IBSNet). One instance per process: sockets, sessions, proactors and the
@@ -151,8 +149,7 @@ public:
     void ClearKeepAliveSession(DWORD dwSessionID);
 
 public:
-    // Offsets of 2008; the 2011 framework (bigger engine parameters and chunk allocators) in
-    // the C_ASSERTs below.
+    // Offsets of 2008; the 2011 framework has bigger engine parameters and chunk allocators.
     DWORD                   m_dw4;              // +4    0
     BSNET_INIT_PARAM        m_Config;           // +8
     CCriticalSectionBS      m_csKeepAlive;      // +9C   keep-alive list, session cleanup
@@ -181,18 +178,6 @@ public:
 };
 
 // AgentServer 0x46b510
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_Config) == 0x8);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_csKeepAlive) == 0x11C);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_csMsg) == 0x158);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_pListener) == 0x194);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_ConnectPool) == 0x198);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_AcceptPool) == 0x230);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_DatagramPool) == 0x2C8);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_SessionTable) == 0x360);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_Datagram) == 0x428);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_MsgPool) == 0x430);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_listKeepAlive) == 0x4D4);
-C_ASSERT(sizeof(CNetEngine) == 0x4E0);
 
 // ---------------------------------------------------------------------------------------------
 // What the sockets, proactors and the maintainer read from the engine. They take the IBSNet

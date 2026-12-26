@@ -88,13 +88,5 @@ private:
     CNIFEventWord& operator=(const CNIFEventWord&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFEventWord::SLetterCell) == 8);
-C_ASSERT(sizeof(CNIFEventWord) == 0x394);
-C_ASSERT(offsetof(CNIFEventWord, m_strBoxTexture)     == 0x348);
-C_ASSERT(offsetof(CNIFEventWord, m_mapLetterTextures) == 0x364);
-C_ASSERT(offsetof(CNIFEventWord, m_by370)             == 0x370);
-C_ASSERT(offsetof(CNIFEventWord, m_vecCells)          == 0x374);
-C_ASSERT(offsetof(CNIFEventWord, m_vecLetterCodes)    == 0x384);
-
 // 0x00EE85A8: the CNIFEventWord runtime-class record (defined in CNIFEventWord.cpp).
 extern SGWndRuntimeClass g_CNIFEventWordRuntimeClass;

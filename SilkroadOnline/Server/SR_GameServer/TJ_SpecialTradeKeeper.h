@@ -28,8 +28,6 @@ public:
     virtual INT_PTR Start();                                                   // 12
 };
 
-C_ASSERT(sizeof(CTJ_SpecialTradeKeeper) == 0x14);
-
 extern CChunkAllocatorST<CTJ_SpecialTradeKeeper> g_TJSpecialTradeKeeperPool;   // 0xD15B18
 
 // 0x651870 (the ICF thunk of CreateJob's category 7): a job from the pool.

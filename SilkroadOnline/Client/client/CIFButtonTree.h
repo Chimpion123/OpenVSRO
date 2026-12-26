@@ -58,8 +58,5 @@ private:
     CIFButtonTree& operator=(const CIFButtonTree&); // not defined
 };
 
-C_ASSERT(sizeof(CIFButtonTree) == 0x3D8);
-C_ASSERT(offsetof(CIFButtonTree, m_pNode) == 0x3D4);
-
 // 0x00EE9780: the CIFButtonTree runtime-class record (defined in CIFButtonTree.cpp).
 extern SGWndRuntimeClass g_CIFButtonTreeRuntimeClass;

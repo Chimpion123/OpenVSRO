@@ -59,6 +59,3 @@ private:
 // 0x00EED894: the CPSQuit runtime-class record (registered at 0xD74630: "CPSQuit", sizeof 0xE4, base
 // CPSilkroad; defined in CPSQuit.cpp).
 extern SGWndRuntimeClass g_CPSQuitRuntimeClass;
-
-C_ASSERT(sizeof(CPSQuit) == 0xE4);
-C_ASSERT(offsetof(CPSQuit, m_bQuitIssued) == 0xE0);

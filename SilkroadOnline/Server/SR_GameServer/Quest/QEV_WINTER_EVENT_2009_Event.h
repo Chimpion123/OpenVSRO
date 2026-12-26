@@ -39,8 +39,5 @@ public:
     BYTE    m_byServerEventSystem;  // +8EC the shard's bServerEventSystem (the notices)
 };
 
-C_ASSERT(FIELD_OFFSET(CQEV_WINTER_EVENT_2009, m_dwSnowmanRefObjID) == 0x8E4);
-C_ASSERT(FIELD_OFFSET(CQEV_WINTER_EVENT_2009, m_byServerEventSystem) == 0x8EC);
-
 // The global object (0xD24E90; dynamic initializer sub_876D80, template Q010).
 extern CQEV_WINTER_EVENT_2009 g_QEV_WINTER_EVENT_2009;

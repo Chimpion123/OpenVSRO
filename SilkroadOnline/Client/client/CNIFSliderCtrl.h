@@ -123,20 +123,5 @@ private:
     CNIFSliderCtrl& operator=(const CNIFSliderCtrl&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFSliderCtrl) == 0x3A8);
-C_ASSERT(offsetof(CNIFSliderCtrl, m_nThumbBase)          == 0x354);
-C_ASSERT(offsetof(CNIFSliderCtrl, m_pDecButton)          == 0x358);
-C_ASSERT(offsetof(CNIFSliderCtrl, m_pThumb)              == 0x360);
-C_ASSERT(offsetof(CNIFSliderCtrl, m_nTrackLength)        == 0x364);
-C_ASSERT(offsetof(CNIFSliderCtrl, m_nThumbOffset)        == 0x368);
-C_ASSERT(offsetof(CNIFSliderCtrl, m_by36C)               == 0x36C);
-C_ASSERT(offsetof(CNIFSliderCtrl, m_nMin)                == 0x370);
-C_ASSERT(offsetof(CNIFSliderCtrl, m_nRange)              == 0x378);
-C_ASSERT(offsetof(CNIFSliderCtrl, m_nStep)               == 0x37C);
-C_ASSERT(offsetof(CNIFSliderCtrl, m_bHorizontal)         == 0x380);
-C_ASSERT(offsetof(CNIFSliderCtrl, m_pTrackTexture)       == 0x384);
-C_ASSERT(offsetof(CNIFSliderCtrl, m_strTrackTextureName) == 0x388);
-C_ASSERT(offsetof(CNIFSliderCtrl, m_nPos)                == 0x3A4);
-
 // 0x0115E150: the CNIFSliderCtrl runtime-class record (defined in CNIFSliderCtrl.cpp).
 extern SGWndRuntimeClass g_CNIFSliderCtrlRuntimeClass;

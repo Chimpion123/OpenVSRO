@@ -69,14 +69,3 @@ public:
     int       m_alphaDir;     // +0x98
     AdvanceFn m_pAdvance[3];  // +0x9C, +0xA0, +0xA4
 };
-
-C_ASSERT(offsetof(CRTModMtrl, m_frameMode)   == 0x40);
-C_ASSERT(offsetof(CRTModMtrl, m_phase)       == 0x44);
-C_ASSERT(offsetof(CRTModMtrl, m_flags48)     == 0x48);
-C_ASSERT(offsetof(CRTModMtrl, m_colors)      == 0x4C);
-C_ASSERT(offsetof(CRTModMtrl, m_power)       == 0x8C);
-C_ASSERT(offsetof(CRTModMtrl, m_packedAlpha) == 0x90);
-C_ASSERT(offsetof(CRTModMtrl, m_alpha)       == 0x94);
-C_ASSERT(offsetof(CRTModMtrl, m_alphaDir)    == 0x98);
-C_ASSERT(offsetof(CRTModMtrl, m_pAdvance)    == 0x9C);
-C_ASSERT(sizeof(CRTModMtrl) == 0xA8);

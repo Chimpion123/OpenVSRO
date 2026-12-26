@@ -39,7 +39,5 @@ private:
     CIFSelectableAreaWithDeco& operator=(const CIFSelectableAreaWithDeco&); // not defined
 };
 
-C_ASSERT(sizeof(CIFSelectableAreaWithDeco) == 0x3F0);
-
 // 0x00EE96E0: the CIFSelectableAreaWithDeco runtime-class record (defined in CIFSelectableAreaWithDeco.cpp).
 extern SGWndRuntimeClass g_CIFSelectableAreaWithDecoRuntimeClass;

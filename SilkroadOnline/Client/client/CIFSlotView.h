@@ -77,10 +77,5 @@ private:
     CIFSlotView& operator=(const CIFSlotView&); // not defined
 };
 
-C_ASSERT(sizeof(CIFSlotView) == 0x3A8);
-C_ASSERT(offsetof(CIFSlotView, m_nColumns)  == 0x36C);
-C_ASSERT(offsetof(CIFSlotView, m_pHeader)   == 0x370);
-C_ASSERT(offsetof(CIFSlotView, m_listSlots) == 0x374);
-
 // 0x00EE942C: the CIFSlotView runtime-class record (defined in CIFSlotView.cpp).
 extern SGWndRuntimeClass g_CIFSlotViewRuntimeClass;

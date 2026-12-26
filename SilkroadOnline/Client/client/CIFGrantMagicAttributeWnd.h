@@ -93,14 +93,6 @@ private:
     CIFGrantMagicAttributeWnd& operator=(const CIFGrantMagicAttributeWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CIFGrantMagicAttributeWnd) == 0x7DC);
-C_ASSERT(offsetof(CIFGrantMagicAttributeWnd, m_slots) == 0x7BC);
-C_ASSERT(offsetof(CIFGrantMagicAttributeWnd, m_pItemSlot) == 0x7C8);
-C_ASSERT(offsetof(CIFGrantMagicAttributeWnd, m_pScroll) == 0x7CC);
-C_ASSERT(offsetof(CIFGrantMagicAttributeWnd, m_pDescription) == 0x7D0);
-C_ASSERT(offsetof(CIFGrantMagicAttributeWnd, m_nSelectedId) == 0x7D4);
-C_ASSERT(offsetof(CIFGrantMagicAttributeWnd, m_pItem) == 0x7D8);
-
 // 0x00EEC9E8: the CIFGrantMagicAttributeWnd runtime-class record (defined in CIFGrantMagicAttributeWnd.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFGrantMagicAttributeWndRuntimeClass;

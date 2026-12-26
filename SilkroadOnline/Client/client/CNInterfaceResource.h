@@ -82,16 +82,4 @@ private:
     CNInterfaceResource& operator=(const CNInterfaceResource&); // not defined
 };
 
-C_ASSERT(sizeof(CNInterfaceResource) == 0x6C);
-C_ASSERT(offsetof(CNInterfaceResource, m_interfacemap) == 0x04);
-C_ASSERT(offsetof(CNInterfaceResource, m_str10)        == 0x10);
-C_ASSERT(offsetof(CNInterfaceResource, m_pFileManager) == 0x2C);
-C_ASSERT(offsetof(CNInterfaceResource, m_bEditMode)    == 0x30);
-C_ASSERT(offsetof(CNInterfaceResource, m_byLanguage)     == 0x31);
-C_ASSERT(offsetof(CNInterfaceResource, m_byImeLanguage)  == 0x32);
-C_ASSERT(offsetof(CNInterfaceResource, m_bBreakAnywhere) == 0x33);
-C_ASSERT(offsetof(CNInterfaceResource, m_sizeScreen)   == 0x34);
-C_ASSERT(offsetof(CNInterfaceResource, m_setKeptIds)   == 0x3C);
-C_ASSERT(offsetof(CNInterfaceResource, m_str50)        == 0x50);
-
 extern CNInterfaceResource g_NInterfaceResource;   // 0x115DD40

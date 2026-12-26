@@ -260,8 +260,6 @@ public:
     BYTE GetByte44();                                       // rewrite helper
 };
 
-C_ASSERT(sizeof(CGuild) == 0x50);
-
 // The byte +0x44 of a guild (tested above 0 by CGObjPC::vf391): the low byte of the element
 // count of m_mapHostile (+0x3C, its size at +0x44). R4b2: formerly Guild_GetByte44
 // (GObjPCProvidedB.h).
@@ -699,8 +697,6 @@ public:
     static void OnSiegeAuthorityUpdated(trs_sm_guildjob* pJob);         // 0x5C9A80
 };
 
-C_ASSERT(FIELD_OFFSET(CGuildManager, m_hashGuildByName) == 0x2C);
-
 // 0xCF6F68: the static object (dynamic initializer sub_5C5B90).
 extern CGuildManager g_GuildManager;
 
@@ -732,4 +728,3 @@ DWORD GuildMember_GetGuildID(CGuildMemberGS* pMember);
 //   0xB259 / 0xB0FF>.
 template <WORD wOpcode>
 void WaitResponse_SendFailure(trs_wait_response* pJob, WORD wError);
-

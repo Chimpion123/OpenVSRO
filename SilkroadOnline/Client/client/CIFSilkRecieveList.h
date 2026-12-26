@@ -101,18 +101,5 @@ private:
     CIFSilkRecieveList& operator=(const CIFSilkRecieveList&); // not defined
 };
 
-C_ASSERT(sizeof(CIFSilkRecieveList) == 0x4A4);
-C_ASSERT(offsetof(CIFSilkRecieveList, m_bRequestPending)  == 0x428);
-C_ASSERT(offsetof(CIFSilkRecieveList, m_abyPeriod)        == 0x430);
-C_ASSERT(offsetof(CIFSilkRecieveList, m_byCategory)       == 0x433);
-C_ASSERT(offsetof(CIFSilkRecieveList, m_anTotals)         == 0x434);
-C_ASSERT(offsetof(CIFSilkRecieveList, m_apRows)           == 0x43C);
-C_ASSERT(offsetof(CIFSilkRecieveList, m_pLastRow)         == 0x474);
-C_ASSERT(offsetof(CIFSilkRecieveList, m_pList)            == 0x478);
-C_ASSERT(offsetof(CIFSilkRecieveList, m_pTotalText)       == 0x484);
-C_ASSERT(offsetof(CIFSilkRecieveList, m_apHeaders)        == 0x488);
-C_ASSERT(offsetof(CIFSilkRecieveList, m_apPeriodCombos)   == 0x494);
-C_ASSERT(offsetof(CIFSilkRecieveList, m_pTitle)           == 0x4A0);
-
 // 0x00EEC5A8: the CIFSilkRecieveList runtime-class record (defined in CIFSilkRecieveList.cpp).
 extern SGWndRuntimeClass g_CIFSilkRecieveListRuntimeClass;

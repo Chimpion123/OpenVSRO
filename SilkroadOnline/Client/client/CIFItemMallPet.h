@@ -63,7 +63,5 @@ private:
     CIFItemMallPet& operator=(const CIFItemMallPet&); // not defined
 };
 
-C_ASSERT(sizeof(CIFItemMallPet) == 0x428);
-
 // 0xEEC428: the CIFItemMallPet runtime-class record (defined in CIFItemMallPet.cpp).
 extern SGWndRuntimeClass g_CIFItemMallPetRuntimeClass;

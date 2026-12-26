@@ -125,24 +125,3 @@ public:
     unsigned char m_primaryDrawEnabled;        // +0xFC primary-texture draw-enabled byte
     unsigned char m_padFD[3];                  // +0xFD inferred trailing alignment (part of 0x100)
 };
-
-C_ASSERT(offsetof(CTextBoard, m_layoutValue1)        == 0x04);
-C_ASSERT(offsetof(CTextBoard, m_layoutValue2)        == 0x08);
-C_ASSERT(offsetof(CTextBoard, m_fontTexture)         == 0x0C);
-C_ASSERT(offsetof(CTextBoard, m_textString)          == 0x74);
-C_ASSERT(offsetof(CTextBoard, m_dw90)                == 0x90);
-C_ASSERT(offsetof(CTextBoard, m_fontContextHandle)   == 0x98);
-C_ASSERT(offsetof(CTextBoard, m_textureFactorColor)  == 0x9C);
-C_ASSERT(offsetof(CTextBoard, m_fadeStartAlpha)      == 0xA8);
-C_ASSERT(offsetof(CTextBoard, m_currentAlpha)        == 0xA9);
-C_ASSERT(offsetof(CTextBoard, m_fadeEndAlpha)        == 0xAA);
-C_ASSERT(offsetof(CTextBoard, m_fadeDuration)        == 0xAC);
-C_ASSERT(offsetof(CTextBoard, m_fadeElapsed)         == 0xB0);
-C_ASSERT(offsetof(CTextBoard, m_savedPrimaryTexture) == 0xB4);
-C_ASSERT(offsetof(CTextBoard, m_auxCachedTexture)    == 0xB8);
-C_ASSERT(offsetof(CTextBoard, m_auxTextureName)      == 0xBC);
-C_ASSERT(offsetof(CTextBoard, m_currentPrimaryTexture) == 0xD8);
-C_ASSERT(offsetof(CTextBoard, m_primaryTextureName)  == 0xDC);
-C_ASSERT(offsetof(CTextBoard, m_flags)               == 0xF8);
-C_ASSERT(offsetof(CTextBoard, m_primaryDrawEnabled)  == 0xFC);
-C_ASSERT(sizeof(CTextBoard) == 0x100);

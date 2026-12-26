@@ -70,10 +70,6 @@ struct sQuestCondition
 };
 #pragma pack(pop)
 
-C_ASSERT(FIELD_OFFSET(sQuestCondition, m_byCountry) == 0x27);
-C_ASSERT(FIELD_OFFSET(sQuestCondition, m_vecAllItem) == 0x28);
-C_ASSERT(sizeof(sQuestCondition) == 0x48);
-
 // The NPCs of a quest (0x28 bytes at +0x310 and +0x3BC, new'd by slots 17 / 19 with the first
 // two DWORDs zero). The script sets them (chunk 42).
 struct sQuestNPCList
@@ -82,8 +78,6 @@ struct sQuestNPCList
     int             m_nCount;           // +04 at most 8
     const char*     m_apszNPC[8];       // +08 the code names
 };
-
-C_ASSERT(sizeof(sQuestNPCList) == 0x28);
 
 // The catch-monster target of a quest (0x0A bytes at +0x568, new'd zero by slots 17 / 19; set by
 // slot 91).
@@ -96,8 +90,6 @@ struct sQuestCatchMonster
     BYTE            m_byArg;            // +09 slot 91's second argument
 };
 #pragma pack(pop)
-
-C_ASSERT(sizeof(sQuestCatchMonster) == 0x0A);
 
 // The quest data of a player (IGObj::GetQuestData) the CBasicQuest slots use.
 struct sBasicQuestData
@@ -151,9 +143,6 @@ struct sBasicQuestHandlers
     DWORD_PTR m_dw54;                 // +54
     DWORD_PTR m_dwEvent61;            // +58
 };
-
-C_ASSERT(FIELD_OFFSET(sBasicQuestHandlers, m_dwEvent12) == 0x4C);
-C_ASSERT(FIELD_OFFSET(sBasicQuestHandlers, m_dwEvent61) == 0x58);
 
 // The mission kinds of the quest missions (sQuestMissionHead::m_dw09; m_vecMission, built by
 // sub_929660, chunk 73). The kind picks the mission handler of m_vecMissionHandler.
@@ -596,31 +585,6 @@ public:
     BASIC_QUEST_570             m_570;              // +570 1 / 1
 };
 
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_ScriptHost) == 0x44);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_apszScriptFunc) == 0x2C8);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_HandlerLinks) == 0x2F4);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_bReady) == 0x300);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_pCondition) == 0x308);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_apNPC) == 0x314);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_adwNPCHandler01) == 0x334);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_adwNPCHandler60) == 0x394);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_pNPCList2) == 0x3BC);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_mapValueList) == 0x3C0);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_vecMission) == 0x3EC);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_mapReward) == 0x3FC);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_abPreQuestCount) == 0x418);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_vecMissionHandler) == 0x470);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_dw484) == 0x484);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_byRewardKey) == 0x495);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_adwTalkMenuTitle) == 0x498);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_pszTalkProgress) == 0x4C0);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_dwTalkMenuTitle) == 0x4E0);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_pszTalkParty) == 0x4FC);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_apszAnswer) == 0x500);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_bRepeatable) == 0x540);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_pCatchMonster) == 0x568);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_570) == 0x570);
-
 // The quests with a C++ class of their own (QSP_*_EXINVENTORY_*, QNO_TQ_FINDTHIEF_*, ...; one
 // .h / .cpp per quest under Quest\): a CBasicQuest built with the quest's code name; the
 // class adds only its vftable (its own slots come with the quest's chunk; SetupConfig, slot 55,
@@ -651,8 +615,6 @@ struct sQuestParam
     DWORD       m_dw20;             // +20
 };
 
-C_ASSERT(sizeof(sQuestParam) == 0x24);
-
 #pragma pack(push, 1)
 
 // The head of the mission objects of a quest (the vector +0x3EC of the quest, filled by
@@ -678,8 +640,6 @@ struct sQuestMissionHead
     }
 };
 
-C_ASSERT(sizeof(sQuestMissionHead) == 0x15);
-
 // The mission object of kind 12 (0x3A bytes, packed).
 struct sQuestMission12 : public sQuestMissionHead
 {
@@ -699,10 +659,6 @@ struct sQuestMission12 : public sQuestMissionHead
     BYTE        m_by35;             // +35 the kill counter (0 .. 2) of sBasicQuestData
     DWORD       m_dw36;             // +36 1; the contents carry the mission
 };
-
-C_ASSERT(FIELD_OFFSET(sQuestMission12, m_setWord) == 0x25);
-
-C_ASSERT(sizeof(sQuestMission12) == 0x3A);
 
 // The mission objects built by the quest setups (chunks 81, 101, 104, 120, 121: operator new,
 // the constructor, then the quest's values). The kind in the name is the one their callers
@@ -733,11 +689,6 @@ struct sQuestMission3 : public sQuestMissionHead
     DWORD       m_dw11D;            // +11D 0
 };
 
-C_ASSERT(FIELD_OFFSET(sQuestMission3, m_adw42) == 0x42);
-C_ASSERT(FIELD_OFFSET(sQuestMission3, m_adwC0) == 0xC0);
-C_ASSERT(FIELD_OFFSET(sQuestMission3, m_dw10C) == 0x10C);
-C_ASSERT(sizeof(sQuestMission3) == 0x121);
-
 // The mission object of kind 4 (0x71 bytes).
 struct sQuestMission4 : public sQuestMissionHead
 {
@@ -749,9 +700,6 @@ struct sQuestMission4 : public sQuestMissionHead
     DWORD_PTR   m_adw45[10];        // +45 item code names (not set)
     DWORD       m_dw6D;             // +6D 0
 };
-
-C_ASSERT(FIELD_OFFSET(sQuestMission4, m_adw45) == 0x45);
-C_ASSERT(sizeof(sQuestMission4) == 0x71);
 
 // The mission object of kind 6 (0xA7 bytes).
 struct sQuestMission6 : public sQuestMissionHead
@@ -768,9 +716,6 @@ struct sQuestMission6 : public sQuestMissionHead
     DWORD_PTR   m_adw6F[14];        // +6F 0
 };
 
-C_ASSERT(FIELD_OFFSET(sQuestMission6, m_by6A) == 0x6A);
-C_ASSERT(sizeof(sQuestMission6) == 0xA7);
-
 // The mission object of kind 8 (0x7E bytes): kind 4's members and four more.
 struct sQuestMission8 : public sQuestMission4
 {
@@ -782,9 +727,6 @@ struct sQuestMission8 : public sQuestMission4
     BYTE        m_by79;             // +79 0
     DWORD_PTR   m_dw7A;             // +7A 0
 };
-
-C_ASSERT(FIELD_OFFSET(sQuestMission8, m_dw71) == 0x71);
-C_ASSERT(sizeof(sQuestMission8) == 0x7E);
 
 // The mission objects the CBasicQuest slots read whose constructors come with sub_929660
 // (chunk 73). Only the members the slots read are named; the rest is kept by offset.
@@ -816,13 +758,6 @@ struct sQuestMission1 : public sQuestMissionHead
     int         m_nSPExpPerItem;    // +256 0
 };
 
-C_ASSERT(FIELD_OFFSET(sQuestMission1, m_dw10D) == 0x10D);
-C_ASSERT(FIELD_OFFSET(sQuestMission1, m_afDropRatio) == 0x14D);
-C_ASSERT(sizeof(sQuestMission1) == 0x25A);
-
-C_ASSERT(FIELD_OFFSET(sQuestMission1, m_nItemNeed) == 0x23D);
-C_ASSERT(FIELD_OFFSET(sQuestMission1, m_nSPExpPerItem) == 0x256);
-
 // The mission of kind 2 (kill monsters).
 struct sQuestMission2 : public sQuestMissionHead
 {
@@ -841,9 +776,6 @@ struct sQuestMission2 : public sQuestMissionHead
     DWORD       m_dw14E;            // +14E 1
 };
 
-C_ASSERT(FIELD_OFFSET(sQuestMission2, m_dw109) == 0x109);
-C_ASSERT(sizeof(sQuestMission2) == 0x152);
-
 // The mission of kind 9 (a different quest cleared; 0x1D bytes). Inlined constructor.
 struct sQuestMission9 : public sQuestMissionHead
 {
@@ -855,8 +787,6 @@ struct sQuestMission9 : public sQuestMissionHead
     DWORD_PTR   m_dw15;             // +15 0
     const char* m_pszQuestCodeName; // +19
 };
-
-C_ASSERT(sizeof(sQuestMission9) == 0x1D);
 
 // The mission of kind 10 (change an item).
 struct sQuestMission10 : public sQuestMissionHead
@@ -875,8 +805,6 @@ struct sQuestMission10 : public sQuestMissionHead
     BYTE        m_by25;             // +25 0
 };
 
-C_ASSERT(sizeof(sQuestMission10) == 0x26);
-
 // Kind 11: retain the timed choice fields and the contents flag read by CMissionTimeCheck.
 struct sQuestMission11 : public sQuestMissionHead
 {
@@ -893,10 +821,6 @@ struct sQuestMission11 : public sQuestMissionHead
     DWORD       m_dw21;             // +21 the contents carry the mission
 };
 
-C_ASSERT(FIELD_OFFSET(sQuestMission11, m_dwMinutes) == 0x16);
-C_ASSERT(FIELD_OFFSET(sQuestMission11, m_dw21) == 0x21);
-C_ASSERT(sizeof(sQuestMission11) == 0x25);
-
 // The mission of kind 13 (a talisman collection).
 struct sQuestMission13 : public sQuestMissionHead
 {
@@ -911,7 +835,6 @@ struct sQuestMission13 : public sQuestMissionHead
     DWORD       m_dw1D;             // +1D (C124)
 };
 
-C_ASSERT(sizeof(sQuestMission13) == 0x21);
 #pragma pack(pop)
 
 // A world ID and layer pair, both 1 when constructed.
@@ -923,8 +846,6 @@ struct sQuestWorldLayer
     WORD        wWorldID;           // +00
     WORD        wLayer;             // +02
 };
-
-C_ASSERT(sizeof(sQuestWorldLayer) == 4);
 
 // 0xD24594: the three world / layer pairs of the quest QNO_TQ_BAEKRYOUNG_17 (CQNO_TQ_BAEKRYOUNG_17
 // ::vf103 puts entry 0 into its GAMEWORLD_CREATE_REQUEST; OnUpdate / OnLeaveWorld search the

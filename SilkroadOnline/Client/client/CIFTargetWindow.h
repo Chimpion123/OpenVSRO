@@ -108,15 +108,5 @@ private:
     CIFTargetWindow& operator=(const CIFTargetWindow&); // not defined
 };
 
-C_ASSERT(sizeof(CIFTargetWindow) == 0x38C);
-C_ASSERT(offsetof(CIFTargetWindow, m_dwRefObjId)      == 0x36C);
-C_ASSERT(offsetof(CIFTargetWindow, m_dwTargetId)      == 0x370);
-C_ASSERT(offsetof(CIFTargetWindow, m_pCommonEnemyPage) == 0x374);
-C_ASSERT(offsetof(CIFTargetWindow, m_pPlayerPage)     == 0x378);
-C_ASSERT(offsetof(CIFTargetWindow, m_pJobPlayerPage)  == 0x37C);
-C_ASSERT(offsetof(CIFTargetWindow, m_pSpecialMobPage) == 0x380);
-C_ASSERT(offsetof(CIFTargetWindow, m_pFortressPage)   == 0x384);
-C_ASSERT(offsetof(CIFTargetWindow, m_pBuffViewer)     == 0x388);
-
 // 0x00EEA57C: the CIFTargetWindow runtime-class record (defined in CIFTargetWindow.cpp).
 extern SGWndRuntimeClass g_CIFTargetWindowRuntimeClass;

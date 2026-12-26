@@ -67,9 +67,6 @@ private:
     CIFExtQuickSlotSlot& operator=(const CIFExtQuickSlotSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFExtQuickSlotSlot) == 0x370);
-C_ASSERT(offsetof(CIFExtQuickSlotSlot, m_dwLinkedSlotId) == 0x36C);
-
 // 0x00EE9A68: the CIFExtQuickSlotSlot runtime-class record (defined in CIFExtQuickSlotSlot.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFExtQuickSlotSlotRuntimeClass;

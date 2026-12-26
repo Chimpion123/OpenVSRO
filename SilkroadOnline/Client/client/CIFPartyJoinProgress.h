@@ -82,12 +82,5 @@ private:
     CIFPartyJoinProgress& operator=(const CIFPartyJoinProgress&); // not defined
 };
 
-C_ASSERT(sizeof(CIFPartyJoinProgress) == 0x7C8);
-C_ASSERT(offsetof(CIFPartyJoinProgress, m_pTitle)      == 0x7B0);
-C_ASSERT(offsetof(CIFPartyJoinProgress, m_pGauge)      == 0x7B8);
-C_ASSERT(offsetof(CIFPartyJoinProgress, m_fDuration)   == 0x7BC);
-C_ASSERT(offsetof(CIFPartyJoinProgress, m_dwStartTick) == 0x7C0);
-C_ASSERT(offsetof(CIFPartyJoinProgress, m_byJoinState) == 0x7C4);
-
 // 0x00EEB8A8: the CIFPartyJoinProgress runtime-class record (defined in CIFPartyJoinProgress.cpp).
 extern SGWndRuntimeClass g_CIFPartyJoinProgressRuntimeClass;

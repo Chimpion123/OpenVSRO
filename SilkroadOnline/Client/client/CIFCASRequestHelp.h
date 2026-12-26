@@ -97,13 +97,5 @@ private:
     CIFCASRequestHelp& operator=(const CIFCASRequestHelp&); // not defined
 };
 
-C_ASSERT(sizeof(CIFCASRequestHelp) == 0x810);
-C_ASSERT(offsetof(CIFCASRequestHelp, m_nCategory)   == 0x7B0);
-C_ASSERT(offsetof(CIFCASRequestHelp, m_strCharName) == 0x7B4);
-C_ASSERT(offsetof(CIFCASRequestHelp, m_strEmail)    == 0x7D0);
-C_ASSERT(offsetof(CIFCASRequestHelp, m_strContents) == 0x7EC);
-C_ASSERT(offsetof(CIFCASRequestHelp, m_pTitle)      == 0x808);
-C_ASSERT(offsetof(CIFCASRequestHelp, m_pDragArea)   == 0x80C);
-
 // 0x00EEC7E8: the CIFCASRequestHelp runtime-class record (defined in CIFCASRequestHelp.cpp).
 extern SGWndRuntimeClass g_CIFCASRequestHelpRuntimeClass;

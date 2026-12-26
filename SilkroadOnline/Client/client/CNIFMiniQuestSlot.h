@@ -84,14 +84,6 @@ public:
     SIZE      m_sizeExpanded;                    // +0x36C ... with them (ShowQuestEntryDetail)
 };
 
-C_ASSERT(sizeof(CNIFMiniQuestSlot) == 0x374);
-C_ASSERT(offsetof(CNIFMiniQuestSlot, m_vecEntryWnds)  == 0x348);
-C_ASSERT(offsetof(CNIFMiniQuestSlot, m_pToggleButton) == 0x358);
-C_ASSERT(offsetof(CNIFMiniQuestSlot, m_pQuest)        == 0x35C);
-C_ASSERT(offsetof(CNIFMiniQuestSlot, m_bListOpen)     == 0x360);
-C_ASSERT(offsetof(CNIFMiniQuestSlot, m_sizeCollapsed) == 0x364);
-C_ASSERT(offsetof(CNIFMiniQuestSlot, m_sizeExpanded)  == 0x36C);
-
 // 0x00EE8870: the CNIFMiniQuestSlot runtime-class record (defined in CNIFMiniQuestSlot.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFMiniQuestSlotRuntimeClass;

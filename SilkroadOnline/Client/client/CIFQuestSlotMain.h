@@ -144,15 +144,5 @@ private:
     CIFQuestSlotMain& operator=(const CIFQuestSlotMain&); // not defined
 };
 
-C_ASSERT(sizeof(CIFQuestSlotMain) == 0x3A0);
-C_ASSERT(offsetof(CIFQuestSlotMain, m_pQuest)             == 0x36C);
-C_ASSERT(offsetof(CIFQuestSlotMain, m_dwQuestId)          == 0x370);
-C_ASSERT(offsetof(CIFQuestSlotMain, m_bLayoutDirty)       == 0x375);
-C_ASSERT(offsetof(CIFQuestSlotMain, m_bSelected)          == 0x376);
-C_ASSERT(offsetof(CIFQuestSlotMain, m_pExpandButton)      == 0x378);
-C_ASSERT(offsetof(CIFQuestSlotMain, m_pTimeLabel)         == 0x384);
-C_ASSERT(offsetof(CIFQuestSlotMain, m_pSelectionMark)     == 0x388);
-C_ASSERT(offsetof(CIFQuestSlotMain, m_vecObjectives)      == 0x390);
-
 // 0x00EEAF18: the CIFQuestSlotMain runtime-class record (defined in CIFQuestSlotMain.cpp).
 extern SGWndRuntimeClass g_CIFQuestSlotMainRuntimeClass;

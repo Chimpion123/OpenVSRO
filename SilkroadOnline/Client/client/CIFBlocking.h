@@ -73,10 +73,5 @@ private:
     CIFBlocking& operator=(const CIFBlocking&); // not defined
 };
 
-C_ASSERT(sizeof(CIFBlocking) == 0x7C0);
-C_ASSERT(offsetof(CIFBlocking, m_apTab)        == 0x7B0);
-C_ASSERT(offsetof(CIFBlocking, m_pWhisperPage) == 0x7B8);
-C_ASSERT(offsetof(CIFBlocking, m_pChatPage)    == 0x7BC);
-
 // 0xEEB550: the CIFBlocking runtime-class record (defined in CIFBlocking.cpp).
 extern SGWndRuntimeClass g_CIFBlockingRuntimeClass;

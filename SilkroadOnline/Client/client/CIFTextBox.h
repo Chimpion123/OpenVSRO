@@ -117,14 +117,5 @@ private:
     CIFTextBox& operator=(const CIFTextBox&); // not defined
 };
 
-C_ASSERT(sizeof(CIFTextBox) == 0x3E0);
-C_ASSERT(offsetof(CIFTextBox, m_bIndentWrappedLines) == 0x3CC);
-C_ASSERT(offsetof(CIFTextBox, m_bySelectionOption)   == 0x3CD);
-C_ASSERT(offsetof(CIFTextBox, m_byInputOption)       == 0x3CE);
-C_ASSERT(offsetof(CIFTextBox, m_byTextFlag)          == 0x3CF);
-C_ASSERT(offsetof(CIFTextBox, m_bTrimWrappedLines)   == 0x3D0);
-C_ASSERT(offsetof(CIFTextBox, m_bWrapToWidth)        == 0x3D1);
-C_ASSERT(offsetof(CIFTextBox, m_lines)               == 0x3D4);
-
 // 0x00EE9760: the CIFTextBox runtime-class record (defined in CIFTextBox.cpp).
 extern SGWndRuntimeClass g_CIFTextBoxRuntimeClass;

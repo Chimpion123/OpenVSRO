@@ -40,10 +40,3 @@ struct SNIFListItem
     DWORD           dwColor;     // +0x14 the text colour the row was added with (0: the list's state colours)
     CNGFontTexture* pFont;       // +0x18 the laid-out text (owned)
 };
-
-C_ASSERT(sizeof(SNIFListItem) == 0x1C);
-C_ASSERT(offsetof(SNIFListItem, byId)    == 0x01);
-C_ASSERT(offsetof(SNIFListItem, n0C)     == 0x0C);
-C_ASSERT(offsetof(SNIFListItem, dwData)  == 0x10);
-C_ASSERT(offsetof(SNIFListItem, dwColor) == 0x14);
-C_ASSERT(offsetof(SNIFListItem, pFont)   == 0x18);

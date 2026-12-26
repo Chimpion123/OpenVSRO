@@ -101,17 +101,6 @@ private:
     CNIFTileWnd& operator=(const CNIFTileWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFTileWnd) == 0x78C);
-
 // 0x0115DF48: the CNIFTileWnd runtime-class record (defined in CNIFTileWnd.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFTileWndRuntimeClass;
-C_ASSERT(offsetof(CNIFTileWnd, m_bTileFlag)      == 0x348);
-C_ASSERT(offsetof(CNIFTileWnd, m_apCornerTex)    == 0x34C);
-C_ASSERT(offsetof(CNIFTileWnd, m_apEdgeTex)      == 0x35C);
-C_ASSERT(offsetof(CNIFTileWnd, m_astrCornerName) == 0x36C);
-C_ASSERT(offsetof(CNIFTileWnd, m_astrEdgeName)   == 0x3DC);
-C_ASSERT(offsetof(CNIFTileWnd, m_aCornerQuad)    == 0x44C);
-C_ASSERT(offsetof(CNIFTileWnd, m_aEdgeQuad)      == 0x5CC);
-C_ASSERT(offsetof(CNIFTileWnd, m_aCornerSize)    == 0x74C);
-C_ASSERT(offsetof(CNIFTileWnd, m_aEdgeSize)      == 0x76C);

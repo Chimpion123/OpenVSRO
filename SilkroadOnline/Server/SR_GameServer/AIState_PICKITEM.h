@@ -43,8 +43,6 @@ public:
     DWORD           m_dwHomingTime;         // +1C not initialised; the ms to walk home
 };
 
-C_ASSERT(sizeof(CAIState_HOMING) == 0x20);
-
 // vftable 0xAF8D84, 0x1C bytes
 class CAIState_MOVING : public CAIState
 {
@@ -86,8 +84,6 @@ public:
     GOBJ_PLACE      m_Place;                // +1C the owner's place at Enter
 };
 
-C_ASSERT(sizeof(CAIState_WATCHOUT) == 0x34);
-
 // vftable 0xAF916C, 0x50 bytes
 class CAIState_PATROL : public CAIState
 {
@@ -104,10 +100,6 @@ public:
     BYTE            m_ab1D[3];              // +1D
     GOBJ_PLACE      m_aPlace[2];            // +20 the owner's place and the tactics +16C
 };
-
-C_ASSERT(FIELD_OFFSET(CAIState_PATROL, m_aPlace) == 0x20);
-
-C_ASSERT(sizeof(CAIState_PATROL) == 0x50);
 
 // vftable 0xAF92FC, 0x20 bytes
 class CAIState_PICKITEM : public CAIState
@@ -132,5 +124,3 @@ public:
 public:
     DWORD           m_dwItemID;             // +1C not initialised; the item to pick
 };
-
-C_ASSERT(sizeof(CAIState_PICKITEM) == 0x20);

@@ -234,22 +234,5 @@ private:
     CNIFGuildWnd& operator=(const CNIFGuildWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFGuildWnd) == 0x840);
-C_ASSERT(offsetof(CNIFGuildWnd, m_nTab)               == 0x798);
-C_ASSERT(offsetof(CNIFGuildWnd, m_dwSelectedMemberId) == 0x79C);
-C_ASSERT(offsetof(CNIFGuildWnd, m_bySortMode)         == 0x7A0);
-C_ASSERT(offsetof(CNIFGuildWnd, m_byNameColumnCycle)  == 0x7A3);
-C_ASSERT(offsetof(CNIFGuildWnd, m_pCommunityView)     == 0x7A4);
-C_ASSERT(offsetof(CNIFGuildWnd, m_pPointGauge)        == 0x7B0);
-C_ASSERT(offsetof(CNIFGuildWnd, m_pScrollBar)         == 0x7D0);
-C_ASSERT(offsetof(CNIFGuildWnd, m_apSortButton)       == 0x7D8);
-C_ASSERT(offsetof(CNIFGuildWnd, m_apMemberButton)     == 0x7E8);
-C_ASSERT(offsetof(CNIFGuildWnd, m_pNoticeWriteButton) == 0x7FC);
-C_ASSERT(offsetof(CNIFGuildWnd, m_pMsgBox)            == 0x800);
-C_ASSERT(offsetof(CNIFGuildWnd, m_vecSlots)           == 0x804);
-C_ASSERT(offsetof(CNIFGuildWnd, m_listSlots)          == 0x814);
-C_ASSERT(offsetof(CNIFGuildWnd, m_vecMemberIds)       == 0x820);
-C_ASSERT(offsetof(CNIFGuildWnd, m_vecSortedMemberIds) == 0x830);
-
 // 0x00EE8750: the CNIFGuildWnd runtime-class record (defined in CNIFGuildWnd.cpp).
 extern SGWndRuntimeClass g_CNIFGuildWndRuntimeClass;

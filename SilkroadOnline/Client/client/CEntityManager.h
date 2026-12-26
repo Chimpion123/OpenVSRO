@@ -98,15 +98,6 @@ private:
     CEntityManager& operator=(const CEntityManager&);   // not defined
 };
 
-C_ASSERT(offsetof(CEntityManager, m_dwNextId)    == 0x20);
-C_ASSERT(offsetof(CEntityManager, m_mapActive)   == 0x24);
-C_ASSERT(offsetof(CEntityManager, m_mapDeferred) == 0x30);
-C_ASSERT(offsetof(CEntityManager, m_bLocked)     == 0x3C);
-C_ASSERT(offsetof(CEntityManager, m_byUnknown3D) == 0x3D);
-C_ASSERT(offsetof(CEntityManager, m_nIdCapacity) == 0x40);
-C_ASSERT(offsetof(CEntityManager, m_pIdBuffer)   == 0x44);
-C_ASSERT(sizeof(CEntityManager) == 0x48);
-
 // 0x0110F978: the CEntityManager runtime-class record (defined in CEntityManager.cpp).
 extern SGWndRuntimeClass g_CEntityManagerRuntimeClass;
 // 0x0110F7D8: the entity manager (set by the constructor, cleared by the destructor).

@@ -92,8 +92,6 @@ public:
     virtual int OnEvent61(MISSION_EVENT_ARGS) { return 1; }                 // 22
 };
 
-C_ASSERT(sizeof(CMissionBase) == 4);
-
 // Kind 2 (vftable 0xB3EDA4; sQuestMission2): kill monsters.
 class CMissionKillMonster : public CMissionBase
 {

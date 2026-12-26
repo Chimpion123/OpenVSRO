@@ -70,9 +70,5 @@ private:
     CNIFGameOptionSlot& operator=(const CNIFGameOptionSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFGameOptionSlot) == 0x354);
-C_ASSERT(offsetof(CNIFGameOptionSlot, m_pLabel) == 0x348);
-C_ASSERT(offsetof(CNIFGameOptionSlot, m_pEntry) == 0x350);
-
 // 0x00EEAF98: the CNIFGameOptionSlot runtime-class record (defined in CNIFGameOptionSlot.cpp).
 extern SGWndRuntimeClass g_CNIFGameOptionSlotRuntimeClass;

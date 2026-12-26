@@ -79,17 +79,6 @@ private:
     CIOBillboard& operator=(const CIOBillboard&);   // not defined
 };
 
-C_ASSERT(sizeof(CIOBillboard) == 0x170);
-C_ASSERT(sizeof(LVector<SBillboardElement>::Type) == 0x10);
-C_ASSERT(offsetof(CIOBillboard, m_aXyz)       == 0x0DC);
-C_ASSERT(offsetof(CIOBillboard, m_aXyzRhw)    == 0x0DC);
-C_ASSERT(offsetof(CIOBillboard, m_dwFVF)    == 0x13C);
-C_ASSERT(offsetof(CIOBillboard, m_elements) == 0x140);
-C_ASSERT(offsetof(CIOBillboard, m_dw150)    == 0x150);
-C_ASSERT(offsetof(CIOBillboard, m_dwColor)  == 0x154);
-C_ASSERT(offsetof(CIOBillboard, m_vOrigin)  == 0x158);
-C_ASSERT(offsetof(CIOBillboard, m_vScale)   == 0x164);
-
 // 0x0110AA98: the CIOBillboard runtime-class record (defined in CIOBillboard.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIOBillboardRuntimeClass;

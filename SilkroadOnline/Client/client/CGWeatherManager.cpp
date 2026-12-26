@@ -101,7 +101,7 @@ namespace
         float z;
         float rhw;
     };
-    C_ASSERT(sizeof(SOverlayVertex) == 16);
+    static_assert(sizeof(SOverlayVertex) == 16, "the vertex format");
 
     // The owner of the list entry pLink (the entry sits nLinkOffset bytes into the T object).
     template <class T>

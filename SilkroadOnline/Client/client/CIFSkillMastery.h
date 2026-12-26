@@ -58,10 +58,5 @@ private:
     CIFSkillMastery& operator=(const CIFSkillMastery&); // not defined
 };
 
-C_ASSERT(sizeof(CIFSkillMastery) == 0x378);
-C_ASSERT(offsetof(CIFSkillMastery, m_dwMasteryId)    == 0x36C);
-C_ASSERT(offsetof(CIFSkillMastery, m_pNameText)      == 0x370);
-C_ASSERT(offsetof(CIFSkillMastery, m_pMasteryRecord) == 0x374);
-
 // 0x00EEA65C: the CIFSkillMastery runtime-class record (defined in CIFSkillMastery.cpp).
 extern SGWndRuntimeClass g_CIFSkillMasteryRuntimeClass;

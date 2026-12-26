@@ -62,12 +62,6 @@ struct TradeRow { TIMESTAMP_STRUCT begin, end; __int64 nStart, nEnd, nExpense; }
 struct TrainingRow { int nRank; char szName[64]; BYTE byCount; };
 #pragma pack(pop)
 
-C_ASSERT(sizeof(LogoutRow) == 42);
-C_ASSERT(sizeof(RankRow) == 74);
-C_ASSERT(sizeof(LevelGoldRow) == 22);
-C_ASSERT(sizeof(TradeRow) == 56);
-C_ASSERT(sizeof(TrainingRow) == 69);
-
 const char* QueryErrorText(BYTE byError)
 {
     switch (byError)

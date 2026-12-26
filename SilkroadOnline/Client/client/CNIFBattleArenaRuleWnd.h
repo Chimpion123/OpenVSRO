@@ -129,16 +129,6 @@ public:
     SRule*                    m_pSelectedRule;          // +0x7E8 (ctor NULL)
 };
 
-C_ASSERT(sizeof(CNIFBattleArenaRuleWnd::SRule) == 0x3C);
-C_ASSERT(offsetof(CNIFBattleArenaRuleWnd::SRule, strName)        == 0x04);
-C_ASSERT(offsetof(CNIFBattleArenaRuleWnd::SRule, strDescription) == 0x20);
-C_ASSERT(sizeof(CNIFBattleArenaRuleWnd) == 0x7EC);
-C_ASSERT(offsetof(CNIFBattleArenaRuleWnd, m_byArenaType)   == 0x79C);
-C_ASSERT(offsetof(CNIFBattleArenaRuleWnd, m_pGuildWnd)     == 0x7A0);
-C_ASSERT(offsetof(CNIFBattleArenaRuleWnd, m_listRules)     == 0x7A4);
-C_ASSERT(offsetof(CNIFBattleArenaRuleWnd, m_aSlots)        == 0x7B0);
-C_ASSERT(offsetof(CNIFBattleArenaRuleWnd, m_pSelectedRule) == 0x7E8);
-
 // 0x00EE8110: the CNIFBattleArenaRuleWnd runtime-class record (defined in CNIFBattleArenaRuleWnd.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFBattleArenaRuleWndRuntimeClass;

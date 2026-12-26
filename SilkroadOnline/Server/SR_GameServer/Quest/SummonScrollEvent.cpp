@@ -99,7 +99,7 @@ const char* const s_apszStrongMob[STRONG_MOB_MAX_LEVEL - STRONG_MOB_MIN_LEVEL + 
     "MOB_EVE_STRONG_SD_AKERU", "MOB_EVE_STRONG_SD_SOPEDU"
 };
 
-C_ASSERT(sizeof(s_apszStrongMob) / sizeof(s_apszStrongMob[0]) == 81);
+static_assert(sizeof(s_apszStrongMob) / sizeof(s_apszStrongMob[0]) == 81, "entries of the original table");
 
 inline void SendEventMessage(IGObj* pPlayer, const char* pszText)
 {

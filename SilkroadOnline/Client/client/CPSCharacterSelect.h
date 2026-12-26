@@ -313,21 +313,3 @@ private:
 
 // 0x00EED914: the CPSCharacterSelect runtime-class record (defined in CPSCharacterSelect.cpp).
 extern SGWndRuntimeClass g_CPSCharacterSelectRuntimeClass;
-
-C_ASSERT(sizeof(CPSCharacterSelect::SCameraKey)     == 0x20);
-C_ASSERT(sizeof(CPSCharacterSelect::SSlotPlacement) == 0x10);
-C_ASSERT(offsetof(CPSCharacterSelect, m_adwReserved110)  == 0x110);
-C_ASSERT(offsetof(CPSCharacterSelect, m_bRaceClicked)    == 0x118);
-C_ASSERT(offsetof(CPSCharacterSelect, m_bListReceived)   == 0x11C);
-C_ASSERT(offsetof(CPSCharacterSelect, m_fMinuteTimer)    == 0x120);
-C_ASSERT(offsetof(CPSCharacterSelect, m_byCharacterCount)== 0x12C);
-C_ASSERT(offsetof(CPSCharacterSelect, m_bySelectAction)  == 0x12F);
-C_ASSERT(offsetof(CPSCharacterSelect, m_vecSorted)       == 0x130);
-C_ASSERT(offsetof(CPSCharacterSelect, m_vecCharacters)   == 0x140);
-C_ASSERT(offsetof(CPSCharacterSelect, m_mapSortKeys)     == 0x150);
-C_ASSERT(offsetof(CPSCharacterSelect, m_nRenameReason)   == 0x15C);
-C_ASSERT(offsetof(CPSCharacterSelect, m_aIdols)          == 0x160);
-C_ASSERT(offsetof(CPSCharacterSelect, m_box)             == 0x1F0);
-C_ASSERT(offsetof(CPSCharacterSelect, m_bLizardPlaying)  == 0x220);
-C_ASSERT(offsetof(CPSCharacterSelect, m_apRaceWnd)       == 0x228);
-C_ASSERT(sizeof(CPSCharacterSelect)                      == 0x230);

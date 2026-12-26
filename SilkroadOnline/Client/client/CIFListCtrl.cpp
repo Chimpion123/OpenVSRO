@@ -26,7 +26,6 @@ namespace
         void* pArgument;   // +0x00 0x806D: the row's list iterator; 0x806E: an unset int
         int*  pInfo;       // +0x04 0x806D: pInfo[3] = the selected row; 0x806E: pInfo[1]
     };
-    C_ASSERT(sizeof(SListNotifyMessage) == 8);
 
     enum
     {

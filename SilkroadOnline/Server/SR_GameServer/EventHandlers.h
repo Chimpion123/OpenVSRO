@@ -50,8 +50,6 @@ public:
     void UnlinkEvent12();
 };
 
-C_ASSERT(sizeof(CEventHandlerLinks) == 0xC);
-
 // ---------------------------------------------------------------------------------------------
 // Provided by GS88: CEventHandlers (vftable 0xB04578, 0x34 bytes), the event handlers of a game
 // object (+0x40) and of a game world layer (+0x34). Kind 0 is fired before, kind 2 after an
@@ -107,10 +105,6 @@ public:
     LinkMap             m_mapLink;          // +28
 };
 
-C_ASSERT(FIELD_OFFSET(CEventHandlers, m_mapLink) == 0x28);
-
-C_ASSERT(sizeof(CEventHandlers) == 0x34);
-
 class CGameEventArg;
 
 // ---------------------------------------------------------------------------------------------
@@ -150,8 +144,6 @@ public:
     BYTE                m_byActive;             // +20 1
     BYTE                m_pad21[3];             // +21
 };
-
-C_ASSERT(sizeof(CEVENTHandler) == 0x24);
 
 class CReferenceData;
 

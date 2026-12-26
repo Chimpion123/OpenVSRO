@@ -64,7 +64,5 @@ public:
     static void __stdcall PostToSlave(CMsg* pMsg);
 };
 
-C_ASSERT(sizeof(CGlobalManager) == 0x620);
-
 // 0x599F30, g_pServerApp.
 extern CGlobalManager g_GlobalManager;

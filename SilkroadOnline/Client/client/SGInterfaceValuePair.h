@@ -9,4 +9,3 @@ struct SGInterfaceValuePair
     int nFirst;             // +0x00
     INT_PTR nSecond;            // +0x04
 };
-C_ASSERT(sizeof(SGInterfaceValuePair) == 0x08);

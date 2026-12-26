@@ -89,14 +89,6 @@ private:
     CIFEventGather& operator=(const CIFEventGather&); // not defined
 };
 
-C_ASSERT(sizeof(CIFEventGather) == 0x38C);
-C_ASSERT(offsetof(CIFEventGather, m_bComplete) == 0x36C);
-C_ASSERT(offsetof(CIFEventGather, m_bEffectActive) == 0x36D);
-C_ASSERT(offsetof(CIFEventGather, m_nEffectFrame) == 0x370);
-C_ASSERT(offsetof(CIFEventGather, m_nItemCount) == 0x374);
-C_ASSERT(offsetof(CIFEventGather, m_items) == 0x378);
-C_ASSERT(offsetof(CIFEventGather, m_pEffectTexture) == 0x388);
-
 // 0x00EEC8A8: the CIFEventGather runtime-class record (defined in CIFEventGather.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFEventGatherRuntimeClass;

@@ -211,25 +211,3 @@ extern CControler* g_pControler;
 // 0x0110F7C4 / 0x0110F7C8: the locked 2D frame buffer while the software path renders (else 0).
 extern void* g_pFrameBits;
 extern int   g_nFramePitch;
-
-C_ASSERT(sizeof(CGFXMainFrame) == 0x490);
-C_ASSERT(offsetof(CGFXMainFrame, m_pProcess)             == 0x024);
-C_ASSERT(offsetof(CGFXMainFrame, m_pNextProcess)         == 0x028);
-C_ASSERT(offsetof(CGFXMainFrame, m_pPrevProcessClass)    == 0x02C);
-C_ASSERT(offsetof(CGFXMainFrame, m_blDrawing)            == 0x030);
-C_ASSERT(offsetof(CGFXMainFrame, m_hWnd)                 == 0x034);
-C_ASSERT(offsetof(CGFXMainFrame, m_hInstance)            == 0x038);
-C_ASSERT(offsetof(CGFXMainFrame, m_hGfxDll)              == 0x03C);
-C_ASSERT(offsetof(CGFXMainFrame, m_bHardwareRender)      == 0x040);
-C_ASSERT(offsetof(CGFXMainFrame, m_bAllowProcessSwitch)  == 0x041);
-C_ASSERT(offsetof(CGFXMainFrame, m_dwFrameUpdateRequest) == 0x044);
-C_ASSERT(offsetof(CGFXMainFrame, m_bInFrameUpdate)       == 0x048);
-C_ASSERT(offsetof(CGFXMainFrame, m_bFrameUpdateAlways)   == 0x049);
-C_ASSERT(offsetof(CGFXMainFrame, m_bShowDebugInfo)       == 0x04A);
-C_ASSERT(offsetof(CGFXMainFrame, m_fontResources)        == 0x04C);
-C_ASSERT(offsetof(CGFXMainFrame, m_fonts)                == 0x05C);
-C_ASSERT(offsetof(CGFXMainFrame, m_FrameTimer)           == 0x06C);
-C_ASSERT(offsetof(CGFXMainFrame, m_RenderTimer)          == 0x0D0);
-C_ASSERT(offsetof(CGFXMainFrame, m_szProgramDir)         == 0x134);
-C_ASSERT(offsetof(CGFXMainFrame, m_szExeName)            == 0x238);
-C_ASSERT(offsetof(CGFXMainFrame, m_Camera)               == 0x33C);

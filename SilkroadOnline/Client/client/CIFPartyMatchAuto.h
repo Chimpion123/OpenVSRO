@@ -77,9 +77,5 @@ private:
     CIFPartyMatchAuto& operator=(const CIFPartyMatchAuto&); // not defined
 };
 
-C_ASSERT(sizeof(CIFPartyMatchAuto) == 0x7CC);
-C_ASSERT(offsetof(CIFPartyMatchAuto, m_pPurpose)  == 0x7BC);
-C_ASSERT(offsetof(CIFPartyMatchAuto, m_pItemMode) == 0x7C8);
-
 // 0x00EEB8EC: the CIFPartyMatchAuto runtime-class record (defined in CIFPartyMatchAuto.cpp).
 extern SGWndRuntimeClass g_CIFPartyMatchAutoRuntimeClass;

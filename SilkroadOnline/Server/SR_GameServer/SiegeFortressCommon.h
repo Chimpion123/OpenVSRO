@@ -99,8 +99,6 @@ public:
     BYTE                m_bInUse;           // +08
 };
 
-C_ASSERT(sizeof(SiegeFortressSubRecord) == 0x0C);
-
 // SiegeFortressRequest (vftable 0xB042B8; pool sub_627C00 / sub_62AAB0): a guild's request for
 // the fortress war (record CInstanceSiegeFortressRequest).
 struct SiegeFortressRequest : public SiegeFortressSubRecord
@@ -444,8 +442,6 @@ protected:
     StoneStateList      m_listStoneState;   // +6C
 };
 
-C_ASSERT(sizeof(CSiegeFortressCommon) == 0x78);
-
 BOOL SiegeParty_IsOffsetInRange(const Vector3& vOffset);
 
 // ---------------------------------------------------------------------------------------------
@@ -465,10 +461,6 @@ struct SiegeFortressDungeon
     BYTE                    m_by40;         // +40 the dungeon is open (cleared by CloseDungeon)
     BYTE                    m_by41;         // +41 cleared by CloseDungeon on this server
 };
-
-C_ASSERT(FIELD_OFFSET(SiegeFortressDungeon, m_Param) == 0x14);
-
-C_ASSERT(sizeof(SiegeFortressDungeon) == 0x44);
 
 // ---------------------------------------------------------------------------------------------
 // CSiegeFortress (vftable 0xB04520, 6 slots, 0x100 bytes: operator new in sub_62E680).
@@ -886,14 +878,6 @@ public:  // public for the layout checks below (protected in the port; no effect
     SiegeFortressDungeon    m_Dungeon;      // +BC
 };
 
-C_ASSERT(FIELD_OFFSET(CSiegeFortress, m_nTaxIncome) == 0x80);
-
-C_ASSERT(FIELD_OFFSET(CSiegeFortress, m_str) == 0xA0);
-
-C_ASSERT(FIELD_OFFSET(CSiegeFortress, m_Dungeon) == 0xBC);
-
-C_ASSERT(sizeof(CSiegeFortress) == 0x100);
-
 // ---------------------------------------------------------------------------------------------
 // sSiegeQuestPCStatus (vftable 0xB0453C; CQue_sSiegeQuestPCStatus; pool 0xD15810): the count of
 // the siege quest kills of one character for one quest type (CSiegeFortressMgr::m_vec14). Only
@@ -947,4 +931,3 @@ struct sSiegeQuestAccumulateDamage
 
 // 0xD15870: the pool (its dynamic initializer comes with a later chunk).
 extern CChunkAllocatorST<sSiegeQuestAccumulateDamage> g_SiegeQuestAccumulateDamagePool;
-

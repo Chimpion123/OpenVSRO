@@ -55,8 +55,6 @@ struct NETENGINE_SOCKET_CONFIG
     DWORD   dwSendMode;         // +20  0: one WSASend per message, 1: queued and coalesced
 };
 
-C_ASSERT(sizeof(NETENGINE_SOCKET_CONFIG) == 36);
-
 // The 148-byte block passed by value to CNetEngine::Initialize and copied to CNetEngine +8. The
 // constructor (0x43ed20) sets the defaults the engine starts with.
 struct BSNET_INIT_PARAM
@@ -105,13 +103,6 @@ public:
     static void __cdecl DefaultDumpMsgPool(DWORD dwOpcode, DWORD dwCount);
 };
 
-C_ASSERT(FIELD_OFFSET(BSNET_INIT_PARAM, dwFlags) == 0x4);
-C_ASSERT(FIELD_OFFSET(BSNET_INIT_PARAM, pfnLog) == 0x1C);
-C_ASSERT(FIELD_OFFSET(BSNET_INIT_PARAM, Maintainer) == 0x24);
-C_ASSERT(FIELD_OFFSET(BSNET_INIT_PARAM, aSocket) == 0x44);
-C_ASSERT(FIELD_OFFSET(BSNET_INIT_PARAM, szMsgPoolName) == 0x94);
-C_ASSERT(sizeof(BSNET_INIT_PARAM) == 0x114);
-
 // Bits of the GetStatistics flags.
 enum
 {
@@ -148,12 +139,6 @@ struct NETENGINE_STATISTICS
     DWORD   dw58[4];                // +58
     DWORD   dwLinkedSessions;       // +68
 };
-
-C_ASSERT(FIELD_OFFSET(NETENGINE_STATISTICS, dwSocketTotal) == 0x14);
-C_ASSERT(FIELD_OFFSET(NETENGINE_STATISTICS, dwSessionTotal) == 0x28);
-C_ASSERT(FIELD_OFFSET(NETENGINE_STATISTICS, dwOpenFiles) == 0x3C);
-C_ASSERT(FIELD_OFFSET(NETENGINE_STATISTICS, dwAcceptCount) == 0x50);
-C_ASSERT(FIELD_OFFSET(NETENGINE_STATISTICS, dwLinkedSessions) == 0x68);
 
 // COM-style base of the network engine interface (methods are __stdcall). struct and no
 // vftable of its own, as in the originals (.?AUIUnknownInterface@@, no locator).

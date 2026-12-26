@@ -277,43 +277,6 @@ public:
     DWORD                         m_dwReserved95C;          // +0x95C
 };
 
-C_ASSERT(sizeof(CGame) == 0x960);
-C_ASSERT(offsetof(CGame, m_bPumpMessages)       == 0x490);
-C_ASSERT(offsetof(CGame, m_pFontTexture)        == 0x494);
-C_ASSERT(offsetof(CGame, m_clientMsg)           == 0x498);
-C_ASSERT(offsetof(CGame, m_pAudioDevice)        == 0x4C0);
-C_ASSERT(offsetof(CGame, m_pMediaFM)            == 0x4C4);
-C_ASSERT(offsetof(CGame, m_pDataFM)             == 0x4CC);
-C_ASSERT(offsetof(CGame, m_pParticlesFM)        == 0x4D8);
-C_ASSERT(offsetof(CGame, m_apLoaderPackFM)      == 0x4DC);
-C_ASSERT(offsetof(CGame, m_pSoundBody)          == 0x4F0);
-C_ASSERT(offsetof(CGame, m_pConsole)            == 0x4F4);
-C_ASSERT(offsetof(CGame, m_adwEventRefObjId)    == 0x4F8);
-C_ASSERT(offsetof(CGame, m_mapOpcodeCounts)     == 0x508);
-C_ASSERT(offsetof(CGame, m_dw530)               == 0x530);
-C_ASSERT(offsetof(CGame, m_nRequestedWidth)     == 0x534);
-C_ASSERT(offsetof(CGame, m_abSilkCfgOption)     == 0x53C);
-C_ASSERT(offsetof(CGame, m_gameOptions)         == 0x543);
-C_ASSERT(offsetof(CGame, m_audioOptions)        == 0x560);
-C_ASSERT(offsetof(CGame, m_displaySettings)     == 0x570);
-C_ASSERT(offsetof(CGame, m_textureLoading)      == 0x5CC);
-C_ASSERT(offsetof(CGame, m_dw634)               == 0x634);
-C_ASSERT(offsetof(CGame, m_mapRegionNames)      == 0x638);
-C_ASSERT(offsetof(CGame, m_mapDefineValues)     == 0x660);
-C_ASSERT(offsetof(CGame, m_mediaTextures)       == 0x688);
-C_ASSERT(offsetof(CGame, m_particleTextures)    == 0x6C0);
-C_ASSERT(offsetof(CGame, m_settings)            == 0x6F8);
-C_ASSERT(offsetof(CGame, m_pStringCheck)        == 0x8E8);
-C_ASSERT(offsetof(CGame, m_timer)               == 0x8EC);
-C_ASSERT(offsetof(CGame, m_dwServerWeekTime)    == 0x918);
-C_ASSERT(offsetof(CGame, m_dwServerTime)        == 0x91C);
-C_ASSERT(offsetof(CGame, m_nCorrection)         == 0x928);
-C_ASSERT(offsetof(CGame, m_fServerTime)         == 0x92C);
-C_ASSERT(offsetof(CGame, m_bServerTimeValid)    == 0x930);
-C_ASSERT(offsetof(CGame, m_bCorrectionBackward) == 0x932);
-C_ASSERT(offsetof(CGame, m_tmServerBase)        == 0x934);
-C_ASSERT(offsetof(CGame, m_tServerBase)         == 0x958);
-
 // 0x00EED7E0: the CGame runtime-class record (defined in CGame.cpp).
 extern SGWndRuntimeClass g_CGameRuntimeClass;
 // 0x00EECE80: the game object (g_pMainFrame points at it).

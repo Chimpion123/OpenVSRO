@@ -556,7 +556,7 @@ void CLobby::OnAgentServerClosed(WORD wAgentServerID)
     }
 }
 
-C_ASSERT(sizeof(GAME_USER_INFO_TAIL) == sizeof(GAME_USER_INFO) - 0x1C);
+static_assert(sizeof(GAME_USER_INFO_TAIL) == sizeof(GAME_USER_INFO) - 0x1C, "one is read as the other");
 
 // sub_439190
 void GAME_USER_INFO::Read(CMsg* pMsg)

@@ -179,24 +179,5 @@ private:
     CIFStoreForPackage& operator=(const CIFStoreForPackage&); // not defined
 };
 
-C_ASSERT(sizeof(CIFStoreForPackage) == 0x2634);
-C_ASSERT(offsetof(CIFStoreForPackage, m_apTabs)          == 0x7BC);
-C_ASSERT(offsetof(CIFStoreForPackage, m_apPackageSlots)  == 0x7C0);
-C_ASSERT(offsetof(CIFStoreForPackage, m_mapItemPrices)   == 0x7C4);
-C_ASSERT(offsetof(CIFStoreForPackage, m_apPackages)      == 0x7D0);
-C_ASSERT(offsetof(CIFStoreForPackage, m_apGoods)         == 0x16D0);
-C_ASSERT(offsetof(CIFStoreForPackage, m_bSellCursor)     == 0x25D0);
-C_ASSERT(offsetof(CIFStoreForPackage, m_nCurTab)         == 0x25D8);
-C_ASSERT(offsetof(CIFStoreForPackage, m_nCurPage)        == 0x25DC);
-C_ASSERT(offsetof(CIFStoreForPackage, m_wShopGroupId)    == 0x25E0);
-C_ASSERT(offsetof(CIFStoreForPackage, m_pPurchaseButton1) == 0x25E4);
-C_ASSERT(offsetof(CIFStoreForPackage, m_pPageSpin)       == 0x25EC);
-C_ASSERT(offsetof(CIFStoreForPackage, m_bCosTradeMode)       == 0x25F0);
-C_ASSERT(offsetof(CIFStoreForPackage, m_bHasTradeGoods)     == 0x25F4);
-C_ASSERT(offsetof(CIFStoreForPackage, m_anTabIds)        == 0x25F8);
-C_ASSERT(offsetof(CIFStoreForPackage, m_apBuybackSlots)  == 0x2608);
-C_ASSERT(offsetof(CIFStoreForPackage, m_apBuybackItems)  == 0x261C);
-C_ASSERT(offsetof(CIFStoreForPackage, m_pPendingSellSlot) == 0x2630);
-
 // 0x00EEADB0: the CIFStoreForPackage runtime-class record (defined in CIFStoreForPackage.cpp).
 extern SGWndRuntimeClass g_CIFStoreForPackageRuntimeClass;

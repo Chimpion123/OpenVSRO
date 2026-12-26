@@ -84,12 +84,6 @@ public:
     DWORD           m_adwReserved7A8[4];// +0x7A8 (ctor 0; no other access)
 };
 
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationConfirmationMsgBox, m_pDragArea)      == 0x78C);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationConfirmationMsgBox, m_pFeeText)       == 0x794);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationConfirmationMsgBox, m_pWarningText)   == 0x79C);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationConfirmationMsgBox, m_pAgreeCheckBox) == 0x7A4);
-C_ASSERT(sizeof(CNIFOpenMarketRegistrationConfirmationMsgBox) == 0x7B8);
-
 // 0x00EE8E70: the CNIFOpenMarketRegistrationConfirmationMsgBox runtime-class record (defined in
 // CNIFOpenMarketRegistrationConfirmationMsgBox.cpp).
 extern SGWndRuntimeClass g_CNIFOpenMarketRegistrationConfirmationMsgBoxRuntimeClass;

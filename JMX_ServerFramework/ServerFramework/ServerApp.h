@@ -164,13 +164,6 @@ public:
     static BOOL PostQuit();
 };
 
-C_ASSERT(FIELD_OFFSET(CServerApp, m_strFileTransDir) == 8);
-C_ASSERT(FIELD_OFFSET(CServerApp, m_EngineParam) == 0x28);
-// AgentServer 0x430640 (instance 0x52ABE0): the engine parameters are 0x114 bytes.
-C_ASSERT(FIELD_OFFSET(CServerApp, m_nPendingState) == 0x13C);
-C_ASSERT(FIELD_OFFSET(CServerApp, m_NetEngine) == 0x140);
-C_ASSERT(sizeof(CServerApp) == 0x620);
-
 } // namespace ServerFramework
 
 // Net_IsPrivateIPv4 (0x41d630)

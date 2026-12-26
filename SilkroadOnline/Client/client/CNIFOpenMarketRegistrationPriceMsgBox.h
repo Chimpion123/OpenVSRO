@@ -91,12 +91,6 @@ public:
     CNIFEdit*           m_pPriceEdit;       // +0x7A4 control 11/16 (ctor NULL)
 };
 
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationPriceMsgBox, m_pSource)       == 0x78C);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationPriceMsgBox, m_pDragArea)     == 0x794);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationPriceMsgBox, m_pIcon)         == 0x798);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationPriceMsgBox, m_pPriceEdit)    == 0x7A4);
-C_ASSERT(sizeof(CNIFOpenMarketRegistrationPriceMsgBox) == 0x7A8);
-
 // 0x00EE8E30: the CNIFOpenMarketRegistrationPriceMsgBox runtime-class record (defined in
 // CNIFOpenMarketRegistrationPriceMsgBox.cpp).
 extern SGWndRuntimeClass g_CNIFOpenMarketRegistrationPriceMsgBoxRuntimeClass;

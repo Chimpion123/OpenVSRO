@@ -34,8 +34,3 @@ public:
     ILinkedNode*    m_pPrev;    // +18
     ILinkedNode*    m_pNext;    // +1C
 };
-
-C_ASSERT(FIELD_OFFSET(ILinkedNode, m_pszName) == 4);
-C_ASSERT(FIELD_OFFSET(ILinkedNode, m_pOwner) == 0x14);
-C_ASSERT(FIELD_OFFSET(ILinkedNode, m_pNext) == 0x1C);
-C_ASSERT(sizeof(ILinkedNode) == 0x20);

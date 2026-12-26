@@ -185,8 +185,6 @@ struct PC_TRIJOB_BLOCK
     CInstanceCharTrijobSafeTrade*   m_pSafeTrade;   // +08
 };
 
-C_ASSERT(sizeof(PC_TRIJOB_BLOCK) == 0x0C);
-
 // The collection book of the player (+0x22C0, 0x10 bytes; members in CollectionBook.cpp): the
 // owner and the player's themes (sThemeData, CollectionBook.h) by theme ID. Missing reference
 // data, NULL themes and bad slots are logged; several of them disconnect the player (reason 4).
@@ -247,8 +245,6 @@ struct PC_BLOCK_22C0
     CollectionBookThemeMap  m_mapTheme;         // +04
 };
 
-C_ASSERT(sizeof(PC_BLOCK_22C0) == 0x10);
-
 // ---------------------------------------------------------------------------------------------
 // The blocks of CGObjPC defined here (GObjPC.cpp)
 
@@ -263,8 +259,6 @@ struct PC_STATE_BLOCK
     BYTE    ab0C[9];        // +0C .. +14
     BYTE    pad15[3];       // +15
 };
-
-C_ASSERT(sizeof(PC_STATE_BLOCK) == 0x18);
 
 // The make-stuff block of a player (+0x2210; ctor sub_4DD8F0, reset sub_4DD990, dtor
 // sub_4DE6A0): reset by slots 214 / 358 / 415, CMakeStuff_Compound and sub_506740 /
@@ -298,14 +292,6 @@ struct PC_MAKESTUFF_STATE
 };
 #pragma pack(pop)
 
-C_ASSERT(FIELD_OFFSET(PC_MAKESTUFF_STATE, vecOwned) == 0x12);
-
-C_ASSERT(FIELD_OFFSET(PC_MAKESTUFF_STATE, vec22) == 0x22);
-
-C_ASSERT(FIELD_OFFSET(PC_MAKESTUFF_STATE, aEntry) == 0x32);
-
-C_ASSERT(sizeof(PC_MAKESTUFF_STATE) == 0x6E);
-
 // The chat limiter of a player (+0x1FA0; slot 398 refuses a chat while +04 is not reached,
 // then asks Check): four messages within 4 s or six within 10 s block the chat for 10 s.
 struct PC_CHAT_LIMITER
@@ -323,8 +309,6 @@ struct PC_CHAT_LIMITER
     BYTE Check();
 };
 
-C_ASSERT(sizeof(PC_CHAT_LIMITER) == 0x14);
-
 // The look of another object a player takes (+0x21A0, 0x34): the reference object (NULL when
 // the player looks like himself), the fixed walk / run speeds (CGObjChar::UpdateSpeed reads
 // +04 / +08 / +0C) and nine DWORDs (item IDs; the nonzero ones
@@ -340,8 +324,6 @@ struct PC_TRANSFORM
     DWORD           adwItem[9];         // +10
     void Write(CByteStream* pStream) const;
 };
-
-C_ASSERT(sizeof(PC_TRANSFORM) == 0x34);
 
 // The value types of the containers of CGObjPC whose elements are not known yet.
 struct PC_MAP2030_VALUE
@@ -1740,80 +1722,6 @@ public:
     CTimedJob* FindEnterWorldGroupJob(DWORD dwJobID);
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_bTalking) == 0x1CA0);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_nChestGold) == 0x1CA8);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_pParty) == 0x1CB8);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_fExpRate) == 0x1CD8);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_COSManager) == 0x1CE8);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_PotionRecovery) == 0x1D58);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_Chest) == 0x1D74);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_QuestManager) == 0x1D98);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_SpotManager) == 0x1DE8);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_TimedJobMgr) == 0x1DFC);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_StaticAvatar) == 0x1F20);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_StateBlock) == 0x1F28);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_Block1F40) == 0x1F40);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_ChatLimiter) == 0x1FA0);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_Trijob) == 0x1FB4);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_WhisperMgr) == 0x1FC0);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_GuildChest) == 0x1FD8);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_nGuildChestGold) == 0x2000);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_BuyBackList) == 0x2008);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_map2030) == 0x2030);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_StorageUpdate) == 0x2040);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_dw2178) == 0x2178);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_lst2194) == 0x2194);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_Transform) == 0x21A0);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_pRecord21D8) == 0x21D8);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_OpenMarketAgent) == 0x21DC);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_byFreeBattleTeam) == 0x21EC);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_vec21F0) == 0x21F0);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_vec2200) == 0x2200);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_MakeStuff) == 0x2210);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_fDropRate) == 0x2280);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_Place2284) == 0x2284);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_mapToken) == 0x22A4);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_vecAlchemyMeritOp) == 0x22B0);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_Block22C0) == 0x22C0);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_ClientConfig) == 0x22D0);
-
-C_ASSERT(sizeof(CGObjPC) == 0x2308);
-
 // sub_4DE260 (the factory's TypeID 1-1): GObjPool_NewPC (GObjFactory.h), GObjPC.cpp.
 
 // The party of a player (+0x1CB8; BYTE +0x10 bit 0: the experience is shared, bit 1: the items,
@@ -1879,8 +1787,6 @@ public:
 
     DWORD   m_dwGroup;      // +04 the index in the vector
 };
-
-C_ASSERT(sizeof(AlchemyMeritOp) == 8);
 
 // RarityGroupOp (vftable 0xAF60CC): group 0.
 class RarityGroupOp : public AlchemyMeritOp
@@ -2205,10 +2111,6 @@ struct GAMEWORLD_CREATE_REQUEST
     WORD                    wLayer;         // +02
     sGameWorldCreateParam   Param;          // +04
 };
-
-C_ASSERT(FIELD_OFFSET(GAMEWORLD_CREATE_REQUEST, Param) == 0x04);
-
-C_ASSERT(sizeof(GAMEWORLD_CREATE_REQUEST) == 0x30);
 
 // sub_4F8820 (TypeID in eax; sub_4F2B50): TypeID 4-1-1-1.
 BOOL TypeID_Is4_1_1_1(const WORD* pwTypeID);

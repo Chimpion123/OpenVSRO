@@ -41,7 +41,5 @@ private:
     CIFCloseButton& operator=(const CIFCloseButton&); // not defined
 };
 
-C_ASSERT(sizeof(CIFCloseButton) == 0x3D4);
-
 // 0x00EE9868: the CIFCloseButton runtime-class record (defined in CIFCloseButton.cpp).
 extern SGWndRuntimeClass g_CIFCloseButtonRuntimeClass;

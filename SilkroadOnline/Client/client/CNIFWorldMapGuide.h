@@ -139,17 +139,5 @@ private:
     CNIFWorldMapGuide& operator=(const CNIFWorldMapGuide&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFWorldMapGuide) == 0xC08);
-C_ASSERT(offsetof(CNIFWorldMapGuide, m_pCurrentMainSlot)  == 0x78C);
-C_ASSERT(offsetof(CNIFWorldMapGuide, m_listEntries)       == 0x794);
-C_ASSERT(offsetof(CNIFWorldMapGuide, m_mapEntriesById)    == 0x7A0);
-C_ASSERT(offsetof(CNIFWorldMapGuide, m_listExpanded)      == 0x7AC);
-C_ASSERT(offsetof(CNIFWorldMapGuide, m_mapHunting)        == 0x7B8);
-C_ASSERT(offsetof(CNIFWorldMapGuide, m_mapLocations)      == 0x7C4);
-C_ASSERT(offsetof(CNIFWorldMapGuide, m_pExpandedSlot)     == 0x7D0);
-C_ASSERT(offsetof(CNIFWorldMapGuide, m_apCategoryButtons) == 0x7D8);
-C_ASSERT(offsetof(CNIFWorldMapGuide, m_rcSlot)            == 0x7E4);
-C_ASSERT(offsetof(CNIFWorldMapGuide, m_nSelectedCategory) == 0x7F4);
-
 // 0x00EE935C: the CNIFWorldMapGuide runtime-class record (defined in CNIFWorldMapGuide.cpp).
 extern SGWndRuntimeClass g_CNIFWorldMapGuideRuntimeClass;

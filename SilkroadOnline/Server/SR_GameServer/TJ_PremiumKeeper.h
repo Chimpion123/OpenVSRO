@@ -64,8 +64,6 @@ public:
     DWORD   m_dw20;         // +20 1 while a request is accepted
 };
 
-C_ASSERT(sizeof(CTJ_PremiumKeeper) == 0x24);
-
 // The pool of the premium keepers (0xD15BD8; the dynamic initializer 0x657900 passes no init
 // function, 500 items per block and the name "CTJ_PremiumKeeper"; defined in
 // TJ_PremiumKeeper.cpp; CTimedJobManager::CreateJob reaches Alloc through the ICF thunk

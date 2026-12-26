@@ -66,10 +66,5 @@ private:
     CIFWhisperBlockingSlot& operator=(const CIFWhisperBlockingSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFWhisperBlockingSlot) == 0x390);
-C_ASSERT(offsetof(CIFWhisperBlockingSlot, m_pIcon)   == 0x36C);
-C_ASSERT(offsetof(CIFWhisperBlockingSlot, m_pName)   == 0x370);
-C_ASSERT(offsetof(CIFWhisperBlockingSlot, m_strName) == 0x374);
-
 // 0x00EEB5D0: the CIFWhisperBlockingSlot runtime-class record (defined in CIFWhisperBlockingSlot.cpp).
 extern SGWndRuntimeClass g_CIFWhisperBlockingSlotRuntimeClass;

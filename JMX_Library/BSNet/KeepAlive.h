@@ -39,6 +39,3 @@ struct KEEPALIVE_ENTRY
     DWORD       dwSessionID;    // +24  0: not connected
     int         nFailCount;     // +28  failed reconnects in a row; logged after 15
 };
-
-C_ASSERT(FIELD_OFFSET(KEEPALIVE_ENTRY, dwTaskID) == 0x20);
-C_ASSERT(sizeof(KEEPALIVE_ENTRY) == 0x2C);

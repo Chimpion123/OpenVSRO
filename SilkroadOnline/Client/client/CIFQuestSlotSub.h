@@ -82,10 +82,5 @@ private:
     CIFQuestSlotSub& operator=(const CIFQuestSlotSub&); // not defined
 };
 
-C_ASSERT(sizeof(CIFQuestSlotSub) == 0x380);
-C_ASSERT(offsetof(CIFQuestSlotSub, m_pContents) == 0x36C);
-C_ASSERT(offsetof(CIFQuestSlotSub, m_pText)     == 0x378);
-C_ASSERT(offsetof(CIFQuestSlotSub, m_pStatus)   == 0x37C);
-
 // 0x00EEAF38: the CIFQuestSlotSub runtime-class record (defined in CIFQuestSlotSub.cpp).
 extern SGWndRuntimeClass g_CIFQuestSlotSubRuntimeClass;

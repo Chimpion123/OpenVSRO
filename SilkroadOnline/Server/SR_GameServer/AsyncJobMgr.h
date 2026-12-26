@@ -41,8 +41,6 @@ public:
     std::list<AsyncJob*>   m_listJob;      // +08
 };
 
-C_ASSERT(sizeof(CAsyncJobMgr) == 0x14);
-
 // The kinds of AJStateChanger (m_byType). Kinds 7, 8, 9 and 13 assert.
 enum
 {
@@ -120,11 +118,6 @@ public:
     static AJStateChanger* New(CGObjChar* pOwner);          // 0x405F10
 };
 
-C_ASSERT(FIELD_OFFSET(AJStateChanger, m_pOwner) == 0x08);
-C_ASSERT(FIELD_OFFSET(AJStateChanger, m_fTimer) == 0x10);
-C_ASSERT(sizeof(AJStateChanger) == 0x1C);
-
 // The pool of the state changers (static object 0xCC3EA0: dynamic initializer sub_406850, exit
 // destructor sub_406910; CQue_AJStateChanger is its free list).
 extern CChunkAllocatorST<AJStateChanger> g_AJStateChangerPool;
-

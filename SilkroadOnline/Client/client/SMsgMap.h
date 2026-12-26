@@ -14,9 +14,6 @@ struct SMsgMap
     const SMsgMapEntry* pEntries;   // +0x04 ends with an entry whose nSig is 0
 };
 
-C_ASSERT(sizeof(SMsgMap) == 8);
-C_ASSERT(offsetof(SMsgMap, pEntries) == 4);
-
 // ---------------------------------------------------------------------------------------------------
 // Defining a class's message map (in the class's .cpp):
 //

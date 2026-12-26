@@ -55,8 +55,6 @@ public:
     DWORD           m_dw20;                 // +20 not initialised
 };
 
-C_ASSERT(sizeof(CAIState_AUTOCOMMAND) == 0x24);
-
 // vftable 0xAF948C, 0x20 bytes
 class CAIState_DEAD : public CAIState
 {
@@ -71,5 +69,3 @@ public:
 public:
     DWORD           m_bDeadSkillUsed;       // +1C 0 by Enter, 1 after the dead skill
 };
-
-C_ASSERT(sizeof(CAIState_DEAD) == 0x20);

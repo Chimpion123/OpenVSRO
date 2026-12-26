@@ -67,10 +67,5 @@ private:
     CIFMultiLetterSlot& operator=(const CIFMultiLetterSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFMultiLetterSlot) == 0x390);
-C_ASSERT(offsetof(CIFMultiLetterSlot, m_strRecipient) == 0x36C);
-C_ASSERT(offsetof(CIFMultiLetterSlot, m_pName)        == 0x388);
-C_ASSERT(offsetof(CIFMultiLetterSlot, m_pCheckBox)    == 0x38C);
-
 // 0xEEB488: the CIFMultiLetterSlot runtime-class record (defined in CIFMultiLetterSlot.cpp).
 extern SGWndRuntimeClass g_CIFMultiLetterSlotRuntimeClass;

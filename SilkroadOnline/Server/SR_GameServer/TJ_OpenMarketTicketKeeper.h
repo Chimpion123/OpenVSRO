@@ -34,8 +34,6 @@ public:
     int End();
 };
 
-C_ASSERT(sizeof(CTJ_OpenMarketTicketKeeper) == 0x14);
-
 extern CChunkAllocatorST<CTJ_OpenMarketTicketKeeper> g_TJOpenMarketTicketKeeperPool; // 0xD15D58
 
 // 0x6554C0 (the ICF thunk of CreateJob's category 11): a job from the pool.

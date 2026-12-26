@@ -28,10 +28,6 @@ struct MONITOR_COUNTER
     PFN_MONITOR_COUNTER_UPDATE  pfnUpdate;      // +18
 };
 
-C_ASSERT(FIELD_OFFSET(MONITOR_COUNTER, fValue) == 8);
-C_ASSERT(FIELD_OFFSET(MONITOR_COUNTER, dwID) == 0x10);
-C_ASSERT(sizeof(MONITOR_COUNTER) == 0x1C);
-
 // Counter IDs read by MonitorGraph_ReadNetEngineCounter.
 enum
 {

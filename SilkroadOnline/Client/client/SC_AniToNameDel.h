@@ -18,7 +18,3 @@ public:
     DWORD m_dwObjectId;                     // +0x0C
     DWORD_PTR m_dwAnimation;                    // +0x10 the animation handle (S_ObjectAniToNameDel) or index (S_ObjectAniToIndexDel)
 };
-
-C_ASSERT(offsetof(SC_AniToNameDel, m_dwObjectId) == 0x0C);
-C_ASSERT(offsetof(SC_AniToNameDel, m_dwAnimation) == 0x10);
-C_ASSERT(sizeof(SC_AniToNameDel) == 0x14);

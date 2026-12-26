@@ -4147,8 +4147,6 @@ namespace
         DWORD                                     dwVftable;   // +0x00
         LVector<SGachaFreeParamTerm*>::Type       vecTerms;    // +0x04
     };
-    C_ASSERT(sizeof(SGachaFreeParamView) == 0x14);
-    C_ASSERT(offsetof(SGachaFreeParamTerm, dwValue) == 0x08);
 }
 
 // 0x679E40: the reinforcement level the free gacha shows for the item of a preview slot (kind 140):

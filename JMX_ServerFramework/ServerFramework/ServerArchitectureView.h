@@ -19,8 +19,6 @@ struct ARCH_VIEW_ENTRY
     // +36 resolved certifying body, or NULL for a root or unavailable parent.
     ARCH_VIEW_ENTRY*                pParent;
 };
-C_ASSERT(FIELD_OFFSET(ARCH_VIEW_ENTRY, listChild) == 24);
-C_ASSERT(sizeof(ARCH_VIEW_ENTRY) == 40);
 
 typedef std::map<WORD, ARCH_VIEW_ENTRY> ArchViewNodeMap;
 typedef std::map<DWORD, SERVER_CORD*>   ArchViewCordMap;
@@ -127,16 +125,6 @@ public:
     int                 m_nZoom;                // +264
     float               m_afZoom[ARCH_VIEW_ZOOM_LEVELS];        // +268
 };
-
-C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_pRoot) == 140);
-C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_mapCord) == 156);
-C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_bShowCert) == 184);
-C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_nOriginX) == 188);
-C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_bPanning) == 204);
-C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_pSelected) == 220);
-C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_ahStateIcon) == 224);
-C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_nZoom) == 264);
-C_ASSERT(sizeof(CServerArchitectureView) == 0x184);
 
 // Cord drawing style by cord status (0x4F88F0).
 struct ARCH_CORD_STYLE

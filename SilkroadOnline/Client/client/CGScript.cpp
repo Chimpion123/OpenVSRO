@@ -2964,7 +2964,7 @@ namespace
         L"CHAR_EU_WOMAN_WITCH",
     };
     const UINT kPlayerCharacterCount = sizeof(kPlayerCharacterCodeNames) / sizeof(kPlayerCharacterCodeNames[0]);
-    C_ASSERT(sizeof(kPlayerCharacterCodeNames) / sizeof(kPlayerCharacterCodeNames[0]) == 52);
+    static_assert(sizeof(kPlayerCharacterCodeNames) / sizeof(kPlayerCharacterCodeNames[0]) == 52, "entries of the original table");
 
     // BuildRandomItemCodes / BuildArmorItemCodes: the item degree of a level (the first degree whose
     // threshold is above the level, at most 14).
@@ -4522,7 +4522,7 @@ namespace
         L"COS_T_CAMEL2",                L"COS_T_CAMEL3",                L"COS_T_DHORSE1",
     };
     const int kCrowdCodeNameCount = sizeof(kCrowdCodeNames) / sizeof(kCrowdCodeNames[0]);
-    C_ASSERT(sizeof(kCrowdCodeNames) / sizeof(kCrowdCodeNames[0]) == 60);
+    static_assert(sizeof(kCrowdCodeNames) / sizeof(kCrowdCodeNames[0]) == 60, "entries of the original table");
 
     const int   kStartPointTries    = 30;       // SpawnRandomObjects: a start point
     const int   kRiderTries         = 20;       //                     a rider for a mount

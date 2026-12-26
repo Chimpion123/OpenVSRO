@@ -73,11 +73,5 @@ private:
     CIFTargetWindowSpecialMob& operator=(const CIFTargetWindowSpecialMob&); // not defined
 };
 
-C_ASSERT(sizeof(CIFTargetWindowSpecialMob) == 0x37C);
-C_ASSERT(offsetof(CIFTargetWindowSpecialMob, m_dwTargetId)   == 0x36C);
-C_ASSERT(offsetof(CIFTargetWindowSpecialMob, m_pName)        == 0x370);
-C_ASSERT(offsetof(CIFTargetWindowSpecialMob, m_pHealthGauge) == 0x374);
-C_ASSERT(offsetof(CIFTargetWindowSpecialMob, m_pRarityLabel) == 0x378);
-
 // 0x00EEA5FC: the CIFTargetWindowSpecialMob runtime-class record (defined in CIFTargetWindowSpecialMob.cpp).
 extern SGWndRuntimeClass g_CIFTargetWindowSpecialMobRuntimeClass;

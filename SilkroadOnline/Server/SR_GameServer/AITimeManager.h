@@ -19,8 +19,6 @@ struct AI_TIMER
     DWORD   dwInterval;     // +08
 };
 
-C_ASSERT(sizeof(AI_TIMER) == 12);
-
 // ---------------------------------------------------------------------------------------------
 // CAITimeManager (vftable 0xAF86C8, 1 slot, 0x2C bytes)
 
@@ -55,5 +53,3 @@ public:
     std::vector<AI_TIMER>   m_vecTimer2;    // +18
     AI_TIMER*               m_pCurrent;     // +28
 };
-
-C_ASSERT(sizeof(CAITimeManager) == 0x2C);

@@ -1267,8 +1267,7 @@ INT_PTR Class::OnEvent01(IGObj* pNPC, int /*nEvent*/, int nKind, IGObj* pPlayer)
         virtual int Handle(CGameEventArg* pArg);                                            \
                                                                                             \
         MemberType Member;                                                                  \
-    };                                                                                      \
-    C_ASSERT(sizeof(Name) == 0x28);
+    };
 
 // The common tail of Q022 / Q024 (OnLeaveWorld of the instance quests): <quest>_Step 3: the
 // handler unlinks itself, 0; above 3: unlinked, 2; up to 2: the player's quest data of

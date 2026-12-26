@@ -252,7 +252,7 @@ namespace
         { 0x34D5, &CNetProcessSecond::OnSafeTradeState },
         { 0xB516, &CNetProcessSecond::OnFreePvpCapeAnswer },
     };
-    C_ASSERT(sizeof(kPacketHandlers) / sizeof(kPacketHandlers[0]) == 39);
+    static_assert(sizeof(kPacketHandlers) / sizeof(kPacketHandlers[0]) == 39, "entries of the original table");
 }
 
 // 0x898600

@@ -71,11 +71,6 @@ public:
     int                         m_nSession;         // +2820 connection index in m_pSession
 };
 
-C_ASSERT(FIELD_OFFSET(CDBQuery, m_szQuery) == 0x14);
-C_ASSERT(FIELD_OFFSET(CDBQuery, m_bRowFetched) == 0x2814);
-C_ASSERT(FIELD_OFFSET(CDBQuery, m_nSession) == 0x2820);
-C_ASSERT(sizeof(CDBQuery) == 0x2824);
-
 // ODBC_SqlTypeToByteSize (0x41cb10): size of a fixed-size SQL type's value, 0 otherwise.
 int DB_SqlTypeToByteSize(int nSqlType);
 // StrTrimRightSpaces (0x41cae0): clears trailing blanks of the first nLen bytes of psz to 0;

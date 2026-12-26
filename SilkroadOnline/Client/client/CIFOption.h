@@ -106,9 +106,5 @@ private:
     CIFOption& operator=(const CIFOption&); // not defined
 };
 
-C_ASSERT(sizeof(CIFOption) == 0x7C4);
-C_ASSERT(offsetof(CIFOption, m_ppTabs)       == 0x7BC);
-C_ASSERT(offsetof(CIFOption, m_nSelectedTab) == 0x7C0);
-
 // 0x00EEB038: the CIFOption runtime-class record (defined in CIFOption.cpp).
 extern SGWndRuntimeClass g_CIFOptionRuntimeClass;

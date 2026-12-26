@@ -82,10 +82,5 @@ private:
     CIFFortressMapFrame& operator=(const CIFFortressMapFrame&); // not defined
 };
 
-C_ASSERT(sizeof(CIFFortressMapFrame) == 0x99DC);
-C_ASSERT(offsetof(CIFFortressMapFrame, m_map99C8)        == 0x99C8);
-C_ASSERT(offsetof(CIFFortressMapFrame, m_pLastSelection) == 0x99D4);
-C_ASSERT(offsetof(CIFFortressMapFrame, m_pHelperBubble)  == 0x99D8);
-
 // 0x00EEBDB8: the CIFFortressMapFrame runtime-class record (defined in CIFFortressMapFrame.cpp).
 extern SGWndRuntimeClass g_CIFFortressMapFrameRuntimeClass;

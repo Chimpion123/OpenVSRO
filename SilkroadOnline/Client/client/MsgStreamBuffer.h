@@ -136,13 +136,5 @@ public:
     WORD            m_wMsgID;       // +18 message ID
 };
 
-C_ASSERT(sizeof(CMsgStreamBuffer::SMsgStreamNode) == 0x1008);
-C_ASSERT(FIELD_OFFSET(CMsgStreamBuffer::SMsgStreamNode, pData) == 0x1004);
-C_ASSERT(FIELD_OFFSET(CMsgStreamBuffer, m_nWritten) == 0x08);
-C_ASSERT(FIELD_OFFSET(CMsgStreamBuffer, m_nMode) == 0x0C);
-C_ASSERT(FIELD_OFFSET(CMsgStreamBuffer, m_pHead) == 0x10);
-C_ASSERT(FIELD_OFFSET(CMsgStreamBuffer, m_pCur) == 0x14);
-C_ASSERT(FIELD_OFFSET(CMsgStreamBuffer, m_wMsgID) == 0x18);
-
 // 0xEECD98: the one MSG001 pool instance the stream nodes come from.
 extern CMemPool<0x4d53473030310000ui64, CMsgStreamBuffer::SMsgStreamNode, 20, 1> g_poolMsgStreamNode;

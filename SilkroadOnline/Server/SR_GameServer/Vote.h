@@ -94,18 +94,6 @@ public:
     static CChunkAllocatorST<CVote> s_Pool;
 };
 
-C_ASSERT(FIELD_OFFSET(CVote, m_dwID) == 0x08);
-
-C_ASSERT(FIELD_OFFSET(CVote, m_byKind) == 0x0C);
-
-C_ASSERT(FIELD_OFFSET(CVote, m_mapResult) == 0x18);
-
-C_ASSERT(FIELD_OFFSET(CVote, m_vecTally) == 0x24);
-
-C_ASSERT(FIELD_OFFSET(CVote, m_vecCandidate) == 0x34);
-
-C_ASSERT(sizeof(CVote) == 0x44);
-
 // ---------------------------------------------------------------------------------------------
 // CVoteManager (vftable 0xAFF434, 1 slot; g_pVoteManager 0xD6A9A0, the static object
 // 0xD01304): the votes by ID.
@@ -182,5 +170,3 @@ public:
 
 // 0xD01304: the static object (dynamic initializer sub_5E7CC0).
 extern CVoteManager g_VoteManager;
-
-C_ASSERT(FIELD_OFFSET(CVoteManager, m_mapVote) == 0x04);

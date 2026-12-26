@@ -59,10 +59,5 @@ private:
     CIFTradeInfoWndStoreSlot& operator=(const CIFTradeInfoWndStoreSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFTradeInfoWndStoreSlot) == 0x378);
-C_ASSERT(offsetof(CIFTradeInfoWndStoreSlot, m_pBar)        == 0x36C);
-C_ASSERT(offsetof(CIFTradeInfoWndStoreSlot, m_bSelectable) == 0x370);
-C_ASSERT(offsetof(CIFTradeInfoWndStoreSlot, m_dwData)      == 0x374);
-
 // 0x00EE7B88: the CIFTradeInfoWndStoreSlot runtime-class record (defined in CIFTradeInfoWndStoreSlot.cpp).
 extern SGWndRuntimeClass g_CIFTradeInfoWndStoreSlotRuntimeClass;

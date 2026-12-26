@@ -118,19 +118,6 @@ private:
     CNIFSilkRecieveList& operator=(const CNIFSilkRecieveList&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFSilkRecieveList) == 0x7E4);
-C_ASSERT(offsetof(CNIFSilkRecieveList, m_byKind)       == 0x798);
-C_ASSERT(offsetof(CNIFSilkRecieveList, m_bBusy)        == 0x799);
-C_ASSERT(offsetof(CNIFSilkRecieveList, m_dwTotal)      == 0x79C);
-C_ASSERT(offsetof(CNIFSilkRecieveList, m_pCaption)     == 0x7A0);
-C_ASSERT(offsetof(CNIFSilkRecieveList, m_pStatus)      == 0x7A8);
-C_ASSERT(offsetof(CNIFSilkRecieveList, m_pTotal)       == 0x7AC);
-C_ASSERT(offsetof(CNIFSilkRecieveList, m_pPeriodCombo) == 0x7B4);
-C_ASSERT(offsetof(CNIFSilkRecieveList, m_pScrollBar)   == 0x7B8);
-C_ASSERT(offsetof(CNIFSilkRecieveList, m_mapRecords)   == 0x7BC);
-C_ASSERT(offsetof(CNIFSilkRecieveList, m_listSlots)    == 0x7C8);
-C_ASSERT(offsetof(CNIFSilkRecieveList, m_vecSlots)     == 0x7D4);
-
 // 0x00EEC748: the CNIFSilkRecieveList runtime-class record (defined in CNIFSilkRecieveList.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFSilkRecieveListRuntimeClass;

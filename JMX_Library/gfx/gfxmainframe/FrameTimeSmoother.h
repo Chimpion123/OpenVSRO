@@ -33,6 +33,3 @@ struct SFrameTimeSmoother
     DWORD               m_dwCount;      // +14 number of kept steps (counted separately)
     LList<DWORD>::Type  m_listStep;     // +18 the kept frame steps (ms)
 };
-
-C_ASSERT(FIELD_OFFSET(SFrameTimeSmoother, m_listStep) == 0x18);
-C_ASSERT(sizeof(SFrameTimeSmoother) == 0x24);

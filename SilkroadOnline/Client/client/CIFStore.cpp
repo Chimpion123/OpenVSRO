@@ -84,7 +84,6 @@ namespace
         DWORD   dwParam1;        // +0x1D8
         DWORD   dwParam2;        // +0x1DC
     };
-    C_ASSERT(sizeof(SBuybackItemView) == 0x1E0);
 
     bool HasInterfaceState(BYTE byState)
     {

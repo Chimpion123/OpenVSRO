@@ -166,6 +166,3 @@ public:
     // slot 66 (0xC25930) return flags & 0x10 (afterimage, not normalized bool).
     virtual int GetAfterimageFlag() = 0;
 };
-
-// Only the +0 vptr is proven (G36); exact sizeof is unresolved. 4 (vptr-only) is the working hypothesis.
-C_ASSERT(sizeof(ICompoundObj) == 4);

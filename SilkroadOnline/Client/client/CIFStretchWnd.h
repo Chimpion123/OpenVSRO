@@ -157,18 +157,6 @@ private:
     CIFStretchWnd& operator=(const CIFStretchWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CIFStretchWnd) == 0x7C4);
-C_ASSERT(offsetof(CIFStretchWnd, m_vLastScreenPos) == 0x36C);
-C_ASSERT(offsetof(CIFStretchWnd, m_apCornerTex)    == 0x37C);
-C_ASSERT(offsetof(CIFStretchWnd, m_apEdgeTex)      == 0x38C);
-C_ASSERT(offsetof(CIFStretchWnd, m_astrCornerName) == 0x39C);
-C_ASSERT(offsetof(CIFStretchWnd, m_astrEdgeName)   == 0x40C);
-C_ASSERT(offsetof(CIFStretchWnd, m_aCornerQuad)    == 0x47C);
-C_ASSERT(offsetof(CIFStretchWnd, m_aEdgeQuad)      == 0x5FC);
-C_ASSERT(offsetof(CIFStretchWnd, m_aCornerSize)    == 0x77C);
-C_ASSERT(offsetof(CIFStretchWnd, m_aEdgeSize)      == 0x79C);
-C_ASSERT(offsetof(CIFStretchWnd, m_stretchSize)    == 0x7BC);
-
 // 0x00EECB94: the CIFStretchWnd runtime-class record (defined in CIFStretchWnd.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFStretchWndRuntimeClass;

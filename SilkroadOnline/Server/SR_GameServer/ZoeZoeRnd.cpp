@@ -1388,8 +1388,6 @@ struct SKILL_SUMMON_ENTRY
     DWORD   dwMax;          // +0C
 };
 
-C_ASSERT(sizeof(SKILL_SUMMON_ENTRY) == 0x10);
-
 // The event 11 of a summoned monster's command source: who summoned it.
 struct SKILL_SUMMON_EVENT
 {

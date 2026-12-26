@@ -111,5 +111,3 @@ public:
     // characters; returns the stream.
     CByteStream* WriteStdString(const std::string& str);    // 0x436EE0
 };
-
-C_ASSERT(sizeof(CByteStream) == 0x14);

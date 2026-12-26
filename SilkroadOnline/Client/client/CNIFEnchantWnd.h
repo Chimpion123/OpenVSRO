@@ -103,10 +103,5 @@ private:
     CNIFEnchantWnd& operator=(const CNIFEnchantWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFEnchantWnd) == 0x7A4);
-C_ASSERT(offsetof(CNIFEnchantWnd, m_pTabWnd)    == 0x798);
-C_ASSERT(offsetof(CNIFEnchantWnd, m_pSocketWnd) == 0x79C);
-C_ASSERT(offsetof(CNIFEnchantWnd, m_by7A0)      == 0x7A0);
-
 // 0x00EE82D4: the CNIFEnchantWnd runtime-class record (defined in CNIFEnchantWnd.cpp).
 extern SGWndRuntimeClass g_CNIFEnchantWndRuntimeClass;

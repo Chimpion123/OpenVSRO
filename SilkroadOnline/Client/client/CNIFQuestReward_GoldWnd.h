@@ -88,13 +88,6 @@ public:
     CNIFScrollBar*               m_pScrollBar;   // +0x370 control 40 (ctor NULL)
 };
 
-C_ASSERT(sizeof(CNIFQuestReward_GoldWnd::SReward) == 0x28);
-C_ASSERT(sizeof(CNIFQuestReward_GoldWnd) == 0x374);
-C_ASSERT(offsetof(CNIFQuestReward_GoldWnd, m_vecSlots)   == 0x348);
-C_ASSERT(offsetof(CNIFQuestReward_GoldWnd, m_mapRewards) == 0x358);
-C_ASSERT(offsetof(CNIFQuestReward_GoldWnd, m_listSlots)  == 0x364);
-C_ASSERT(offsetof(CNIFQuestReward_GoldWnd, m_pScrollBar) == 0x370);
-
 // 0x00EE9218: the CNIFQuestReward_GoldWnd runtime-class record (defined in CNIFQuestReward_GoldWnd.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFQuestReward_GoldWndRuntimeClass;

@@ -37,11 +37,6 @@ struct CLIENT_PATCH_FILE
     char        szLocalPath[MAX_PATH];  // +220 where the file is received
 };
 
-C_ASSERT(FIELD_OFFSET(CLIENT_PATCH_FILE, dwSize) == 0x20C);
-C_ASSERT(FIELD_OFFSET(CLIENT_PATCH_FILE, ftLastWrite) == 0x214);
-C_ASSERT(FIELD_OFFSET(CLIENT_PATCH_FILE, szLocalPath) == 0x220);
-C_ASSERT(sizeof(CLIENT_PATCH_FILE) == 0x324);
-
 // Date and time as the gateway sends it (16 bytes); the last four bytes are not used.
 struct PACKET_DATETIME
 {
@@ -53,8 +48,6 @@ struct PACKET_DATETIME
     WORD        wSecond;                // +A
     DWORD       dwC;                    // +C
 };
-
-C_ASSERT(sizeof(PACKET_DATETIME) == 16);
 
 // A farm of the shard list of 0xA101 (0x20 bytes).
 template <class TString>

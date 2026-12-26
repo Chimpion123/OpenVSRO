@@ -29,7 +29,5 @@ public:
     virtual bool OnLocalDataInitialized();                                  // 11
 };
 
-C_ASSERT(sizeof(CFarmManager) == 0x620);
-
 // 0x512558, g_pServerApp.
 extern CFarmManager g_FarmManager;

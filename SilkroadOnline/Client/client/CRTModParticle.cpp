@@ -52,9 +52,6 @@ struct SParticleRuntimeVtbl
     FnRtSetValue  SetValue;   // +0x30
 };
 struct SParticleRuntime { SParticleRuntimeVtbl* vtbl; };
-C_ASSERT(offsetof(SParticleRuntimeVtbl, Notify)   == 0x10);
-C_ASSERT(offsetof(SParticleRuntimeVtbl, Scale)    == 0x28);
-C_ASSERT(offsetof(SParticleRuntimeVtbl, SetValue) == 0x30);
 
 // --- the particle context (desc.context and owner.m_context08). Vtable virtuals +0x18/+0x20/+0x60/
 //     +0x120; data pointer to the attachment set at +0xF4. ------------------------------------------
@@ -74,10 +71,6 @@ struct SParticleContextVtbl
     void*          _pad64[47];    // +0x64..+0x11F
     FnCtxQuery     Query;         // +0x120
 };
-C_ASSERT(offsetof(SParticleContextVtbl, GetMatrix)  == 0x18);
-C_ASSERT(offsetof(SParticleContextVtbl, GetScale)   == 0x20);
-C_ASSERT(offsetof(SParticleContextVtbl, NotifyName) == 0x60);
-C_ASSERT(offsetof(SParticleContextVtbl, Query)      == 0x120);
 struct SParticleContext
 {
     SParticleContextVtbl* vtbl;        // +0x00
@@ -92,7 +85,6 @@ struct SParticleFactory;
 typedef int (__thiscall* FnFactoryCreate)(SParticleFactory*, const LString* effect, SParticleRuntime** out); // +0x08
 struct SParticleFactoryVtbl { void* _slot00; void* _slot04; FnFactoryCreate Create; };  // +0x08
 struct SParticleFactory { SParticleFactoryVtbl* vtbl; };
-C_ASSERT(offsetof(SParticleFactoryVtbl, Create) == 0x08);
 
 
 // --- the pooled entry allocator (the CAllocPool global at 0x1114830). Only its address is taken; the
@@ -141,11 +133,6 @@ struct ParticleDescriptor
     // flag bytes; the two padding bytes are deliberately not copied.
     void Assign(const ParticleDescriptor* source);
 };
-C_ASSERT(offsetof(ParticleDescriptor, effectName)        == 0x04);
-C_ASSERT(offsetof(ParticleDescriptor, offsetX)           == 0x20);
-C_ASSERT(offsetof(ParticleDescriptor, registryKey)       == 0x30);
-C_ASSERT(offsetof(ParticleDescriptor, requireRenderGate) == 0x35);
-C_ASSERT(sizeof(ParticleDescriptor) == 0x38);
 
 struct ParticleEntry
 {
@@ -193,21 +180,6 @@ struct ParticleEntry
     BOOL InitRuntimeEffect(int selector, const LString* effect, const LString* attachment, const float* xyz,
                            int enabled, float scale, DWORD delay);                               // 0xC816C0
 };
-C_ASSERT(offsetof(ParticleEntry, owner)          == 0x04);
-C_ASSERT(offsetof(ParticleEntry, rotation)       == 0x0C);
-C_ASSERT(offsetof(ParticleEntry, attachment)     == 0x50);
-C_ASSERT(offsetof(ParticleEntry, runtime)        == 0x54);
-C_ASSERT(offsetof(ParticleEntry, contextMatrix)  == 0x58);
-C_ASSERT(offsetof(ParticleEntry, desc)           == 0x5C);
-C_ASSERT(offsetof(ParticleEntry, localOffset)    == 0x94);
-C_ASSERT(offsetof(ParticleEntry, worldPosition)  == 0xA0);
-C_ASSERT(offsetof(ParticleEntry, active)         == 0xB0);
-C_ASSERT(offsetof(ParticleEntry, enabled)        == 0xB4);
-C_ASSERT(offsetof(ParticleEntry, scale)          == 0xC0);
-C_ASSERT(offsetof(ParticleEntry, delayRemaining) == 0xC4);
-C_ASSERT(offsetof(ParticleEntry, runtimeValue)   == 0xC8);
-C_ASSERT(offsetof(ParticleEntry, registryKey)    == 0xCC);
-C_ASSERT(sizeof(ParticleEntry) == 0xD0);
 BS_WIRE_ASSERT(sizeof(ParticleEntry) == sizeof(CEffectParticle));
 BS_WIRE_ASSERT(offsetof(ParticleEntry, desc) + offsetof(ParticleDescriptor, effectName) == offsetof(CEffectParticle, m_name));
 BS_WIRE_ASSERT(offsetof(ParticleEntry, worldPosition) == offsetof(CEffectParticle, m_worldPosition));

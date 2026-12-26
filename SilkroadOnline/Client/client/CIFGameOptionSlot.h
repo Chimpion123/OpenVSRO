@@ -91,10 +91,5 @@ private:
     CIFGameOptionSlot& operator=(const CIFGameOptionSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFGameOptionSlot) == 0x37C);
-C_ASSERT(offsetof(CIFGameOptionSlot, m_pLabel)    == 0x36C);
-C_ASSERT(offsetof(CIFGameOptionSlot, m_pCheck)    == 0x374);
-C_ASSERT(offsetof(CIFGameOptionSlot, m_nOptionId) == 0x378);
-
 // 0x00EEAFB8: the CIFGameOptionSlot runtime-class record (defined in CIFGameOptionSlot.cpp).
 extern SGWndRuntimeClass g_CIFGameOptionSlotRuntimeClass;

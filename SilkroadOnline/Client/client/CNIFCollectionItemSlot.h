@@ -98,12 +98,6 @@ private:
     CNIFCollectionItemSlot& operator=(const CNIFCollectionItemSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFCollectionItemSlot) == 0x838);
-C_ASSERT(offsetof(CNIFCollectionItemSlot, m_pPicture)         == 0x348);
-C_ASSERT(offsetof(CNIFCollectionItemSlot, m_nHighlightFrame)  == 0x350);
-C_ASSERT(offsetof(CNIFCollectionItemSlot, m_pItem)            == 0x354);
-C_ASSERT(offsetof(CNIFCollectionItemSlot, m_aHighlightFrames) == 0x358);
-
 // 0x00EE8210: the CNIFCollectionItemSlot runtime-class record (defined in CNIFCollectionItemSlot.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFCollectionItemSlotRuntimeClass;

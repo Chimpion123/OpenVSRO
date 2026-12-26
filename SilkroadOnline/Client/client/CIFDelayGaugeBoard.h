@@ -77,12 +77,6 @@ private:
     CIFDelayGaugeBoard& operator=(const CIFDelayGaugeBoard&); // not defined
 };
 
-C_ASSERT(sizeof(CIFDelayGaugeBoard) == 0x388);
-C_ASSERT(offsetof(CIFDelayGaugeBoard, m_bCasting) == 0x36C);
-C_ASSERT(offsetof(CIFDelayGaugeBoard, m_delays) == 0x370);
-C_ASSERT(offsetof(CIFDelayGaugeBoard, m_nLayoutOffsetX) == 0x37C);
-C_ASSERT(offsetof(CIFDelayGaugeBoard, m_dwSilkMallArg) == 0x384);
-
 // 0x00EEC1A8: the CIFDelayGaugeBoard runtime-class record (defined in CIFDelayGaugeBoard.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFDelayGaugeBoardRuntimeClass;

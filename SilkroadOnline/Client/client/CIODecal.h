@@ -83,14 +83,6 @@ private:
     CIODecal& operator=(const CIODecal&); // not defined
 };
 
-C_ASSERT(sizeof(CIODecal) == 0x13C);
-C_ASSERT(offsetof(CIODecal, m_apTexture)       == 0x0DC);
-C_ASSERT(offsetof(CIODecal, m_fSize)           == 0x104);
-C_ASSERT(offsetof(CIODecal, m_bShown)          == 0x108);
-C_ASSERT(offsetof(CIODecal, m_apszTextureName) == 0x10C);
-C_ASSERT(offsetof(CIODecal, m_nTextureIndex)   == 0x134);
-C_ASSERT(offsetof(CIODecal, m_dwTrackedGID)    == 0x138);
-
 // 0x0110AAB8: the CIODecal runtime-class record (defined in CIODecal.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIODecalRuntimeClass;

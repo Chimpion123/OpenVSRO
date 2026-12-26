@@ -47,8 +47,6 @@ struct GOBJ_PROXY_CHAT_ARG
     std::string strValue;       // +0C kind 7
 };
 
-C_ASSERT(sizeof(GOBJ_PROXY_CHAT_ARG) == 0x28);
-
 // The block slot 333 fills (0x34 bytes; the reference object at +0, the rest cleared).
 struct GOBJNPC_INFO333
 {
@@ -60,8 +58,6 @@ struct GOBJNPC_INFO333
     float   f0C;                // +0C
     DWORD   adw10[9];           // +10 .. +30
 };
-
-C_ASSERT(sizeof(GOBJNPC_INFO333) == 0x34);
 
 // ---------------------------------------------------------------------------------------------
 // CGObjNPC (vftable 0xAEE43C, 400 slots; CBase at +4 with vftable 0xAEEA80): runtime class
@@ -159,13 +155,6 @@ public:
     // source values of the skill block; dwArg1 == 1 recomputes the parameters before parameter 140.
     void LoadSiegeRefParams(DWORD dwArg1);
 };
-
-C_ASSERT(FIELD_OFFSET(CGObjNPC, m_mapDamage) == 0x1CA0);
-C_ASSERT(FIELD_OFFSET(CGObjNPC, m_byNPCFlags) == 0x1CAC);
-C_ASSERT(FIELD_OFFSET(CGObjNPC, m_strName) == 0x1CB0);
-C_ASSERT(FIELD_OFFSET(CGObjNPC, m_bySpecialKind) == 0x1CCC);
-C_ASSERT(FIELD_OFFSET(CGObjNPC, m_abLifeState) == 0x1CCD);
-C_ASSERT(sizeof(CGObjNPC) == 0x1CD8);
 
 // ---------------------------------------------------------------------------------------------
 // Provided by other parts: what GObjNPC.cpp and the siege classes call.

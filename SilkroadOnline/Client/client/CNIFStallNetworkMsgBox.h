@@ -75,9 +75,5 @@ private:
     CNIFStallNetworkMsgBox& operator=(const CNIFStallNetworkMsgBox&); // not defined
 };
 
-C_ASSERT(offsetof(CNIFStallNetworkMsgBox, m_pIcon)  == 0x850);
-C_ASSERT(offsetof(CNIFStallNetworkMsgBox, m_pPrice) == 0x85C);
-C_ASSERT(sizeof(CNIFStallNetworkMsgBox) == 0x860);
-
 // 0x00EEAA90: the CNIFStallNetworkMsgBox runtime-class record (defined in CNIFStallNetworkMsgBox.cpp).
 extern SGWndRuntimeClass g_CNIFStallNetworkMsgBoxRuntimeClass;

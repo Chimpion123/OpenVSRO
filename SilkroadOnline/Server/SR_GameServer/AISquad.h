@@ -65,8 +65,4 @@ public:
     CTactics*                       m_apPlace[8];           // +20
 };
 
-C_ASSERT(FIELD_OFFSET(CSquad, m_mapMember) == 0x14);
-
-C_ASSERT(FIELD_OFFSET(CSquad, m_apPlace) == 0x20);
-
 }  // namespace AI

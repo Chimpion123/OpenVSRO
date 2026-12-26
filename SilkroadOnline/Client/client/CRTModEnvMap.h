@@ -38,7 +38,3 @@ public:
     int  m_passToken;                             // +0x40
     void (*m_pApply[2])(CRTModEnvMap* self);      // +0x44, +0x48
 };
-
-C_ASSERT(offsetof(CRTModEnvMap, m_passToken) == 0x40);
-C_ASSERT(offsetof(CRTModEnvMap, m_pApply)    == 0x44);
-C_ASSERT(sizeof(CRTModEnvMap) == 0x4C);

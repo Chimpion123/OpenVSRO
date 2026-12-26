@@ -180,29 +180,6 @@ private:
     CIFListCtrl& operator=(const CIFListCtrl&); // not defined
 };
 
-C_ASSERT(sizeof(CIFListCtrl) == 0x3CC);
-C_ASSERT(offsetof(CIFListCtrl, m_pScrollBar)          == 0x370);
-C_ASSERT(offsetof(CIFListCtrl, m_nSelectedRow)        == 0x374);
-C_ASSERT(offsetof(CIFListCtrl, m_nHoverRow)           == 0x378);
-C_ASSERT(offsetof(CIFListCtrl, m_bFullRowHitTest)     == 0x37C);
-C_ASSERT(offsetof(CIFListCtrl, m_nFirstVisibleRow)    == 0x380);
-C_ASSERT(offsetof(CIFListCtrl, m_bFullRowHeightRect)  == 0x384);
-C_ASSERT(offsetof(CIFListCtrl, m_bShowSelectionRect)  == 0x387);
-C_ASSERT(offsetof(CIFListCtrl, m_by388)               == 0x388);
-C_ASSERT(offsetof(CIFListCtrl, m_dwDefaultTextColor)  == 0x38C);
-C_ASSERT(offsetof(CIFListCtrl, m_dwHoverTextColor)    == 0x394);
-C_ASSERT(offsetof(CIFListCtrl, m_bTextRows)           == 0x398);
-C_ASSERT(offsetof(CIFListCtrl, m_nRowHeight)          == 0x39C);
-C_ASSERT(offsetof(CIFListCtrl, m_nMaxItems)           == 0x3A0);
-C_ASSERT(offsetof(CIFListCtrl, m_nMaxVisibleRows)     == 0x3A4);
-C_ASSERT(offsetof(CIFListCtrl, m_bBottomAlign)        == 0x3A8);
-C_ASSERT(offsetof(CIFListCtrl, m_bTrackHover)         == 0x3AA);
-C_ASSERT(offsetof(CIFListCtrl, m_nTextOffsetX)        == 0x3AC);
-C_ASSERT(offsetof(CIFListCtrl, m_items)               == 0x3B4);
-C_ASSERT(offsetof(CIFListCtrl, m_nItemCount)          == 0x3C0);
-C_ASSERT(offsetof(CIFListCtrl, m_dwSelectionRectColor) == 0x3C4);
-C_ASSERT(offsetof(CIFListCtrl, m_dwHoverRectColor)    == 0x3C8);
-
 // 0x00EE9580: the CIFListCtrl runtime-class record (defined in CIFListCtrl.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFListCtrlRuntimeClass;

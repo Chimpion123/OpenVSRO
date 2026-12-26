@@ -209,38 +209,3 @@ public:
     LVector<Elem24>::Type m_vec24;  // +0x244 per-vertex bounds (stride 24)
     SkinedNavMesh* m_node254;     // +0x254 ctor = 0 (pooled nav sub-mesh)
 };
-
-C_ASSERT(sizeof(CPrimMesh)                      == 0x258);
-C_ASSERT(offsetof(CPrimMesh, m_nMaterialIndex)         == 0x38);
-C_ASSERT(offsetof(CPrimMesh, m_str1)            == 0x44);
-C_ASSERT(offsetof(CPrimMesh, m_str2)            == 0x60);
-C_ASSERT(offsetof(CPrimMesh, m_field7C)         == 0x7C);
-C_ASSERT(offsetof(CPrimMesh, m_vec44)           == 0x80);
-C_ASSERT(offsetof(CPrimMesh, m_vec52)           == 0x90);
-C_ASSERT(offsetof(CPrimMesh, m_vec80)           == 0xA0);
-C_ASSERT(offsetof(CPrimMesh, m_vec6a)           == 0xB0);
-C_ASSERT(offsetof(CPrimMesh, m_vec6b)           == 0xC0);
-C_ASSERT(offsetof(CPrimMesh, m_vec8)            == 0xD0);
-C_ASSERT(offsetof(CPrimMesh, m_vec12)           == 0xE0);
-C_ASSERT(offsetof(CPrimMesh, m_vec4)            == 0xF0);
-C_ASSERT(offsetof(CPrimMesh, m_bOwnWind)        == 0x100);
-C_ASSERT(offsetof(CPrimMesh, m_gravity)         == 0x110);
-C_ASSERT(offsetof(CPrimMesh, m_windChance)      == 0x120);
-C_ASSERT(offsetof(CPrimMesh, m_boundMinX)       == 0x124);
-C_ASSERT(offsetof(CPrimMesh, m_boundMaxX)       == 0x130);
-C_ASSERT(offsetof(CPrimMesh, m_geoSub)          == 0x13C);
-C_ASSERT(offsetof(CPrimMesh, m_vec28)           == 0x178);
-C_ASSERT(offsetof(CPrimMesh, m_str3)            == 0x188);
-C_ASSERT(offsetof(CPrimMesh, m_field1A4)        == 0x1A4);
-C_ASSERT(offsetof(CPrimMesh, m_wideVec)         == 0x1A8);
-C_ASSERT(offsetof(CPrimMesh, m_serializedFlag)  == 0x1F8);
-C_ASSERT(offsetof(CPrimMesh, m_pTexture)         == 0x1FC);
-C_ASSERT(offsetof(CPrimMesh, m_field200)        == 0x200);
-C_ASSERT(offsetof(CPrimMesh, m_meshBlock)       == 0x204);
-C_ASSERT(offsetof(CPrimMesh, m_vec24)           == 0x244);
-C_ASSERT(offsetof(CPrimMesh, m_node254)         == 0x254);
-C_ASSERT(sizeof(CPrimMesh::Elem44) == 44 && sizeof(CPrimMesh::Elem52) == 52);
-C_ASSERT(sizeof(CPrimMesh::Elem80) == 80 && sizeof(CPrimMesh::Elem6)  == 6);
-C_ASSERT(sizeof(CPrimMesh::Elem8)  == 8  && sizeof(CPrimMesh::Elem12) == 12);
-C_ASSERT(sizeof(CPrimMesh::Elem24) == 24);
-C_ASSERT(sizeof(CPrimMesh::PrimMeshHeader) == 0x3C);

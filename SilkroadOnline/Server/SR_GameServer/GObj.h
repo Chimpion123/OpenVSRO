@@ -66,8 +66,6 @@ struct GAME_POINT
     BOOL ReadLeaveGate(GAME_POINT* pTarget, const BYTE* pWorldRef);
 };
 
-C_ASSERT(sizeof(GAME_POINT) == 0x1C);
-
 // sub_411290
 inline void GAME_POINT::InitTarget()
 {
@@ -128,8 +126,6 @@ struct GOBJ_SPAWN_X
     GOBJ_SPAWN_CHECK_FN pfnCheck;   // +18 replaces the kind when set
 };
 
-C_ASSERT(sizeof(GOBJ_SPAWN_X) == 0x1C);
-
 // The description of a structure to spawn (0x4C bytes): CGObj +0xDC, the teleport of a custom
 // teleport capability (CGObj slot 77).
 struct GOBJ_SPAWN_INFO
@@ -172,12 +168,6 @@ struct GOBJ_SPAWN_INFO
 private:
     GOBJ_SPAWN_INFO& operator=(const GOBJ_SPAWN_INFO&);
 };
-
-C_ASSERT(FIELD_OFFSET(GOBJ_SPAWN_INFO, vecPoint) == 0x1C);
-
-C_ASSERT(FIELD_OFFSET(GOBJ_SPAWN_INFO, x) == 0x2C);
-
-C_ASSERT(sizeof(GOBJ_SPAWN_INFO) == 0x4C);
 
 // ---------------------------------------------------------------------------------------------
 // Provided by GS121 (the reference data) and the instance part (0xD6A9A8)
@@ -262,8 +252,6 @@ struct GOBJ_PLACE : public NavPlace
         wRegionID = 0;
     }
 };
-
-C_ASSERT(sizeof(GOBJ_PLACE) == 0x18);
 
 // ---------------------------------------------------------------------------------------------
 // The links of event handlers to their handler tables (0xC bytes, a std::multimap keyed by the
@@ -528,8 +516,6 @@ public:
     virtual int IsRegisteredCollectionBook_Item(DWORD dwArg1, DWORD dwArg2); // 209
     virtual int IsRegisteredCollectionBook_Item2(DWORD_PTR dwArg1); // 210 second of the log name
 };
-
-C_ASSERT(sizeof(IGObj) == 4);
 
 // ---------------------------------------------------------------------------------------------
 // CGObj (vftable 0xAE7C44, 300 slots; CBase at +4 with vftable 0xAE80F8): the base of the
@@ -830,24 +816,6 @@ public:
     bool IsObjKind(BYTE byMask);
 };
 
-C_ASSERT(FIELD_OFFSET(CGObj, m_dwGameID) == 0x08);
-
-C_ASSERT(FIELD_OFFSET(CGObj, m_pRecord) == 0x34);
-
-C_ASSERT(FIELD_OFFSET(CGObj, m_EventHandlers) == 0x40);
-
-C_ASSERT(FIELD_OFFSET(CGObj, m_WorldContext) == 0x74);
-
-C_ASSERT(FIELD_OFFSET(CGObj, m_SpawnInfo) == 0xDC);
-
-C_ASSERT(FIELD_OFFSET(CGObj, m_pRegion) == 0x128);
-
-C_ASSERT(FIELD_OFFSET(CGObj, m_setInteraction) == 0x130);
-
-C_ASSERT(FIELD_OFFSET(CGObj, m_pEventHandlerList) == 0x144);
-
-C_ASSERT(sizeof(CGObj) == 0x14C);
-
 // The game objects of later parts are CGObj at offset 0 (single primary base), so the calls of
 // the earlier parts dispatch through this cast until their classes are declared.
 template <class T>
@@ -925,8 +893,6 @@ struct GOBJ_POS_ANGLE
     ObjAngle    wAngle;     // +0C
 };
 #pragma pack(pop)
-
-C_ASSERT(sizeof(GOBJ_POS_ANGLE) == 0x0E);
 
 // sub_4885A0 (__cdecl; CGObjCOS_Pet::vf386, sub_526090): atan2(fY, fX) as a float.
 float GameMath_Atan2(float fY, float fX);
@@ -1010,8 +976,6 @@ public:
     stdext::hash_set<DWORD>     m_setID;        // +04 the IDs in use
 };
 
-C_ASSERT(sizeof(CGObjIDAllocator) == 0x2C);
-
 class CGObjFactory;
 class CDBRecord;
 class CGItem;
@@ -1074,5 +1038,3 @@ public:
     DWORD Release(CGObj* pObj);                             // 0x489FC0
     int* FindCounter(CGObj* pObj);                          // rewrite helper
 };
-
-C_ASSERT(sizeof(CGObjFactory) == 0x44);

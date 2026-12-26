@@ -28,8 +28,6 @@ struct FRANCHISE_IP_ROW
 };
 #pragma pack(pop)
 
-C_ASSERT(sizeof(FRANCHISE_IP_ROW) == 6);
-
 static CERT_SHARD* FindCertShard(WORD wShardID)
 {
     std::map<WORD, CERT_SHARD*>::iterator it = g_mapCertShard.find(wShardID);

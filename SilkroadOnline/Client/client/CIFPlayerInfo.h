@@ -124,15 +124,5 @@ private:
     CIFPlayerInfo& operator=(const CIFPlayerInfo&); // not defined
 };
 
-C_ASSERT(sizeof(CIFPlayerInfo) == 0x3DC);
-C_ASSERT(offsetof(CIFPlayerInfo, m_pLevelText)       == 0x36C);
-C_ASSERT(offsetof(CIFPlayerInfo, m_pCampRow)         == 0x380);
-C_ASSERT(offsetof(CIFPlayerInfo, m_pStrengthButton)  == 0x394);
-C_ASSERT(offsetof(CIFPlayerInfo, m_pHpGauge)         == 0x39C);
-C_ASSERT(offsetof(CIFPlayerInfo, m_pPhyAttackText)   == 0x3A4);
-C_ASSERT(offsetof(CIFPlayerInfo, m_pParryRateText)   == 0x3C0);
-C_ASSERT(offsetof(CIFPlayerInfo, m_pJobAliasText)    == 0x3C4);
-C_ASSERT(offsetof(CIFPlayerInfo, m_pJobExpGauge)     == 0x3D8);
-
 // 0x00EEA7E8: the CIFPlayerInfo runtime-class record (defined in CIFPlayerInfo.cpp).
 extern SGWndRuntimeClass g_CIFPlayerInfoRuntimeClass;

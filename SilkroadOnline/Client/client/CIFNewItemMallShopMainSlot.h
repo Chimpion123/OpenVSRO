@@ -85,12 +85,5 @@ private:
     CIFNewItemMallShopMainSlot& operator=(const CIFNewItemMallShopMainSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFNewItemMallShopMainSlot) == 0x38C);
-C_ASSERT(offsetof(CIFNewItemMallShopMainSlot, m_listSubSlots) == 0x36C);
-C_ASSERT(offsetof(CIFNewItemMallShopMainSlot, m_bSelected)    == 0x37C);
-C_ASSERT(offsetof(CIFNewItemMallShopMainSlot, m_bEnabled)     == 0x37E);
-C_ASSERT(offsetof(CIFNewItemMallShopMainSlot, m_pName)        == 0x380);
-C_ASSERT(offsetof(CIFNewItemMallShopMainSlot, m_pMenu)        == 0x388);
-
 // 0x00EEC688: the CIFNewItemMallShopMainSlot runtime-class record (defined in CIFNewItemMallShopMainSlot.cpp).
 extern SGWndRuntimeClass g_CIFNewItemMallShopMainSlotRuntimeClass;

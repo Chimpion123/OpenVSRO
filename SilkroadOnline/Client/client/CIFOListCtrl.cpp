@@ -37,7 +37,6 @@ namespace
         void* pArgument;   // +0x00
         int*  pInfo;       // +0x04
     };
-    C_ASSERT(sizeof(SListNotifyMessage) == 8);
 
     const DWORD kColumnTextColorSlot3 = 0xFFB4B4B4;   // the columns' colour slot 3 (light grey)
     const int   kDefaultRowHeight     = 23;

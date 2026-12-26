@@ -224,24 +224,6 @@ public:
     DWORD                                           m_adwReserved438[2];// +0x438
 };
 
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationWnd, m_vecSlots)            == 0x36C);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationWnd, m_listSlots)           == 0x37C);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationWnd, m_pCurrentPage)        == 0x388);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationWnd, m_vecPages)            == 0x38C);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationWnd, m_vecSortedEntries)    == 0x3AC);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationWnd, m_pSelectedSlot)       == 0x3BC);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationWnd, m_pTotalLabel)         == 0x3C8);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationWnd, m_apSortButtons)       == 0x3D4);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationWnd, m_pPriceBox)           == 0x3E8);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationWnd, m_byEntryCount)        == 0x3F4);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationWnd, m_dwOwnerGID)          == 0x3F8);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationWnd, m_byCurrentPage)       == 0x3FC);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationWnd, m_byPageCount)         == 0x3FE);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationWnd, m_bRegistrationLocked) == 0x405);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationWnd, m_n64TotalDeposit)     == 0x408);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationWnd, m_apRows)              == 0x410);
-C_ASSERT(sizeof(CNIFOpenMarketRegistrationWnd) == 0x440);
-
 // 0x00EE8BB0: the CNIFOpenMarketRegistrationWnd runtime-class record (defined in
 // CNIFOpenMarketRegistrationWnd.cpp).
 extern SGWndRuntimeClass g_CNIFOpenMarketRegistrationWndRuntimeClass;

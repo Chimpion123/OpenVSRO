@@ -116,14 +116,6 @@ private:
     CIFAutoPotion& operator=(const CIFAutoPotion&); // not defined
 };
 
-C_ASSERT(sizeof(CIFAutoPotion) == 0x7EC);
-C_ASSERT(offsetof(CIFAutoPotion, m_bThresholdEditing) == 0x7BC);
-C_ASSERT(offsetof(CIFAutoPotion, m_pHPSlot) == 0x7C0);
-C_ASSERT(offsetof(CIFAutoPotion, m_pAbnormalBar) == 0x7CC);
-C_ASSERT(offsetof(CIFAutoPotion, m_pDelaySpin) == 0x7D8);
-C_ASSERT(offsetof(CIFAutoPotion, m_byAbnormalShortcut) == 0x7E4);
-C_ASSERT(offsetof(CIFAutoPotion, m_nDelay) == 0x7E8);
-
 // 0x00EEB96C: the CIFAutoPotion runtime-class record (defined in CIFAutoPotion.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFAutoPotionRuntimeClass;

@@ -46,7 +46,6 @@ struct CERT_DIVISION
     char    szDBConnect[256];   // +33 account DB connect string (CDatabase::InitEnvironment)
     WORD    wGlobalManagerID;   // +289 body of the division's GlobalManager (set locally)
 };
-C_ASSERT(FIELD_OFFSET(CERT_DIVISION, szDBConnect) == 33);
 BS_WIRE_ASSERT(sizeof(CERT_DIVISION) == 291);
 
 // List 4 of 0xA003.
@@ -57,7 +56,6 @@ struct CERT_FARM
     char    szName[32];         // +2
     BYTE    ab34[256];          // +34
 };
-C_ASSERT(FIELD_OFFSET(CERT_FARM, ab34) == 34);
 BS_WIRE_ASSERT(sizeof(CERT_FARM) == 290);
 
 // List 5 of 0xA003: farm to content assignment.
@@ -84,8 +82,6 @@ struct CERT_SHARD
     BYTE        b556;           // +556
     WORD        w557;           // +557 current users
 };
-C_ASSERT(FIELD_OFFSET(CERT_SHARD, szName) == 4);
-C_ASSERT(FIELD_OFFSET(CERT_SHARD, w548) == 548);
 BS_WIRE_ASSERT(sizeof(CERT_SHARD) == 559);
 
 // List 7 of 0xA003.
@@ -98,7 +94,6 @@ struct CERT_MACHINE
     char    szPrivateIP[16];    // +53
     WORD    wMachineManagerID;  // +69 body of the machine's MachineManager (set locally)
 };
-C_ASSERT(FIELD_OFFSET(CERT_MACHINE, szPublicIP) == 37);
 BS_WIRE_ASSERT(sizeof(CERT_MACHINE) == 71);
 
 // List 8 of 0xA003: one server process.

@@ -102,14 +102,6 @@ private:
     CICScriptObj& operator=(const CICScriptObj&);   // not defined
 };
 
-C_ASSERT(sizeof(LVector<SMoveCommand*>::Type) == 0x10);
-C_ASSERT(offsetof(CICScriptObj, m_byMoveState)        == 0x82C);
-C_ASSERT(offsetof(CICScriptObj, m_moveCommands)       == 0x830);
-C_ASSERT(offsetof(CICScriptObj, m_dwNextCommandDelay) == 0x840);
-C_ASSERT(offsetof(CICScriptObj, m_nFollowTarget)      == 0x844);
-C_ASSERT(offsetof(CICScriptObj, m_bAlwaysRender)      == 0x848);
-C_ASSERT(sizeof(CICScriptObj) == 0x84C);
-
 // 0x00EF1D8C: the CICScriptObj runtime-class record (defined in CICScriptObj.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CICScriptObjRuntimeClass;

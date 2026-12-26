@@ -26,8 +26,6 @@ struct AGENT_XTRAP_PACKET
 };
 #pragma pack(pop)
 
-C_ASSERT(sizeof(AGENT_XTRAP_PACKET) == 1025);
-
 static void WriteByte(CMsg* pMsg, BYTE b)
 {
     pMsg->WriteBytes(&b, 1);

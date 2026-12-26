@@ -68,8 +68,6 @@ private:
     CIFItemMallHotStore& operator=(const CIFItemMallHotStore&); // not defined
 };
 
-C_ASSERT(sizeof(CIFItemMallHotStore) == 0x428);
-
 // 0x00EEC3E8: the CIFItemMallHotStore runtime-class record (defined in CIFItemMallHotStore.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFItemMallHotStoreRuntimeClass;

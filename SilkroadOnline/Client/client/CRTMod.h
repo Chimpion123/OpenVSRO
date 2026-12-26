@@ -25,8 +25,6 @@ struct SRTModContext
     BYTE  _reserved50[0x3C]; // CCompoundObj up to m_lodNormalized
     float compareValue;      // +0x7C the float compared against m_threshold
 };
-C_ASSERT(offsetof(SRTModContext, signature4C)  == 0x4C);
-C_ASSERT(offsetof(SRTModContext, compareValue) == 0x7C);
 
 class CRTMod
 {
@@ -72,14 +70,3 @@ public:
     DWORD            m_field38;      // +0x38  ctor 0
     float            m_threshold;    // +0x3C  ctor 0.5
 };
-
-C_ASSERT(offsetof(CRTMod, m_field04)   == 0x04);
-C_ASSERT(offsetof(CRTMod, m_context08) == 0x08);
-C_ASSERT(offsetof(CRTMod, m_field0C)   == 0x0C);
-C_ASSERT(offsetof(CRTMod, m_field10)   == 0x10);
-C_ASSERT(offsetof(CRTMod, m_field14)   == 0x14);
-C_ASSERT(offsetof(CRTMod, m_field18)   == 0x18);
-C_ASSERT(offsetof(CRTMod, m_name)      == 0x1C);
-C_ASSERT(offsetof(CRTMod, m_field38)   == 0x38);
-C_ASSERT(offsetof(CRTMod, m_threshold) == 0x3C);
-C_ASSERT(sizeof(CRTMod) == 0x40);

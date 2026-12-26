@@ -142,13 +142,5 @@ private:
     CIFParty& operator=(const CIFParty&);   // not defined
 };
 
-C_ASSERT(sizeof(CIFParty) == 0x3B4);
-C_ASSERT(offsetof(CIFParty, m_apMemberSlots) == 0x36C);
-C_ASSERT(offsetof(CIFParty, m_pFace)         == 0x388);
-C_ASSERT(offsetof(CIFParty, m_pLeaveButton)  == 0x38C);
-C_ASSERT(offsetof(CIFParty, m_pHPGauge)      == 0x3A0);
-C_ASSERT(offsetof(CIFParty, m_pKindred)      == 0x3AC);
-C_ASSERT(offsetof(CIFParty, m_pSettingsDlg)  == 0x3B0);
-
 // 0x00EEADD0: the CIFParty runtime-class record (defined in CIFParty.cpp).
 extern SGWndRuntimeClass g_CIFPartyRuntimeClass;

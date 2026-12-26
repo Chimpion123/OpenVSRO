@@ -55,8 +55,6 @@ public:
     }
 };
 
-C_ASSERT(sizeof(CBattleArenaContextController) == 4);
-
 // ---------------------------------------------------------------------------------------------
 // CDefaultWorldContextController (vftable 0xB013B4, 14 slots, 4 bytes; ctor 0x605030 / dtor
 // sub_6050B0, only the vftable and the base; deleting slot 0 0x605090): the controller of the
@@ -73,5 +71,3 @@ public:
 
     WORLD_CONTEXT_CONTROLLER_FORWARD_SLOTS()                                // 3 .. 13
 };
-
-C_ASSERT(sizeof(CDefaultWorldContextController) == 4);

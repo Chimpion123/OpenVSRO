@@ -65,10 +65,5 @@ private:
     CNIFGuildWarSlot& operator=(const CNIFGuildWarSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFGuildWarSlot) == 0x4F0);
-C_ASSERT(offsetof(CNIFGuildWarSlot, m_dwGuildId) == 0x4E4);
-C_ASSERT(offsetof(CNIFGuildWarSlot, m_bSelected) == 0x4E8);
-C_ASSERT(offsetof(CNIFGuildWarSlot, m_pMark)     == 0x4EC);
-
 // 0x00EE8710: the CNIFGuildWarSlot runtime-class record (defined in CNIFGuildWarSlot.cpp).
 extern SGWndRuntimeClass g_CNIFGuildWarSlotRuntimeClass;

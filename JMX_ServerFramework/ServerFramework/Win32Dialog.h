@@ -55,9 +55,6 @@ public:
     static LRESULT SetLocaleFont(HWND hWnd, int nHeight);
 };
 
-C_ASSERT(FIELD_OFFSET(CWin32Dialog, m_dwParam) == 112);
-C_ASSERT(sizeof(CWin32Dialog) == 124);
-
 // Pending text of a dialog control, applied in OnInitDialog.
 struct PROPERTY_DIALOG_TEXT
 {
@@ -65,7 +62,6 @@ struct PROPERTY_DIALOG_TEXT
     std::string strText;    // +4
     BOOL        bEnable;    // +32
 };
-C_ASSERT(sizeof(PROPERTY_DIALOG_TEXT) == 0x24);
 
 // Dialog with edit fields: queued texts are set when it opens; OK collects the edit texts by
 // control ID.
@@ -94,11 +90,6 @@ public:
     BOOL                                m_bRequireAll;      // +136 empty field: message box
     std::list<PROPERTY_DIALOG_TEXT*>    m_listPending;      // +140
 };
-
-C_ASSERT(FIELD_OFFSET(CWin32PropertyDialog, m_mapFieldText) == 124);
-C_ASSERT(FIELD_OFFSET(CWin32PropertyDialog, m_bRequireAll) == 136);
-C_ASSERT(FIELD_OFFSET(CWin32PropertyDialog, m_listPending) == 140);
-C_ASSERT(sizeof(CWin32PropertyDialog) == 152);
 
 BOOL CALLBACK CWin32Dialog_EnumChildProc_SetFont(HWND hWnd, LPARAM lParam);
 

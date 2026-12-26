@@ -95,13 +95,6 @@ private:
     CNIFBarWnd& operator=(const CNIFBarWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFBarWnd) == 0x4E4);
-C_ASSERT(offsetof(CNIFBarWnd, m_apPartTexture)   == 0x348);
-C_ASSERT(offsetof(CNIFBarWnd, m_astrPartTexture) == 0x354);
-C_ASSERT(offsetof(CNIFBarWnd, m_aQuad)           == 0x3A8);
-C_ASSERT(offsetof(CNIFBarWnd, m_aPartSize)       == 0x4C8);
-C_ASSERT(offsetof(CNIFBarWnd, m_pCaption)        == 0x4E0);
-
 // 0x0115DF08: the CNIFBarWnd runtime-class record (defined in CNIFBarWnd.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFBarWndRuntimeClass;

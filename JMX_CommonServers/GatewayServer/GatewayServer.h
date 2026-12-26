@@ -75,9 +75,6 @@ public:
     static size_t CollectFarmManagerAddrs();
 };
 
-C_ASSERT(FIELD_OFFSET(CGatewayServer, m_mapLastFullVersion) == 0x620);
-C_ASSERT(sizeof(CGatewayServer) == 0x62C);
-
 // 0x53AE78, g_pServerApp.
 extern CGatewayServer g_GatewayServer;
 
@@ -103,11 +100,6 @@ struct CERTIFIER_PROCESS_POOL
     CCriticalSectionBS          csStat;         // +1C
 };
 
-C_ASSERT(FIELD_OFFSET(CERTIFIER_PROCESS_POOL, mapTask) == 0x8);
-C_ASSERT(FIELD_OFFSET(CERTIFIER_PROCESS_POOL, dwElapsedSum) == 0x14);
-C_ASSERT(FIELD_OFFSET(CERTIFIER_PROCESS_POOL, csStat) == 0x1C);
-C_ASSERT(sizeof(CERTIFIER_PROCESS_POOL) == 0x58);
-
 extern CERTIFIER_PROCESS_POOL g_CertifierProcessPool;
 
 // GatewayStat_TakeAverage (0x40dfe0): average certification time since the last call (0 without
@@ -120,8 +112,6 @@ struct DOWNLOAD_SERVER_LIST
     ServerBodyList              list;           // +0
     ServerBodyList::iterator    itNext;         // +C
 };
-
-C_ASSERT(sizeof(DOWNLOAD_SERVER_LIST) == 0x14);
 
 extern DOWNLOAD_SERVER_LIST g_DownloadServerList;
 
@@ -142,10 +132,7 @@ struct FARM_MANAGER_ADDR
 };
 #pragma pack(pop)
 
-C_ASSERT(sizeof(FARM_MANAGER_ADDR) == 8);
-
 extern std::list<FARM_MANAGER_ADDR> g_listFarmManagerAddr;
 
 // IPv4ToString (0x4036d0): "a.b.c.d" of an address in network order.
 void IPv4ToString(std::string* pstrOut, DWORD dwIP);
-

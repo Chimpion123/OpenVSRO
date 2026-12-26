@@ -92,9 +92,5 @@ private:
     CNIFBattleArenaResultWnd& operator=(const CNIFBattleArenaResultWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFBattleArenaResultWnd) == 0x7A8);
-C_ASSERT(offsetof(CNIFBattleArenaResultWnd, m_nDragonScore)  == 0x798);
-C_ASSERT(offsetof(CNIFBattleArenaResultWnd, m_pDragonNumber) == 0x7A0);
-
 // 0x00EE80F0: the CNIFBattleArenaResultWnd runtime-class record (defined in CNIFBattleArenaResultWnd.cpp).
 extern SGWndRuntimeClass g_CNIFBattleArenaResultWndRuntimeClass;

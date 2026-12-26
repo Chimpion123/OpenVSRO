@@ -162,17 +162,3 @@ private:
     CGFontTexture(const CGFontTexture&);              // not defined
     CGFontTexture& operator=(const CGFontTexture&);   // not defined
 };
-C_ASSERT(sizeof(CGFontTexture) == 0x68);
-C_ASSERT(offsetof(CGFontTexture, m_pFont)          == 0x04);
-C_ASSERT(offsetof(CGFontTexture, m_dwBackColor)    == 0x0C);
-C_ASSERT(offsetof(CGFontTexture, m_dwDefaultColor) == 0x10);
-C_ASSERT(offsetof(CGFontTexture, m_adwColorSlot)   == 0x14);
-C_ASSERT(offsetof(CGFontTexture, m_nLineCount)     == 0x28);
-C_ASSERT(offsetof(CGFontTexture, m_nMaxWidth)      == 0x2C);
-C_ASSERT(offsetof(CGFontTexture, m_nLineSpacing)   == 0x30);
-C_ASSERT(offsetof(CGFontTexture, m_fScale)         == 0x3C);
-C_ASSERT(offsetof(CGFontTexture, m_listGlyphs)     == 0x40);
-C_ASSERT(offsetof(CGFontTexture, m_nTextWidth)     == 0x4C);
-C_ASSERT(offsetof(CGFontTexture, m_adwMaskSlot)    == 0x50);
-C_ASSERT(offsetof(CGFontTexture, m_nStyle)         == 0x60);
-C_ASSERT(offsetof(CGFontTexture, m_dwUnderline)    == 0x64);

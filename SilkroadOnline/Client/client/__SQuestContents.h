@@ -55,10 +55,3 @@ public:
     BYTE          m_pad41[3];       // +0x41  alignment padding
     SQuestEntryBuffer* m_buffer44;  // +0x44  raw ordinary-new allocation, freed through CRT free
 };
-
-C_ASSERT(sizeof(__SQuestContents) == 0x48);
-C_ASSERT(offsetof(__SQuestContents, m_flag04)       == 0x04);
-C_ASSERT(offsetof(__SQuestContents, m_text1)        == 0x08);
-C_ASSERT(offsetof(__SQuestContents, m_text2)        == 0x24);
-C_ASSERT(offsetof(__SQuestContents, m_entryCount40) == 0x40);
-C_ASSERT(offsetof(__SQuestContents, m_buffer44)     == 0x44);

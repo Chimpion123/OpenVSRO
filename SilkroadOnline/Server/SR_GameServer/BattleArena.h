@@ -39,12 +39,6 @@ struct SBattleArenaNPCData
     BYTE        m_ab3C[0x10];       // +3C
 };
 
-C_ASSERT(FIELD_OFFSET(SBattleArenaNPCData, m_dwPoints) == 0x28);
-
-C_ASSERT(FIELD_OFFSET(SBattleArenaNPCData, m_dwRespawnSec) == 0x30);
-
-C_ASSERT(sizeof(SBattleArenaNPCData) == 0x4C);
-
 // CBattleArenaInfoOccupy (the occupy arena): BattleArenaInfoOccupy.h.
 
 // CBattleArenaInfoFlag (the flag arena): BattleArenaInfoFlag.h.

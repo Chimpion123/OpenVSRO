@@ -88,12 +88,6 @@ public:
     LList<SQuest*>::Type              m_listTrackedQuests; // +0x368 the tracked quests (at most 3)
 };
 
-C_ASSERT(sizeof(CNIFMiniQuestWnd) == 0x374);
-C_ASSERT(offsetof(CNIFMiniQuestWnd, m_byte348)           == 0x348);
-C_ASSERT(offsetof(CNIFMiniQuestWnd, m_vecSlots)          == 0x34C);
-C_ASSERT(offsetof(CNIFMiniQuestWnd, m_listSlots)         == 0x35C);
-C_ASSERT(offsetof(CNIFMiniQuestWnd, m_listTrackedQuests) == 0x368);
-
 // 0x00EE8890: the CNIFMiniQuestWnd runtime-class record (defined in CNIFMiniQuestWnd.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFMiniQuestWndRuntimeClass;

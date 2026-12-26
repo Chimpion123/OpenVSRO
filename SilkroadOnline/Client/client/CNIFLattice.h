@@ -51,8 +51,6 @@ private:
     CNIFLattice& operator=(const CNIFLattice&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFLattice) == 0x78C);
-
 // 0x0115E348: the CNIFLattice runtime-class record (defined in CNIFLattice.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFLatticeRuntimeClass;

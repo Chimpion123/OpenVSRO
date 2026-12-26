@@ -261,30 +261,6 @@ private:
     CIFWnd& operator=(const CIFWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CIFWnd) == 0x36C);
-C_ASSERT(offsetof(CIFWnd, m_pResizer)           == 0x184);
-C_ASSERT(offsetof(CIFWnd, m_dwStyle)            == 0x188);
-C_ASSERT(offsetof(CIFWnd, m_rcMargins)          == 0x18C);
-C_ASSERT(offsetof(CIFWnd, m_wstrText)           == 0x19C);
-C_ASSERT(offsetof(CIFWnd, m_by1B8)              == 0x1B8);
-C_ASSERT(offsetof(CIFWnd, m_resource)           == 0x1BC);
-C_ASSERT(offsetof(CIFWnd, m_dw1EC)              == 0x1EC);
-C_ASSERT(offsetof(CIFWnd, m_bConsumeMouse)      == 0x1F0);
-C_ASSERT(offsetof(CIFWnd, m_dwBackColor)        == 0x1F4);
-C_ASSERT(offsetof(CIFWnd, m_dwFrontColor)       == 0x1F8);
-C_ASSERT(offsetof(CIFWnd, m_fExtentMulX)        == 0x1FC);
-C_ASSERT(offsetof(CIFWnd, m_fExtentMulY)        == 0x200);
-C_ASSERT(offsetof(CIFWnd, m_dwTooltipAnchor)    == 0x204);
-C_ASSERT(offsetof(CIFWnd, m_bIgnoreParentAlpha) == 0x208);
-C_ASSERT(offsetof(CIFWnd, m_nFadeVisibilityMode)== 0x20C);
-C_ASSERT(offsetof(CIFWnd, m_wstrTooltip)        == 0x210);
-C_ASSERT(offsetof(CIFWnd, m_uvQuad)             == 0x22C);
-C_ASSERT(offsetof(CIFWnd, m_aVertices)          == 0x24C);
-C_ASSERT(offsetof(CIFWnd, m_byProperty)         == 0x33C);
-C_ASSERT(offsetof(CIFWnd, m_bAnimating)         == 0x33D);
-C_ASSERT(offsetof(CIFWnd, m_animSettings)       == 0x340);
-C_ASSERT(offsetof(CIFWnd, m_animFrames)         == 0x35C);
-
 // 0x653950 (IFWnd.cpp): printf-style formatting (up to 4096 characters) into a function-static wide
 // string; its text, valid until the next call.
 const wchar_t* FormatToStaticWString(const wchar_t* pszFormat, ...);

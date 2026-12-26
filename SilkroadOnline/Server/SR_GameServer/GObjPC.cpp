@@ -4900,7 +4900,7 @@ WORD CGObjPC::CheckCreateCamp(DWORD* pdwOut)
 // GS_DATETIME view of the quest code.
 void GS_DATETIME::GetCurrent()
 {
-    C_ASSERT(sizeof(GS_DATETIME) == sizeof(CDateTime));
+    static_assert(sizeof(GS_DATETIME) == sizeof(CDateTime), "one is read as the other");
     *(CDateTime*)this = CDateTime::GetCurrent();
 }
 

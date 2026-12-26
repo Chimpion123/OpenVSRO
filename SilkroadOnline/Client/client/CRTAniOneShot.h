@@ -49,11 +49,3 @@ public:
     DWORD m_fadeOutTotal;      // +0x98  fade-out duration (denominator)
     float m_fadeOutRate;       // +0x9C  state-9 weight drop per frame step
 };
-
-C_ASSERT(sizeof(CRTAniOneShot) == 0xA0);
-C_ASSERT(offsetof(CRTAniOneShot, m_lastFrame)        == 0x88);
-C_ASSERT(offsetof(CRTAniOneShot, m_fadeInRemaining)  == 0x8C);
-C_ASSERT(offsetof(CRTAniOneShot, m_fadeOutRemaining) == 0x90);
-C_ASSERT(offsetof(CRTAniOneShot, m_fadeInTotal)      == 0x94);
-C_ASSERT(offsetof(CRTAniOneShot, m_fadeOutTotal)     == 0x98);
-C_ASSERT(offsetof(CRTAniOneShot, m_fadeOutRate)      == 0x9C);

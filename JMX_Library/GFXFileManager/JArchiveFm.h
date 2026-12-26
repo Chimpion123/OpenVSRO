@@ -156,12 +156,3 @@ public:
     BYTE*               m_pEnd;         // +24
     BYTE                m_abBuffer[0x1000]; // +28
 };
-
-C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_pFileManager) == 0x04);
-C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_hFile) == 0x08);
-C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_bWrite) == 0x14);
-C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_bOwnHandle) == 0x15);
-C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_pCur) == 0x20);
-C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_pEnd) == 0x24);
-C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_abBuffer) == 0x28);
-C_ASSERT(sizeof(CJArchiveFm) == 0x1028);

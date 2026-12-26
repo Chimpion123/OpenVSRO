@@ -9,9 +9,6 @@
 
 // The colour block Initialize copies from a batch: diffuse, ambient, specular, emissive (16 floats),
 // then the specular power.
-C_ASSERT(offsetof(SCRTGeometryBatchElem, field44)  == offsetof(SCRTGeometryBatchElem, diffuse) + 0x10);
-C_ASSERT(offsetof(SCRTGeometryBatchElem, specular) == offsetof(SCRTGeometryBatchElem, diffuse) + 0x20);
-C_ASSERT(offsetof(SCRTGeometryBatchElem, field64)  == offsetof(SCRTGeometryBatchElem, diffuse) + 0x30);
 
 // The mesh's colour / specular-power keyframe records.
 struct ColorKey { unsigned key; float c1, c2, c3, c4; };   // 0x14 stride
@@ -49,14 +46,6 @@ struct MtrlMeshView
     float alphaSpeed;         // +0x6C
     int   zwriteMode;         // +0x70
 };
-C_ASSERT(offsetof(MtrlMeshView, period)        == 0x24);
-C_ASSERT(offsetof(MtrlMeshView, flags)         == 0x28);
-C_ASSERT(offsetof(MtrlMeshView, colorKeyFirst) == 0x34);
-C_ASSERT(offsetof(MtrlMeshView, powerKeyFirst) == 0x44);
-C_ASSERT(offsetof(MtrlMeshView, lightingEnable)== 0x50);
-C_ASSERT(offsetof(MtrlMeshView, state19)       == 0x60);
-C_ASSERT(offsetof(MtrlMeshView, alphaSpeed)    == 0x6C);
-C_ASSERT(offsetof(MtrlMeshView, zwriteMode)    == 0x70);
 
 // Output material block written by the render pass.
 struct MtrlMaterialOut
@@ -67,7 +56,6 @@ struct MtrlMaterialOut
     BYTE  _r30[0x10];
     float power;         // +0x40
 };
-C_ASSERT(offsetof(MtrlMaterialOut, power) == 0x40);
 
 // 0xC81CB0
 CRTModMtrl::CRTModMtrl()

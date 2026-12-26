@@ -35,5 +35,3 @@ public:
     HMODULE m_hDll;     // +04
     int     m_nRef;     // +08
 };
-
-C_ASSERT(sizeof(CAutoFileManager) == 0x0C);

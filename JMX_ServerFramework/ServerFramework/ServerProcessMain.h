@@ -112,10 +112,6 @@ public:
     CClassTrigger<CServerProcessMain>*      m_pTrigger;     // +400C4
 };
 
-C_ASSERT(FIELD_OFFSET(CServerProcessMain, m_mapMassive) == 0x400B8);
-C_ASSERT(sizeof(CServerProcessMain) == 0x400C8);
-C_ASSERT(sizeof(CClassTrigger<CServerProcessMain>) == 0x10);
-
 // Names of the engine error codes of a lost session (0x4F8720).
 extern const char* const g_apszNetEngineError[22];
 

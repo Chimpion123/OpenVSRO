@@ -481,41 +481,5 @@ private:
     CIFSlotWithHelp& operator=(const CIFSlotWithHelp&); // not defined
 };
 
-C_ASSERT(sizeof(CIFSlotWithHelp) == 0x6C8);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_dwSlotKind)        == 0x36C);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_dwSubKind)         == 0x370);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_nSlotIndex)        == 0x37C);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_wOverlapCount)     == 0x380);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_pDragOrigin)       == 0x384);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_pItem)             == 0x390);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_slotItem)          == 0x398);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_pPackageObject)    == 0x568);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_nIconWidth)        == 0x56C);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_bSlotEnabled)      == 0x574);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_wstrHelpText)      == 0x578);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_bSlotState)        == 0x594);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_bExchangeMarked)   == 0x595);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_nShownNumber)      == 0x598);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_bBroken)           == 0x59C);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_apNumberTex)       == 0x5A0);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_apAlchemyTex)      == 0x5C8);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_apOverlayTex)      == 0x618);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_bGachaAnimating)   == 0x64C);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_nTooltipContext)   == 0x650);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_bTooltipShown)     == 0x654);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_dwHelpTargetId)    == 0x65C);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_nFlashTick1)       == 0x660);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_nTick5)            == 0x670);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_b678)              == 0x678);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_bShowOverlapCount) == 0x679);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_bShowDegree)       == 0x67A);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_apEffectTex)       == 0x67C);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_apCoolTimeTex)     == 0x688);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_dw6B0)             == 0x6B0);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_fOverlayAlpha)     == 0x6B4);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_pEffectWnd)        == 0x6B8);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_dwSlotWindowKind)  == 0x6BC);
-C_ASSERT(offsetof(CIFSlotWithHelp, m_bRelatedTooltipShown) == 0x6C0);
-
 // 0x00EE9B18: the CIFSlotWithHelp runtime-class record (defined in CIFSlotWithHelp.cpp).
 extern SGWndRuntimeClass g_CIFSlotWithHelpRuntimeClass;

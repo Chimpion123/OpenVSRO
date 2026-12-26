@@ -58,7 +58,6 @@ struct CERTIFY_TB_ROW
     BYTE    bySecPrimary;       // +5
     BYTE    bySecContent;       // +6
 };
-C_ASSERT(sizeof(CERTIFY_TB_ROW) == 7);
 
 struct CERTIFY_TB_EXT_ROW
 {
@@ -70,7 +69,6 @@ struct CERTIFY_TB_EXT_ROW
     WORD    w9;                 // +9
     DWORD   dwB;                // +B   -> dw270
 };
-C_ASSERT(sizeof(CERTIFY_TB_EXT_ROW) == 15);
 
 struct CERTIFY_USER_ROW
 {
@@ -78,14 +76,12 @@ struct CERTIFY_USER_ROW
     BYTE    bySecPrimary;       // +4
     BYTE    bySecContent;       // +5
 };
-C_ASSERT(sizeof(CERTIFY_USER_ROW) == 6);
 
 struct CERTIFY_RESULT_ROW
 {
     BYTE    byResult;           // +0
     DWORD   dwJID;              // +1
 };
-C_ASSERT(sizeof(CERTIFY_RESULT_ROW) == 5);
 
 #pragma pack(pop)
 

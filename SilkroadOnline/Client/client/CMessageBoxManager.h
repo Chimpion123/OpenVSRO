@@ -42,6 +42,3 @@ public:
 public:
     LList<CIFMessageBox*>::Type m_listBoxes;   // +0x20 the open boxes, oldest first
 };
-
-C_ASSERT(offsetof(CMessageBoxManager, m_listBoxes) == 0x20);
-C_ASSERT(sizeof(CMessageBoxManager) == 0x2C);

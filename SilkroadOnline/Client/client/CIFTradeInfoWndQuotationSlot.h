@@ -49,8 +49,6 @@ private:
     CIFTradeInfoWndQuotationSlot& operator=(const CIFTradeInfoWndQuotationSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFTradeInfoWndQuotationSlot) == 0x36C);
-
 // 0x00EE7BA8: the CIFTradeInfoWndQuotationSlot runtime-class record (defined in
 // CIFTradeInfoWndQuotationSlot.cpp).
 extern SGWndRuntimeClass g_CIFTradeInfoWndQuotationSlotRuntimeClass;

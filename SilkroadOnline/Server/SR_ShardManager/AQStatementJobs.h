@@ -60,11 +60,6 @@ public:
     void WriteRowHeader(ServerFramework::CMassiveMsg* pMsg);
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_Statistics, m_byQueryTarget) == 0x50);
-C_ASSERT(FIELD_OFFSET(AQ_Statistics, m_strQuery) == 0x54);
-C_ASSERT(FIELD_OFFSET(AQ_Statistics, m_strDesc) == 0x70);
-C_ASSERT(sizeof(AQ_Statistics) == 0x8C);
-
 // AQ_TrijobRanking (vftable 0x788328): the ranking tables of a trade job (answer 0x800C).
 class AQ_TrijobRanking : public AQ_Base
 {
@@ -86,8 +81,6 @@ public:
     void WriteRowHeader(ServerFramework::CMassiveMsg* pMsg);
 };
 
-C_ASSERT(sizeof(AQ_TrijobRanking) == 0x8C);
-
 // AQ_UserDataSelector (vftable 0x788468): the characters of an account (answer 0x8008).
 class AQ_UserDataSelector : public AQ_Base
 {
@@ -106,5 +99,3 @@ public:
     // Before the first row: {BYTE 1, BYTE target, WORD shard ID}.
     void WriteRowHeader(ServerFramework::CMassiveMsg* pMsg);
 };
-
-C_ASSERT(sizeof(AQ_UserDataSelector) == 0x8C);

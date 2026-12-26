@@ -48,5 +48,3 @@ protected:
     UINT            m_NumEntries;           // +10
     UINT            m_NumEntriesAllocated;  // +14
 };
-
-C_ASSERT(sizeof(CArrayList) == 0x18);

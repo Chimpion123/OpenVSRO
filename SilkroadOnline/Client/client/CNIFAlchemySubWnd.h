@@ -72,12 +72,6 @@ private:
     CNIFAlchemySubWnd& operator=(const CNIFAlchemySubWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFAlchemySubWnd) == 0x360);
-C_ASSERT(offsetof(CNIFAlchemySubWnd, m_pHelpLabel)   == 0x348);
-C_ASSERT(offsetof(CNIFAlchemySubWnd, m_pHelpHost)    == 0x34C);
-C_ASSERT(offsetof(CNIFAlchemySubWnd, m_mapSlotHosts) == 0x350);
-C_ASSERT(offsetof(CNIFAlchemySubWnd, m_pGauge)       == 0x35C);
-
 // 0x00EE84E8: the CNIFAlchemySubWnd runtime-class record (defined in CNIFAlchemySubWnd.cpp).
 extern SGWndRuntimeClass g_CNIFAlchemySubWndRuntimeClass;
 

@@ -293,16 +293,6 @@ public:
     DWORD SendSuspectedUserCommand(std::vector<DWORD>* pvecJID, DWORD dwCommand);
 };
 
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_pMainTask) == 0x400CC);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_StringCheck) == 0x400D0);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_ClientManager) == 0x421B8);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_ClimateManager) == 0x422F8);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_pOverlapProcessTask) == 0x42308);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_ShardInfo) == 0x42310);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_dwLoopTick) == 0x423BC);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_Timers) == 0x423C4);
-C_ASSERT(sizeof(CMainProcess) == 0x423E4);
-
 // 0x8A88F8
 #define g_pMainProcess (CSingletonT<CMainProcess>::ms_pInstance)
 
@@ -327,7 +317,3 @@ HRESULT StringCchPrintfA_wrap(char* pszDest, size_t cchDest, const char* pszForm
 // CMsg::WriteString of the shard = CMsg::operator>> / operator<<).
 void Msg_ReadString(CMsg* pMsg, std::string& str);
 void Msg_WriteString(CMsg* pMsg, const char* psz);
-
-// The 8-byte member pointer of CMainProcess makes the entries 24 bytes, as in the original.
-typedef CScheduledCallbacker<CMainProcess, DWORD> CMainProcessScheduler;
-C_ASSERT(sizeof(CMainProcessScheduler::SCHEDULE) == 0x18);

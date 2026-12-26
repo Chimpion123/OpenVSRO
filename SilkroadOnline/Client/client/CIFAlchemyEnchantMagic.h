@@ -96,12 +96,6 @@ private:
     CIFAlchemyEnchantMagic& operator=(const CIFAlchemyEnchantMagic&); // not defined
 };
 
-C_ASSERT(sizeof(CIFAlchemyEnchantMagic) == 0x380);
-C_ASSERT(offsetof(CIFAlchemyEnchantMagic, m_bRequested) == 0x36D);
-C_ASSERT(offsetof(CIFAlchemyEnchantMagic, m_pEffect) == 0x370);
-C_ASSERT(offsetof(CIFAlchemyEnchantMagic, m_ppSlots) == 0x374);
-C_ASSERT(offsetof(CIFAlchemyEnchantMagic, m_bStoneApplied) == 0x37C);
-
 // 0x00EEB610: the CIFAlchemyEnchantMagic runtime-class record (defined in CIFAlchemyEnchantMagic.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFAlchemyEnchantMagicRuntimeClass;

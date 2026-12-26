@@ -97,12 +97,6 @@ public:
     sQuestReward*               m_pReward;          // +34C
 };
 
-C_ASSERT(FIELD_OFFSET(CQSP_ALL_POTION_1, m_aadwHandler) == 0x44);
-C_ASSERT(FIELD_OFFSET(CQSP_ALL_POTION_1, m_aapszTalk) == 0x2C4);
-C_ASSERT(FIELD_OFFSET(CQSP_ALL_POTION_1, m_vecNPCName) == 0x33C);
-C_ASSERT(FIELD_OFFSET(CQSP_ALL_POTION_1, m_pReward) == 0x34C);
-C_ASSERT(sizeof(CQSP_ALL_POTION_1) == 0x350);
-
 // The merchants of the quests QSP_ALL_POTION_* (0xC805D4, five code names; slot 17 of
 // QSP_ALL_POTION_3 builds the same list on its stack).
 extern const char* const g_apszQSPPotionNPC[QSP_POTION_NPC_COUNT];

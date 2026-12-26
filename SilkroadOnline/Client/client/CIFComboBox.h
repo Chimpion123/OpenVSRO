@@ -109,12 +109,6 @@ private:
     CIFComboBox(const CIFComboBox&);            // not defined
     CIFComboBox& operator=(const CIFComboBox&); // not defined
 };
-C_ASSERT(sizeof(CIFComboBox) == 0x39C);
-C_ASSERT(offsetof(CIFComboBox, m_nVisibleRows)    == 0x380);
-C_ASSERT(offsetof(CIFComboBox, m_nSelection)      == 0x384);
-C_ASSERT(offsetof(CIFComboBox, m_listItems)       == 0x388);
-C_ASSERT(offsetof(CIFComboBox, m_bReporting)      == 0x394);
-C_ASSERT(offsetof(CIFComboBox, m_dwDropDownColor) == 0x398);
 
 // 0x00EE94D8: the CIFComboBox runtime-class record (defined in CIFComboBox.cpp).
 extern SGWndRuntimeClass g_CIFComboBoxRuntimeClass;

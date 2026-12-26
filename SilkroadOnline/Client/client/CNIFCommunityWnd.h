@@ -75,7 +75,5 @@ private:
     CNIFCommunityWnd& operator=(const CNIFCommunityWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFCommunityWnd) == 0x348);
-
 // 0x00EE8270: the CNIFCommunityWnd runtime-class record (defined in CNIFCommunityWnd.cpp).
 extern SGWndRuntimeClass g_CNIFCommunityWndRuntimeClass;

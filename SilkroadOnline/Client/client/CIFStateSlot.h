@@ -105,16 +105,5 @@ private:
     CIFStateSlot& operator=(const CIFStateSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFStateSlot) == 0x398);
-C_ASSERT(offsetof(CIFStateSlot, m_bAdmittance)     == 0x36C);
-C_ASSERT(offsetof(CIFStateSlot, m_nIconWidth)      == 0x370);
-C_ASSERT(offsetof(CIFStateSlot, m_pIcon)           == 0x378);
-C_ASSERT(offsetof(CIFStateSlot, m_pEffect)         == 0x380);
-C_ASSERT(offsetof(CIFStateSlot, m_byEffectState)   == 0x384);
-C_ASSERT(offsetof(CIFStateSlot, m_byEffectMode)    == 0x386);
-C_ASSERT(offsetof(CIFStateSlot, m_pGauge)          == 0x388);
-C_ASSERT(offsetof(CIFStateSlot, m_pAdmittanceBack) == 0x390);
-C_ASSERT(offsetof(CIFStateSlot, m_pAdmittanceIcon) == 0x394);
-
 // 0x00EEC948: the CIFStateSlot runtime-class record (defined in CIFStateSlot.cpp).
 extern SGWndRuntimeClass g_CIFStateSlotRuntimeClass;

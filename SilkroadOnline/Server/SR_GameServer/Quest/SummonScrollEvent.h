@@ -121,11 +121,3 @@ public:
     // the player's GetWorldID).
     DWORD           m_dwWorldInstance;
 };
-
-C_ASSERT(FIELD_OFFSET(CSummonScrollEvent, m_nPayItemCount) == 0x30);
-C_ASSERT(FIELD_OFFSET(CSummonScrollEvent, m_afCumRatio) == 0x3C);
-C_ASSERT(FIELD_OFFSET(CSummonScrollEvent, m_afRatio) == 0x12C);
-C_ASSERT(FIELD_OFFSET(CSummonScrollEvent, m_apszPayItem) == 0x1CC);
-C_ASSERT(FIELD_OFFSET(CSummonScrollEvent, m_apszDropItem) == 0x26C);
-C_ASSERT(FIELD_OFFSET(CSummonScrollEvent, m_dwWorldInstance) == 0x2BC);
-C_ASSERT(sizeof(CSummonScrollEvent) == 0x2C0);

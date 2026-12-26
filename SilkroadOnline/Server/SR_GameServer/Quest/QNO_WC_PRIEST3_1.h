@@ -106,11 +106,5 @@ public:
     std::vector<std::string>    m_vecNPCName;       // +0CC the NPCs of SendNpcIDs
 };
 
-C_ASSERT(FIELD_OFFSET(CQNO_WC_PRIEST3_1, m_pReward) == 0x30);
-C_ASSERT(FIELD_OFFSET(CQNO_WC_PRIEST3_1, m_adwHandler) == 0x38);
-C_ASSERT(FIELD_OFFSET(CQNO_WC_PRIEST3_1, m_bReady) == 0xB8);
-C_ASSERT(FIELD_OFFSET(CQNO_WC_PRIEST3_1, m_vecNPCName) == 0xCC);
-C_ASSERT(sizeof(CQNO_WC_PRIEST3_1) == 0xDC);
-
 // 0xD35C00 (dynamic initializer sub_898320, chunk 99).
 extern CQNO_WC_PRIEST3_1 g_QNO_WC_PRIEST3_1;

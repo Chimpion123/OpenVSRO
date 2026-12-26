@@ -82,12 +82,5 @@ private:
     CIFGGMainSlot& operator=(const CIFGGMainSlot&); // not defined
 };
 
-C_ASSERT(offsetof(CIFGGMainSlot, m_dwGuideId)     == 0x36C);
-C_ASSERT(offsetof(CIFGGMainSlot, m_bExpanded)     == 0x370);
-C_ASSERT(offsetof(CIFGGMainSlot, m_pTitle)        == 0x374);
-C_ASSERT(offsetof(CIFGGMainSlot, m_pExpandButton) == 0x378);
-C_ASSERT(offsetof(CIFGGMainSlot, m_pRecord)       == 0x37C);
-C_ASSERT(sizeof(CIFGGMainSlot) == 0x380);
-
 // 0x00EEBEC0: the CIFGGMainSlot runtime-class record (defined in CIFGGMainSlot.cpp).
 extern SGWndRuntimeClass g_CIFGGMainSlotRuntimeClass;

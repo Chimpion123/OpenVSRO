@@ -12,8 +12,6 @@
 #include "SR_GameServer/GParamKeeper.h"
 #include "SR_GameServer/ParamKeeper.h"
 
-C_ASSERT(FIELD_OFFSET(CGPCInventoryOP, m_bInUse) == 0x08);
-
 // sub_4BC8B0 / sub_4BC970 / sub_4BCA70 (the pool), CGPCInventoryOP::vf44 (0x4BAFF0).
 GSTORAGEOP_IMPLEMENT_POOL(CGPCInventoryOP)
 

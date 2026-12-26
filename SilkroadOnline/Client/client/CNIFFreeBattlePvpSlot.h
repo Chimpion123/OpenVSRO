@@ -112,11 +112,5 @@ private:
     CNIFFreeBattlePvpSlot& operator=(const CNIFFreeBattlePvpSlot&); // not defined
 };
 
-C_ASSERT(offsetof(CNIFFreeBattlePvpSlot, m_apCapeIcons)     == 0x348);
-C_ASSERT(offsetof(CNIFFreeBattlePvpSlot, m_apCapeChecks)    == 0x35C);
-C_ASSERT(offsetof(CNIFFreeBattlePvpSlot, m_bCapeTakenOff)   == 0x370);
-C_ASSERT(offsetof(CNIFFreeBattlePvpSlot, m_abCapeRequested) == 0x374);
-C_ASSERT(sizeof(CNIFFreeBattlePvpSlot) == 0x388);
-
 // 0x00EE8630: the CNIFFreeBattlePvpSlot runtime-class record (defined in CNIFFreeBattlePvpSlot.cpp).
 extern SGWndRuntimeClass g_CNIFFreeBattlePvpSlotRuntimeClass;

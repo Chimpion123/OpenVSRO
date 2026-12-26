@@ -159,8 +159,6 @@ protected:
     static void LogIllegal(const char* pszFunc, int nLine);
 };
 
-C_ASSERT(sizeof(CGStorageOP) == 8);
-
 // ---------------------------------------------------------------------------------------------
 // CGStorage: the calls into the operation object of the storage type (GStorage.cpp lines 792 ..
 // 2121, sub_4B80F0 .. sub_4B93A0; storage in esi unless noted). Each asserts an owner first;

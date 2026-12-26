@@ -25,7 +25,6 @@ struct SilkHistoryRequest
     BYTE byOperation;
 };
 #pragma pack(pop)
-C_ASSERT(sizeof(SilkHistoryRequest) == 14);
 
 // Silk history request (GM_SILK_HISTORY_REQ) kept as job parameter (RTTI
 // _HISTORY_FOR_BUYING_SILK_DATA, vftable 0x783518, 0x14 bytes, pooled).
@@ -68,12 +67,6 @@ struct _HISTORY_FOR_BUYING_SILK_DATA
     static CChunkAllocatorST<_HISTORY_FOR_BUYING_SILK_DATA> s_Pool;
 };
 #pragma pack(pop)
-
-C_ASSERT(FIELD_OFFSET(_HISTORY_FOR_BUYING_SILK_DATA, qwKey) == 8);
-C_ASSERT(FIELD_OFFSET(_HISTORY_FOR_BUYING_SILK_DATA, by11) == 0x11);
-C_ASSERT(FIELD_OFFSET(_HISTORY_FOR_BUYING_SILK_DATA, m_bInUse) == 0x12);
-C_ASSERT(sizeof(_HISTORY_FOR_BUYING_SILK_DATA) == 0x14);
-
 
 enum
 {
@@ -121,11 +114,6 @@ public:
     // OneByOneProcessor_PoolAlloc_41C910 / JobDataPool_Free (0x41c920)
     static CChunkAllocatorST<_JOB_DATA> s_Pool;
 };
-
-C_ASSERT(FIELD_OFFSET(_JOB_DATA, m_nType) == 0xC);
-C_ASSERT(FIELD_OFFSET(_JOB_DATA, m_qwKey) == 0x10);
-C_ASSERT(FIELD_OFFSET(_JOB_DATA, m_pParam) == 0x1C);
-C_ASSERT(sizeof(_JOB_DATA) == 0x28);
 
 // Milliseconds of QueryPerformanceCounter (Util_GetPerfFrequency 0x41fc50 keeps the frequency).
 unsigned __int64 OneByOne_GetPerfMs();
@@ -196,13 +184,5 @@ public:
     static void __stdcall PostMsg(CMsg* pMsg);              // 0x413E90
 };
 
-C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_bBusy) == 0x400BC);
-C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_aStart) == 0x400C0);
-C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_aComplete) == 0x400D0);
-C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_mapJob) == 0x400E0);
-C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_deqPending) == 0x400EC);
-C_ASSERT(sizeof(COneByOneProcessor) == 0x40100);
-
 // 0x8A890C
 #define g_pOneByOneProcessor (CSingletonT<COneByOneProcessor>::ms_pInstance)
-

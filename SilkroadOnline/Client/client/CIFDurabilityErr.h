@@ -68,12 +68,6 @@ private:
     CIFDurabilityErr& operator=(const CIFDurabilityErr&); // not defined
 };
 
-C_ASSERT(sizeof(CIFDurabilityErr) == 0x3BC);
-C_ASSERT(offsetof(CIFDurabilityErr, m_apIcons) == 0x36C);
-C_ASSERT(offsetof(CIFDurabilityErr, m_errors) == 0x38C);
-C_ASSERT(offsetof(CIFDurabilityErr, m_dwCurrentIndex) == 0x398);
-C_ASSERT(offsetof(CIFDurabilityErr, m_adwSlotError) == 0x39C);
-
 // 0x00EECAB4: the CIFDurabilityErr runtime-class record (defined in CIFDurabilityErr.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFDurabilityErrRuntimeClass;

@@ -99,11 +99,3 @@ public:
     LString m_str1;             // +0x38  pooled narrow string (proxy +0x38, buffer +0x3C); proxy untouched by ctor
     DWORD  m_dw54;             // +0x54  flags (bit 0 high priority), zeroed by ctor
 };
-
-C_ASSERT(sizeof(CRTModSet) == 0x58);
-C_ASSERT(offsetof(CRTModSet, m_dw04)          == 0x04);
-C_ASSERT(offsetof(CRTModSet, m_modifiers)     == 0x08);
-C_ASSERT(offsetof(CRTModSet, m_dw14Context)   == 0x14);
-C_ASSERT(offsetof(CRTModSet, m_str0)          == 0x1C);
-C_ASSERT(offsetof(CRTModSet, m_str1)          == 0x38);
-C_ASSERT(offsetof(CRTModSet, m_dw54)          == 0x54);

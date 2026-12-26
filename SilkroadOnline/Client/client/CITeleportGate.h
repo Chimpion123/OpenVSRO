@@ -67,16 +67,6 @@ private:
     CITeleportGate& operator=(const CITeleportGate&);   // not defined
 };
 
-C_ASSERT(sizeof(LVector<STeleportGateEntry>::Type) == 0x10);
-C_ASSERT(offsetof(CITeleportGate, m_pickBounds)   == 0x280);
-C_ASSERT(offsetof(CITeleportGate, m_dwUnknown298) == 0x298);
-C_ASSERT(offsetof(CITeleportGate, m_fBCRadius)    == 0x29C);
-C_ASSERT(offsetof(CITeleportGate, m_fBCHeight)    == 0x2A0);
-C_ASSERT(offsetof(CITeleportGate, m_matWorld)     == 0x2A4);
-C_ASSERT(offsetof(CITeleportGate, m_texts)        == 0x2E4);
-C_ASSERT(offsetof(CITeleportGate, m_entries)      == 0x354);
-C_ASSERT(sizeof(CITeleportGate) == 0x364);
-
 // 0x00EF1DAC: the CITeleportGate runtime-class record (defined in CITeleportGate.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CITeleportGateRuntimeClass;

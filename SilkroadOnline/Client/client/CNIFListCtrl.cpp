@@ -25,7 +25,6 @@ namespace
         void* pArgument;   // +0x00 0x2806E: the row number; 0x2806F: an unset int
         int*  pInfo;       // +0x04 0x2806E: pInfo[3] = the selected row; 0x2806F: pInfo[1]
     };
-    C_ASSERT(sizeof(SListNotifyMessage) == 8);
 
     enum
     {

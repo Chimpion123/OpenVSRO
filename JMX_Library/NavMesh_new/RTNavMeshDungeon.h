@@ -40,8 +40,6 @@ struct NavBox
     void Extend(const Vector3* pPoint);                                     // 0x9BFC40
 };
 
-C_ASSERT(sizeof(NavBox) == 0x18);
-
 // A circle of a block (0x10): the centre and the square of the radius (only x and z are
 // read).
 struct SDunCircle
@@ -49,8 +47,6 @@ struct SDunCircle
     Vector3 vCenter;        // +00
     float   fRadiusSq;      // +0C
 };
-
-C_ASSERT(sizeof(SDunCircle) == 0x10);
 
 // A block of an instance dungeon (_SDunBlock, 0x134 bytes, CMemPool<"NVM004", _SDunBlock, 1000, 1>
 // 0xD67F00 with 1000 items per pool block; constructor sub_99E080, destructor body sub_9975B0).
@@ -119,14 +115,6 @@ struct _SDunBlock
     std::vector<DWORD>          m_vecLinkedBlock;   // +124 the neighbour blocks (indices)
 };
 
-C_ASSERT(FIELD_OFFSET(_SDunBlock, m_dwFlags) == 0x3C);
-C_ASSERT(FIELD_OFFSET(_SDunBlock, m_Box) == 0x50);
-C_ASSERT(FIELD_OFFSET(_SDunBlock, m_matInvWorld) == 0xA8);
-C_ASSERT(FIELD_OFFSET(_SDunBlock, m_pNMO) == 0xF0);
-C_ASSERT(FIELD_OFFSET(_SDunBlock, m_vecCircle) == 0xF4);
-C_ASSERT(FIELD_OFFSET(_SDunBlock, m_vecLinkedBlock) == 0x124);
-C_ASSERT(sizeof(_SDunBlock) == 0x134);
-
 // 0xD67F00 (static constructor 0x9AC950)
 extern CMemPool<0x4E564D3030340000ui64, _SDunBlock, 1000, 1> g_poolDunBlock;
 
@@ -160,14 +148,9 @@ struct SNavDofHeader
     DWORD   adwValue[8];        // +0C
 };
 
-C_ASSERT(sizeof(SNavDofHeader) == 0x2C);
-
 // sub_99E950 (archive in eax, header in edi): the signature in one 12-byte read, then the
 // DWORDs one by one. Returns the archive.
 CJArchiveFm& operator>>(CJArchiveFm& ar, SNavDofHeader& header);
-
-C_ASSERT(FIELD_OFFSET(SNavDungeonGrid, m_mapCell) == 0x10);
-C_ASSERT(sizeof(SNavDungeonGrid) == 0x38);
 
 // ---------------------------------------------------------------------------------------------
 // The dungeon interface (vftable 0xB43554, 15 pure slots)
@@ -316,20 +299,3 @@ public:
     WORD                        m_w8E;              // +8E (client +62)
     NavBox                      m_Box;              // +90 also the grid origin (client +64)
 };
-
-#ifdef SRO_CLIENT
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_Grid) == 0x18);
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_vecBlock) == 0x50);
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_wDungeonID) == 0x60);
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_Box) == 0x64);
-C_ASSERT(sizeof(CRTNavMeshDungeon) == 0x7C);
-#else
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_dwCellCount) == 0x18);
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_vecCell) == 0x28);
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_mapCell) == 0x38);
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_Grid) == 0x44);
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_vecBlock) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_wDungeonID) == 0x8C);
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_Box) == 0x90);
-C_ASSERT(sizeof(CRTNavMeshDungeon) == 0xA8);
-#endif

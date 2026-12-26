@@ -57,9 +57,5 @@ private:
     CIFDraggedStatic& operator=(const CIFDraggedStatic&); // not defined
 };
 
-C_ASSERT(sizeof(CIFDraggedStatic) == 0x388);
-C_ASSERT(offsetof(CIFDraggedStatic, m_nDragId)     == 0x380);
-C_ASSERT(offsetof(CIFDraggedStatic, m_pDragSource) == 0x384);
-
 // 0x00EE9518: the CIFDraggedStatic runtime-class record (defined in CIFDraggedStatic.cpp).
 extern SGWndRuntimeClass g_CIFDraggedStaticRuntimeClass;

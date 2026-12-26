@@ -463,7 +463,7 @@ CReferenceData* Shop_GetRefData()
 
 // The price list of a storage update (STORAGE_UPDATE_LIST, sub_42FAB0 resets it) is a RefPrice:
 // the currency mask, then the 16 amounts.
-C_ASSERT(sizeof(STORAGE_UPDATE_LIST) == sizeof(RefPrice));
+static_assert(sizeof(STORAGE_UPDATE_LIST) == sizeof(RefPrice), "one is read as the other");
 
 RefPrice* Shop_GetUpdatePrice(STORAGE_UPDATE* pUpdate)
 {

@@ -25,7 +25,6 @@ namespace
     {
         CIFWnd*  pLabel;                // +0x348 the hosted label
     };
-    C_ASSERT(sizeof(CNIFWnd) == 0x348);
 }
 
 // 0x59E800

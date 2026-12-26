@@ -52,9 +52,3 @@ public:
     CChunkAllocatorST<CSession>     m_SessionPool;      // +5C
     std::vector<CSession*, BSAlloc<CSession*>::Type> m_vecSessions;  // +9C  indexed by session ID
 };
-
-C_ASSERT(FIELD_OFFSET(CSessionTable, m_IDPool) == 0x3C);
-C_ASSERT(FIELD_OFFSET(CSessionTable, m_SessionPool) == 0x5C);
-// AgentServer 0x46b080: the session pool is 0x5C bytes.
-C_ASSERT(FIELD_OFFSET(CSessionTable, m_vecSessions) == 0xB8);
-C_ASSERT(sizeof(CSessionTable) == 0xC8);

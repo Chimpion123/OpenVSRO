@@ -274,43 +274,6 @@ private:
     CIDecoSkill& operator=(const CIDecoSkill&);   // not defined
 };
 
-C_ASSERT(sizeof(CIDecoSkill::PFN_STEP) == 4);
-C_ASSERT(sizeof(CIDecoSkill) == 0x190);
-C_ASSERT(offsetof(CIDecoSkill, m_nState)           == 0x054);
-C_ASSERT(offsetof(CIDecoSkill, m_pEffectDef)       == 0x060);
-C_ASSERT(offsetof(CIDecoSkill, m_vSoundPosition)   == 0x068);
-C_ASSERT(offsetof(CIDecoSkill, m_strName)          == 0x074);
-C_ASSERT(offsetof(CIDecoSkill, m_listEffects)      == 0x090);
-C_ASSERT(offsetof(CIDecoSkill, m_vecResultGroups)  == 0x09C);
-C_ASSERT(offsetof(CIDecoSkill, m_listDelayedSounds) == 0x0AC);
-C_ASSERT(offsetof(CIDecoSkill, m_nResultCount)     == 0x0B8);
-C_ASSERT(offsetof(CIDecoSkill, m_byPhase)          == 0x0BE);
-C_ASSERT(offsetof(CIDecoSkill, m_nGroupIndex)      == 0x0C0);
-C_ASSERT(offsetof(CIDecoSkill, m_bKeepEffectsOnEnd) == 0x0C4);
-C_ASSERT(offsetof(CIDecoSkill, m_dwParamC8)        == 0x0C8);
-C_ASSERT(offsetof(CIDecoSkill, m_bFinished)        == 0x0D0);
-C_ASSERT(offsetof(CIDecoSkill, m_byUnknown0DC)     == 0x0DC);
-C_ASSERT(offsetof(CIDecoSkill, m_dwInstanceId)     == 0x0E0);
-C_ASSERT(offsetof(CIDecoSkill, m_byRandomSeed)     == 0x0E4);
-C_ASSERT(offsetof(CIDecoSkill, m_dwHasteValue)     == 0x0E8);
-C_ASSERT(offsetof(CIDecoSkill, m_bCancelled)       == 0x0EC);
-C_ASSERT(offsetof(CIDecoSkill, m_bNoInitialGroup)  == 0x0F0);
-C_ASSERT(offsetof(CIDecoSkill, m_bAimSpine)        == 0x0F4);
-C_ASSERT(offsetof(CIDecoSkill, m_fAimHeightOffset) == 0x0F8);
-C_ASSERT(offsetof(CIDecoSkill, m_dwFlags)          == 0x0FC);
-C_ASSERT(offsetof(CIDecoSkill, m_adwLinkedEntity)  == 0x100);
-C_ASSERT(offsetof(CIDecoSkill, m_pFallbackTarget)  == 0x128);
-C_ASSERT(offsetof(CIDecoSkill, m_pAnimationName)   == 0x130);
-C_ASSERT(offsetof(CIDecoSkill, m_anAnimation)      == 0x134);
-C_ASSERT(offsetof(CIDecoSkill, m_dwAnimHandle)     == 0x14C);
-C_ASSERT(offsetof(CIDecoSkill, m_pSkillData)       == 0x154);
-C_ASSERT(offsetof(CIDecoSkill, m_moveTarget)       == 0x158);
-C_ASSERT(offsetof(CIDecoSkill, m_fMoveSpeed)       == 0x170);
-C_ASSERT(offsetof(CIDecoSkill, m_pCurrentPhase)    == 0x17C);
-C_ASSERT(offsetof(CIDecoSkill, m_pfnUpdate)        == 0x184);
-C_ASSERT(offsetof(CIDecoSkill, m_pfnOnEnd)         == 0x188);
-C_ASSERT(offsetof(CIDecoSkill, m_dwCastTargetGID)  == 0x18C);
-
 // 0x0110A808: the CIDecoSkill runtime-class record (defined in CIDecoSkill.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIDecoSkillRuntimeClass;

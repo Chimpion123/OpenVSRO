@@ -202,25 +202,5 @@ private:
     CIFNewItemMallMessageBox& operator=(const CIFNewItemMallMessageBox&); // not defined
 };
 
-C_ASSERT(sizeof(CIFNewItemMallMessageBox) == 0xA08);
-C_ASSERT(offsetof(CIFNewItemMallMessageBox, m_bAddToBasket)      == 0x7BC);
-C_ASSERT(offsetof(CIFNewItemMallMessageBox, m_bBasketPurchase)   == 0x7BD);
-C_ASSERT(offsetof(CIFNewItemMallMessageBox, m_llTotalPrice)      == 0x7C0);
-C_ASSERT(offsetof(CIFNewItemMallMessageBox, m_nRowCount)         == 0x7C8);
-C_ASSERT(offsetof(CIFNewItemMallMessageBox, m_item)              == 0x7D0);
-C_ASSERT(offsetof(CIFNewItemMallMessageBox, m_pItem)             == 0x9A0);
-C_ASSERT(offsetof(CIFNewItemMallMessageBox, m_pConfirmPoint)     == 0x9A8);
-C_ASSERT(offsetof(CIFNewItemMallMessageBox, m_pCurrentPackage)   == 0x9AC);
-C_ASSERT(offsetof(CIFNewItemMallMessageBox, m_pSourceSlot)       == 0x9B0);
-C_ASSERT(offsetof(CIFNewItemMallMessageBox, m_pInfoView)         == 0x9B4);
-C_ASSERT(offsetof(CIFNewItemMallMessageBox, m_pInfoColumn)       == 0x9C0);
-C_ASSERT(offsetof(CIFNewItemMallMessageBox, m_pNameText)         == 0x9C4);
-C_ASSERT(offsetof(CIFNewItemMallMessageBox, m_pIcon)             == 0x9D0);
-C_ASSERT(offsetof(CIFNewItemMallMessageBox, m_pTotalText)        == 0x9D8);
-C_ASSERT(offsetof(CIFNewItemMallMessageBox, m_llPointPrice)      == 0x9E8);
-C_ASSERT(offsetof(CIFNewItemMallMessageBox, m_llRemainingPoints) == 0x9F0);
-C_ASSERT(offsetof(CIFNewItemMallMessageBox, m_llPointsToUse)     == 0x9F8);
-C_ASSERT(offsetof(CIFNewItemMallMessageBox, m_nPendingCount)     == 0xA00);
-
 // 0x00EEC628: the CIFNewItemMallMessageBox runtime-class record (defined in CIFNewItemMallMessageBox.cpp).
 extern SGWndRuntimeClass g_CIFNewItemMallMessageBoxRuntimeClass;

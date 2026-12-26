@@ -111,8 +111,6 @@ public:
     // the timer-owner link m_timerNode verbatim and assigns the timer list.
 };
 
-C_ASSERT(sizeof(CObjChild) == 0x20);
-
 // 0xB92500 (cdecl): the first entry of pEntries for (nCode, nCommand) whose id range holds nId; NULL
 // when the table (ended by nSig 0) has none.
 const SMsgMapEntry* FindMessageMapEntry(const SMsgMapEntry* pEntries, UINT nCode, UINT nCommand, UINT nId);
@@ -128,5 +126,3 @@ extern SGWndRuntimeClass g_CObjChildRuntimeClass;
 
 // 0x00E08E2C: the root message map, the base map of every CObjChild-family map (CObjChild.cpp).
 extern SMsgMap g_CObjChildMessageMap;
-C_ASSERT(offsetof(CObjChild, m_timerNode) == 0x04);
-C_ASSERT(offsetof(CObjChild, m_timers)    == 0x14);

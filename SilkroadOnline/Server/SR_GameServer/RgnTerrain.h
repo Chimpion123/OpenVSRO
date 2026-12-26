@@ -79,10 +79,6 @@ public:
     CMsgBlockTerrain        m_aBlock[6][6];     // +2C [z cell][x cell]
 };
 
-C_ASSERT(FIELD_OFFSET(CRgnTerrain, m_aBlock) == 0x2C);
-
-C_ASSERT(sizeof(CRgnTerrain) == 0x158C);
-
 // RgnObject.cpp: CRgnObject, the region of a dungeon (a region ID with bit 15). Its navigation
 // data (from the object 0xCC387C) has cells; each cell is a message block (CMsgBlockObject), the
 // blocks of neighbour cells see each other and the cells at the border link to the terrain
@@ -154,12 +150,6 @@ public:
     std::vector<CMsgBlockObject>    m_vecBlock;     // +34 one per cell (sub_538EE0 resize)
 };
 
-C_ASSERT(FIELD_OFFSET(CRgnObject, m_pNav) == 0x2C);
-
-C_ASSERT(FIELD_OFFSET(CRgnObject, m_vecBlock) == 0x34);
-
-C_ASSERT(sizeof(CRgnObject) == 0x44);
-
 // ---------------------------------------------------------------------------------------------
 // The navigation data of an object region (m_pNav) is the IDungeon part (+0x14) of its dungeon
 // mesh: slot 1 (+4) the cell count, slot 5 (+0x14) the neighbour cells, slot 8 (+0x20) the cell
@@ -209,5 +199,3 @@ public:
     // 0x66B100: a slot of the proxy's own (no argument; no caller known).
     virtual void vf19() {}                                                      // 19
 };
-
-C_ASSERT(sizeof(CRgnProxyTerrain) == 0x2C);

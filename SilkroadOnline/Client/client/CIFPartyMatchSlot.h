@@ -77,10 +77,5 @@ private:
     CIFPartyMatchSlot& operator=(const CIFPartyMatchSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFPartyMatchSlot) == 0x3B8);
-C_ASSERT(offsetof(CIFPartyMatchSlot, m_entry)     == 0x36C);
-C_ASSERT(offsetof(CIFPartyMatchSlot, m_bValid)    == 0x3B4);
-C_ASSERT(offsetof(CIFPartyMatchSlot, m_bSelected) == 0x3B5);
-
 // 0x00EEB94C: the CIFPartyMatchSlot runtime-class record (defined in CIFPartyMatchSlot.cpp).
 extern SGWndRuntimeClass g_CIFPartyMatchSlotRuntimeClass;

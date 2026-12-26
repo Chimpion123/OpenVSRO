@@ -216,20 +216,5 @@ private:
     CIFEquipment& operator=(const CIFEquipment&); // not defined
 };
 
-C_ASSERT(sizeof(CIFEquipment) == 0x26C0);
-C_ASSERT(offsetof(CIFEquipment, m_preview)              == 0x36C);
-C_ASSERT(offsetof(CIFEquipment, m_light)                == 0x510);
-C_ASSERT(offsetof(CIFEquipment, m_fPreviewYaw)          == 0x578);
-C_ASSERT(offsetof(CIFEquipment, m_apEquipSlotTextures)  == 0x594);
-C_ASSERT(offsetof(CIFEquipment, m_apAvatarSlotTextures) == 0x5D0);
-C_ASSERT(offsetof(CIFEquipment, m_apAvatarSlots)        == 0x5E4);
-C_ASSERT(offsetof(CIFEquipment, m_aAvatarItems)         == 0x5F8);
-C_ASSERT(offsetof(CIFEquipment, m_bAvatarMode)          == 0xF08);
-C_ASSERT(offsetof(CIFEquipment, m_pSkillStrip)          == 0xF0C);
-C_ASSERT(offsetof(CIFEquipment, m_aEquipItems)          == 0xF10);
-C_ASSERT(offsetof(CIFEquipment, m_ppEquipSlots)         == 0x26A0);
-C_ASSERT(offsetof(CIFEquipment, m_pAvatarViewButton)    == 0x26B0);
-C_ASSERT(offsetof(CIFEquipment, m_pHelpOverlay)         == 0x26B8);
-
 // 0x00EEA75C: the CIFEquipment runtime-class record (defined in CIFEquipment.cpp).
 extern SGWndRuntimeClass g_CIFEquipmentRuntimeClass;

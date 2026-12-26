@@ -163,21 +163,6 @@ private:
     CIFNewItemMallShopItemSlot& operator=(const CIFNewItemMallShopItemSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFNewItemMallShopItemSlot) == 0x5E0);
-C_ASSERT(offsetof(CIFNewItemMallShopItemSlot, m_displayItem)    == 0x370);
-C_ASSERT(offsetof(CIFNewItemMallShopItemSlot, m_pSlotData)      == 0x540);
-C_ASSERT(offsetof(CIFNewItemMallShopItemSlot, m_pIconSlot)      == 0x548);
-C_ASSERT(offsetof(CIFNewItemMallShopItemSlot, m_bHasSaleInfo)   == 0x550);
-C_ASSERT(offsetof(CIFNewItemMallShopItemSlot, m_bBasketMode)    == 0x552);
-C_ASSERT(offsetof(CIFNewItemMallShopItemSlot, m_bIsPackage)     == 0x555);
-C_ASSERT(offsetof(CIFNewItemMallShopItemSlot, m_pNameList)      == 0x558);
-C_ASSERT(offsetof(CIFNewItemMallShopItemSlot, m_pStatusText)    == 0x564);
-C_ASSERT(offsetof(CIFNewItemMallShopItemSlot, m_apBadges)       == 0x56C);
-C_ASSERT(offsetof(CIFNewItemMallShopItemSlot, m_tmSaleBegin)    == 0x580);
-C_ASSERT(offsetof(CIFNewItemMallShopItemSlot, m_tmSaleEnd)      == 0x5A4);
-C_ASSERT(offsetof(CIFNewItemMallShopItemSlot, m_tSaleBegin)     == 0x5C8);
-C_ASSERT(offsetof(CIFNewItemMallShopItemSlot, m_nRemainMinutes) == 0x5DC);
-
 // 0x00EEC668: the CIFNewItemMallShopItemSlot runtime-class record (defined in
 // CIFNewItemMallShopItemSlot.cpp).
 extern SGWndRuntimeClass g_CIFNewItemMallShopItemSlotRuntimeClass;

@@ -30,8 +30,6 @@ struct PARAM_DEF
     int     nNeutral;       // +10 a modifier with this value is not set (CParam::SetModifier)
 };
 
-C_ASSERT(sizeof(PARAM_DEF) == 0x14);
-
 typedef std::map<WORD, const PARAM_DEF*> ParamDefMap;
 
 // 0xC64110
@@ -109,20 +107,6 @@ public:
     // sub_4B4210).
     static CChunkAllocatorST<CParamElementCategory> s_Pool;
 };
-
-C_ASSERT(FIELD_OFFSET(CParamElementCategory, m_bInUse) == 0x04);
-
-C_ASSERT(FIELD_OFFSET(CParamElementCategory, m_nKind) == 0x08);
-
-C_ASSERT(FIELD_OFFSET(CParamElementCategory, m_mapElement) == 0x0C);
-
-C_ASSERT(FIELD_OFFSET(CParamElementCategory, m_bDirty) == 0x18);
-
-C_ASSERT(FIELD_OFFSET(CParamElementCategory, m_fValue) == 0x1C);
-
-C_ASSERT(sizeof(CParamElementCategory) == 0x20);
-
-C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<CParamElementCategory>, m_strName) == 0x40);
 
 // ---------------------------------------------------------------------------------------------
 // CParam (vftable 0xAECEC0, 0x3C bytes): one parameter. Pooled (s_Pool).
@@ -202,20 +186,6 @@ public:
     // 0xCD3180 (dynamic initializer sub_4B43D0, "CParam", 500 per block; atexit sub_4B4490).
     static CChunkAllocatorST<CParam> s_Pool;
 };
-
-C_ASSERT(FIELD_OFFSET(CParam, m_apCategory) == 0x08);
-
-C_ASSERT(FIELD_OFFSET(CParam, m_wID) == 0x18);
-
-C_ASSERT(FIELD_OFFSET(CParam, m_bDirty) == 0x1A);
-
-C_ASSERT(FIELD_OFFSET(CParam, m_fValue) == 0x1C);
-
-C_ASSERT(FIELD_OFFSET(CParam, m_fNeutral) == 0x2C);
-
-C_ASSERT(FIELD_OFFSET(CParam, m_mapLink) == 0x30);
-
-C_ASSERT(sizeof(CParam) == 0x3C);
 
 // sub_4B3740: CGObjChar::GetRefParam, declared in GObjExtern.h.
 

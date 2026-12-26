@@ -56,13 +56,6 @@ private:
     CEScript& operator=(const CEScript&);   // not defined
 };
 
-C_ASSERT(sizeof(CEScript) == 0xB8);
-C_ASSERT(offsetof(CEScript, m_dwNextTimerId)    == 0x84);
-C_ASSERT(offsetof(CEScript, m_setScriptObjects) == 0x88);
-C_ASSERT(offsetof(CEScript, m_mapCharacterData) == 0x94);
-C_ASSERT(offsetof(CEScript, m_mapTimerToObject) == 0xA0);
-C_ASSERT(offsetof(CEScript, m_mapObjectToTimer) == 0xAC);
-
 // 0x00EE74A0: the CEScript runtime-class record (defined in CEScript.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CEScriptRuntimeClass;

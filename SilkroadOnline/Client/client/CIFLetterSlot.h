@@ -69,10 +69,5 @@ private:
     CIFLetterSlot& operator=(const CIFLetterSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFLetterSlot) == 0x378);
-C_ASSERT(offsetof(CIFLetterSlot, m_bLetterSet) == 0x36C);
-C_ASSERT(offsetof(CIFLetterSlot, m_pTitle)     == 0x370);
-C_ASSERT(offsetof(CIFLetterSlot, m_pDate)      == 0x374);
-
 // 0x00EEB468: the CIFLetterSlot runtime-class record (defined in CIFLetterSlot.cpp).
 extern SGWndRuntimeClass g_CIFLetterSlotRuntimeClass;

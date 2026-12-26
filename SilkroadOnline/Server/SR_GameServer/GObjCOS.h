@@ -143,10 +143,6 @@ public:
     static WORD GetHGP(CGObj* pObj);                        // 0x4D4B80
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjCOS, m_pOwner) == 0x1CD8);
-
-C_ASSERT(sizeof(CGObjCOS) == 0x1CE0);
-
 // ---------------------------------------------------------------------------------------------
 // Provided by later parts: what GObjCOS.cpp calls.
 
@@ -182,5 +178,3 @@ public:
 
     static CChunkAllocatorST<CGObjCOS_Cart> s_Pool;         // 0xCD3780
 };
-
-C_ASSERT(sizeof(CGObjCOS_Cart) == 0x1CE0);

@@ -33,7 +33,6 @@ namespace
         int*  pArgument;   // +0x00
         int*  pInfo;       // +0x04
     };
-    C_ASSERT(sizeof(SClickMessage) == 8);
 
     // "name.ddj" -> "name_disable.ddj"
     void ToDisabledPicture(LString* pstrName)

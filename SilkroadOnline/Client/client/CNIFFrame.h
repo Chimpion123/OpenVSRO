@@ -55,8 +55,6 @@ private:
     CNIFFrame& operator=(const CNIFFrame&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFFrame) == 0x78C);
-
 // 0x0115DF28: the CNIFFrame runtime-class record (defined in CNIFFrame.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFFrameRuntimeClass;

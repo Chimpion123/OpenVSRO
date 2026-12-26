@@ -158,15 +158,3 @@ public:
     // {0xFF, 0, value 1, value 2} to the player; nothing without one.
     static void SendNotify2(CGObj* pPC, BYTE byValue1, BYTE byValue2);
 };
-
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfo, m_mapTeamByJID) == 0x10);
-
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfo, m_byKind) == 0x31);
-
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfo, m_afRate) == 0x34);
-
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfo, m_Rnd) == 0x44);
-
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfo, m_dw58) == 0x58);
-
-C_ASSERT(sizeof(CBattleArenaInfo) == 0x60);

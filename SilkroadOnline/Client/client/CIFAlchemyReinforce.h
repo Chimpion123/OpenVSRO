@@ -133,15 +133,5 @@ private:
     CIFAlchemyReinforce& operator=(const CIFAlchemyReinforce&); // not defined
 };
 
-C_ASSERT(offsetof(CIFAlchemyReinforce, m_by36C)               == 0x36C);
-C_ASSERT(offsetof(CIFAlchemyReinforce, m_dwSnapshotDurability) == 0x370);
-C_ASSERT(offsetof(CIFAlchemyReinforce, m_bTimerRunning)       == 0x378);
-C_ASSERT(offsetof(CIFAlchemyReinforce, m_bProcessing)         == 0x379);
-C_ASSERT(offsetof(CIFAlchemyReinforce, m_bResultReceived)     == 0x37A);
-C_ASSERT(offsetof(CIFAlchemyReinforce, m_pEffect)             == 0x37C);
-C_ASSERT(offsetof(CIFAlchemyReinforce, m_ppSlots)             == 0x380);
-C_ASSERT(offsetof(CIFAlchemyReinforce, m_pButton30)           == 0x384);
-C_ASSERT(sizeof(CIFAlchemyReinforce) == 0x388);
-
 // 0x00EEB654: the CIFAlchemyReinforce runtime-class record (defined in CIFAlchemyReinforce.cpp).
 extern SGWndRuntimeClass g_CIFAlchemyReinforceRuntimeClass;

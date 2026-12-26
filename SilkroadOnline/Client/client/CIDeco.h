@@ -52,8 +52,6 @@ private:
     CIDeco& operator=(const CIDeco&);   // not defined
 };
 
-C_ASSERT(sizeof(CIDeco) == 0x54);
-
 // 0x0110A750: the CIDeco runtime-class record (defined in CIDeco.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIDecoRuntimeClass;

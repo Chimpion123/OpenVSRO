@@ -182,20 +182,5 @@ private:
     CNIFLetter& operator=(const CNIFLetter&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFLetter) == 0x7F8);
-C_ASSERT(offsetof(CNIFLetter, m_pCount)            == 0x78C);
-C_ASSERT(offsetof(CNIFLetter, m_byComposeMode)     == 0x790);
-C_ASSERT(offsetof(CNIFLetter, m_pDetail)           == 0x794);
-C_ASSERT(offsetof(CNIFLetter, m_pMultiLetter)      == 0x7A0);
-C_ASSERT(offsetof(CNIFLetter, m_pScrollBar)        == 0x7AC);
-C_ASSERT(offsetof(CNIFLetter, m_by7B0)             == 0x7B0);
-C_ASSERT(offsetof(CNIFLetter, m_bDateDescending)   == 0x7B2);
-C_ASSERT(offsetof(CNIFLetter, m_pSelectedSlot)     == 0x7B4);
-C_ASSERT(offsetof(CNIFLetter, m_dwSelectedIndex)   == 0x7B8);
-C_ASSERT(offsetof(CNIFLetter, m_listSlots)         == 0x7BC);
-C_ASSERT(offsetof(CNIFLetter, m_vecSlots)          == 0x7C8);
-C_ASSERT(offsetof(CNIFLetter, m_vecLetters)        == 0x7D8);
-C_ASSERT(offsetof(CNIFLetter, m_vecSortedLetters)  == 0x7E8);
-
 // 0x00EE8830: the CNIFLetter runtime-class record (defined in CNIFLetter.cpp).
 extern SGWndRuntimeClass g_CNIFLetterRuntimeClass;

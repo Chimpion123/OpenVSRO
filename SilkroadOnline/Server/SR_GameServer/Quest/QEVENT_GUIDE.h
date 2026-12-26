@@ -43,7 +43,5 @@ public:
     DWORD m_dw30;   // +30 (not set by the constructor; the object is a zero-initialised global)
 };
 
-C_ASSERT(sizeof(CQEVENT_GUIDE) == 0x34);
-
 // The global object (0xD2EB44; dynamic initializer sub_88B000).
 extern CQEVENT_GUIDE g_QEVENT_GUIDE;

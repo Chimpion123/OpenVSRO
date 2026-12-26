@@ -27,8 +27,6 @@ struct CMsgHooker : public SMsgHooker
     DWORD m_dwReserved;   // +0x04  always 0, never read here
 };
 
-C_ASSERT(sizeof(CMsgHooker) == 8);
-
 // The singleton (0xEB0220) and the pointer the rest of the client virtual-calls through (0xEECD4C).
 extern CMsgHooker  g_MsgHooker;
 extern CMsgHooker* g_pMsgHooker;

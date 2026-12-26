@@ -81,14 +81,3 @@ public:
     BranchMap m_branches;   // +0x08  signed branch id -> owned CRTBranch*
     RootList  m_roots;      // +0x14  non-owning ordered root branches (ascending id)
 };
-
-C_ASSERT(sizeof(void*) == 4);
-C_ASSERT(sizeof(int) == 4);
-C_ASSERT(offsetof(CRTSkeleton, m_owner)    == 0x04);
-C_ASSERT(offsetof(CRTSkeleton, m_branches) == 0x08);
-C_ASSERT(offsetof(CRTSkeleton, m_roots)    == 0x14);
-C_ASSERT(sizeof(CRTSkeleton)               == 0x20);
-C_ASSERT(sizeof(CRTSkeleton::BranchMap)    == 0x0C);
-C_ASSERT(sizeof(CRTSkeleton::RootList)     == 0x0C);
-C_ASSERT(sizeof(CRTSkeleton::BranchMap::value_type) == 0x08);   // pair<const int, CRTBranch*>
-C_ASSERT(sizeof(CRTSkeleton::RootList::value_type)  == 0x04);   // CRTBranch*

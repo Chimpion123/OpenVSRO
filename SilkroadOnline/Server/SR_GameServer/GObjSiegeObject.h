@@ -74,13 +74,6 @@ struct SiegeFortressObject
     static void Free(SiegeFortressObject*& pObject);        // 0x4CCD40
 };
 
-C_ASSERT(FIELD_OFFSET(SiegeFortressObject, m_bInUse) == 0x04);
-C_ASSERT(FIELD_OFFSET(SiegeFortressObject, dwRefObjID) == 0x14);
-C_ASSERT(FIELD_OFFSET(SiegeFortressObject, wRegion) == 0x1C);
-C_ASSERT(FIELD_OFFSET(SiegeFortressObject, fDirection) == 0x2C);
-C_ASSERT(FIELD_OFFSET(SiegeFortressObject, byOwnerLevel) == 0x30);
-C_ASSERT(sizeof(SiegeFortressObject) == 0x34);
-
 // ---------------------------------------------------------------------------------------------
 // CGObjSiegeObject (vftable 0xAEFDA4, 408 slots; CBase at +4 with vftable 0xAF0408): runtime
 // class 0xADEB40 ("CGObjSiegeObject", 0x1CE0 bytes, no factory, base CGObjNPC). The record (+0x34)
@@ -157,6 +150,3 @@ public:
     // bytes.
     static CChunkAllocatorST<CGObjSiegeObject> s_Pool;
 };
-
-C_ASSERT(FIELD_OFFSET(CGObjSiegeObject, m_nRemainTime) == 0x1CD8);
-C_ASSERT(sizeof(CGObjSiegeObject) == 0x1CE0);

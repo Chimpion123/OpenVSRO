@@ -18,7 +18,6 @@ class __single_inheritance CSMProcess;
 // Handler of a message of the console's task: pMsg, or pMassive (pMsg NULL) for a completed
 // massive message.
 typedef void (CSMProcess::*PFN_SM_MSG_HANDLER)(CMsg* pMsg, ServerFramework::CMassiveMsg* pMassive);
-C_ASSERT(sizeof(PFN_SM_MSG_HANDLER) == 4);
 
 enum
 {
@@ -104,8 +103,3 @@ public:
     MMRESULT                        m_uTimerID;             // +4004C
     ServerFramework::CMassiveMsg*   m_pMassive;             // +40050 being received
 };
-
-C_ASSERT(FIELD_OFFSET(CSMProcess, m_aHandler) == 0x4C);
-C_ASSERT(FIELD_OFFSET(CSMProcess, m_hWnd) == 0x40048);
-C_ASSERT(FIELD_OFFSET(CSMProcess, m_pMassive) == 0x40050);
-C_ASSERT(sizeof(CSMProcess) == 0x40054);

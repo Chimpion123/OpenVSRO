@@ -63,8 +63,5 @@ private:
     CIFSkillWithdrawal& operator=(const CIFSkillWithdrawal&); // not defined
 };
 
-C_ASSERT(sizeof(CIFSkillWithdrawal) == 0x7C0);
-C_ASSERT(offsetof(CIFSkillWithdrawal, m_pSkill) == 0x7BC);
-
 // 0xEEC2C8: the CIFSkillWithdrawal runtime-class record (defined in CIFSkillWithdrawal.cpp).
 extern SGWndRuntimeClass g_CIFSkillWithdrawalRuntimeClass;

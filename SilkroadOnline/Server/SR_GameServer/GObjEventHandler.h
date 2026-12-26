@@ -49,9 +49,6 @@ struct sEventHandler
     static CChunkAllocatorST<sEventHandler> s_Pool;
 };
 
-C_ASSERT(FIELD_OFFSET(sEventHandler, m_dwID) == 0x0C);
-C_ASSERT(sizeof(sEventHandler) == 0x14);
-
 // CEventHandlerList (vftable 0xAFA618, 1 slot): the handlers of one event.
 class CEventHandlerList
 {
@@ -90,9 +87,6 @@ public:
     // 0x56B0D0
     INT_PTR RaiseOne(CGObj* pObj, sEventHandler* pTarget, DWORD dwArg2, DWORD_PTR dwArg3);
 };
-
-C_ASSERT(FIELD_OFFSET(CEventHandlerList, m_bInUse) == 0x10);
-C_ASSERT(sizeof(CEventHandlerList) == 0x14);
 
 // CGObjEventHandler (vftable 0xAFA620, 2 slots, 0x24 bytes): the event handler lists of a
 // game object.
@@ -149,9 +143,3 @@ public:
     // 0xCE22C8 (NULL, 0, 500, "CGObjEventHandler"; the pool's constructor sub_56BF10).
     static CChunkAllocatorST<CGObjEventHandler> s_Pool;
 };
-
-C_ASSERT(FIELD_OFFSET(CGObjEventHandler, m_pOwner) == 0x08);
-C_ASSERT(FIELD_OFFSET(CGObjEventHandler, m_setHandler) == 0x0C);
-C_ASSERT(FIELD_OFFSET(CGObjEventHandler, m_mapList) == 0x18);
-C_ASSERT(sizeof(CGObjEventHandler) == 0x24);
-

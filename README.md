@@ -57,8 +57,7 @@ SR_GameServer (plus `/LARGEADDRESSAWARE`), system libraries in the original impo
 manifest embedded with `mt.exe` (without UAC settings, like the originals'). See the comments in
 `targets.py`.
 
-The class layouts of the 32-bit originals are recorded next to the classes as `C_ASSERT`s, for
-comparing with their code; the build does not check them. `BS_WIRE_ASSERT` checks the structures of
+The offsets in the comments of the classes are those of the 32-bit originals. `BS_WIRE_ASSERT` checks the structures of
 packets, files and database rows. The build uses the checked-iterator mode of the
 originals (`_ITERATOR_DEBUG_LEVEL=1`, once `_SECURE_SCL=1`); a failed check throws `std::out_of_range` as in the originals
 (`JMX_Library/BSLib/Toolset.h`, `tools/gen_stl.py`).

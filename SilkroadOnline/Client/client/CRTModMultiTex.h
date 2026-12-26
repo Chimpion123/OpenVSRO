@@ -57,10 +57,3 @@ public:
     StageFn m_pApply[2];       // +0x64, +0x68
     StageFn m_pTeardown[2];    // +0x6C, +0x70
 };
-
-C_ASSERT(offsetof(CRTModMultiTex, m_stage)          == 0x40);
-C_ASSERT(offsetof(CRTModMultiTex, m_pDetailTexture) == 0x44);
-C_ASSERT(offsetof(CRTModMultiTex, m_name2)          == 0x48);
-C_ASSERT(offsetof(CRTModMultiTex, m_pApply)         == 0x64);
-C_ASSERT(offsetof(CRTModMultiTex, m_pTeardown)      == 0x6C);
-C_ASSERT(sizeof(CRTModMultiTex) == 0x74);

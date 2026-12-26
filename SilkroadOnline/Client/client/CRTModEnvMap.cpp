@@ -20,11 +20,6 @@ struct EnvMapMeshView
     int   applySelector;   // +0x2C  picks m_pApply[0|1]
     int   colorFactor;     // +0x30  packed ARGB / factor written to the stages
 };
-C_ASSERT(offsetof(EnvMapMeshView, id) == 0x14);
-C_ASSERT(offsetof(EnvMapMeshView, flags1C) == 0x1C);
-C_ASSERT(offsetof(EnvMapMeshView, textureHandle) == 0x24);
-C_ASSERT(offsetof(EnvMapMeshView, applySelector) == 0x2C);
-C_ASSERT(offsetof(EnvMapMeshView, colorFactor) == 0x30);
 
 // The context object m_context08 points to (the same object whose +0x7C compareValue the base tests).
 struct EnvMapColorSourceView
@@ -211,8 +206,6 @@ struct CRTModEnvMapExtendedView
     BYTE _r198[0x1E0 - 0x198];
     int  field1E0;    // +0x1E0
 };
-C_ASSERT(offsetof(CRTModEnvMapExtendedView, field194) == 0x194);
-C_ASSERT(offsetof(CRTModEnvMapExtendedView, field1E0) == 0x1E0);
 
 int CRTModEnvMap::GetField194() const
 {

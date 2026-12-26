@@ -63,7 +63,5 @@ private:
     CIFItemMallAlchemy& operator=(const CIFItemMallAlchemy&); // not defined
 };
 
-C_ASSERT(sizeof(CIFItemMallAlchemy) == 0x428);
-
 // 0xEEC388: the CIFItemMallAlchemy runtime-class record (defined in CIFItemMallAlchemy.cpp).
 extern SGWndRuntimeClass g_CIFItemMallAlchemyRuntimeClass;

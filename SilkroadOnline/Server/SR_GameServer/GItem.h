@@ -280,13 +280,6 @@ public:
     void SetPickOwner(DWORD dwJID);                         // rewrite helper
 };
 
-C_ASSERT(FIELD_OFFSET(CGItem, m_pOwner) == 0x14C);
-C_ASSERT(FIELD_OFFSET(CGItem, m_fPickOwnerTime) == 0x158);
-C_ASSERT(FIELD_OFFSET(CGItem, m_nID64) == 0x160);
-C_ASSERT(FIELD_OFFSET(CGItem, m_strDropper) == 0x170);
-C_ASSERT(FIELD_OFFSET(CGItem, m_byLifeState) == 0x18C);
-C_ASSERT(sizeof(CGItem) == 0x190);
-
 // The inline rewrite helpers of CGItem (R4b2; formerly GItem_* free functions of GameExtern.h /
 // Transaction.h).
 

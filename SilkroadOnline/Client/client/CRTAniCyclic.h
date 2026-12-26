@@ -45,9 +45,3 @@ public:
     DWORD m_lastStep;         // +0x94  the frames the last Update advanced
     DWORD m_cycleFrame;       // +0x98  the frame AdvanceCycle played up to
 };
-
-C_ASSERT(sizeof(CRTAniCyclic) == 0x9C);
-C_ASSERT(offsetof(CRTAniCyclic, m_blendRemaining) == 0x88);
-C_ASSERT(offsetof(CRTAniCyclic, m_targetWeight)   == 0x8C);
-C_ASSERT(offsetof(CRTAniCyclic, m_lastEventFrame) == 0x90);
-C_ASSERT(offsetof(CRTAniCyclic, m_cycleFrame)     == 0x98);

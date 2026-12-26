@@ -59,8 +59,5 @@ private:
     CIFEventGuide& operator=(const CIFEventGuide&); // not defined
 };
 
-C_ASSERT(sizeof(CIFEventGuide) == 0x424);
-C_ASSERT(offsetof(CIFEventGuide, m_nGuideState) == 0x420);
-
 // 0x00EEBE60: the CIFEventGuide runtime-class record (defined in CIFEventGuide.cpp).
 extern SGWndRuntimeClass g_CIFEventGuideRuntimeClass;

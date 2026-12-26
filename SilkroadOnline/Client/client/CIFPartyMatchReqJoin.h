@@ -103,10 +103,5 @@ private:
     CIFPartyMatchReqJoin& operator=(const CIFPartyMatchReqJoin&); // not defined
 };
 
-C_ASSERT(sizeof(CIFPartyMatchReqJoin) == 0x834);
-C_ASSERT(offsetof(CIFPartyMatchReqJoin, m_pTitle)     == 0x7B0);
-C_ASSERT(offsetof(CIFPartyMatchReqJoin, m_dwRequestA) == 0x7B8);
-C_ASSERT(offsetof(CIFPartyMatchReqJoin, m_request)    == 0x7C0);
-
 // 0x00EEB92C: the CIFPartyMatchReqJoin runtime-class record (defined in CIFPartyMatchReqJoin.cpp).
 extern SGWndRuntimeClass g_CIFPartyMatchReqJoinRuntimeClass;

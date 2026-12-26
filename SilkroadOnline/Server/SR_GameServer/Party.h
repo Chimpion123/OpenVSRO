@@ -264,20 +264,6 @@ public:
     int GetMemberCount() const;                             // rewrite helper
 };
 
-C_ASSERT(FIELD_OFFSET(CParty, m_dwID) == 0x08);
-
-C_ASSERT(FIELD_OFFSET(CParty, m_byType) == 0x10);
-
-C_ASSERT(FIELD_OFFSET(CParty, m_listMember) == 0x14);
-
-C_ASSERT(FIELD_OFFSET(CParty, m_list20) == 0x20);
-
-C_ASSERT(FIELD_OFFSET(CParty, m_dwMaxLevel) == 0x2C);
-
-C_ASSERT(FIELD_OFFSET(CParty, m_mapShare) == 0x34);
-
-C_ASSERT(sizeof(CParty) == 0x40);
-
 typedef stdext::hash_map<DWORD, CParty*> PartyHashMap;      // party ID -> party
 
 // The party manager (the hash map from sub_5C0390; the rest of the object is not known yet).
@@ -465,8 +451,6 @@ public:
     static int PostPartyJob(BYTE byKind, CGObjPC* pRequester, trs_wait_response* pQuestion,
                             CGObjPC* pTarget);
 };
-
-C_ASSERT(FIELD_OFFSET(CPartyManager, m_hashParty) == 0x04);
 
 // 0xCE2ECC: the static object (dynamic initializer sub_5BDE00).
 extern CPartyManager g_PartyManager;

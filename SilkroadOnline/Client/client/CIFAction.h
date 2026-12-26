@@ -108,12 +108,5 @@ private:
     CIFAction& operator=(const CIFAction&); // not defined
 };
 
-C_ASSERT(sizeof(CIFAction) == 0x398);
-C_ASSERT(offsetof(CIFAction, m_mapCommandID_WndPtr) == 0x36C);
-C_ASSERT(offsetof(CIFAction, m_appSlotTabs)         == 0x378);
-C_ASSERT(offsetof(CIFAction, m_dw388)               == 0x388);
-C_ASSERT(offsetof(CIFAction, m_nCooldown)           == 0x390);
-C_ASSERT(offsetof(CIFAction, m_dw394)               == 0x394);
-
 // 0x00EEA71C: the CIFAction runtime-class record (defined in CIFAction.cpp).
 extern SGWndRuntimeClass g_CIFActionRuntimeClass;

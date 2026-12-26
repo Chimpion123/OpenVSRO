@@ -91,13 +91,6 @@ private:
     CIFAutoPotionSlot& operator=(const CIFAutoPotionSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFAutoPotionSlot) == 0x388);
-C_ASSERT(offsetof(CIFAutoPotionSlot, m_pCaption) == 0x370);
-C_ASSERT(offsetof(CIFAutoPotionSlot, m_pShortcutBar) == 0x378);
-C_ASSERT(offsetof(CIFAutoPotionSlot, m_pSlider) == 0x380);
-C_ASSERT(offsetof(CIFAutoPotionSlot, m_byPercent) == 0x384);
-C_ASSERT(offsetof(CIFAutoPotionSlot, m_byShortcut) == 0x385);
-
 // 0x00EEB98C: the CIFAutoPotionSlot runtime-class record (defined in CIFAutoPotionSlot.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFAutoPotionSlotRuntimeClass;

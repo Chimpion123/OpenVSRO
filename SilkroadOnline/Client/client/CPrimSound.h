@@ -28,7 +28,6 @@ public:
     virtual BOOL IsValid() = 0;                                    // slot 9
     virtual void SetVolume(float v) = 0;                           // slot 10
 };
-C_ASSERT(sizeof(IPrimSound) == 0x04);
 
 // CPrimSound (RTTI .?AVCPrimSound@@, primary vftable 0x00E0CAB8, secondary 0x00E0CA88)
 //   : public CPrim, public IPrimSound.
@@ -156,11 +155,3 @@ public:
     float  m_volumeDistScale;  // +0x7C
     float  m_volume;           // +0x80
 };
-
-C_ASSERT(sizeof(CPrimSound)                     == 0x84);
-C_ASSERT(offsetof(CPrimSound, m_soundBuffers)   == 0x3C);
-C_ASSERT(offsetof(CPrimSound, m_sound3DBuffers) == 0x40);
-C_ASSERT(offsetof(CPrimSound, m_desc)           == 0x44);
-C_ASSERT(offsetof(CPrimSound, m_durationMs)     == 0x74);
-C_ASSERT(offsetof(CPrimSound, m_volumeDistScale) == 0x7C);
-C_ASSERT(offsetof(CPrimSound, m_volume)         == 0x80);

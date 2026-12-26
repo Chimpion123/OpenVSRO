@@ -75,9 +75,5 @@ private:
     CAlramGuideMgrWnd& operator=(const CAlramGuideMgrWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CAlramGuideMgrWnd) == 0x37C);
-C_ASSERT(offsetof(CAlramGuideMgrWnd, m_byCreatedCount) == 0x36C);
-C_ASSERT(offsetof(CAlramGuideMgrWnd, m_listGuides)     == 0x370);
-
 // 0xEE99A8: the CAlramGuideMgrWnd runtime-class record (defined in CAlramGuideMgrWnd.cpp).
 extern SGWndRuntimeClass g_CAlramGuideMgrWndRuntimeClass;

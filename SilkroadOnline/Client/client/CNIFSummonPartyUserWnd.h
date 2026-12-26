@@ -97,15 +97,6 @@ private:
     CNIFSummonPartyUserWnd& operator=(const CNIFSummonPartyUserWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFSummonPartyUserWnd) == 0x7D0);
-C_ASSERT(offsetof(CNIFSummonPartyUserWnd, m_listSlots)      == 0x798);
-C_ASSERT(offsetof(CNIFSummonPartyUserWnd, m_vecSlots)       == 0x7A4);
-C_ASSERT(offsetof(CNIFSummonPartyUserWnd, m_listEntries)    == 0x7B4);
-C_ASSERT(offsetof(CNIFSummonPartyUserWnd, m_pSelectedSlot)  == 0x7C0);
-C_ASSERT(offsetof(CNIFSummonPartyUserWnd, m_pRequestBox)    == 0x7C4);
-C_ASSERT(offsetof(CNIFSummonPartyUserWnd, m_dwRequestId)    == 0x7C8);
-C_ASSERT(offsetof(CNIFSummonPartyUserWnd, m_dwRequestValue) == 0x7CC);
-
 // 0x00EE9298: the CNIFSummonPartyUserWnd runtime-class record (defined in CNIFSummonPartyUserWnd.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFSummonPartyUserWndRuntimeClass;

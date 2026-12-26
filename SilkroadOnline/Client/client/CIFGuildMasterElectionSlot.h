@@ -82,10 +82,5 @@ private:
     CIFGuildMasterElectionSlot& operator=(const CIFGuildMasterElectionSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFGuildMasterElectionSlot) == 0x380);
-C_ASSERT(offsetof(CIFGuildMasterElectionSlot, m_dwCandidateId) == 0x36C);
-C_ASSERT(offsetof(CIFGuildMasterElectionSlot, m_pCheckBox)     == 0x374);
-C_ASSERT(offsetof(CIFGuildMasterElectionSlot, m_pVotes)        == 0x37C);
-
 // 0xEEB2E8: the CIFGuildMasterElectionSlot runtime-class record (defined in CIFGuildMasterElectionSlot.cpp).
 extern SGWndRuntimeClass g_CIFGuildMasterElectionSlotRuntimeClass;

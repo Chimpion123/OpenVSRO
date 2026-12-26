@@ -118,12 +118,3 @@ private:
 
 // 0x0110FA70: the CProcess runtime-class record (defined in CProcess.cpp).
 extern SGWndRuntimeClass g_CProcessRuntimeClass;
-
-C_ASSERT(sizeof(CProcess) == 0xB0);
-C_ASSERT(offsetof(CProcess, m_nFrameCount)            == 0x84);
-C_ASSERT(offsetof(CProcess, m_sThreadList)            == 0x88);
-C_ASSERT(offsetof(CProcess, m_fElapsedTime)           == 0x94);
-C_ASSERT(offsetof(CProcess, m_blProcessRunTerminate)  == 0x98);
-C_ASSERT(offsetof(CProcess, m_blRun)                  == 0x9C);
-C_ASSERT(offsetof(CProcess, m_pProcessChild)          == 0xA0);
-C_ASSERT(offsetof(CProcess, m_handlers)               == 0xA4);

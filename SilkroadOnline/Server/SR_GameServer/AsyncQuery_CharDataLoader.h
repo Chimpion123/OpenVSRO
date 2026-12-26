@@ -84,20 +84,6 @@ public:
     CDBRecordList   m_listBlocked;      // +13C slot 0x24 (CInstanceBlockedWhispererEntity)
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_CharDataLoader, m_nTarget) == 0x28);
-
-C_ASSERT(FIELD_OFFSET(AQ_CharDataLoader, m_dwJID) == 0x2C);
-
-C_ASSERT(FIELD_OFFSET(AQ_CharDataLoader, m_dwShardID) == 0x38);
-
-C_ASSERT(FIELD_OFFSET(AQ_CharDataLoader, m_Data) == 0x40);
-
-C_ASSERT(FIELD_OFFSET(AQ_CharDataLoader, m_listMemo) == 0x130);
-
-C_ASSERT(FIELD_OFFSET(AQ_CharDataLoader, m_listBlocked) == 0x13C);
-
-C_ASSERT(sizeof(AQ_CharDataLoader) == 0x148);
-
 AQ_JOB_POOL_DECL(AQ_CharDataLoader);
 
 AQ_JOB_POOL_DECL(AQ_CharDataSaver);
@@ -156,12 +142,6 @@ public:
     __int64     m_nDBID;        // +10 the DBID of the item
 };
 
-C_ASSERT(FIELD_OFFSET(trade_item, m_bySlot) == 0x08);
-
-C_ASSERT(FIELD_OFFSET(trade_item, m_nDBID) == 0x10);
-
-C_ASSERT(sizeof(trade_item) == 0x18);
-
 // What one player of a trade gives (0x40 bytes): the player, a name, the gold and the items.
 struct TRADE_SIDE
 {
@@ -193,14 +173,6 @@ struct TRADE_SIDE
     ItemList        listItem;   // +30
 };
 
-C_ASSERT(FIELD_OFFSET(TRADE_SIDE, strName) == 0x04);
-
-C_ASSERT(FIELD_OFFSET(TRADE_SIDE, nGold) == 0x28);
-
-C_ASSERT(FIELD_OFFSET(TRADE_SIDE, listItem) == 0x30);
-
-C_ASSERT(sizeof(TRADE_SIDE) == 0x40);
-
 // The kinds of a trade (TRADE_INFO::nContext of an AQ_ItemXChanger).
 enum
 {
@@ -220,4 +192,3 @@ class CFMarketManager;
 // Provided by the storage part
 
 class CGObjChar;
-

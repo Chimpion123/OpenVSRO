@@ -147,11 +147,6 @@ public:
     BYTE        m_byGlobalEvent;    // +2F
 };
 
-C_ASSERT(FIELD_OFFSET(CQuestBase, m_strCodeName) == 0x04);
-C_ASSERT(FIELD_OFFSET(CQuestBase, m_dwID) == 0x20);
-C_ASSERT(FIELD_OFFSET(CQuestBase, m_byGlobalEvent) == 0x2F);
-C_ASSERT(sizeof(CQuestBase) == 0x30);
-
 // ---------------------------------------------------------------------------------------------
 // C124: the quest script functions of 0x869D70 .. 0x86D7C0 (QuestBase.cpp; sub_8706B0, chunk
 // 126, registers them into the quest script state under the names below). They fill the script

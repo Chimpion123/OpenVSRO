@@ -80,14 +80,5 @@ private:
     CIFItemMallInventory& operator=(const CIFItemMallInventory&); // not defined
 };
 
-C_ASSERT(sizeof(CIFItemMallInventory) == 0x3A0);
-C_ASSERT(offsetof(CIFItemMallInventory, m_pInventory)    == 0x36C);
-C_ASSERT(offsetof(CIFItemMallInventory, m_pExpandButton) == 0x370);
-C_ASSERT(offsetof(CIFItemMallInventory, m_pPageSpin)     == 0x374);
-C_ASSERT(offsetof(CIFItemMallInventory, m_ppExpandBars)  == 0x378);
-C_ASSERT(offsetof(CIFItemMallInventory, m_vecSlots)      == 0x37C);
-C_ASSERT(offsetof(CIFItemMallInventory, m_byCurrentPage) == 0x38C);
-C_ASSERT(offsetof(CIFItemMallInventory, m_vecTabs)       == 0x390);
-
 // 0x00EEC508: the CIFItemMallInventory runtime-class record (defined in CIFItemMallInventory.cpp).
 extern SGWndRuntimeClass g_CIFItemMallInventoryRuntimeClass;

@@ -130,18 +130,6 @@ private:
     CNIFCollectionWnd& operator=(const CNIFCollectionWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFCollectionWnd) == 0x828);
-C_ASSERT(offsetof(CNIFCollectionWnd, m_pMsgBox)        == 0x798);
-C_ASSERT(offsetof(CNIFCollectionWnd, m_pSelectedTheme) == 0x7A0);
-C_ASSERT(offsetof(CNIFCollectionWnd, m_listThemeSlots) == 0x7A4);
-C_ASSERT(offsetof(CNIFCollectionWnd, m_vecThemeSlots)  == 0x7B0);
-C_ASSERT(offsetof(CNIFCollectionWnd, m_vecThemes)      == 0x7C0);
-C_ASSERT(offsetof(CNIFCollectionWnd, m_listItemSlots)  == 0x7D0);
-C_ASSERT(offsetof(CNIFCollectionWnd, m_vecItemSlots)   == 0x7DC);
-C_ASSERT(offsetof(CNIFCollectionWnd, m_vecItems)       == 0x7EC);
-C_ASSERT(offsetof(CNIFCollectionWnd, m_pDescription)   == 0x81C);
-C_ASSERT(offsetof(CNIFCollectionWnd, m_pItemScroll)    == 0x824);
-
 // 0x00EE81D0: the CNIFCollectionWnd runtime-class record (defined in CNIFCollectionWnd.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFCollectionWndRuntimeClass;

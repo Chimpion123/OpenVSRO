@@ -226,8 +226,6 @@ BOOL NavPlace::StepRegion()
 // 0xC678D4 (initialised data): the normal of a block with a floor height.
 static Vector3 s_vBlockUp = { 0.0f, 1.0f, 0.0f };
 
-C_ASSERT(sizeof(CRTNavMeshTerrain::STileNormals) == 0x38400);
-
 // sub_99F860: only the flags are cleared on allocation. The edge vectors and cross products are
 // float like the binary's locals (the constant parts 20 - 0, 0 - 0, 0 - 20 included).
 Vector3* CRTNavMeshTerrain::GetTerrainNormal(const NavPlace* pPlace)

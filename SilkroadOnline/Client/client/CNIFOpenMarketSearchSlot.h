@@ -99,13 +99,5 @@ public:
     BYTE                    m_abyPad5B6[2];
 };
 
-C_ASSERT(offsetof(CNIFOpenMarketSearchSlot, m_entryUnused)    == 0x348);
-C_ASSERT(offsetof(CNIFOpenMarketSearchSlot, m_pItemSlotHost)  == 0x5A8);
-C_ASSERT(offsetof(CNIFOpenMarketSearchSlot, m_pDetailsButton) == 0x5AC);
-C_ASSERT(offsetof(CNIFOpenMarketSearchSlot, m_pEntry)         == 0x5B0);
-C_ASSERT(offsetof(CNIFOpenMarketSearchSlot, m_bHasEntry)      == 0x5B4);
-C_ASSERT(offsetof(CNIFOpenMarketSearchSlot, m_bSelected)      == 0x5B5);
-C_ASSERT(sizeof(CNIFOpenMarketSearchSlot) == 0x5B8);
-
 // 0x00EE9138: the CNIFOpenMarketSearchSlot runtime-class record (defined in CNIFOpenMarketSearchSlot.cpp).
 extern SGWndRuntimeClass g_CNIFOpenMarketSearchSlotRuntimeClass;

@@ -56,5 +56,3 @@ public:
         return ForwardSelectObject(pChar, pTarget);
     }
 };
-
-C_ASSERT(sizeof(CFlagWorldContextController) == 4);

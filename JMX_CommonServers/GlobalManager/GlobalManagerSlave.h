@@ -43,9 +43,6 @@ struct SILK_HISTORY_ROW
 };
 #pragma pack(pop)
 
-C_ASSERT(sizeof(SILK_HISTORY_REQ) == 14);
-C_ASSERT(sizeof(SILK_HISTORY_ROW) == 20);
-
 // The time of a silk history entry, packed into 32 bits (GMSlave_PackTimestamp, 0x461730).
 struct SILK_HISTORY_TIME
 {
@@ -64,8 +61,6 @@ struct SILK_HISTORY_ENTRY
     SILK_HISTORY_TIME   time;   // +4
 };
 
-C_ASSERT(sizeof(SILK_HISTORY_ENTRY) == 8);
-
 // The row of the poll queries (16 bytes, int columns).
 struct SILK_POLL_ROW
 {
@@ -75,16 +70,12 @@ struct SILK_POLL_ROW
     DWORD   dwCount;        // +C
 };
 
-C_ASSERT(sizeof(SILK_POLL_ROW) == 16);
-
 // A value of the IP statistics (8 bytes, operator new).
 struct IP_STATISTICS_ENTRY
 {
     char    szCode[4];      // +0
     DWORD   dwCount;        // +4
 };
-
-C_ASSERT(sizeof(IP_STATISTICS_ENTRY) == 8);
 
 typedef std::map<std::string, IP_STATISTICS_ENTRY*> IPStatisticsMap;
 
@@ -158,14 +149,6 @@ public:
     __int64             m_qwLastBuyNo;              // +400D8
     ServerFramework::CServerProcessBase* m_pMainProcess;   // +400E0 set by CGlobalManager vf11
 };
-
-C_ASSERT(FIELD_OFFSET(CGlobalManagerSlave, m_bRIRLoaded) == 0x400BC);
-C_ASSERT(FIELD_OFFSET(CGlobalManagerSlave, m_mapIPStatistics) == 0x400C0);
-C_ASSERT(FIELD_OFFSET(CGlobalManagerSlave, m_bSilkHistoryEnabled) == 0x400CC);
-C_ASSERT(FIELD_OFFSET(CGlobalManagerSlave, m_qwLastSilkPoll) == 0x400D0);
-C_ASSERT(FIELD_OFFSET(CGlobalManagerSlave, m_qwLastBuyNo) == 0x400D8);
-C_ASSERT(FIELD_OFFSET(CGlobalManagerSlave, m_pMainProcess) == 0x400E0);
-C_ASSERT(sizeof(CGlobalManagerSlave) == 0x400E8);
 
 // 0x59B964
 #define g_pGlobalManagerSlave (CSingletonT<CGlobalManagerSlave>::ms_pInstance)

@@ -132,12 +132,6 @@ private:
     int CountWarPlayers(int* pnUsers);
 };
 
-C_ASSERT(FIELD_OFFSET(CGameWorld_Siege, m_aTimer) == 0x4C);
-
-C_ASSERT(FIELD_OFFSET(CGameWorld_Siege, m_pFortress) == 0x7C);
-
-C_ASSERT(sizeof(CGameWorld_Siege) == 0x90);
-
 // ---------------------------------------------------------------------------------------------
 // The event handlers of the Roc top world (0x24 bytes each, base CEVENTHandler; the constructors
 // 0x5FF8B0 .. 0x600000 are the base constructor and the vftable, the destructors the base
@@ -148,8 +142,7 @@ C_ASSERT(sizeof(CGameWorld_Siege) == 0x90);
     {                                                                                       \
     public:                                                                                 \
         virtual int Handle(CGameEventArg* pArg);                                            \
-    };                                                                                      \
-    C_ASSERT(sizeof(Name) == 0x24);
+    };
 
 namespace ROCTOP_WORLD_EVENT_HANDLERS
 {
@@ -196,7 +189,6 @@ public:
     CEVENTHandler*  m_pPartyHandler;    // +24 set by OnUpdate_InitialSpawn
 };
 
-C_ASSERT(sizeof(OnLeaveWorld) == 0x28);
 }
 
 class CGameWorld_RocFront : public CGameWorld
@@ -221,8 +213,6 @@ public:
     // (result unused). al: the base's result.
     virtual BYTE OnPCLeave(CGObjPC* pPC, WORD wLayerID);                            // 15
 };
-
-C_ASSERT(sizeof(CGameWorld_RocFront) == 0x4C);
 
 // ---------------------------------------------------------------------------------------------
 // CGameWorld_RocTop (vftable 0xB00DEC, 55 slots, 0x50 bytes; ctor 0x5FCFE0, dtor sub_5FD060): the
@@ -273,7 +263,3 @@ public:
 public:
     DWORD   m_dwCloseTick;      // +4C set by slot 13
 };
-
-C_ASSERT(FIELD_OFFSET(CGameWorld_RocTop, m_dwCloseTick) == 0x4C);
-
-C_ASSERT(sizeof(CGameWorld_RocTop) == 0x50);

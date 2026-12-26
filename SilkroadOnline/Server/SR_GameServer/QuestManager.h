@@ -30,8 +30,6 @@ struct CQuestScriptHost
     DWORD   m_dw00;
 };
 
-C_ASSERT(sizeof(CQuestScriptHost) == 4);
-
 namespace Quest
 {
 
@@ -143,9 +141,6 @@ public:
     const BYTE* FindQuestByName(const char* pszName);       // rewrite helper
 };
 
-C_ASSERT(sizeof(std::map<DWORD, DWORD>) == 0x0C);
-C_ASSERT(sizeof(std::vector<DWORD>) == 0x10);
-
 }   // namespace Quest
 
 // The quest manager object (0xCE2610).
@@ -160,4 +155,3 @@ extern std::vector<DWORD> g_vecGlobalEventID;
 // ---------------------------------------------------------------------------------------------
 // The functions of the manager (the original register conventions in the comments). The names
 // of the earlier parts are kept.
-

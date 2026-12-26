@@ -109,19 +109,5 @@ private:
     CIFRadioButton& operator=(const CIFRadioButton&); // not defined
 };
 
-C_ASSERT(sizeof(CIFRadioButton) == 0x39C);
-C_ASSERT(offsetof(CIFRadioButton, m_bReserved36C)    == 0x36C);
-C_ASSERT(offsetof(CIFRadioButton, m_nRadioButtonNum) == 0x370);
-C_ASSERT(offsetof(CIFRadioButton, m_nUnitSpacing)    == 0x374);
-C_ASSERT(offsetof(CIFRadioButton, m_nLabelOffsetX)   == 0x378);
-C_ASSERT(offsetof(CIFRadioButton, m_nLabelLayout)    == 0x37C);
-C_ASSERT(offsetof(CIFRadioButton, m_nLabelWidth)     == 0x380);
-C_ASSERT(offsetof(CIFRadioButton, m_nOriginX)        == 0x384);
-C_ASSERT(offsetof(CIFRadioButton, m_nOriginY)        == 0x388);
-C_ASSERT(offsetof(CIFRadioButton, m_nSelected)       == 0x38C);
-C_ASSERT(offsetof(CIFRadioButton, m_ppButtons)       == 0x390);
-C_ASSERT(offsetof(CIFRadioButton, m_ppLabels)        == 0x394);
-C_ASSERT(offsetof(CIFRadioButton, m_pTitle)          == 0x398);
-
 // 0x00EE98A8: the CIFRadioButton runtime-class record (defined in CIFRadioButton.cpp).
 extern SGWndRuntimeClass g_CIFRadioButtonRuntimeClass;

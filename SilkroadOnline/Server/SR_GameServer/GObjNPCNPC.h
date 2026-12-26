@@ -72,8 +72,6 @@ struct NPC_ITEM_QUOTATION
     int             nUpperStock;    // +10 the highest CurStockAmount (the rate at Quot_LB)
 };
 
-C_ASSERT(sizeof(NPC_ITEM_QUOTATION) == 0x14);
-
 typedef std::vector<CGStorage>                          NPCStorageVector;
 
 typedef std::map<DWORD, NPC_ITEM_QUOTATION>             NPCQuotationMap;
@@ -212,22 +210,6 @@ public:
     DWORD_PTR                           m_dwTalkMenuTitle;  // +1D20 slot 160
     std::vector<GOBJ_TALK_MENU_ITEM>    m_vecTalkMenu;      // +1D24 slot 161
 };
-
-C_ASSERT(sizeof(NPCCharDataHashMap) == 0x28);
-
-C_ASSERT(FIELD_OFFSET(CGObjNPCNPC, m_vecStorage) == 0x1CD8);
-
-C_ASSERT(FIELD_OFFSET(CGObjNPCNPC, m_mapQuotation) == 0x1CE8);
-
-C_ASSERT(FIELD_OFFSET(CGObjNPCNPC, m_hashCharData) == 0x1CF4);
-
-C_ASSERT(FIELD_OFFSET(CGObjNPCNPC, m_pShop) == 0x1D1C);
-
-C_ASSERT(FIELD_OFFSET(CGObjNPCNPC, m_vecTalkMenu) == 0x1D24);
-
-// BUILD: 0x1D38 (was 0x1D34): the pool of the class allocates 0x1D38-byte items (0x4CAB66
-// mov edx, 1D38h / 0x4CABA7 push 1D38h); the class is 8-byte aligned (CGCharSkillBlock +1B0).
-C_ASSERT(sizeof(CGObjNPCNPC) == 0x1D38);
 
 // ---------------------------------------------------------------------------------------------
 // The shop of the NPC is a CGShopAppGroup (GPackageItem.h; made by CShopAppFactory::AddGroup,

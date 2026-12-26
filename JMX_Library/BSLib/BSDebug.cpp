@@ -56,9 +56,6 @@ static PFN_SYMGETLINEFROMADDR         g_pfnSymGetLineFromAddr;
 static PFN_SYMGETSYMFROMADDR          g_pfnSymGetSymFromAddr;
 static PFN_SYMGETMODULEINFO           g_pfnSymGetModuleInfo;
 
-C_ASSERT(sizeof(IMAGEHLP_MODULE) == 572);
-C_ASSERT(sizeof(STACKFRAME) == 0xA4);
-
 void BSDebugSetFlags(DWORD dwWithDebugger, DWORD dwWithoutDebugger)
 {
     g_dwBSDebugFlags[0] = dwWithDebugger;

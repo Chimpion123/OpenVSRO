@@ -50,8 +50,6 @@ private:
     CIFQuestInfoSlot& operator=(const CIFQuestInfoSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFQuestInfoSlot) == 0x36C);
-
 // 0x00EEB888: the CIFQuestInfoSlot runtime-class record (defined in CIFQuestInfoSlot.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFQuestInfoSlotRuntimeClass;

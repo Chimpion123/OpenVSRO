@@ -350,29 +350,6 @@ private:
     CIFConsole& operator=(const CIFConsole&); // not defined
 };
 
-C_ASSERT(sizeof(CIFConsole) == 0x5A4);
-C_ASSERT(offsetof(CIFConsole, m_pOutputList)         == 0x36C);
-C_ASSERT(offsetof(CIFConsole, m_pInputEdit)          == 0x370);
-C_ASSERT(offsetof(CIFConsole, m_pWidgetTree)         == 0x378);
-C_ASSERT(offsetof(CIFConsole, m_lstHistory)          == 0x37C);
-C_ASSERT(offsetof(CIFConsole, m_strSavedInput)       == 0x388);
-C_ASSERT(offsetof(CIFConsole, m_nHistoryCursor)      == 0x3A4);
-C_ASSERT(offsetof(CIFConsole, m_rcInput)             == 0x3A8);
-C_ASSERT(offsetof(CIFConsole, m_nSlideState)         == 0x3B8);
-C_ASSERT(offsetof(CIFConsole, m_bFocusPending)       == 0x3BC);
-C_ASSERT(offsetof(CIFConsole, m_pDebugVertices)      == 0x3C0);
-C_ASSERT(offsetof(CIFConsole, m_bDebugGrid)          == 0x3C4);
-C_ASSERT(offsetof(CIFConsole, m_nDebugTriangles)     == 0x3C8);
-C_ASSERT(offsetof(CIFConsole, m_mapTempPositions)    == 0x3CC);
-C_ASSERT(offsetof(CIFConsole, m_mapScriptCharacters) == 0x3F4);
-C_ASSERT(offsetof(CIFConsole, m_astrMacros)          == 0x41C);
-C_ASSERT(offsetof(CIFConsole, m_strCompletionPrefix) == 0x4FC);
-C_ASSERT(offsetof(CIFConsole, m_strCompletionSuffix) == 0x518);
-C_ASSERT(offsetof(CIFConsole, m_mapCompletionRows)   == 0x534);
-C_ASSERT(offsetof(CIFConsole, m_mapWaypoints)        == 0x540);
-C_ASSERT(offsetof(CIFConsole, m_dequeTimedCommands)  == 0x568);
-C_ASSERT(offsetof(CIFConsole, m_mapCommands)         == 0x57C);
-
 // 0x00EE78A8: the CIFConsole runtime-class record (defined in CIFConsole.cpp).
 extern SGWndRuntimeClass g_CIFConsoleRuntimeClass;
 

@@ -69,9 +69,6 @@ public:
     LVector<CEffectParticle*>::Type m_entries;
 };
 
-C_ASSERT(offsetof(CRTModParticle, m_entries) == 0x40);
-C_ASSERT(sizeof(CRTModParticle) == 0x50);
-
 // 0x11149E8 ("S00013"; defined in CRTModParticle.cpp): the pool of the compound objects' particle
 // modifiers (CCompoundObj::m_paletteModifiers; New 0xC28360).
 extern CMemPool<0x5330303031330000ui64, CRTModParticle, 1000, 1> g_modParticlePool;

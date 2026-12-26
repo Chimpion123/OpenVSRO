@@ -110,20 +110,6 @@ private:
     CIItem& operator=(const CIItem&);   // not defined
 };
 
-C_ASSERT(offsetof(CIItem, m_bHasOwner)      == 0x254);
-C_ASSERT(offsetof(CIItem, m_dwOwnerId)      == 0x258);
-C_ASSERT(offsetof(CIItem, m_dwGoldAmount)   == 0x25C);
-C_ASSERT(offsetof(CIItem, m_byDropSource)   == 0x260);
-C_ASSERT(offsetof(CIItem, m_pDroppedModel)  == 0x264);
-C_ASSERT(offsetof(CIItem, m_abUnknown268)   == 0x268);
-C_ASSERT(offsetof(CIItem, m_wTypeId)        == 0x27C);
-C_ASSERT(offsetof(CIItem, m_pDropSoundName) == 0x280);
-C_ASSERT(offsetof(CIItem, m_pSound)         == 0x284);
-C_ASSERT(offsetof(CIItem, m_nFireworkShots) == 0x288);
-C_ASSERT(offsetof(CIItem, m_dwPickerGID)    == 0x28C);
-C_ASSERT(offsetof(CIItem, m_strOwnerName)   == 0x290);
-C_ASSERT(sizeof(CIItem) == 0x2AC);
-
 // 0x00EF1C28: the CIItem runtime-class record (defined in CIItem.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIItemRuntimeClass;

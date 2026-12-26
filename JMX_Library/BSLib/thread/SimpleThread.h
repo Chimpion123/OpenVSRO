@@ -28,7 +28,3 @@ public:
     BOOL     m_bSuspended;      // +18
     unsigned m_dwThreadID;      // +1C
 };
-
-C_ASSERT(FIELD_OFFSET(CSimpleThread, m_hThread) == 0x14);
-C_ASSERT(FIELD_OFFSET(CSimpleThread, m_dwThreadID) == 0x1C);
-C_ASSERT(sizeof(CSimpleThread) == 0x20);

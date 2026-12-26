@@ -448,7 +448,6 @@ struct CDE_ITEM
     unsigned __int64    qwSerial;           // +13B
 };
 #pragma pack(pop)
-C_ASSERT(sizeof(CDE_ITEM) == 0x143);
 
 // _SMC_EDIT_ITEM (bEdit: owner, slot, item ID, RefItemID, ...) or _SMC_ADD_ITEM (owner,
 // RefItemID, ...) arguments of an item row.

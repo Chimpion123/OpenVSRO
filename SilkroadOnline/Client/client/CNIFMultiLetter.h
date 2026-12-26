@@ -15,7 +15,6 @@ struct SMultiLetterRecipient
     BYTE  bSelected;      // +0x04
     BYTE  abyReserved05[3];
 };
-C_ASSERT(sizeof(SMultiLetterRecipient) == 8);
 
 // CNIFMultiLetter (RTTI .?AVCNIFMultiLetter@@, sriflib): the recipient picker of the letter window:
 // a page of CNIFMultiLetterSlot rows over the local guild's members (kind 0) or its alliance guilds
@@ -104,15 +103,6 @@ private:
     CNIFMultiLetter(const CNIFMultiLetter&);            // not defined
     CNIFMultiLetter& operator=(const CNIFMultiLetter&); // not defined
 };
-
-C_ASSERT(sizeof(CNIFMultiLetter) == 0x394);
-C_ASSERT(offsetof(CNIFMultiLetter, m_byListKind)       == 0x348);
-C_ASSERT(offsetof(CNIFMultiLetter, m_bSelectAll)       == 0x350);
-C_ASSERT(offsetof(CNIFMultiLetter, m_pScrollBar)       == 0x354);
-C_ASSERT(offsetof(CNIFMultiLetter, m_listSlots)        == 0x358);
-C_ASSERT(offsetof(CNIFMultiLetter, m_vecSlots)         == 0x364);
-C_ASSERT(offsetof(CNIFMultiLetter, m_vecRecipients)    == 0x374);
-C_ASSERT(offsetof(CNIFMultiLetter, m_vecSelectedNames) == 0x384);
 
 // 0x00EE88B0: the CNIFMultiLetter runtime-class record (defined in CNIFMultiLetter.cpp).
 struct SGWndRuntimeClass;

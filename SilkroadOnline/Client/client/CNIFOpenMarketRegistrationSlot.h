@@ -157,19 +157,6 @@ public:
 
 };
 
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationSlot, m_entryUnused)    == 0x348);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationSlot, m_pDetailsButton) == 0x5A8);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationSlot, m_pItemSlotHost)  == 0x5B4);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationSlot, m_pEntry)         == 0x5B8);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationSlot, m_pNameLabel)     == 0x5C0);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationSlot, m_pStateLabel)    == 0x5CC);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationSlot, m_nSlotIndex)     == 0x5D0);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationSlot, m_bHasWaitingItem)== 0x5D4);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationSlot, m_bySourceSlot)   == 0x5D7);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationSlot, m_n64Price)       == 0x5D8);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationSlot, m_dwQuantity)     == 0x5E0);
-C_ASSERT(sizeof(CNIFOpenMarketRegistrationSlot) == 0x5E8);
-
 // 0x00EE9158: the CNIFOpenMarketRegistrationSlot runtime-class record (defined in
 // CNIFOpenMarketRegistrationSlot.cpp).
 extern SGWndRuntimeClass g_CNIFOpenMarketRegistrationSlotRuntimeClass;

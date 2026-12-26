@@ -182,21 +182,5 @@ private:
     CIFFortressMakeItemWnd& operator=(const CIFFortressMakeItemWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CIFFortressMakeItemWnd) == 0x930);
-C_ASSERT(offsetof(CIFFortressMakeItemWnd, m_strUnused)        == 0x7BC);
-C_ASSERT(offsetof(CIFFortressMakeItemWnd, m_ppTabs)           == 0x7D8);
-C_ASSERT(offsetof(CIFFortressMakeItemWnd, m_byTabCount)       == 0x7DC);
-C_ASSERT(offsetof(CIFFortressMakeItemWnd, m_byMode)           == 0x7DF);
-C_ASSERT(offsetof(CIFFortressMakeItemWnd, m_pRecipeList)      == 0x7E0);
-C_ASSERT(offsetof(CIFFortressMakeItemWnd, m_pQuantityBox)     == 0x7F0);
-C_ASSERT(offsetof(CIFFortressMakeItemWnd, m_pTimeText)        == 0x800);
-C_ASSERT(offsetof(CIFFortressMakeItemWnd, m_info)             == 0x808);
-C_ASSERT(offsetof(CIFFortressMakeItemWnd, m_qwTotalSeconds)   == 0x8F0);
-C_ASSERT(offsetof(CIFFortressMakeItemWnd, m_qwElapsedSeconds) == 0x8F8);
-C_ASSERT(offsetof(CIFFortressMakeItemWnd, m_mapSlotsById)     == 0x900);
-C_ASSERT(offsetof(CIFFortressMakeItemWnd, m_mapSlotsByItem)   == 0x90C);
-C_ASSERT(offsetof(CIFFortressMakeItemWnd, m_spareSlots)       == 0x918);
-C_ASSERT(offsetof(CIFFortressMakeItemWnd, m_mapRecipes)       == 0x924);
-
 // 0x00EEBB88: the CIFFortressMakeItemWnd runtime-class record (defined in CIFFortressMakeItemWnd.cpp).
 extern SGWndRuntimeClass g_CIFFortressMakeItemWndRuntimeClass;

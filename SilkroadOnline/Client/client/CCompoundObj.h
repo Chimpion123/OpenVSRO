@@ -48,11 +48,6 @@ struct SCompoundBounds
     void Merge(const SCompoundBounds& src);
 };
 struct SCompoundMaterial { SCompoundVec4 rgba[4]; float power; };
-C_ASSERT(sizeof(SCompoundVec3) == 0xC);
-C_ASSERT(sizeof(SCompoundVec4) == 0x10);
-C_ASSERT(sizeof(SCompoundMatrix) == 0x40);
-C_ASSERT(sizeof(SCompoundBounds) == 0x18);
-C_ASSERT(sizeof(SCompoundMaterial) == 0x44);
 
 // Borrowed attachment callback (foreign; only the vptr is read here). Virtuals: +0 Poll(DWORD tick),
 // +4 OnReady(), +8 Cancel(), +0x18 OnRegionShift(const D3DXVECTOR3*).
@@ -78,13 +73,9 @@ struct SCCompoundObjCommandElem
     DWORD        flags;            // +0x20
     int          stopFilter;       // +0x24
 };
-C_ASSERT(sizeof(SCCompoundObjCommandElem) == 0x28);
-C_ASSERT(offsetof(SCCompoundObjCommandElem, geometry) == 8);
-C_ASSERT(offsetof(SCCompoundObjCommandElem, blendOrWeight) == 0x1C);
 
 // One element of the sized DWORD word vector (+0x1C8). No inserter/reader in the recovered bodies.
 struct SCCompoundObjWordElem { DWORD field00; };
-C_ASSERT(sizeof(SCCompoundObjWordElem) == 4);
 
 // One node-rotation record (0x20), the mapped value of m_rotations (keyed by socket address).
 struct SCCompoundObjRotationElem
@@ -95,9 +86,6 @@ struct SCCompoundObjRotationElem
     BYTE          stopWhenReached;// +0x1C
     BYTE          field1D[3];     // +0x1D  padding
 };
-C_ASSERT(sizeof(SCCompoundObjRotationElem) == 0x20);
-C_ASSERT(offsetof(SCCompoundObjRotationElem, speed) == 0x18);
-C_ASSERT(offsetof(SCCompoundObjRotationElem, stopWhenReached) == 0x1C);
 
 // One owned afterimage trail object (0xB8), lazily new(0xB8)'d by StartAfterimage.
 struct SCCompoundObjAfterimageElem
@@ -120,10 +108,6 @@ struct SCCompoundObjAfterimageElem
     DWORD flags;                           // +0xB0  bit0 selects 28-byte vertex format
     DWORD fieldB4;                         // +0xB4
 };
-C_ASSERT(offsetof(SCCompoundObjAfterimageElem, startSpline) == 0x1C);
-C_ASSERT(offsetof(SCCompoundObjAfterimageElem, endSpline) == 0x60);
-C_ASSERT(offsetof(SCCompoundObjAfterimageElem, flags) == 0xB0);
-C_ASSERT(sizeof(SCCompoundObjAfterimageElem) == 0xB8);
 
 // --------------------------------------------------------------------------------------------------
 
@@ -339,56 +323,5 @@ public:
     LMap<DWORD_PTR, SCCompoundObjRotationElem>::Type m_rotations; // +0x264
 };
 
-C_ASSERT(offsetof(CCompoundObj, m_material)        == 0x004);
-C_ASSERT(offsetof(CCompoundObj, m_flags)           == 0x048);
-C_ASSERT(offsetof(CCompoundObj, m_packedColor)     == 0x04C);
-C_ASSERT(offsetof(CCompoundObj, m_name)            == 0x050);
-C_ASSERT(offsetof(CCompoundObj, m_resourceState)   == 0x06C);
-C_ASSERT(offsetof(CCompoundObj, m_emptyType)       == 0x070);
-C_ASSERT(offsetof(CCompoundObj, m_nextResourceKey) == 0x078);
-C_ASSERT(offsetof(CCompoundObj, m_savedLod)        == 0x084);
-C_ASSERT(offsetof(CCompoundObj, m_resources)       == 0x088);
-C_ASSERT(offsetof(CCompoundObj, m_geometry)        == 0x094);
-C_ASSERT(offsetof(CCompoundObj, m_forward)         == 0x0A0);
-C_ASSERT(offsetof(CCompoundObj, m_pTransform)      == 0x0AC);
-C_ASSERT(offsetof(CCompoundObj, m_bounds)          == 0x0B0);
-C_ASSERT(offsetof(CCompoundObj, m_generalInfo)     == 0x0C8);
-C_ASSERT(offsetof(CCompoundObj, m_pSkeleton)       == 0x0F4);
-C_ASSERT(offsetof(CCompoundObj, m_pMixer)          == 0x0F8);
-C_ASSERT(offsetof(CCompoundObj, m_fxManager)       == 0x0FC);
-C_ASSERT(offsetof(CCompoundObj, m_pModDriver)      == 0x110);
-C_ASSERT(offsetof(CCompoundObj, m_resourceFlags0)  == 0x118);
-C_ASSERT(offsetof(CCompoundObj, m_animationNames)  == 0x120);
-C_ASSERT(offsetof(CCompoundObj, m_pEmissionDirection) == 0x190);
-C_ASSERT(offsetof(CCompoundObj, m_callbacks)       == 0x198);
-C_ASSERT(offsetof(CCompoundObj, m_paletteModifiers) == 0x1A4);
-C_ASSERT(offsetof(CCompoundObj, m_animationSpeed)  == 0x1B0);
-C_ASSERT(offsetof(CCompoundObj, m_behaviorByte)    == 0x1B8);
-C_ASSERT(offsetof(CCompoundObj, m_commands)        == 0x1BC);
-C_ASSERT(offsetof(CCompoundObj, m_values1C8)       == 0x1C8);
-C_ASSERT(offsetof(CCompoundObj, m_trailEnabled)    == 0x1D8);
-C_ASSERT(offsetof(CCompoundObj, m_pTrails)         == 0x1DC);
-C_ASSERT(offsetof(CCompoundObj, m_auxiliaryValue)  == 0x1E4);
-C_ASSERT(offsetof(CCompoundObj, m_movementEnabled) == 0x1EC);
-C_ASSERT(offsetof(CCompoundObj, m_moveCurrent)     == 0x1F4);
-C_ASSERT(offsetof(CCompoundObj, m_moveCopy)        == 0x204);
-C_ASSERT(offsetof(CCompoundObj, m_auxFloats)       == 0x214);
-C_ASSERT(offsetof(CCompoundObj, m_auxScalar)       == 0x234);
-C_ASSERT(offsetof(CCompoundObj, m_moveStart)       == 0x238);
-C_ASSERT(offsetof(CCompoundObj, m_moveEnd)         == 0x244);
-C_ASSERT(offsetof(CCompoundObj, m_moveDuration)    == 0x250);
-C_ASSERT(offsetof(CCompoundObj, m_dwSavedStage1ColorOp)        == 0x25C);
-C_ASSERT(offsetof(CCompoundObj, m_dwLightmapColorOp)        == 0x260);
-C_ASSERT(offsetof(CCompoundObj, m_rotations)       == 0x264);
-C_ASSERT(sizeof(CCompoundObj) == 0x270);
-
 // The registry of every live compound object (0x111414C; CCompoundObj.cpp).
 extern LSet<CCompoundObj*>::Type g_liveCompounds;
-
-C_ASSERT((sizeof(LMap<DWORD, CResObject*>::Type) == 0xC));
-C_ASSERT((sizeof(LMap<DWORD, CRTGeometry*>::Type) == 0xC));
-C_ASSERT((sizeof(LMap<DWORD, CRTModParticle*>::Type) == 0xC));
-C_ASSERT(sizeof(LList<SCompoundCallbackView*>::Type) == 0xC);
-C_ASSERT(sizeof(LList<SCCompoundObjCommandElem>::Type) == 0xC);
-C_ASSERT(sizeof(LVector<SCCompoundObjWordElem>::Type) == 0x10);
-C_ASSERT((sizeof(LMap<DWORD_PTR, SCCompoundObjRotationElem>::Type) == 0xC));

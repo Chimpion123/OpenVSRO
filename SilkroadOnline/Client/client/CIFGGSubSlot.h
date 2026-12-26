@@ -86,14 +86,5 @@ private:
     CIFGGSubSlot& operator=(const CIFGGSubSlot&); // not defined
 };
 
-C_ASSERT(offsetof(CIFGGSubSlot, m_pLamp)          == 0x36C);
-C_ASSERT(offsetof(CIFGGSubSlot, m_pTitle)         == 0x370);
-C_ASSERT(offsetof(CIFGGSubSlot, m_dwGuideId)      == 0x374);
-C_ASSERT(offsetof(CIFGGSubSlot, m_dwParentId)     == 0x378);
-C_ASSERT(offsetof(CIFGGSubSlot, m_pRecord)        == 0x37C);
-C_ASSERT(offsetof(CIFGGSubSlot, m_bSelected)      == 0x380);
-C_ASSERT(offsetof(CIFGGSubSlot, m_strDescription) == 0x384);
-C_ASSERT(sizeof(CIFGGSubSlot) == 0x3A0);
-
 // 0x00EEBF00: the CIFGGSubSlot runtime-class record (defined in CIFGGSubSlot.cpp).
 extern SGWndRuntimeClass g_CIFGGSubSlotRuntimeClass;

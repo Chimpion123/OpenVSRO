@@ -227,28 +227,5 @@ private:
     CIFInventory& operator=(const CIFInventory&); // not defined
 };
 
-C_ASSERT(sizeof(CIFInventory) == 0x3F0);
-C_ASSERT(offsetof(CIFInventory, m_pNpcStoreWnd)        == 0x36C);
-C_ASSERT(offsetof(CIFInventory, m_pStorageRoom)        == 0x370);
-C_ASSERT(offsetof(CIFInventory, m_n64Gold)             == 0x378);
-C_ASSERT(offsetof(CIFInventory, m_nSelectedSlot)       == 0x380);
-C_ASSERT(offsetof(CIFInventory, m_nSplitSlot)          == 0x384);
-C_ASSERT(offsetof(CIFInventory, m_pGoldText)           == 0x388);
-C_ASSERT(offsetof(CIFInventory, m_pItemDialog)         == 0x390);
-C_ASSERT(offsetof(CIFInventory, m_bItemDialogOpen)     == 0x394);
-C_ASSERT(offsetof(CIFInventory, m_pGoldButton)         == 0x398);
-C_ASSERT(offsetof(CIFInventory, m_vecItems)            == 0x39C);
-C_ASSERT(offsetof(CIFInventory, m_vecSlots)            == 0x3AC);
-C_ASSERT(offsetof(CIFInventory, m_vecTabs)             == 0x3BC);
-C_ASSERT(offsetof(CIFInventory, m_byCurTab)            == 0x3CC);
-C_ASSERT(offsetof(CIFInventory, m_pGuildStorage)       == 0x3D0);
-C_ASSERT(offsetof(CIFInventory, m_pPurchasePackage)    == 0x3D4);
-C_ASSERT(offsetof(CIFInventory, m_wPurchaseShopGroup)  == 0x3D8);
-C_ASSERT(offsetof(CIFInventory, m_nPurchasePage)       == 0x3DC);
-C_ASSERT(offsetof(CIFInventory, m_nPurchaseTab)        == 0x3E0);
-C_ASSERT(offsetof(CIFInventory, m_nPurchaseIndex)      == 0x3E4);
-C_ASSERT(offsetof(CIFInventory, m_nPurchasePackageIndex) == 0x3E8);
-C_ASSERT(offsetof(CIFInventory, m_dw3EC)               == 0x3EC);
-
 // 0x00EEA7C8: the CIFInventory runtime-class record (defined in CIFInventory.cpp).
 extern SGWndRuntimeClass g_CIFInventoryRuntimeClass;

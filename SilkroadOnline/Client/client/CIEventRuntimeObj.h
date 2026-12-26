@@ -70,13 +70,6 @@ private:
     CIEventRuntimeObj& operator=(const CIEventRuntimeObj&);   // not defined
 };
 
-C_ASSERT(sizeof(CIEventRuntimeObj) == 0x2E8);
-C_ASSERT(offsetof(CIEventRuntimeObj, m_dwZoneId)     == 0x280);
-C_ASSERT(offsetof(CIEventRuntimeObj, m_byUnknown284) == 0x284);
-C_ASSERT(offsetof(CIEventRuntimeObj, m_bounds)       == 0x288);
-C_ASSERT(offsetof(CIEventRuntimeObj, m_abUnknown2A0) == 0x2A0);
-C_ASSERT(offsetof(CIEventRuntimeObj, m_matTransform) == 0x2A8);
-
 // 0x00EE77D8: the CIEventRuntimeObj runtime-class record (defined in CIEventRuntimeObj.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIEventRuntimeObjRuntimeClass;

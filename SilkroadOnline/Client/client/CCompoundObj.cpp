@@ -1829,14 +1829,12 @@ struct STrailVertex20                  // D3DFVF_XYZ | D3DFVF_TEX1
     float pos[3];                      // +0x00
     float u, v;                        // +0x0C
 };
-C_ASSERT(sizeof(STrailVertex20) == 20);
 struct STrailVertex28                  // the projected trail: a second, screen-space texture coordinate
 {
     float pos[3];                      // +0x00
     float u, v;                        // +0x0C
     float screenU, screenV;            // +0x14  rebuilt by RenderProjectedOverlays every draw
 };
-C_ASSERT(sizeof(STrailVertex28) == 28);
 
 // 0xC30D50
 void CCompoundObj::RenderProjectedOverlays()

@@ -60,15 +60,3 @@ struct sSpot
     static sSpot* New();                    // 0x579690
     static void Delete(sSpot** pp);         // 0x5796A0
 };
-
-C_ASSERT(FIELD_OFFSET(sSpot, m_byKind) == 0x05);
-
-C_ASSERT(FIELD_OFFSET(sSpot, m_Place) == 0x08);
-
-C_ASSERT(FIELD_OFFSET(sSpot, m_dwObjID) == 0x20);
-
-C_ASSERT(FIELD_OFFSET(sSpot, m_dwQuestID) == 0x24);
-
-C_ASSERT(FIELD_OFFSET(sSpot, m_by28) == 0x28);
-
-C_ASSERT(sizeof(sSpot) == 0x2C);

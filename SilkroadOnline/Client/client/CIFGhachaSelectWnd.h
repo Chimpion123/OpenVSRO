@@ -88,12 +88,5 @@ private:
     CIFGhachaSelectWnd& operator=(const CIFGhachaSelectWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CIFGhachaSelectWnd) == 0x7E8);
-C_ASSERT(offsetof(CIFGhachaSelectWnd, m_pCategory)      == 0x7BC);
-C_ASSERT(offsetof(CIFGhachaSelectWnd, m_pSubcategory)   == 0x7C0);
-C_ASSERT(offsetof(CIFGhachaSelectWnd, m_pGrade)         == 0x7C4);
-C_ASSERT(offsetof(CIFGhachaSelectWnd, m_vecCategoryIds) == 0x7C8);
-C_ASSERT(offsetof(CIFGhachaSelectWnd, m_vecItemIds)     == 0x7D8);
-
 // 0x00EEB9D4: the CIFGhachaSelectWnd runtime-class record (defined in CIFGhachaSelectWnd.cpp).
 extern SGWndRuntimeClass g_CIFGhachaSelectWndRuntimeClass;

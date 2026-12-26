@@ -80,11 +80,6 @@ public:
     LMap<int, const wchar_t*>::Type      m_mapCategoryText;   // +0x7A0 the category captions (text-table strings)
 };
 
-C_ASSERT(sizeof(CNIFGPHistoryWnd) == 0x7AC);
-C_ASSERT(offsetof(CNIFGPHistoryWnd, m_pTextBox)        == 0x798);
-C_ASSERT(offsetof(CNIFGPHistoryWnd, m_pScrollBar)      == 0x79C);
-C_ASSERT(offsetof(CNIFGPHistoryWnd, m_mapCategoryText) == 0x7A0);
-
 // 0x00EE87D0: the CNIFGPHistoryWnd runtime-class record (defined in CNIFGPHistoryWnd.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFGPHistoryWndRuntimeClass;

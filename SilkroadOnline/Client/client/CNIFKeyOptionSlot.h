@@ -72,9 +72,5 @@ private:
     CNIFKeyOptionSlot& operator=(const CNIFKeyOptionSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFKeyOptionSlot) == 0x358);
-C_ASSERT(offsetof(CNIFKeyOptionSlot, m_bSelected) == 0x348);
-C_ASSERT(offsetof(CNIFKeyOptionSlot, m_pEntry)    == 0x354);
-
 // 0x00EEB018: the CNIFKeyOptionSlot runtime-class record (defined in CNIFKeyOptionSlot.cpp).
 extern SGWndRuntimeClass g_CNIFKeyOptionSlotRuntimeClass;

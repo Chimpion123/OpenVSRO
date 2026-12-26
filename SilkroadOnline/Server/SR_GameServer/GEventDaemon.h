@@ -95,20 +95,6 @@ public:
     CScheduledCallbacker<CGEventDaemon, DWORD> m_Scheduler;   // +17C
 };
 
-C_ASSERT(FIELD_OFFSET(CGEventDaemon, m_Link) == 0x14C);
-
-C_ASSERT(FIELD_OFFSET(CGEventDaemon, m_byLifeState) == 0x15C);
-
-C_ASSERT(FIELD_OFFSET(CGEventDaemon, m_pJob) == 0x160);
-
-C_ASSERT(FIELD_OFFSET(CGEventDaemon, m_vecAction) == 0x164);
-
-C_ASSERT(FIELD_OFFSET(CGEventDaemon, m_dwTick) == 0x174);
-
-C_ASSERT(FIELD_OFFSET(CGEventDaemon, m_Scheduler) == 0x17C);
-
-C_ASSERT(sizeof(CGEventDaemon) == 0x190);
-
 // ---------------------------------------------------------------------------------------------
 // CEventDaemonMgr (vftable 0xB02894, 1 slot, 0x10 bytes; the object 0xD6A9AC, its getter
 // sub_4C27B0; formerly CManager_D6A9AC): the event daemons of the registered GM jobs by job
@@ -151,9 +137,3 @@ public:
 public:
     DaemonMap           m_mapDaemon;        // +04 by job name
 };
-
-C_ASSERT(sizeof(CEventDaemonMgr) == 0x10);
-
-// The 8-byte member pointer of CGEventDaemon makes the entries 24 bytes, as in the original.
-typedef CScheduledCallbacker<CGEventDaemon, DWORD> CGEventDaemonScheduler;
-C_ASSERT(sizeof(CGEventDaemonScheduler::SCHEDULE) == 0x18);

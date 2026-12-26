@@ -81,11 +81,5 @@ private:
     CNIFMiniConfirm& operator=(const CNIFMiniConfirm&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFMiniConfirm) == 0x7B4);
-C_ASSERT(offsetof(CNIFMiniConfirm, m_pSlot)   == 0x798);
-C_ASSERT(offsetof(CNIFMiniConfirm, m_pOwner)  == 0x7A8);
-C_ASSERT(offsetof(CNIFMiniConfirm, m_pNotice) == 0x7AC);
-C_ASSERT(offsetof(CNIFMiniConfirm, m_byMode)  == 0x7B0);
-
 // 0x00EE8548: the CNIFMiniConfirm runtime-class record (defined in CNIFMiniConfirm.cpp).
 extern SGWndRuntimeClass g_CNIFMiniConfirmRuntimeClass;

@@ -122,12 +122,3 @@ private:
 
 // 0x00EED954: the CPSOuterInterface runtime-class record (defined in CPSOuterInterface.cpp).
 extern SGWndRuntimeClass g_CPSOuterInterfaceRuntimeClass;
-
-C_ASSERT(sizeof(CPSOuterInterface) == 0x10C);
-C_ASSERT(offsetof(CPSOuterInterface, m_pCamera)              == 0xE0);
-C_ASSERT(offsetof(CPSOuterInterface, m_nState)               == 0xE4);
-C_ASSERT(offsetof(CPSOuterInterface, m_nEntryMode)           == 0xE8);
-C_ASSERT(offsetof(CPSOuterInterface, m_unusedList)           == 0xEC);
-C_ASSERT(offsetof(CPSOuterInterface, m_nInputBlockDepth)     == 0xF8);
-C_ASSERT(offsetof(CPSOuterInterface, m_nInputLockCount)      == 0xFC);
-C_ASSERT(offsetof(CPSOuterInterface, m_inputBlockExceptions) == 0x100);

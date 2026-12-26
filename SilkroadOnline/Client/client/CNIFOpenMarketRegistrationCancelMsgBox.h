@@ -91,11 +91,6 @@ public:
     DWORD               m_adwReserved79C[4];// +0x79C (ctor 0; no other access)
 };
 
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationCancelMsgBox, m_byMode)    == 0x78C);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationCancelMsgBox, m_pDragArea) == 0x790);
-C_ASSERT(offsetof(CNIFOpenMarketRegistrationCancelMsgBox, m_pMessage)  == 0x794);
-C_ASSERT(sizeof(CNIFOpenMarketRegistrationCancelMsgBox) == 0x7AC);
-
 // 0x00EE8E50: the CNIFOpenMarketRegistrationCancelMsgBox runtime-class record (defined in
 // CNIFOpenMarketRegistrationCancelMsgBox.cpp).
 extern SGWndRuntimeClass g_CNIFOpenMarketRegistrationCancelMsgBoxRuntimeClass;

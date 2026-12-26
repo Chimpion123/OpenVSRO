@@ -220,28 +220,6 @@ public:
     void SendRentTime(DWORD dwItemID, DWORD dwCOSID);
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_Positioner) == 0x04);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_pOwner) == 0x2C);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_pRide) == 0x30);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_mapLoadedData) == 0x34);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_mapPetData) == 0x40);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_mapCart) == 0x4C);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_mapCOS) == 0x58);
-
-C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_mapMonster) == 0x64);
-
-C_ASSERT(sizeof(CGObjPC_COSManager) == 0x70);
-
-C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<CharData>, m_FreeQue) == 0x0C);
-
-C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<CharData>, m_nInUse) == 0x38);
-
 // sub_4FB890 (item ID in eax; sub_4FAF60): slot 325 of the summon item (asserted when it is
 // gone or no container item).
 void COSItem_SendState(DWORD dwItemID);

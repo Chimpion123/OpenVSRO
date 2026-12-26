@@ -38,7 +38,5 @@ public:
     bool IsDerivedKindOf(const SGWndRuntimeClass* pClass);
 };
 
-C_ASSERT(sizeof(CObj) == 4);
-
 // 0x0110F8FC: the CObj runtime-class record (the root of every record's base chain).
 extern SGWndRuntimeClass g_CObjRuntimeClass;

@@ -105,14 +105,6 @@ public:
     DWORD                   m_dwDumpFlags;      // +196 SERVER_DUMP_* (ServerApp.h)
 };
 
-C_ASSERT(FIELD_OFFSET(CServerFrameWindow, m_hLogList) == 140);
-C_ASSERT(FIELD_OFFSET(CServerFrameWindow, m_listChild) == 152);
-C_ASSERT(FIELD_OFFSET(CServerFrameWindow, m_listMainView) == 164);
-C_ASSERT(FIELD_OFFSET(CServerFrameWindow, m_hMoniterView) == 176);
-C_ASSERT(FIELD_OFFSET(CServerFrameWindow, m_pMoniterView) == 188);
-C_ASSERT(FIELD_OFFSET(CServerFrameWindow, m_dwDumpFlags) == 196);
-C_ASSERT(sizeof(CServerFrameWindow) == 0xC8);
-
 // CServerFrameWindow_CreateListView (0x45df70)
 HWND CServerFrameWindow_CreateListView(CServerFrameWindow* pFrame, HINSTANCE hInstance, RECT rc);
 

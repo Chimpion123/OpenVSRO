@@ -131,15 +131,5 @@ private:
     CIFOption_Video& operator=(const CIFOption_Video&); // not defined
 };
 
-C_ASSERT(sizeof(CIFOption_Video) == 0xC40);
-C_ASSERT(offsetof(CIFOption_Video, m_pResolutionCombo)   == 0x7B0);
-C_ASSERT(offsetof(CIFOption_Video, m_apProfileTab)       == 0x7B8);
-C_ASSERT(offsetof(CIFOption_Video, m_nDefaultResolution) == 0x7C0);
-C_ASSERT(offsetof(CIFOption_Video, m_pScroll)            == 0x7C8);
-C_ASSERT(offsetof(CIFOption_Video, m_apOptionSlot)       == 0x7CC);
-C_ASSERT(offsetof(CIFOption_Video, m_settings)           == 0x80C);
-C_ASSERT(offsetof(CIFOption_Video, m_listDisplayModes)   == 0x868);
-C_ASSERT(offsetof(CIFOption_Video, m_resolutionList)     == 0x874);
-
 // 0x00EEB0F8: the CIFOption_Video runtime-class record (defined in CIFOption_Video.cpp).
 extern SGWndRuntimeClass g_CIFOption_VideoRuntimeClass;

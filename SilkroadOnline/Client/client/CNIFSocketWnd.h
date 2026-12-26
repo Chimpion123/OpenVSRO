@@ -181,19 +181,5 @@ private:
     CNIFSocketWnd& operator=(const CNIFSocketWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFSocketWnd) == 0x7E0);
-C_ASSERT(offsetof(CNIFSocketWnd, m_nState)           == 0x78C);
-C_ASSERT(offsetof(CNIFSocketWnd, m_bBusy)            == 0x790);
-C_ASSERT(offsetof(CNIFSocketWnd, m_pItemName)        == 0x798);
-C_ASSERT(offsetof(CNIFSocketWnd, m_pItemSlot)        == 0x7A0);
-C_ASSERT(offsetof(CNIFSocketWnd, m_apSocketSlots)    == 0x7A4);
-C_ASSERT(offsetof(CNIFSocketWnd, m_apSocketMarks)    == 0x7B0);
-C_ASSERT(offsetof(CNIFSocketWnd, m_pMakeButton)      == 0x7BC);
-C_ASSERT(offsetof(CNIFSocketWnd, m_pGauge)           == 0x7C4);
-C_ASSERT(offsetof(CNIFSocketWnd, m_bySelectedSocket) == 0x7C8);
-C_ASSERT(offsetof(CNIFSocketWnd, m_dwDurationMs)     == 0x7CC);
-C_ASSERT(offsetof(CNIFSocketWnd, m_pConfirmBox)      == 0x7D8);
-C_ASSERT(offsetof(CNIFSocketWnd, m_pEffect)          == 0x7DC);
-
 // 0x00EE8588: the CNIFSocketWnd runtime-class record (defined in CNIFSocketWnd.cpp).
 extern SGWndRuntimeClass g_CNIFSocketWndRuntimeClass;

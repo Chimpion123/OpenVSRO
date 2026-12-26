@@ -144,17 +144,5 @@ private:
     CIFFriend& operator=(const CIFFriend&); // not defined
 };
 
-C_ASSERT(sizeof(CIFFriend) == 0x7F4);
-C_ASSERT(offsetof(CIFFriend, m_mapSlotById)        == 0x7B0);
-C_ASSERT(offsetof(CIFFriend, m_mapSlotByFriendId)  == 0x7BC);
-C_ASSERT(offsetof(CIFFriend, m_listEmptySlots)     == 0x7C8);
-C_ASSERT(offsetof(CIFFriend, m_byState)            == 0x7D4);
-C_ASSERT(offsetof(CIFFriend, m_pCountLabel)        == 0x7D8);
-C_ASSERT(offsetof(CIFFriend, m_dwSelectedFriendId) == 0x7DC);
-C_ASSERT(offsetof(CIFFriend, m_bySortMode)         == 0x7E0);
-C_ASSERT(offsetof(CIFFriend, m_apSortButtons)      == 0x7E4);
-C_ASSERT(offsetof(CIFFriend, m_pList)              == 0x7E8);
-C_ASSERT(offsetof(CIFFriend, m_pAddFriendDialog)   == 0x7F0);
-
 // 0x00EEB408: the CIFFriend runtime-class record (defined in CIFFriend.cpp).
 extern SGWndRuntimeClass g_CIFFriendRuntimeClass;

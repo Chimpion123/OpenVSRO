@@ -120,7 +120,6 @@ namespace
         WORD wB;    // +0x02
         WORD wC;    // +0x04
     };
-    C_ASSERT(sizeof(SGeodesicTriangle) == 6);
 
     SGeodesicTriangle MakeGeodesicTriangle(WORD wA, WORD wB, WORD wC)
     {
@@ -1150,7 +1149,7 @@ namespace
         float       fU1;
         float       fV1;
     };
-    C_ASSERT(sizeof(SWaterVertex) == 28);
+    static_assert(sizeof(SWaterVertex) == 28, "the vertex format");
 
     // A position and one texture coordinate (D3DFVF_XYZ | D3DFVF_TEX1): the water seen from below,
     // the grid overlay's quads.
@@ -1160,7 +1159,7 @@ namespace
         float       fU;
         float       fV;
     };
-    C_ASSERT(sizeof(STexturedVertex) == 20);
+    static_assert(sizeof(STexturedVertex) == 20, "the vertex format");
 
     // A block's grid: 17 x 17 vertices, 16 x 16 tile cells of 20 units.
     const int   kGridVertices = SBlockMapData::kVerticesPerSide;
@@ -1903,7 +1902,7 @@ namespace
         float       fU;
         float       fV;
     };
-    C_ASSERT(sizeof(SScreenVertex) == 24);
+    static_assert(sizeof(SScreenVertex) == 24, "the vertex format");
 
     // 0x00EC557C: the corners of a flare sprite (in screen x, y).
     const D3DXVECTOR3 s_avFlareCorner[4] =
@@ -3115,7 +3114,7 @@ namespace
         float fU;       // +0x10
         float fV;       // +0x14
     };
-    C_ASSERT(sizeof(SGlowVertex) == 24);
+    static_assert(sizeof(SGlowVertex) == 24, "the vertex format");
 
     void SetGlowVertex(SGlowVertex& vertex, float fX, float fY, float fRhw, float fU, float fV)
     {

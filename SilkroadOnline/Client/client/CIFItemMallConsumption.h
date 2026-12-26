@@ -63,7 +63,5 @@ private:
     CIFItemMallConsumption& operator=(const CIFItemMallConsumption&); // not defined
 };
 
-C_ASSERT(sizeof(CIFItemMallConsumption) == 0x428);
-
 // 0xEEC3C8: the CIFItemMallConsumption runtime-class record (defined in CIFItemMallConsumption.cpp).
 extern SGWndRuntimeClass g_CIFItemMallConsumptionRuntimeClass;

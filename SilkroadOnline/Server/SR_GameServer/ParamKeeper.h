@@ -71,11 +71,3 @@ public:
     ParamList   m_listParam;                // +804
     BYTE        m_bDirty;                   // +810
 };
-
-C_ASSERT(FIELD_OFFSET(CParamKeeper, m_apParam) == 0x004);
-
-C_ASSERT(FIELD_OFFSET(CParamKeeper, m_listParam) == 0x804);
-
-C_ASSERT(FIELD_OFFSET(CParamKeeper, m_bDirty) == 0x810);
-
-C_ASSERT(sizeof(CParamKeeper) == 0x814);

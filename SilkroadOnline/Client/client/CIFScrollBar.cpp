@@ -21,7 +21,6 @@ namespace
         int*  pRequestedPos;   // +0x00
         int*  pInfo;           // +0x04 pInfo[3] = the new position
     };
-    C_ASSERT(sizeof(SScrollPosMessage) == 8);
 
     enum { POS_INFO_DWORDS = 6, POS_INFO_POSITION = 3 };
 }

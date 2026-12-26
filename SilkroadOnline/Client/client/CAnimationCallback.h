@@ -17,5 +17,3 @@ public:
     // 0xBBD9F0 (vslot 1): return 0 with no arguments. `xor eax,eax; retn`.
     virtual int OnAnimationState();
 };
-
-C_ASSERT(sizeof(CAnimationCallback) == 4);   // vptr only; no data member is accessed by any body

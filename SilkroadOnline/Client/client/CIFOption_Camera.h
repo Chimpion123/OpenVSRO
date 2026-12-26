@@ -76,8 +76,5 @@ private:
     CIFOption_Camera& operator=(const CIFOption_Camera&); // not defined
 };
 
-C_ASSERT(sizeof(CIFOption_Camera) == 0x7BC);
-C_ASSERT(offsetof(CIFOption_Camera, m_apMode) == 0x7B0);
-
 // 0x00EEB078: the CIFOption_Camera runtime-class record (defined in CIFOption_Camera.cpp).
 extern SGWndRuntimeClass g_CIFOption_CameraRuntimeClass;

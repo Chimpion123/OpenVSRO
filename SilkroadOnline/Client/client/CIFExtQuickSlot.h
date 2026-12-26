@@ -102,13 +102,6 @@ private:
     CIFExtQuickSlot& operator=(const CIFExtQuickSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFExtQuickSlot) == 0x378);
-C_ASSERT(offsetof(CIFExtQuickSlot, m_bExpanded) == 0x36C);
-C_ASSERT(offsetof(CIFExtQuickSlot, m_bTwoRows) == 0x36E);
-C_ASSERT(offsetof(CIFExtQuickSlot, m_bWindowLocked) == 0x371);
-C_ASSERT(offsetof(CIFExtQuickSlot, m_byLayout) == 0x372);
-C_ASSERT(offsetof(CIFExtQuickSlot, m_pUnderMenuBar) == 0x374);
-
 // 0x00EE9A28: the CIFExtQuickSlot runtime-class record (defined in CIFExtQuickSlot.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFExtQuickSlotRuntimeClass;

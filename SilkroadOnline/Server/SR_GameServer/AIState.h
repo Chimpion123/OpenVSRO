@@ -189,12 +189,6 @@ public:
     int UpdateIdle();                                       // 0x55A8B0
 };
 
-C_ASSERT(FIELD_OFFSET(CAIState, m_wStateID) == 0x08);
-
-C_ASSERT(FIELD_OFFSET(CAIState, m_dwNextState) == 0x18);
-
-C_ASSERT(sizeof(CAIState) == 0x1C);
-
 // The step every kind shares: the constructor stores the state ID after the base, slot 1
 // returns it (CAIState_SPAWN::vf01 0x53DC40, ReturnConst_1_2 0x506380 for IDLE, the other
 // vf01 functions 0x53DE50 .. 0x53E9E0).

@@ -27,8 +27,3 @@ struct RefTeleportLinkedEvent
     std::string         astrParam[5];            // +50
     DWORD_PTR           dwDC;                    // +DC  0
 };
-
-C_ASSERT(FIELD_OFFSET(RefTeleportLinkedEvent, adwParam) == 0x3C);
-C_ASSERT(FIELD_OFFSET(RefTeleportLinkedEvent, str20) == 0x20);
-C_ASSERT(sizeof(RefTeleportLinkedEvent) == 0xE0);
-

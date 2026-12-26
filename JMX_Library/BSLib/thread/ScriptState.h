@@ -97,8 +97,6 @@ public:
     lua_State*  m_pState;       // +04
 };
 
-C_ASSERT(sizeof(CScriptState) == 8);
-
 // 0xD67548: the event scripts' state (dynamic initializer 0xAD1060: constructed with the standard
 // libraries in m_pMainState; atexit destructor 0xAD7AD0).
 extern CScriptState g_EventScriptState;

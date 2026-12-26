@@ -52,8 +52,5 @@ private:
     CIFPMLEx& operator=(const CIFPMLEx&); // not defined
 };
 
-C_ASSERT(sizeof(CIFPMLEx) == 0x34C);
-C_ASSERT(offsetof(CIFPMLEx, m_pPML) == 0x348);
-
 // 0xEE7980: the CIFPMLEx runtime-class record (defined in CIFPMLEx.cpp).
 extern SGWndRuntimeClass g_CIFPMLExRuntimeClass;

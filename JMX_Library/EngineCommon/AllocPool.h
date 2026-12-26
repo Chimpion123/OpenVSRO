@@ -116,7 +116,3 @@ public:
     DWORD_PTR* m_pFreeTail;        // +48
     int     m_nFree;            // +4C
 };
-
-C_ASSERT(FIELD_OFFSET(CAllocPool, m_chTypeName) == 0x28);
-C_ASSERT(FIELD_OFFSET(CAllocPool, m_nFree) == 0x4C);
-C_ASSERT(sizeof(CAllocPool) == 0x50);

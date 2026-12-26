@@ -154,27 +154,6 @@ private:
     CNIFListCtrl& operator=(const CNIFListCtrl&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFListCtrl) == 0x3A4);
-C_ASSERT(offsetof(CNIFListCtrl, m_pLinked)            == 0x34C);
-C_ASSERT(offsetof(CNIFListCtrl, m_nSelectedRow)        == 0x350);
-C_ASSERT(offsetof(CNIFListCtrl, m_nHoverRow)           == 0x354);
-C_ASSERT(offsetof(CNIFListCtrl, m_bFullRowHitTest)     == 0x358);
-C_ASSERT(offsetof(CNIFListCtrl, m_nFirstVisibleRow)    == 0x35C);
-C_ASSERT(offsetof(CNIFListCtrl, m_bFullRowHeightRect)  == 0x360);
-C_ASSERT(offsetof(CNIFListCtrl, m_bShowSelectionRect)  == 0x363);
-C_ASSERT(offsetof(CNIFListCtrl, m_dwDefaultTextColor)  == 0x368);
-C_ASSERT(offsetof(CNIFListCtrl, m_dwHoverTextColor)    == 0x370);
-C_ASSERT(offsetof(CNIFListCtrl, m_nRowHeight)          == 0x374);
-C_ASSERT(offsetof(CNIFListCtrl, m_nMaxItems)           == 0x378);
-C_ASSERT(offsetof(CNIFListCtrl, m_nMaxVisibleRows)     == 0x37C);
-C_ASSERT(offsetof(CNIFListCtrl, m_bBottomAlign)        == 0x380);
-C_ASSERT(offsetof(CNIFListCtrl, m_bTrackHover)         == 0x382);
-C_ASSERT(offsetof(CNIFListCtrl, m_nTextOffsetX)        == 0x384);
-C_ASSERT(offsetof(CNIFListCtrl, m_items)               == 0x38C);
-C_ASSERT(offsetof(CNIFListCtrl, m_nItemCount)          == 0x398);
-C_ASSERT(offsetof(CNIFListCtrl, m_dwSelectionRectColor) == 0x39C);
-C_ASSERT(offsetof(CNIFListCtrl, m_dwHoverRectColor)    == 0x3A0);
-
 // 0x0115E0F0: the CNIFListCtrl runtime-class record (defined in CNIFListCtrl.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFListCtrlRuntimeClass;

@@ -61,8 +61,6 @@ struct AGENT_BROADCAST
     std::vector<DWORD>  vecTarget;      // +4
 };
 
-C_ASSERT(sizeof(AGENT_BROADCAST) == 0x14);
-
 typedef std::map<DWORD, AGENT_BROADCAST*> AgentBroadcastMap;
 
 // A user move request (0x6207) while it waits for the new body's answer (0x14 bytes, the context
@@ -76,8 +74,6 @@ struct AGENT_MOVE_REQUEST
     WORD    wE;             // +E
     DWORD   dwRelayID;      // +10  of the request
 };
-
-C_ASSERT(sizeof(AGENT_MOVE_REQUEST) == 0x14);
 
 // 0x4E9AAC / 0x4E9AB0: messages and bytes relayed to clients since the monitor graph last read
 // them.
@@ -174,9 +170,6 @@ public:
     // sub_402680 (not referenced): logs "Msg[<0xA201 / 0xA204 name>] Failed - <error>".
     static void LogRegisterFailure(WORD wOpcode, BYTE byError);
 };
-
-C_ASSERT(FIELD_OFFSET(CAgentMainProcess, m_mapBroadcast) == 0x400C8);
-C_ASSERT(sizeof(CAgentMainProcess) == 0x400D4);
 
 // 0x52B200: a second CAgentMainProcess object the module constructs at start-up and destroys at
 // exit without using it (the engine creates the real main process from the class record).

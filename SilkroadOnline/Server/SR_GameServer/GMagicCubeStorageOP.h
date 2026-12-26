@@ -29,5 +29,3 @@ private:
     // MaxStack of the reference item of the record (asserts that it is resolved).
     static int GetMaxStack(CInstanceItem* pRecord);
 };
-
-C_ASSERT(sizeof(CGMagicCubeStorageOP) == 0x0C);

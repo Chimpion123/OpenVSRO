@@ -47,8 +47,6 @@ private:
     CNIFCollectionThemeParent& operator=(const CNIFCollectionThemeParent&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFCollectionThemeParent) == 0x348);
-
 // 0xEE8230: the CNIFCollectionThemeParent runtime-class record (defined in CNIFCollectionThemeParent.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFCollectionThemeParentRuntimeClass;

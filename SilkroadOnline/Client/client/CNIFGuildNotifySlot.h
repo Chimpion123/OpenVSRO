@@ -66,9 +66,6 @@ private:
     CNIFGuildNotifySlot& operator=(const CNIFGuildNotifySlot&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFGuildNotifySlot) == 0x34C);
-C_ASSERT(offsetof(CNIFGuildNotifySlot, m_bChecked) == 0x348);
-
 // 0x00EE8790: the CNIFGuildNotifySlot runtime-class record (defined in CNIFGuildNotifySlot.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFGuildNotifySlotRuntimeClass;

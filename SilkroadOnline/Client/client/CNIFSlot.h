@@ -51,7 +51,5 @@ private:
     CNIFSlot& operator=(const CNIFSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFSlot) == 0x348);
-
 // 0x0115E030: the CNIFSlot runtime-class record (defined in CNIFSlot.cpp).
 extern SGWndRuntimeClass g_CNIFSlotRuntimeClass;

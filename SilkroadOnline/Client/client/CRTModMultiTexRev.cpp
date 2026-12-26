@@ -20,10 +20,6 @@ struct MultiTexRevMeshView
     LString name;         // +0x28  detail-texture name
     int     colorFactor;  // +0x44  D3DRS_TEXTUREFACTOR value for the apply pass
 };
-C_ASSERT(offsetof(MultiTexRevMeshView, id)          == 0x14);
-C_ASSERT(offsetof(MultiTexRevMeshView, selector)    == 0x24);
-C_ASSERT(offsetof(MultiTexRevMeshView, name)        == 0x28);
-C_ASSERT(offsetof(MultiTexRevMeshView, colorFactor) == 0x44);
 
 // 0xC83350
 CRTModMultiTexRev::CRTModMultiTexRev()

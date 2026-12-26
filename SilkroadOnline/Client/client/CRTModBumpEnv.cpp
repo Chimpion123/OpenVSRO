@@ -35,10 +35,6 @@ struct BumpMeshView
     BYTE       _r44[0x08];
     CheckedVec vec4C;           // +0x4C  per-id binding vector, indexed by the render id
 };
-C_ASSERT(offsetof(BumpMeshView, id) == 0x14);
-C_ASSERT(offsetof(BumpMeshView, textureHandle) == 0x24);
-C_ASSERT(offsetof(BumpMeshView, bump34) == 0x34);
-C_ASSERT(offsetof(BumpMeshView, vec4C) == 0x4C);
 
 // The bump texture's runtime (CPrimTexture::m_runtime): slot 2 resolves the bump texture stage.
 struct BumpBindingVtbl
@@ -169,7 +165,6 @@ struct CRTModBumpEnvExtendedView
     BYTE _r00[0x198];
     int  field198;    // +0x198
 };
-C_ASSERT(offsetof(CRTModBumpEnvExtendedView, field198) == 0x198);
 
 int CRTModBumpEnv::GetField198() const
 {

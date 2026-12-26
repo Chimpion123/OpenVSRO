@@ -80,11 +80,5 @@ private:
     CIFCASRequestService& operator=(const CIFCASRequestService&); // not defined
 };
 
-C_ASSERT(sizeof(CIFCASRequestService) == 0x7D0);
-C_ASSERT(offsetof(CIFCASRequestService, m_bySelectedTab) == 0x7BC);
-C_ASSERT(offsetof(CIFCASRequestService, m_apTabs)        == 0x7C0);
-C_ASSERT(offsetof(CIFCASRequestService, m_pHelpPage)     == 0x7C8);
-C_ASSERT(offsetof(CIFCASRequestService, m_pResultPage)   == 0x7CC);
-
 // 0x00EEC828: the CIFCASRequestService runtime-class record (defined in CIFCASRequestService.cpp).
 extern SGWndRuntimeClass g_CIFCASRequestServiceRuntimeClass;

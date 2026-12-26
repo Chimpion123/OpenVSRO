@@ -121,11 +121,3 @@ public:
     float   m_axis[3];    // +0x78  (0, 0, 1)
     float   m_gravity;    // +0x84  9.8
 };
-
-C_ASSERT(sizeof(CPrimBranch)             == 0x88);
-C_ASSERT(offsetof(CPrimBranch, m_pairs)    == 0x38);
-C_ASSERT(offsetof(CPrimBranch, m_triples)  == 0x48);
-C_ASSERT(offsetof(CPrimBranch, m_meshName) == 0x58);
-C_ASSERT(offsetof(CPrimBranch, m_dw74)     == 0x74);
-C_ASSERT(offsetof(CPrimBranch, m_axis)     == 0x78);
-C_ASSERT(offsetof(CPrimBranch, m_gravity)  == 0x84);

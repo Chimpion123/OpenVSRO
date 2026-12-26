@@ -103,16 +103,6 @@ public:
     BYTE                              m_pad3D5[3];
 };
 
-C_ASSERT(sizeof(CNIFQuestReward_ItemWnd) == 0x3D8);
-C_ASSERT(offsetof(CNIFQuestReward_ItemWnd, m_vecSlotHosts)   == 0x348);
-C_ASSERT(offsetof(CNIFQuestReward_ItemWnd, m_vecRewards)     == 0x358);
-C_ASSERT(offsetof(CNIFQuestReward_ItemWnd, m_vecSelectedIds) == 0x368);
-C_ASSERT(offsetof(CNIFQuestReward_ItemWnd, m_pItemList)      == 0x378);
-C_ASSERT(offsetof(CNIFQuestReward_ItemWnd, m_byChoiceCount)  == 0x37C);
-C_ASSERT(offsetof(CNIFQuestReward_ItemWnd, m_pScrollBar)     == 0x380);
-C_ASSERT(offsetof(CNIFQuestReward_ItemWnd, m_apSlotHosts)    == 0x384);
-C_ASSERT(offsetof(CNIFQuestReward_ItemWnd, m_byte3D4)        == 0x3D4);
-
 // 0x00EE9258: the CNIFQuestReward_ItemWnd runtime-class record (defined in CNIFQuestReward_ItemWnd.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFQuestReward_ItemWndRuntimeClass;

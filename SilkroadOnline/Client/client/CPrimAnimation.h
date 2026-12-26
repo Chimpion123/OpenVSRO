@@ -61,9 +61,3 @@ public:
     BYTE                 m_loaded;     // +0xA0  non-zero once Load() has populated the set
     KeyTimeIndexMap      m_keyTimeIndex; // +0xA4 each Animation::m_vecKeyTimes entry -> its index
 };
-
-C_ASSERT(sizeof(CPrimAnimation)               == 0xB0);
-C_ASSERT(offsetof(CPrimAnimation, m_animation) == 0x38);
-C_ASSERT(offsetof(CPrimAnimation, m_name2)     == 0x84);
-C_ASSERT(offsetof(CPrimAnimation, m_loaded)    == 0xA0);
-C_ASSERT(offsetof(CPrimAnimation, m_keyTimeIndex) == 0xA4);

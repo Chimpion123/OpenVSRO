@@ -98,15 +98,6 @@ private:
     CIDecoStopObj& operator=(const CIDecoStopObj&);   // not defined
 };
 
-C_ASSERT(sizeof(CIDecoStopObj) == 0x134);
-C_ASSERT(offsetof(CIDecoStopObj, m_byRotationAxis) == 0xDC);
-C_ASSERT(offsetof(CIDecoStopObj, m_bSoundPending)  == 0xDD);
-C_ASSERT(offsetof(CIDecoStopObj, m_nSoundDelay)    == 0xE0);
-C_ASSERT(offsetof(CIDecoStopObj, m_effect)         == 0xE4);
-C_ASSERT(offsetof(CIDecoStopObj, m_vOffset)        == 0x120);
-C_ASSERT(offsetof(CIDecoStopObj, m_bStopped)     == 0x12C);
-C_ASSERT(offsetof(CIDecoStopObj, m_pPhase)         == 0x130);
-
 // 0x0110A8A8: the CIDecoStopObj runtime-class record (defined in CIDecoStopObj.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIDecoStopObjRuntimeClass;

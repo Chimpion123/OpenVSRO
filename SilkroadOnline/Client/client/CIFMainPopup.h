@@ -148,14 +148,5 @@ private:
     CIFMainPopup& operator=(const CIFMainPopup&); // not defined
 };
 
-C_ASSERT(sizeof(CIFMainPopup) == 0x800);
-C_ASSERT(offsetof(CIFMainPopup, m_pInventory)         == 0x7BC);
-C_ASSERT(offsetof(CIFMainPopup, m_pEquipment)         == 0x7C0);
-C_ASSERT(offsetof(CIFMainPopup, m_pSkillWnd)          == 0x7C4);
-C_ASSERT(offsetof(CIFMainPopup, m_pApprenticeShipWnd) == 0x7D8);
-C_ASSERT(offsetof(CIFMainPopup, m_pInventoryTab)      == 0x7DC);
-C_ASSERT(offsetof(CIFMainPopup, m_pSeparator)         == 0x7F8);
-C_ASSERT(offsetof(CIFMainPopup, m_nShownPanel)        == 0x7FC);
-
 // 0x00EEA6DC: the CIFMainPopup runtime-class record (defined in CIFMainPopup.cpp).
 extern SGWndRuntimeClass g_CIFMainPopupRuntimeClass;

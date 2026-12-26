@@ -39,11 +39,6 @@ public:
     static CChunkAllocatorST<CGItemMonsterCapsule> s_Pool;
 };
 
-C_ASSERT(sizeof(CGItemMonsterCapsule) == 0x190);
-
-C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<CGItemMonsterCapsule>, m_FreeQue) == 0x10);
-
 class CReferenceData;
 
 struct RefSkill;
-

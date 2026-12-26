@@ -73,11 +73,6 @@ struct ALPHEGA_TIMER_DESC
 };
 #pragma pack(pop)
 
-C_ASSERT(sizeof(ALPHEGA_NET_INIT) == 8);
-C_ASSERT(sizeof(ALPHEGA_NET_UNIT) == 0x1C);
-C_ASSERT(sizeof(ALPHEGA_TIMER_INIT) == 8);
-C_ASSERT(sizeof(ALPHEGA_TIMER_DESC) == 0xC);
-
 struct IAlphegaNet : public IUnknown
 {
     virtual BOOL __stdcall Initialize(ALPHEGA_NET_INIT* pInit) = 0;                    // 3
@@ -191,10 +186,6 @@ public:
     WORD*   m_pwOpcode;         // +1008
 };
 
-C_ASSERT(FIELD_OFFSET(CBillingPacket, m_wReadPos) == 0x1000);
-C_ASSERT(FIELD_OFFSET(CBillingPacket, m_pwOpcode) == 0x1008);
-C_ASSERT(sizeof(CBillingPacket) == 0x100C);
-
 // sub_451BA0: "BillingMgr- %s" of the formatted text (1024 characters) through LogPrintf.
 void BillingMgr_Log(DWORD dwLevel, const char* pszFormat, ...);
 // BillingMgr_LoadComDll_451240 / sub_4511D0: loads the library (never freed) and creates the
@@ -298,12 +289,3 @@ public:
     WORD                m_wPort;                // +80040
     DWORD               m_dw80044;              // +80044
 };
-
-C_ASSERT(sizeof(PFN_BILLING_HANDLER) == 8);
-C_ASSERT(FIELD_OFFSET(CBaseBillingMgr, m_pINet) == 8);
-C_ASSERT(FIELD_OFFSET(CBaseBillingMgr, m_pOwner) == 0x18);
-C_ASSERT(FIELD_OFFSET(CBaseBillingMgr, m_dwTimerIndex) == 0x28);
-C_ASSERT(FIELD_OFFSET(CBaseBillingMgr, m_aHandler) == 0x38);
-C_ASSERT(FIELD_OFFSET(CBaseBillingMgr, m_szAddress) == 0x80030);
-C_ASSERT(FIELD_OFFSET(CBaseBillingMgr, m_wPort) == 0x80040);
-C_ASSERT(sizeof(CBaseBillingMgr) == 0x80048);

@@ -88,13 +88,6 @@ private:
     CGWeatherManager& operator=(const CGWeatherManager&);   // not defined
 };
 
-C_ASSERT(sizeof(CGWeatherManager) == 0xD8);
-C_ASSERT(offsetof(CGWeatherManager, m_weatherLevel)       == 0x54);
-C_ASSERT(offsetof(CGWeatherManager, m_colorFade)          == 0x74);
-C_ASSERT(offsetof(CGWeatherManager, m_fFadeHold)          == 0xC4);
-C_ASSERT(offsetof(CGWeatherManager, m_fSpawnAccum)        == 0xC8);
-C_ASSERT(offsetof(CGWeatherManager, m_apLightningSound)   == 0xCC);
-
 // 0x0110A2BC: the CGWeatherManager runtime-class record (defined in CGWeatherManager.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CGWeatherManagerRuntimeClass;

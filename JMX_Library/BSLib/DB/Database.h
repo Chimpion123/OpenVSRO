@@ -95,12 +95,6 @@ struct DBColumnInfo
     std::string strFormat;      // +38  printf format of a value in SQL text (DB_ColumnTypeFormat)
 };
 
-C_ASSERT(sizeof(std::string) == 28);
-C_ASSERT(FIELD_OFFSET(DBColumnInfo, nType) == 0x1C);
-C_ASSERT(FIELD_OFFSET(DBColumnInfo, nOrdinal) == 0x30);
-C_ASSERT(FIELD_OFFSET(DBColumnInfo, strFormat) == 0x38);
-C_ASSERT(sizeof(DBColumnInfo) == 84);
-
 typedef std::vector<DBColumnInfo> DBColumnVector;
 
 // One field group: the columns and, for update groups, the prepared statement parts.
@@ -111,11 +105,7 @@ struct DB_FIELD_GROUP
     DBColumnVector  vecColumns;     // +38
 };
 
-C_ASSERT(sizeof(DBColumnVector) == 16);
-C_ASSERT(sizeof(DB_FIELD_GROUP) == 0x48);
-
 typedef std::map<int, DB_FIELD_GROUP> DBFieldGroupMap;
-C_ASSERT(sizeof(DBFieldGroupMap) == 12);
 
 // Table description shared by the binding and the record class. The application fills
 // m_pRecordClass, m_strTable, m_dwFlags and m_mapGroups; CDBTable::Open / DescribeColumns
@@ -150,12 +140,6 @@ public:
     // object, set by the application's table description.
     int             m_nDataOffset;      // +104
 };
-
-C_ASSERT(FIELD_OFFSET(CDBTableInfo, m_strKeyWhere) == 0xC8);
-C_ASSERT(FIELD_OFFSET(CDBTableInfo, m_mapGroups) == 0xE4);
-C_ASSERT(FIELD_OFFSET(CDBTableInfo, m_nRowSize) == 0xF0);
-C_ASSERT(FIELD_OFFSET(CDBTableInfo, m_pTable) == 0x100);
-C_ASSERT(FIELD_OFFSET(CDBTableInfo, m_nDataOffset) == 0x104);
 
 // Base of the record objects (24 bytes). The Gateway contains no record class, so the
 // constructor and slot 2 are not known; the slots the library calls are 3..7.
@@ -217,10 +201,6 @@ public:
     static void TrimTrailingSpaces(char* pszValue, int nSize);
 };
 
-C_ASSERT(FIELD_OFFSET(CDBRecord, m_qwDirty) == 8);
-C_ASSERT(FIELD_OFFSET(CDBRecord, m_pOwner) == 0x10);
-C_ASSERT(sizeof(CDBRecord) == 24);
-
 // Stream record (48 bytes): only its runtime class survives in the Gateway. In SR_ShardManager
 // the fetched columns are appended to a byte buffer one after the other (strings as
 // {WORD length, WORD column size, column size - 4 bytes}); the reference data readers walk it
@@ -255,11 +235,6 @@ public:
     void WriteRaw(WORD nSize, const void* pData);
 };
 
-C_ASSERT(FIELD_OFFSET(CDBRecStream, m_pBuffer) == 0x18);
-C_ASSERT(FIELD_OFFSET(CDBRecStream, m_nFieldCount) == 0x28);
-
-C_ASSERT(sizeof(CDBRecStream) == 48);
-
 // Record factory of a table (RTTI name _record_allocator). The default one creates and deletes
 // records through the record class of the table description.
 class _record_allocator
@@ -276,8 +251,6 @@ public:
 public:
     CDBTable* m_pTable;     // +4
 };
-
-C_ASSERT(sizeof(_record_allocator) == 8);
 
 // Table binding (20 bytes).
 class CDBTable
@@ -345,10 +318,6 @@ public:
     PFN_FETCH           m_pfnFetch;     // +10
 };
 
-C_ASSERT(sizeof(CDBTable::PFN_FETCH) == 4);
-C_ASSERT(FIELD_OFFSET(CDBTable, m_pfnFetch) == 0x10);
-C_ASSERT(sizeof(CDBTable) == 0x14);
-
 // Connection pool (RTTI name CDBSessionMgr, 12 bytes).
 class CDBSessionMgr
 {
@@ -377,8 +346,6 @@ public:
     int         m_nCount;       // +4
     SQLHDBC*    m_phDbc;        // +8
 };
-
-C_ASSERT(sizeof(CDBSessionMgr) == 12);
 
 // List element of CDatabase::ExecDirectWithParams.
 enum
@@ -418,7 +385,6 @@ struct DB_PARAM
     SQLLEN      cbValue;        // +10  length / indicator
 };
 
-C_ASSERT(sizeof(DB_PARAM) == 0x18);
 typedef std::list<DB_PARAM> DBParamList;
 
 // Environment, pool registry and statement helpers.

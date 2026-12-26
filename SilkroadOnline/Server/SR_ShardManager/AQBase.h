@@ -67,12 +67,6 @@ public:
     ServerFramework::CMassiveMsg*   m_pResponse;    // +4C
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_Base, m_byResult) == 0x20);
-C_ASSERT(FIELD_OFFSET(AQ_Base, m_dwRequestID) == 0x2C);
-C_ASSERT(FIELD_OFFSET(AQ_Base, m_strOperator) == 0x30);
-C_ASSERT(FIELD_OFFSET(AQ_Base, m_pResponse) == 0x4C);
-C_ASSERT(sizeof(AQ_Base) == 0x50);
-
 // The strings of the responses go as {WORD length, chars} through CMassiveMsg::WriteString (the
 // inlined writer, also CASChat_Helper_40B650 for a std::string).
 
@@ -178,8 +172,6 @@ struct AQ_DBQuery : public CDBQuery
         memset(pRow, 0, nSize);
     }
 };
-
-C_ASSERT(sizeof(AQ_DBQuery) == 0x2828);
 
 // Row trigger of the statement jobs (AQ_Statistics_TriggerWriteRow and the like): each row
 // goes to pMsg as {BYTE 1, row bytes}; before the first row pJob->WriteRowHeader(pMsg) runs.

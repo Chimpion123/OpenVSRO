@@ -123,21 +123,6 @@ private:
     CICATStruct& operator=(const CICATStruct&);   // not defined
 };
 
-C_ASSERT(sizeof(LWString) == 0x1C);
-C_ASSERT(sizeof(LString) == 0x1C);
-C_ASSERT(offsetof(CICATStruct, m_dwStructId)       == 0x79C);
-C_ASSERT(offsetof(CICATStruct, m_wStructFlags)     == 0x7A0);
-C_ASSERT(offsetof(CICATStruct, m_nVisualStage)     == 0x7A4);
-C_ASSERT(offsetof(CICATStruct, m_nEffectStage)     == 0x7A8);
-C_ASSERT(offsetof(CICATStruct, m_dwStageFlags)     == 0x7AC);
-C_ASSERT(offsetof(CICATStruct, m_dwGuildId)        == 0x7B0);
-C_ASSERT(offsetof(CICATStruct, m_strGuildName)     == 0x7B4);
-C_ASSERT(offsetof(CICATStruct, m_strModelName)     == 0x7D0);
-C_ASSERT(offsetof(CICATStruct, m_bStructureActive) == 0x7EC);
-C_ASSERT(offsetof(CICATStruct, m_pGuild)           == 0x7F0);
-C_ASSERT(offsetof(CICATStruct, m_dwFortressId)     == 0x7F4);
-C_ASSERT(sizeof(CICATStruct) == 0x7F8);
-
 // 0x00EE774C: the CICATStruct runtime-class record (defined in CICATStruct.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CICATStructRuntimeClass;

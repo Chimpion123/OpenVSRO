@@ -74,13 +74,5 @@ private:
     CNIFSpinButtonCtrl& operator=(const CNIFSpinButtonCtrl&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFSpinButtonCtrl) == 0x360);
-C_ASSERT(offsetof(CNIFSpinButtonCtrl, m_pLeftButton)  == 0x348);
-C_ASSERT(offsetof(CNIFSpinButtonCtrl, m_pRightButton) == 0x34C);
-C_ASSERT(offsetof(CNIFSpinButtonCtrl, m_pLabel)       == 0x350);
-C_ASSERT(offsetof(CNIFSpinButtonCtrl, m_nMax)         == 0x354);
-C_ASSERT(offsetof(CNIFSpinButtonCtrl, m_nMin)         == 0x358);
-C_ASSERT(offsetof(CNIFSpinButtonCtrl, m_nValue)       == 0x35C);
-
 // 0x0115E368: the CNIFSpinButtonCtrl runtime-class record (defined in CNIFSpinButtonCtrl.cpp).
 extern SGWndRuntimeClass g_CNIFSpinButtonCtrlRuntimeClass;

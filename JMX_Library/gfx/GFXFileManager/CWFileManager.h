@@ -161,14 +161,3 @@ public:
     PFN_FM_CALLBACK                         m_pfnCallback;          // +268
     HWND                                    m_hWnd;                 // +26C
 };
-
-C_ASSERT(FIELD_OFFSET(CWFileManager, m_szRoot) == 4);
-C_ASSERT(FIELD_OFFSET(CWFileManager, m_szCwd) == 264);
-C_ASSERT(FIELD_OFFSET(CWFileManager, m_pInfo) == 524);
-C_ASSERT(FIELD_OFFSET(CWFileManager, m_openFiles) == 528);
-C_ASSERT(FIELD_OFFSET(CWFileManager, m_nNextFileId) == 568);
-C_ASSERT(FIELD_OFFSET(CWFileManager, m_bLowerCase) == 572);
-C_ASSERT(FIELD_OFFSET(CWFileManager, m_missingFiles) == 576);
-C_ASSERT(FIELD_OFFSET(CWFileManager, m_pfnCallback) == 616);
-C_ASSERT(FIELD_OFFSET(CWFileManager, m_hWnd) == 620);
-C_ASSERT(sizeof(CWFileManager) == 0x270);

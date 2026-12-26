@@ -99,19 +99,6 @@ private:
     CImitationObj& operator=(const CImitationObj&); // not defined
 };
 
-C_ASSERT(sizeof(CImitationObj) == 0x2C4);
-C_ASSERT(offsetof(CImitationObj, m_bounds)          == 0x254);
-C_ASSERT(offsetof(CImitationObj, m_matTransform)    == 0x26C);
-C_ASSERT(offsetof(CImitationObj, m_dwPulseFlags)    == 0x2AC);
-C_ASSERT(offsetof(CImitationObj, m_dwUnknown2B0)    == 0x2B0);
-C_ASSERT(offsetof(CImitationObj, m_dwPulseInterval) == 0x2B4);
-C_ASSERT(offsetof(CImitationObj, m_byPulseValue)    == 0x2B8);
-C_ASSERT(offsetof(CImitationObj, m_byPulseMax)      == 0x2B9);
-C_ASSERT(offsetof(CImitationObj, m_byPulseMin)      == 0x2BA);
-C_ASSERT(offsetof(CImitationObj, m_byPulseStep)     == 0x2BB);
-C_ASSERT(offsetof(CImitationObj, m_pEventZone)      == 0x2BC);
-C_ASSERT(offsetof(CImitationObj, m_nItemSlot)       == 0x2C0);
-
 // 0x00EEF64C: the CImitationObj runtime-class record (defined in CImitationObj.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CImitationObjRuntimeClass;

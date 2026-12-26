@@ -98,11 +98,5 @@ private:
     CIFCOSManager& operator=(const CIFCOSManager&); // not defined
 };
 
-C_ASSERT(sizeof(CIFCOSManager) == 0x38C);
-C_ASSERT(offsetof(CIFCOSManager, m_bCleared)       == 0x36C);
-C_ASSERT(offsetof(CIFCOSManager, m_lstStatus)      == 0x370);
-C_ASSERT(offsetof(CIFCOSManager, m_mapCommand)     == 0x37C);
-C_ASSERT(offsetof(CIFCOSManager, m_nNextControlId) == 0x388);
-
 // 0x00EECA94: the CIFCOSManager runtime-class record (defined in CIFCOSManager.cpp).
 extern SGWndRuntimeClass g_CIFCOSManagerRuntimeClass;

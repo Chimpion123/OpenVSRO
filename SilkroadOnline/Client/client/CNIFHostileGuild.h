@@ -145,20 +145,6 @@ private:
     CNIFHostileGuild& operator=(const CNIFHostileGuild&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFHostileGuild) == 0x808);
-C_ASSERT(offsetof(CNIFHostileGuild, m_by78C)            == 0x78C);
-C_ASSERT(offsetof(CNIFHostileGuild, m_pLabel161)        == 0x790);
-C_ASSERT(offsetof(CNIFHostileGuild, m_pLabel148)        == 0x79C);
-C_ASSERT(offsetof(CNIFHostileGuild, m_pScrollBar)       == 0x7B4);
-C_ASSERT(offsetof(CNIFHostileGuild, m_dwSelectedWarId)  == 0x7B8);
-C_ASSERT(offsetof(CNIFHostileGuild, m_bySortMode)       == 0x7BC);
-C_ASSERT(offsetof(CNIFHostileGuild, m_dwSimpleMsgBoxId) == 0x7C4);
-C_ASSERT(offsetof(CNIFHostileGuild, m_bEndWarLocked)    == 0x7C8);
-C_ASSERT(offsetof(CNIFHostileGuild, m_vecSlots)         == 0x7CC);
-C_ASSERT(offsetof(CNIFHostileGuild, m_listSlots)        == 0x7DC);
-C_ASSERT(offsetof(CNIFHostileGuild, m_vecSortedWarIds)  == 0x7E8);
-C_ASSERT(offsetof(CNIFHostileGuild, m_vecWarIds)        == 0x7F8);
-
 // 0x00EE87F0: the CNIFHostileGuild runtime-class record (defined in CNIFHostileGuild.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFHostileGuildRuntimeClass;

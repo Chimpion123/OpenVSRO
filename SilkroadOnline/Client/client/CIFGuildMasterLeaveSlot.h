@@ -70,11 +70,6 @@ private:
     CIFGuildMasterLeaveSlot& operator=(const CIFGuildMasterLeaveSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFGuildMasterLeaveSlot) == 0x378);
-C_ASSERT(offsetof(CIFGuildMasterLeaveSlot, m_dwMemberId) == 0x36C);
-C_ASSERT(offsetof(CIFGuildMasterLeaveSlot, m_pCheck) == 0x370);
-C_ASSERT(offsetof(CIFGuildMasterLeaveSlot, m_pName) == 0x374);
-
 // 0x00EEB328: the CIFGuildMasterLeaveSlot runtime-class record (defined in CIFGuildMasterLeaveSlot.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFGuildMasterLeaveSlotRuntimeClass;

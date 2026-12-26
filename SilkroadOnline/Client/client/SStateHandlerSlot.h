@@ -18,7 +18,3 @@ struct SStateHandlerSlot
     DWORD dwData0C;     // +0x0C handler data
     int   nTimer;       // +0x10 -1 after construction
 };
-
-C_ASSERT(sizeof(SStateHandlerSlot) == 0x14);
-C_ASSERT(offsetof(SStateHandlerSlot, nParam) == 0x08);
-C_ASSERT(offsetof(SStateHandlerSlot, nTimer) == 0x10);

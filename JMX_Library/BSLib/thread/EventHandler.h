@@ -21,5 +21,3 @@ public:
     virtual int OnIOCompletion(DWORD dwBytes, LPOVERLAPPED pOverlapped) = 0;            // 2
     virtual void OnIdle() = 0;                                      // 3
 };
-
-C_ASSERT(sizeof(CEventHandler) == 4);

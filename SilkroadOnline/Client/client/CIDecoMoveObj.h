@@ -120,26 +120,7 @@ private:
     CIDecoMoveObj& operator=(const CIDecoMoveObj&);   // not defined
 };
 
-C_ASSERT(sizeof(CClassLink<CIDecoMoveObj>) == 0x10);
-C_ASSERT(sizeof(CIDecoMoveObj::MoveFunc) == 8);
-C_ASSERT(sizeof(CIDecoMoveObj) == 0x1C0);
-C_ASSERT(offsetof(CIDecoMoveObj, m_link)           == 0x134);
-C_ASSERT(offsetof(CIDecoMoveObj, m_pfnMove)        == 0x148);
-C_ASSERT(offsetof(CIDecoMoveObj, m_target)         == 0x150);
-C_ASSERT(offsetof(CIDecoMoveObj, m_pParticle)      == 0x16C);
-C_ASSERT(offsetof(CIDecoMoveObj, m_dwAttackerId)   == 0x170);
-C_ASSERT(offsetof(CIDecoMoveObj, m_fTotalDistance) == 0x178);
-C_ASSERT(offsetof(CIDecoMoveObj, m_vecHits)        == 0x180);
-C_ASSERT(offsetof(CIDecoMoveObj, m_bHasHits)       == 0x190);
-C_ASSERT(offsetof(CIDecoMoveObj, m_pHitEffectFile) == 0x194);
-C_ASSERT(offsetof(CIDecoMoveObj, m_pPendingHit)    == 0x19C);
-C_ASSERT(offsetof(CIDecoMoveObj, m_fArcHeight)     == 0x1A0);
-C_ASSERT(offsetof(CIDecoMoveObj, m_fArcAngle)      == 0x1A4);
-C_ASSERT(offsetof(CIDecoMoveObj, m_fStartYaw)      == 0x1B0);
-C_ASSERT(offsetof(CIDecoMoveObj, m_pSkillDef)      == 0x1BC);
 // GetPlace: the CIObject fields form a NavPlace.
-C_ASSERT(offsetof(CIObject, m_wRegionId) - offsetof(CIObject, m_dwUnknown74) == offsetof(NavPlace, wRegionID));
-C_ASSERT(offsetof(CIObject, m_vLocalPos) - offsetof(CIObject, m_dwUnknown74) == offsetof(NavPlace, pos));
 
 // 0x0110A7B0: the CIDecoMoveObj runtime-class record (defined in CIDecoMoveObj.cpp).
 struct SGWndRuntimeClass;

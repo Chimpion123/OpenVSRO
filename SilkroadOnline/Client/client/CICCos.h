@@ -112,15 +112,6 @@ private:
     CICCos& operator=(const CICCos&);   // not defined
 };
 
-C_ASSERT(sizeof(CClassLink<CICCos>) == 0x10);
-C_ASSERT(sizeof(LString) == 0x1C);
-C_ASSERT(offsetof(CICCos, m_cosLink)      == 0x79C);
-C_ASSERT(offsetof(CICCos, m_byUnknown7AC) == 0x7AC);
-C_ASSERT(offsetof(CICCos, m_dwOwnerGID)   == 0x7B0);
-C_ASSERT(offsetof(CICCos, m_strOwnerName) == 0x7B4);
-C_ASSERT(offsetof(CICCos, m_ownerFont)  == 0x7D0);
-C_ASSERT(sizeof(CICCos) == 0x838);
-
 // 0x00EEF6F0: the CICCos runtime-class record (defined in CICCos.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CICCosRuntimeClass;

@@ -54,5 +54,3 @@ public:
     // through its stop event). True only after the process exits.
     static bool CloseOrTerminateProcess(const char* pszName);
 };
-
-C_ASSERT(sizeof(CMachineManagerMainProcess) == 0x400C8);

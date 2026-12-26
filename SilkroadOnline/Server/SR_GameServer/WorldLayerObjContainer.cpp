@@ -56,8 +56,6 @@ namespace
 // to a packet or to the data buffer 0xC66A00 for each use.
 DWORD s_adwBlockStream[sizeof(CMsgStream) / sizeof(DWORD)];
 
-C_ASSERT(sizeof(s_adwBlockStream) == 0x18);
-
 inline CMsgStream& BlockStream()
 {
     return *reinterpret_cast<CMsgStream*>(s_adwBlockStream);

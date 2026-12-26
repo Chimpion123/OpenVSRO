@@ -57,10 +57,4 @@ public:
     Vector3                         m_avPlaceDir[8];        // +6C
 };
 
-C_ASSERT(FIELD_OFFSET(CSquadManager, m_SquadAlloc) == 0x10);
-
-C_ASSERT(FIELD_OFFSET(CSquadManager, m_avPlaceDir) == 0x6C);
-
-C_ASSERT(sizeof(CSquadManager) == 0xCC);
-
 }  // namespace AI

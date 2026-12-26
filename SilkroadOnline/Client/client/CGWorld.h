@@ -69,10 +69,6 @@ private:
     CGWorld& operator=(const CGWorld&);   // not defined
 };
 
-C_ASSERT(offsetof(CGWorld, m_wCenterRegionId)  == 0x20);
-C_ASSERT(offsetof(CGWorld, m_vecLoadedRegions) == 0x24);
-C_ASSERT(sizeof(CGWorld) == 0x34);
-
 // 0x0110AFC0: the CGWorld runtime-class record (defined in CGWorld.cpp).
 extern SGWndRuntimeClass g_CGWorldRuntimeClass;
 // 0x0110F810: the world loader (set by the constructor, cleared by the destructor).

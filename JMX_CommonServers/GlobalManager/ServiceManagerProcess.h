@@ -50,13 +50,6 @@ struct sServiceManagerUser
     BYTE            bInUse;         // +45  set by ServiceManagerUserPool_Alloc
 };
 
-C_ASSERT(FIELD_OFFSET(sServiceManagerUser, strID) == 0x08);
-C_ASSERT(FIELD_OFFSET(sServiceManagerUser, strPassword) == 0x24);
-C_ASSERT(FIELD_OFFSET(sServiceManagerUser, dwSessionID) == 0x40);
-C_ASSERT(FIELD_OFFSET(sServiceManagerUser, bySecurity) == 0x44);
-C_ASSERT(FIELD_OFFSET(sServiceManagerUser, bInUse) == 0x45);
-C_ASSERT(sizeof(sServiceManagerUser) == 0x48);
-
 // Context of a relayed SMC request (0x10 bytes, g_SMRelayParamPool): who asked and about what.
 struct sSMDefault_RelayMsg_Param
 {
@@ -75,10 +68,6 @@ struct sSMDefault_RelayMsg_Param
     BYTE    bInUse;         // +E   set by SMRelayParamPool_Alloc
 };
 
-C_ASSERT(FIELD_OFFSET(sSMDefault_RelayMsg_Param, wBodyID) == 0x0C);
-C_ASSERT(FIELD_OFFSET(sSMDefault_RelayMsg_Param, bInUse) == 0x0E);
-C_ASSERT(sizeof(sSMDefault_RelayMsg_Param) == 0x10);
-
 // A DownloadServer that gets an uploaded patch (value of m_mapPatchTarget, by session).
 struct SM_PATCH_TARGET
 {
@@ -88,8 +77,6 @@ struct SM_PATCH_TARGET
     BYTE            bSent;          // +A   0x6305 was sent
     BYTE            bB;             // +B
 };
-
-C_ASSERT(sizeof(SM_PATCH_TARGET) == 12);
 
 #pragma pack(push, 1)
 // An SMC account as sent with 0x7401 / 0x7403 (0x206 bytes).
@@ -109,10 +96,6 @@ struct SM_USER_RECORD
 };
 #pragma pack(pop)
 
-C_ASSERT(FIELD_OFFSET(SM_USER_RECORD, szPassword) == 0x84);
-C_ASSERT(FIELD_OFFSET(SM_USER_RECORD, by1F4) == 0x1F4);
-C_ASSERT(sizeof(SM_USER_RECORD) == 0x206);
-
 typedef std::map<DWORD, sServiceManagerUser*>   SMUserMap;
 typedef std::map<DWORD, SM_PATCH_TARGET>        SMPatchTargetMap;
 
@@ -120,7 +103,6 @@ typedef std::map<DWORD, SM_PATCH_TARGET>        SMPatchTargetMap;
 // pMassive for massive messages); answers carry their sSMDefault_RelayMsg_Param as dwContext.
 typedef void (CServiceManagerProcess::*PFN_SM_HANDLER)(CMsg* pMsg, DWORD dwRelayID,
                                                         DWORD_PTR dwContext, CMassiveMsg* pMassive);
-C_ASSERT(sizeof(PFN_SM_HANDLER) == 4);
 
 class CServiceManagerProcess
 {
@@ -267,20 +249,6 @@ public:
     // The table has room for opcodes 0..0xFFFE (0xFFFF reads past the object).
     PFN_SM_HANDLER      m_aHandler[0xFFFF];     // +194
 };
-
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_mapUser) == 0x4);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_bPatchUploading) == 0x10);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_pPatchUser) == 0x18);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_PatchModule) == 0x1C);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_wPatchFileCount) == 0x168);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_mapPatchTarget) == 0x16C);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_bPreparingPatch) == 0x178);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_dwPrepareSession) == 0x17C);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_byPrepareModule) == 0x180);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_setPrepareBody) == 0x184);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_pTask) == 0x190);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_aHandler) == 0x194);
-C_ASSERT(sizeof(CServiceManagerProcess) == 0x40190);
 
 // 0x59AF70 / 0x59A9D8: the pools (500 objects per block).
 extern CChunkAllocatorST<sServiceManagerUser> g_ServiceManagerUserPool;

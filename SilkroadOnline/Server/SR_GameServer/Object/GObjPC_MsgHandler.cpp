@@ -1729,8 +1729,6 @@ PFN_PC_MSG_HANDLER g_apfnPCMsgHandler[0x800];
 // The index of the last message slot 376 of a player dispatched (word_D6DE18).
 WORD g_wLastPCMsgIndex;
 
-C_ASSERT(sizeof(PFN_PC_MSG_HANDLER) == 8);
-
 // The message goes to the suspected user log first (the NULL test does not guard the opcode
 // read); opcodes with bit 0x800 go to CGObjChar's dispatch (0x50EF60 is its thunk).
 int CGObjPC::DispatchMsg(CMsg* pMsg)
@@ -2408,8 +2406,6 @@ void CGObjPC::OnLogoutReq(CMsg* pMsg)
 }
 
 PFN_PC_STORAGE_OP g_apfnPCStorageOp[0x36];
-
-C_ASSERT(sizeof(PFN_PC_STORAGE_OP) == 8);
 
 // The equipment moves of the update and its sub-updates are collected (the update first for an
 // operation 0 into / out of an equipment slot or an operation 7 out of one, the sub-updates

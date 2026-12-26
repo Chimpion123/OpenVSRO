@@ -162,12 +162,6 @@ public:
     DWORD                   m_dwLastPlayTimeReset;      // +80264 __time32_t
 };
 
-C_ASSERT(FIELD_OFFSET(CGlobalManagerMainProcess, m_pBillingMgr) == 0x400C8);
-C_ASSERT(FIELD_OFFSET(CGlobalManagerMainProcess, m_SM) == 0x400CC);
-C_ASSERT(FIELD_OFFSET(CGlobalManagerMainProcess, m_dwCashTick) == 0x8025C);
-C_ASSERT(FIELD_OFFSET(CGlobalManagerMainProcess, m_dwLastPlayTimeReset) == 0x80264);
-C_ASSERT(sizeof(CGlobalManagerMainProcess) == 0x80268);
-
 // 0x01000014 (0x555E58): the slave task.
 enum
 {

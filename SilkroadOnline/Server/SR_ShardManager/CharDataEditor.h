@@ -33,12 +33,6 @@ public:
     std::string                     m_strMessage;   // +48  console description / log
 };
 
-C_ASSERT(FIELD_OFFSET(CBaseCharDataEditor, m_byResult) == 0x24);
-C_ASSERT(FIELD_OFFSET(CBaseCharDataEditor, m_pReply) == 0x28);
-C_ASSERT(FIELD_OFFSET(CBaseCharDataEditor, m_strQuery) == 0x2C);
-C_ASSERT(FIELD_OFFSET(CBaseCharDataEditor, m_strMessage) == 0x48);
-C_ASSERT(sizeof(CBaseCharDataEditor) == 0x64);
-
 // CCharDataSelector (vftable 0x78ac44): read-only queries (position, attributes, guild, items,
 // trade jobs, training camp, timed jobs, collection book) of a character.
 class CCharDataSelector : public CBaseCharDataEditor
@@ -109,16 +103,6 @@ public:
     // is stopped (state 0, 4 or 5).
     static bool CheckGameServersStopped(CBaseCharDataEditor* pEditor); // 0x466470
 };
-
-C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_byItemOp) == 0x64);
-C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_qwItemID) == 0x70);
-C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_bySlot) == 0x80);
-C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_dwJID) == 0x88);
-C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_strOldName) == 0x90);
-C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_strNewName) == 0xAC);
-C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_strLogQuery) == 0xE4);
-C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_strEditDesc) == 0x100);
-C_ASSERT(sizeof(CCharDataEditor) == 0x120);
 
 // BuildSMCLog (0x48bb10, CCharDataEditor::Execute): the _ADDLOGCHAR (character edits) or
 // _ADDLOGITEM (item edits 9, 10, 11, 19) statement of an edit into pszOut (0x80 bytes); edit

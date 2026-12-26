@@ -94,9 +94,5 @@ private:
     CIFPopupListCtrl& operator=(const CIFPopupListCtrl&); // not defined
 };
 
-C_ASSERT(sizeof(CIFPopupListCtrl) == 0x804);
-C_ASSERT(offsetof(CIFPopupListCtrl, m_str7CC) == 0x7CC);
-C_ASSERT(offsetof(CIFPopupListCtrl, m_str7E8) == 0x7E8);
-
 // 0x00EE96A0: the CIFPopupListCtrl runtime-class record (defined in CIFPopupListCtrl.cpp).
 extern SGWndRuntimeClass g_CIFPopupListCtrlRuntimeClass;

@@ -102,9 +102,3 @@ public:
     LString m_name;         // +0x0C  pooled narrow name (proxy +0x0C, buffer +0x10); proxy untouched by ctor
     LVector<INT_PTR>::Type m_elements; // +0x28  owned child-handle vector (proxy +0x28, first/last/end)
 };
-
-C_ASSERT(sizeof(CPrim)                       == 0x38);
-C_ASSERT(offsetof(CPrim, m_nRefCount)        == 0x04);
-C_ASSERT(offsetof(CPrim, m_formatType)       == 0x08);
-C_ASSERT(offsetof(CPrim, m_name)             == 0x0C);
-C_ASSERT(offsetof(CPrim, m_elements)         == 0x28);

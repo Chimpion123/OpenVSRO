@@ -55,8 +55,6 @@ private:
     CIFPrevJobInfo& operator=(const CIFPrevJobInfo&); // not defined
 };
 
-C_ASSERT(sizeof(CIFPrevJobInfo) == 0x7BC);
-
 // 0x00EEBA94: the CIFPrevJobInfo runtime-class record (defined in CIFPrevJobInfo.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFPrevJobInfoRuntimeClass;

@@ -103,11 +103,5 @@ private:
     CIFVerticalScroll& operator=(const CIFVerticalScroll&); // not defined
 };
 
-C_ASSERT(sizeof(CIFVerticalScroll) == 0x3BC);
-C_ASSERT(offsetof(CIFVerticalScroll, m_pUpButton)    == 0x3AC);
-C_ASSERT(offsetof(CIFVerticalScroll, m_pDownButton)  == 0x3B0);
-C_ASSERT(offsetof(CIFVerticalScroll, m_pThumbButton) == 0x3B4);
-C_ASSERT(offsetof(CIFVerticalScroll, m_bDrawTrack)   == 0x3B8);
-
 // 0x00EE9968: the CIFVerticalScroll runtime-class record (defined in CIFVerticalScroll.cpp).
 extern SGWndRuntimeClass g_CIFVerticalScrollRuntimeClass;

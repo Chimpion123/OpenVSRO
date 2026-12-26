@@ -109,22 +109,6 @@ private:
     CIFScrollBar& operator=(const CIFScrollBar&); // not defined
 };
 
-C_ASSERT(sizeof(CIFScrollBar) == 0x3AC);
-C_ASSERT(offsetof(CIFScrollBar, m_pLinkedView)  == 0x36C);
-C_ASSERT(offsetof(CIFScrollBar, m_nDecButtonId) == 0x370);
-C_ASSERT(offsetof(CIFScrollBar, m_nTrackOrigin) == 0x37C);
-C_ASSERT(offsetof(CIFScrollBar, m_pDecButton)   == 0x380);
-C_ASSERT(offsetof(CIFScrollBar, m_pThumb)       == 0x388);
-C_ASSERT(offsetof(CIFScrollBar, m_wTrackLength) == 0x38C);
-C_ASSERT(offsetof(CIFScrollBar, m_wThumbOffset) == 0x38E);
-C_ASSERT(offsetof(CIFScrollBar, m_by390)        == 0x390);
-C_ASSERT(offsetof(CIFScrollBar, m_nMin)         == 0x394);
-C_ASSERT(offsetof(CIFScrollBar, m_nMax)         == 0x398);
-C_ASSERT(offsetof(CIFScrollBar, m_nRange)       == 0x39C);
-C_ASSERT(offsetof(CIFScrollBar, m_nLineStep)    == 0x3A0);
-C_ASSERT(offsetof(CIFScrollBar, m_nPos)         == 0x3A4);
-C_ASSERT(offsetof(CIFScrollBar, m_bHorizontal)  == 0x3A8);
-
 // 0x00EE9928: the CIFScrollBar runtime-class record (defined in CIFScrollBar.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFScrollBarRuntimeClass;

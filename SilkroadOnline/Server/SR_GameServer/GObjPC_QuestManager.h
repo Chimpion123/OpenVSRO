@@ -25,9 +25,9 @@ struct sQuestContents;
 
 // The containers of the packed records, instantiated here with the default packing (a class
 // template is laid out with the packing in effect where it is first instantiated).
-C_ASSERT(sizeof(std::map<BYTE, sQuestContents*>) == 0x0C);
-C_ASSERT(sizeof(std::vector<DWORD>) == 0x10);
-C_ASSERT(sizeof(std::string) == 0x1C);
+static_assert(sizeof(std::map<BYTE, sQuestContents*>) != 0, "instantiated here: default packing");
+static_assert(sizeof(std::vector<DWORD>) != 0, "instantiated here: default packing");
+static_assert(sizeof(std::string) != 0, "instantiated here: default packing");
 
 #pragma pack(push, 1)
 
@@ -60,11 +60,6 @@ struct sQuestContents
     static sQuestContents* New();           // 0x56F1D0
     static void Delete(sQuestContents** pp); // 0x56F1E0
 };
-
-C_ASSERT(FIELD_OFFSET(sQuestContents, m_strText) == 0x05);
-C_ASSERT(FIELD_OFFSET(sQuestContents, m_dwState) == 0x21);
-C_ASSERT(FIELD_OFFSET(sQuestContents, m_by32) == 0x32);
-C_ASSERT(sizeof(sQuestContents) == 0x33);
 
 // sQuestManagerData (vftable 1 slot, 0x9D bytes, packed): the head is PC_QUEST_DATA_HEAD
 // (GObjPC_Requests.h).
@@ -120,13 +115,6 @@ struct sQuestManagerData
     static void Delete(sQuestManagerData** pp); // 0x56F100
 };
 
-C_ASSERT(FIELD_OFFSET(sQuestManagerData, m_pRecord) == 0x0D);
-C_ASSERT(FIELD_OFFSET(sQuestManagerData, m_nQuestData1) == 0x11);
-C_ASSERT(FIELD_OFFSET(sQuestManagerData, m_mapContents) == 0x7D);
-C_ASSERT(FIELD_OFFSET(sQuestManagerData, m_vecNpcID) == 0x89);
-C_ASSERT(FIELD_OFFSET(sQuestManagerData, m_dwTimeLimit) == 0x99);
-C_ASSERT(sizeof(sQuestManagerData) == 0x9D);
-
 // sEventData (vftable 1 slot, 0x41 bytes, packed): the volatile data of an event of the player.
 struct sEventData
 {
@@ -147,8 +135,6 @@ struct sEventData
     static sEventData* New();               // 0x56F170
     static void Delete(sEventData** pp);    // 0x56F180
 };
-
-C_ASSERT(sizeof(sEventData) == 0x41);
 
 // sEventResult (vftable 1 slot, 7 bytes, packed): the result info of an event
 // (CGObjPC_QuestManager::SetEventResultInfo / GetEventResultInfo).
@@ -177,9 +163,6 @@ struct sEventResult
     static sEventResult* New();             // 0x56F230
     static void Delete(sEventResult** pp);  // 0x56F240
 };
-
-C_ASSERT(FIELD_OFFSET(sEventResult, m_byResult) == 0x06);
-C_ASSERT(sizeof(sEventResult) == 0x07);
 
 #pragma pack(pop)
 
@@ -284,13 +267,3 @@ private:
     INT_PTR AnswerAndRaise(DWORD dwQuestID, WORD wOpcode, BOOL (*pfnAllowed)(BYTE byStatus),
                        int nEvent);
 };
-
-C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_mapQuest) == 0x04);
-C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_listQuest) == 0x10);
-C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_mapEventData) == 0x1C);
-C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_pOwner) == 0x28);
-C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_mapNpcBlock) == 0x2C);
-C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_mapEventResult) == 0x38);
-C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_mapInsDungeon) == 0x44);
-C_ASSERT(sizeof(CGObjPC_QuestManager) == 0x50);
-

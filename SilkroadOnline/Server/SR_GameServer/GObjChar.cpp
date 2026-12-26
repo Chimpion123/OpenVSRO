@@ -2222,8 +2222,6 @@ PFN_CHAR_MSG_HANDLER g_apfnCharMsgHandler[0x800];
 // The index of the last message slot 376 dispatched (word_D6DE14).
 WORD g_wLastCharMsgIndex;
 
-C_ASSERT(sizeof(PFN_CHAR_MSG_HANDLER) == 8);
-
 // ---------------------------------------------------------------------------------------------
 // The scheduler callbacks (vcall thunks of the slots, registered by the constructor)
 

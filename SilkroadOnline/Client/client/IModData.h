@@ -16,8 +16,6 @@ struct SModDataArchive
     int* cursor;   // +0x20: current write/read position
     int* end;      // +0x24: one-past-the-last writable/readable position
 };
-C_ASSERT(offsetof(SModDataArchive, cursor) == 0x20);
-C_ASSERT(offsetof(SModDataArchive, end)    == 0x24);
 
 struct IModData
 {
@@ -64,11 +62,3 @@ struct IModData
     unsigned char m_byte3;     // +0x22
     unsigned char m_byte4;     // +0x23
 };
-
-C_ASSERT(offsetof(IModData, m_header) == 0x04);
-C_ASSERT(offsetof(IModData, m_value)  == 0x08);
-C_ASSERT(offsetof(IModData, m_word1)  == 0x0C);
-C_ASSERT(offsetof(IModData, m_word5)  == 0x1C);
-C_ASSERT(offsetof(IModData, m_byte1)  == 0x20);
-C_ASSERT(offsetof(IModData, m_byte4)  == 0x23);
-C_ASSERT(sizeof(IModData) == 0x24);

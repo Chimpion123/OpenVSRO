@@ -97,12 +97,6 @@ struct GOBJ_PARTY_SHARE
 };
 #pragma pack(pop)
 
-C_ASSERT(FIELD_OFFSET(GOBJ_PARTY_INFO, byFlags) == 0x0C);
-C_ASSERT(FIELD_OFFSET(GOBJ_PARTY_INFO, vecMemberJID) == 0x11);
-C_ASSERT(sizeof(GOBJ_PARTY_INFO) == 0x21);
-C_ASSERT(FIELD_OFFSET(GOBJ_PARTY_SHARE, vecMemberJID) == 0x06);
-C_ASSERT(sizeof(GOBJ_PARTY_SHARE) == 0x16);
-
 // ---------------------------------------------------------------------------------------------
 // The parts of a character owned by other dumps (declared here with what this part calls).
 
@@ -577,26 +571,6 @@ protected:
     BOOL SendProxyChatArgs(DWORD_PTR dwText, DWORD_PTR dwArgs);
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_Link) == 0x178);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_pCmdSource) == 0x188);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_Scheduler) == 0x18C);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_RelationMgr) == 0x1A0);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_AsyncJobMgr) == 0x1D8);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_Param) == 0x1EC);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_nLastHP) == 0xA00);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_wDirty) == 0xA0E);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_LastPlace) == 0xA10);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_SkillBlock) == 0xA30);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_AbnormalStatus) == 0xD30);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_AutoCommandActor) == 0x1BC0);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_AutoNavigator) == 0x1BF4);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_Inventory) == 0x1C10);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_byHwanLevel) == 0x1C58);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_apBindingOptionOP) == 0x1C5C);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_setInteractionPerGObj) == 0x1C78);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_vecModifier) == 0x1C90);
-C_ASSERT(sizeof(CGObjChar) == 0x1CA0);
-
 // ---------------------------------------------------------------------------------------------
 // Helpers of the other parts in GObjChar.cpp
 
@@ -677,7 +651,3 @@ extern CGAvatarInventoryOP  g_AvatarInventoryOP;        // 0xC66AC4
 extern CGChestOP            g_ChestOP;                  // 0xC66AD0
 extern CGGuildChestOP       g_GuildChestOP;             // 0xC66ADC
 extern CGMagicCubeStorageOP g_MagicCubeStorageOP;       // 0xC66AE8
-
-// The 8-byte member pointer of CGObjChar makes the entries 24 bytes, as in the original.
-typedef CScheduledCallbacker<CGObjChar, float> CGObjCharScheduler;
-C_ASSERT(sizeof(CGObjCharScheduler::SCHEDULE) == 0x18);

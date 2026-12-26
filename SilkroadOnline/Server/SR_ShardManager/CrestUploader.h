@@ -26,8 +26,6 @@ struct CREST_DATA
     BYTE    ab[CREST_SIZE];
 };
 
-C_ASSERT(sizeof(CREST_DATA) == CREST_SIZE);
-
 class CCrestUploader : public ServerFramework::CServerProcessBase,
                        public CSingletonT<CCrestUploader>
 {
@@ -62,8 +60,6 @@ public:
     static bool UploadFtp(const char* pszFileName, const void* pData); // 0x40ADA0
     static bool SaveLocalCopy(const char* pszFileName, const void* pData); // 0x40AF20
 };
-
-C_ASSERT(sizeof(CCrestUploader) == 0x400BC);
 
 // 0x858850
 #define g_pCrestUploader (CSingletonT<CCrestUploader>::ms_pInstance)

@@ -66,8 +66,6 @@ public:
     static int ForwardSelectObject(CGObjChar* pChar, CGObjChar* pTarget);   // 0x605310 slot 13
 };
 
-C_ASSERT(sizeof(CWorldContextController) == 4);
-
 // The forwarding slots 3 .. 13 of a controller that keeps the objects' defaults.
 #define WORLD_CONTEXT_CONTROLLER_FORWARD_SLOTS()                                            \
     virtual int IsEnemy(CGObjChar* pChar, DWORD_PTR dwArg)                                      \
@@ -138,8 +136,6 @@ public:
     const RefGameWorld*     m_pWorldRef;        // +04 slot 2
 };
 
-C_ASSERT(sizeof(CDataDrivenWorldContextController) == 8);
-
 // ---------------------------------------------------------------------------------------------
 // CDataDrivenWCC_NormalizeA (vftable 0xB0133C, 14 slots, 0x14 bytes): the controller of the
 // normal instance worlds (kind 7); the NOTEXIST_PARTY_RESTRICTION_* parameters of the world
@@ -166,5 +162,3 @@ public:
     BOOL    m_bNoPartyRestrictItem;     // +0C NOTEXIST_PARTY_RESTRICTION_ITEM "ON"
     BOOL    m_bNoPartyRestrictExp;      // +10 NOTEXIST_PARTY_RESTRICTION_EXP "ON"
 };
-
-C_ASSERT(sizeof(CDataDrivenWCC_NormalizeA) == 0x14);

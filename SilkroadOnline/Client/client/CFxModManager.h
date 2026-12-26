@@ -65,10 +65,6 @@ public:
     LMap<DWORD, CRTModPalette*>::Type       m_palettes;  // +0x08  resource id -> palette (owned, pool-deleted)
 };
 
-C_ASSERT(sizeof(CFxModManager) == 0x14);
-C_ASSERT(offsetof(CFxModManager, m_pOwner)   == 0x04);
-C_ASSERT(offsetof(CFxModManager, m_palettes) == 0x08);
-
 class CRTMod;
 struct IModData;
 

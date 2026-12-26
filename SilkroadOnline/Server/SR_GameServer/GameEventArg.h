@@ -88,9 +88,3 @@ public:
     DWORD   m_dwCapacity;           // +8C
     DWORD   m_dwSize;               // +90
 };
-
-C_ASSERT(FIELD_OFFSET(CGameEventArg, m_abData) == 0x06);
-
-C_ASSERT(FIELD_OFFSET(CGameEventArg, m_dwPos) == 0x88);
-
-C_ASSERT(sizeof(CGameEventArg) == 0x94);

@@ -62,7 +62,6 @@ struct SProgramModifierDesc
     DWORD field00;        // +0x00
     DWORD m_primitiveId;  // +0x04
 };
-C_ASSERT(offsetof(SProgramModifierDesc, m_primitiveId) == 0x04);
 
 // --------------------------------------------------------------------------------------------------
 // Lifecycle

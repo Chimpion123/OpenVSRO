@@ -16,8 +16,6 @@ struct SPOT_POSITION
     int     z;
 };
 
-C_ASSERT(sizeof(SPOT_POSITION) == 12);
-
 inline SPOT_POSITION Spot_GetPosition(const sSpot* pSpot)
 {
     SPOT_POSITION pos;

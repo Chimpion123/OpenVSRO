@@ -237,20 +237,6 @@ public:
     DWORD                           m_dwReserved16C;        // +0x16C untouched
 };
 
-C_ASSERT(offsetof(CGEffSoundBody, m_effectSoundDefs)   == 0x20);
-C_ASSERT(offsetof(CGEffSoundBody, m_dispatchEntries)   == 0x48);
-C_ASSERT(offsetof(CGEffSoundBody, m_soundCache)        == 0x70);
-C_ASSERT(offsetof(CGEffSoundBody, m_activeSounds)      == 0xB8);
-C_ASSERT(offsetof(CGEffSoundBody, m_lMasterVolume)     == 0xC4);
-C_ASSERT(offsetof(CGEffSoundBody, m_strMusicPath)      == 0xD0);
-C_ASSERT(offsetof(CGEffSoundBody, m_pEnvironment)      == 0xEC);
-C_ASSERT(offsetof(CGEffSoundBody, m_nRequestedVariant) == 0xF0);
-C_ASSERT(offsetof(CGEffSoundBody, m_lMusicRequest)     == 0xFC);
-C_ASSERT(offsetof(CGEffSoundBody, m_nPriority)         == 0x108);
-C_ASSERT(offsetof(CGEffSoundBody, m_priorityPlaylists) == 0x110);
-C_ASSERT(offsetof(CGEffSoundBody, m_strSoloFilter)     == 0x150);
-C_ASSERT(sizeof(CGEffSoundBody)                        == 0x170);
-
 // 0x0110AAD8: the sound body (CGEffSoundBody constructor / destructor).
 extern CGEffSoundBody* g_pSoundBody;
 // 0x0110AB04 (registered at 0xD77FC0): "CGEffSoundBody", sizeof 0x170, base CGObj.

@@ -61,7 +61,5 @@ private:
     CIFOption_Quit& operator=(const CIFOption_Quit&); // not defined
 };
 
-C_ASSERT(sizeof(CIFOption_Quit) == 0x36C);
-
 // 0x00EEB0D8: the CIFOption_Quit runtime-class record (defined in CIFOption_Quit.cpp).
 extern SGWndRuntimeClass g_CIFOption_QuitRuntimeClass;

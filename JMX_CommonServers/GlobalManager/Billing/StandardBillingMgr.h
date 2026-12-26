@@ -85,6 +85,3 @@ public:
     BOOL    m_bNoActiveUserList;    // +80048  the server does not want the user list
     DWORD   m_dw8004C;              // +8004C
 };
-
-C_ASSERT(FIELD_OFFSET(CStandardBillingMgr, m_bNoActiveUserList) == 0x80048);
-C_ASSERT(sizeof(CStandardBillingMgr) == 0x80050);

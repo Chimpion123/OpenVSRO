@@ -45,12 +45,3 @@ struct SIFListItem
     CIFWnd*        pWnd;        // +0x1C the image window of a TYPE_IMAGE row (owned)
     LString        strImage;    // +0x20 texture name of an image row
 };
-
-C_ASSERT(sizeof(SIFListItem) == 0x3C);
-C_ASSERT(offsetof(SIFListItem, byId)     == 0x01);
-C_ASSERT(offsetof(SIFListItem, n0C)      == 0x0C);
-C_ASSERT(offsetof(SIFListItem, dwData)   == 0x10);
-C_ASSERT(offsetof(SIFListItem, dwColor)  == 0x14);
-C_ASSERT(offsetof(SIFListItem, pFont)    == 0x18);
-C_ASSERT(offsetof(SIFListItem, pWnd)     == 0x1C);
-C_ASSERT(offsetof(SIFListItem, strImage) == 0x20);

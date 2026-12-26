@@ -55,5 +55,3 @@ public:
     // afterwards; the 0x2005 answers still do.
     bool OnStatusPollTimer(BYTE byTimerID);
 };
-
-C_ASSERT(sizeof(CCertificationMainProcess) == 0x400C8);

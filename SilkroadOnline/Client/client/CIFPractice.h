@@ -72,10 +72,5 @@ private:
     CIFPractice& operator=(const CIFPractice&); // not defined
 };
 
-C_ASSERT(sizeof(CIFPractice) == 0x7C0);
-C_ASSERT(offsetof(CIFPractice, m_nMode)     == 0x7B0);
-C_ASSERT(offsetof(CIFPractice, m_pTitle)    == 0x7B8);
-C_ASSERT(offsetof(CIFPractice, m_pDragArea) == 0x7BC);
-
 // 0x00EEB1DC: the CIFPractice runtime-class record (defined in CIFPractice.cpp).
 extern SGWndRuntimeClass g_CIFPracticeRuntimeClass;

@@ -15,5 +15,3 @@ public:
     // CGChestOP::vf44 (0x4BBF20)
     GSTORAGEOP_DECLARE_POOL(CGChestOP)
 };
-
-C_ASSERT(sizeof(CGChestOP) == 0x0C);

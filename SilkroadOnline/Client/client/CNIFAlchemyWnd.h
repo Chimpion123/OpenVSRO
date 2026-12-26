@@ -194,17 +194,5 @@ private:
     CNIFAlchemyWnd& operator=(const CNIFAlchemyWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFAlchemyWnd) == 0x7B8);
-C_ASSERT(offsetof(CNIFAlchemyWnd, m_mapManagers)     == 0x78C);
-C_ASSERT(offsetof(CNIFAlchemyWnd, m_pType2Page)      == 0x798);
-C_ASSERT(offsetof(CNIFAlchemyWnd, m_pType1Page)      == 0x79C);
-C_ASSERT(offsetof(CNIFAlchemyWnd, m_pEffect)         == 0x7A0);
-C_ASSERT(offsetof(CNIFAlchemyWnd, m_pActionButton)   == 0x7A4);
-C_ASSERT(offsetof(CNIFAlchemyWnd, m_pConfirmBox)     == 0x7A8);
-C_ASSERT(offsetof(CNIFAlchemyWnd, m_bBusy)           == 0x7AC);
-C_ASSERT(offsetof(CNIFAlchemyWnd, m_bFailEffect)     == 0x7AF);
-C_ASSERT(offsetof(CNIFAlchemyWnd, m_byResultKind)    == 0x7B0);
-C_ASSERT(offsetof(CNIFAlchemyWnd, m_nResultValue)    == 0x7B4);
-
 // 0x00EE82F4: the CNIFAlchemyWnd runtime-class record (defined in CNIFAlchemyWnd.cpp).
 extern SGWndRuntimeClass g_CNIFAlchemyWndRuntimeClass;

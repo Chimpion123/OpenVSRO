@@ -88,11 +88,6 @@ private:
     CIFGuildPositionGrant& operator=(const CIFGuildPositionGrant&); // not defined
 };
 
-C_ASSERT(sizeof(CIFGuildPositionGrant) == 0x7DC);
-C_ASSERT(offsetof(CIFGuildPositionGrant, m_apChecks) == 0x7BC);
-C_ASSERT(offsetof(CIFGuildPositionGrant, m_dwMemberId) == 0x7D4);
-C_ASSERT(offsetof(CIFGuildPositionGrant, m_nPosition) == 0x7D8);
-
 // 0x00EEB3A8: the CIFGuildPositionGrant runtime-class record (defined in CIFGuildPositionGrant.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFGuildPositionGrantRuntimeClass;

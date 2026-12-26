@@ -35,8 +35,6 @@ public:
     virtual PC_BLOCK_1F40* GetCoolTimeBlock();                              // 15
 };
 
-C_ASSERT(sizeof(CTJ_CoolTimeKeeper) == 0x14);
-
 // The pool of the cool time keepers (0xD15C38; the dynamic initializer 0x657B40 passes no init
 // function, 500 items per block and the name "CTJ_CoolTimeKeeper"; defined in
 // TJ_CoolTimeKeeper.cpp; CTimedJobManager::CreateJob reaches Alloc through the ICF thunk

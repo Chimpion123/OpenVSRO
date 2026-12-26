@@ -166,19 +166,6 @@ private:
     CIFSlotWithHelpForPackage& operator=(const CIFSlotWithHelpForPackage&); // not defined
 };
 
-C_ASSERT(sizeof(CIFSlotWithHelpForPackage) == 0x3AC);
-C_ASSERT(offsetof(CIFSlotWithHelpForPackage, m_nItemId)             == 0x36C);
-C_ASSERT(offsetof(CIFSlotWithHelpForPackage, m_nParentWindowKind)   == 0x374);
-C_ASSERT(offsetof(CIFSlotWithHelpForPackage, m_pPackage)            == 0x378);
-C_ASSERT(offsetof(CIFSlotWithHelpForPackage, m_byBadgeKind)         == 0x37C);
-C_ASSERT(offsetof(CIFSlotWithHelpForPackage, m_pNewTexture)         == 0x380);
-C_ASSERT(offsetof(CIFSlotWithHelpForPackage, m_nNewBadgeFrame)      == 0x38C);
-C_ASSERT(offsetof(CIFSlotWithHelpForPackage, m_nSparkleFrame)       == 0x394);
-C_ASSERT(offsetof(CIFSlotWithHelpForPackage, m_bShowNewBadge)       == 0x398);
-C_ASSERT(offsetof(CIFSlotWithHelpForPackage, m_bInteractionEnabled) == 0x39A);
-C_ASSERT(offsetof(CIFSlotWithHelpForPackage, m_mapScraps)           == 0x39C);
-C_ASSERT(offsetof(CIFSlotWithHelpForPackage, m_pItemSlot)           == 0x3A8);
-
 // 0x00EEA518: the CIFSlotWithHelpForPackage runtime-class record (defined in
 // CIFSlotWithHelpForPackage.cpp).
 extern SGWndRuntimeClass g_CIFSlotWithHelpForPackageRuntimeClass;

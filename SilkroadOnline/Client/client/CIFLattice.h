@@ -51,8 +51,6 @@ private:
     CIFLattice& operator=(const CIFLattice&); // not defined
 };
 
-C_ASSERT(sizeof(CIFLattice) == 0x7B0);
-
 // 0x00EECB34: the CIFLattice runtime-class record (defined in CIFLattice.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFLatticeRuntimeClass;

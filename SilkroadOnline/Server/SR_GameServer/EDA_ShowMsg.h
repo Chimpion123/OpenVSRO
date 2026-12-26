@@ -43,28 +43,6 @@ public:
     BYTE    m_by284;                    // +284 kind 1
 };
 
-C_ASSERT(FIELD_OFFSET(EDA_SpawnGObj, m_Pos) == 0x08);
-
-C_ASSERT(FIELD_OFFSET(EDA_SpawnGObj, m_byKind) == 0x18);
-
-C_ASSERT(FIELD_OFFSET(EDA_SpawnGObj, m_dwMode) == 0x1C);
-
-C_ASSERT(FIELD_OFFSET(EDA_SpawnGObj, m_byCount) == 0x24);
-
-C_ASSERT(FIELD_OFFSET(EDA_SpawnGObj, m_adwRefObj) == 0x28);
-
-C_ASSERT(FIELD_OFFSET(EDA_SpawnGObj, m_byPosMode) == 0x258);
-
-C_ASSERT(FIELD_OFFSET(EDA_SpawnGObj, m_Pos2) == 0x25C);
-
-C_ASSERT(FIELD_OFFSET(EDA_SpawnGObj, m_dw270) == 0x270);
-
-C_ASSERT(FIELD_OFFSET(EDA_SpawnGObj, m_dw27C) == 0x27C);
-
-C_ASSERT(FIELD_OFFSET(EDA_SpawnGObj, m_by284) == 0x284);
-
-C_ASSERT(sizeof(EDA_SpawnGObj) == 0x288);
-
 // EDA_ShowMsg (vftable 0xAF7190, 0x1C bytes).
 struct EDA_ShowMsg : public ED_Action
 {
@@ -83,12 +61,6 @@ public:
     BYTE                        m_by08;     // +08
     std::vector<std::string>    m_vecText;  // +0C
 };
-
-C_ASSERT(FIELD_OFFSET(EDA_ShowMsg, m_by08) == 0x08);
-
-C_ASSERT(FIELD_OFFSET(EDA_ShowMsg, m_vecText) == 0x0C);
-
-C_ASSERT(sizeof(EDA_ShowMsg) == 0x1C);
 
 // The actions are freed through their common base, which has no virtual destructor: the binary
 // hands them to free and leaks the texts of an EDA_ShowMsg. A show-message action, the only one

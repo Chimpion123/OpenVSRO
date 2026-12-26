@@ -60,14 +60,3 @@ public:
     int            m_fieldC8;        // +0xC8
     int            m_fieldCC;        // +0xCC
 };
-
-C_ASSERT(offsetof(CEffectParticle, m_transform) == 0x0C);
-C_ASSERT(offsetof(CEffectParticle, m_field54)   == 0x54);
-C_ASSERT(offsetof(CEffectParticle, m_field5C)   == 0x5C);
-C_ASSERT(offsetof(CEffectParticle, m_name)      == 0x60);
-C_ASSERT(offsetof(CEffectParticle, m_byDeferredRender)    == 0x90);
-C_ASSERT(offsetof(CEffectParticle, m_byRequireRenderGate) == 0x91);
-C_ASSERT(offsetof(CEffectParticle, m_worldPosition)       == 0xA0);
-C_ASSERT(offsetof(CEffectParticle, m_fieldAC)   == 0xAC);
-C_ASSERT(offsetof(CEffectParticle, m_fieldCC)   == 0xCC);
-C_ASSERT(sizeof(CEffectParticle) == 0xD0);

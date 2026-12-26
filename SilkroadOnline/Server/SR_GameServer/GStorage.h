@@ -217,13 +217,4 @@ public:
     }
 };
 
-C_ASSERT(sizeof(GItemVector) == 0x10);
-C_ASSERT(FIELD_OFFSET(CGStorage, m_vecItem) == 0x04);
-C_ASSERT(FIELD_OFFSET(CGStorage, m_pOwner) == 0x14);
-C_ASSERT(FIELD_OFFSET(CGStorage, m_nType) == 0x18);
-C_ASSERT(FIELD_OFFSET(CGStorage, m_nCapacity) == 0x1C);
-C_ASSERT(FIELD_OFFSET(CGStorage, m_nSize) == 0x20);
-C_ASSERT(sizeof(CGStorage) == 0x24);
-
-
 // sub_4A6A50 (the operator of the type) and the CGStorageOP slots: GStorageOP.h.

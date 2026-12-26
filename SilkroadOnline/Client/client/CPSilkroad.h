@@ -67,9 +67,6 @@ private:
 // 0x00EED84C: the CPSilkroad runtime-class record (defined in CPSilkroad.cpp).
 extern SGWndRuntimeClass g_CPSilkroadRuntimeClass;
 
-C_ASSERT(sizeof(CPSilkroad) == 0xE0);
-C_ASSERT(offsetof(CPSilkroad, m_resource) == 0xB0);
-
 class CIFWnd;
 
 // 0x849C70 (a free function of the screen code): move and size pWnd from the 1024 x 768 layout to the

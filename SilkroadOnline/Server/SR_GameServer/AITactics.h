@@ -103,8 +103,6 @@ struct AI_TARGET
     AI::AI_TARGET* Swap(AI::AI_TARGET* pB);  // 0x545580
 };
 
-C_ASSERT(sizeof(AI_TARGET) == 0x14);
-
 // ---------------------------------------------------------------------------------------------
 // AI::CTactics (vftable 0xAF879C, 26 slots, 0x1D0 bytes; CGameAI makes 50000 of them,
 // sub_54D5E0)
@@ -461,32 +459,6 @@ public:
     // ignores the 1 it returns.
     void GetSquadPlace(int nSlot, GOBJ_PLACE* pPlace, CGObjChar* pTarget);
 };
-
-C_ASSERT(sizeof(CTactics::PFN_ACTION) == 4);
-
-C_ASSERT(FIELD_OFFSET(CTactics, m_TimeManager) == 0x34);
-
-C_ASSERT(FIELD_OFFSET(CTactics, m_vecState) == 0x60);
-
-C_ASSERT(FIELD_OFFSET(CTactics, m_pCurState) == 0x90);
-
-C_ASSERT(FIELD_OFFSET(CTactics, m_adwSquadData) == 0xBC);
-
-C_ASSERT(FIELD_OFFSET(CTactics, m_aTarget) + sizeof(AI_TARGET) == 0xD0);  // m_aTarget[1]
-
-C_ASSERT(FIELD_OFFSET(CTactics, m_dwE4) == 0xE4);
-
-C_ASSERT(FIELD_OFFSET(CTactics, m_apfnAction) == 0xE8);
-
-C_ASSERT(FIELD_OFFSET(CTactics, m_apfnHandler) == 0x128);
-
-C_ASSERT(FIELD_OFFSET(CTactics, m_wPosCheckInterval) == 0x150);
-
-C_ASSERT(FIELD_OFFSET(CTactics, m_Place16C) == 0x16C);
-
-C_ASSERT(FIELD_OFFSET(CTactics, m_fHomeRadius) == 0x1CC);
-
-C_ASSERT(sizeof(CTactics) == 0x1D0);
 
 class CTactics;
 

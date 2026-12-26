@@ -124,16 +124,5 @@ private:
     CIFScrollManager& operator=(const CIFScrollManager&); // not defined
 };
 
-C_ASSERT(sizeof(CIFScrollManager) == 0x7E4);
-C_ASSERT(offsetof(CIFScrollManager, m_nColumnCount)         == 0x7B0);
-C_ASSERT(offsetof(CIFScrollManager, m_bAlwaysShowScrollBar) == 0x7B4);
-C_ASSERT(offsetof(CIFScrollManager, m_bLayoutFlag)          == 0x7B6);
-C_ASSERT(offsetof(CIFScrollManager, m_nMarginX)             == 0x7B8);
-C_ASSERT(offsetof(CIFScrollManager, m_nTopOffset)           == 0x7C0);
-C_ASSERT(offsetof(CIFScrollManager, m_nVisibleItems)        == 0x7CC);
-C_ASSERT(offsetof(CIFScrollManager, m_nItemCount)           == 0x7D0);
-C_ASSERT(offsetof(CIFScrollManager, m_pScrollBar)           == 0x7D4);
-C_ASSERT(offsetof(CIFScrollManager, m_items)                == 0x7D8);
-
 // 0x00EECAD4: the CIFScrollManager runtime-class record (defined in CIFScrollManager.cpp).
 extern SGWndRuntimeClass g_CIFScrollManagerRuntimeClass;

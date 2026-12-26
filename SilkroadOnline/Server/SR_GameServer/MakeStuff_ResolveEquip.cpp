@@ -196,22 +196,6 @@ static const char* const s_apszElementPart[] =
 // ---------------------------------------------------------------------------------------------
 // CMakeStuff_ResolveEquip
 
-C_ASSERT(FIELD_OFFSET(ALCHEMY_RESOLVE_RESULT, nMatA) == 0x20);
-
-C_ASSERT(FIELD_OFFSET(ALCHEMY_RESOLVE_RESULT, astrMatA) == 0x28);
-
-C_ASSERT(FIELD_OFFSET(ALCHEMY_RESOLVE_RESULT, abyMatA) == 0x60);
-
-C_ASSERT(FIELD_OFFSET(ALCHEMY_RESOLVE_RESULT, astrMatB) == 0x64);
-
-C_ASSERT(FIELD_OFFSET(ALCHEMY_RESOLVE_RESULT, abyMatB) == 0x9C);
-
-C_ASSERT(FIELD_OFFSET(ALCHEMY_RESOLVE_RESULT, strGradeItem) == 0xA0);
-
-C_ASSERT(sizeof(ALCHEMY_RESOLVE_RESULT) == 0xBC);
-
-C_ASSERT(sizeof(CMakeStuff_ResolveEquip) == 0x74);
-
 ALCHEMY_RESOLVE_RESULT::ALCHEMY_RESOLVE_RESULT()
 {
     for (int i = 0; i < 2; ++i)

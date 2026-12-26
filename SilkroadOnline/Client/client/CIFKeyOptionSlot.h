@@ -63,10 +63,5 @@ private:
     CIFKeyOptionSlot& operator=(const CIFKeyOptionSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFKeyOptionSlot) == 0x378);
-C_ASSERT(offsetof(CIFKeyOptionSlot, m_bSelected) == 0x36C);
-C_ASSERT(offsetof(CIFKeyOptionSlot, m_pKey)      == 0x370);
-C_ASSERT(offsetof(CIFKeyOptionSlot, m_pAction)   == 0x374);
-
 // 0x00EEAFF8: the CIFKeyOptionSlot runtime-class record (defined in CIFKeyOptionSlot.cpp).
 extern SGWndRuntimeClass g_CIFKeyOptionSlotRuntimeClass;

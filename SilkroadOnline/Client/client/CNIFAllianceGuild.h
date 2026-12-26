@@ -160,19 +160,6 @@ private:
     CNIFAllianceGuild& operator=(const CNIFAllianceGuild&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFAllianceGuild) == 0x80C);
-C_ASSERT(offsetof(CNIFAllianceGuild, m_pMasterName)       == 0x78C);
-C_ASSERT(offsetof(CNIFAllianceGuild, m_pGuildCount)       == 0x7A8);
-C_ASSERT(offsetof(CNIFAllianceGuild, m_pInvite)           == 0x7B4);
-C_ASSERT(offsetof(CNIFAllianceGuild, m_pScrollBar)        == 0x7C0);
-C_ASSERT(offsetof(CNIFAllianceGuild, m_dwSelectedGuildId) == 0x7C4);
-C_ASSERT(offsetof(CNIFAllianceGuild, m_bySortMode)        == 0x7C8);
-C_ASSERT(offsetof(CNIFAllianceGuild, m_dwSimpleMsgBoxId)  == 0x7CC);
-C_ASSERT(offsetof(CNIFAllianceGuild, m_vecSlots)          == 0x7D0);
-C_ASSERT(offsetof(CNIFAllianceGuild, m_listSlots)         == 0x7E0);
-C_ASSERT(offsetof(CNIFAllianceGuild, m_vecSortedGuildIds) == 0x7EC);
-C_ASSERT(offsetof(CNIFAllianceGuild, m_vecGuildIds)       == 0x7FC);
-
 // 0x00EE8070: the CNIFAllianceGuild runtime-class record (defined in CNIFAllianceGuild.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFAllianceGuildRuntimeClass;

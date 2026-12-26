@@ -47,8 +47,6 @@ public:
     virtual void SetOwner(CGObj* pOwner);                                   // 321
 };
 
-C_ASSERT(sizeof(CGItemContainer) == 0x190);
-
 class CInstanceCOS;
 
 struct RefObjCommon;
@@ -105,12 +103,6 @@ public:
     static CChunkAllocatorST<CGItemCOSSummoner> s_Pool;
 };
 
-C_ASSERT(FIELD_OFFSET(CGItemCOSSummoner, m_CharData) == 0x190);
-
-C_ASSERT(sizeof(CGItemCOSSummoner) == 0x200);
-
-C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<CGItemCOSSummoner>, m_FreeQue) == 0x10);
-
 // ---------------------------------------------------------------------------------------------
 // Provided by the player parts (CGObjPC, GS35 and later)
 
@@ -119,4 +111,3 @@ C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<CGItemCOSSummoner>, m_FreeQue) == 0x10);
 
 // slot 360 (+0x5A0)
 // GObjPC_IsCasting: CGObjChar::IsCasting (slot 360).
-

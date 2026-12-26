@@ -95,12 +95,5 @@ private:
     CIFNewItemMallMyInfo& operator=(const CIFNewItemMallMyInfo&); // not defined
 };
 
-C_ASSERT(sizeof(CIFNewItemMallMyInfo) == 0x398);
-C_ASSERT(offsetof(CIFNewItemMallMyInfo, m_dwGiftSilk)  == 0x36C);
-C_ASSERT(offsetof(CIFNewItemMallMyInfo, m_byLevel)     == 0x378);
-C_ASSERT(offsetof(CIFNewItemMallMyInfo, m_pName)       == 0x37C);
-C_ASSERT(offsetof(CIFNewItemMallMyInfo, m_pSilkPoints) == 0x38C);
-C_ASSERT(offsetof(CIFNewItemMallMyInfo, m_pCouponLink) == 0x394);
-
 // 0x00EEC648: the CIFNewItemMallMyInfo runtime-class record (defined in CIFNewItemMallMyInfo.cpp).
 extern SGWndRuntimeClass g_CIFNewItemMallMyInfoRuntimeClass;

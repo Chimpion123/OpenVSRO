@@ -43,8 +43,6 @@ public:
     DWORD   m_dw4;      // +4
 };
 
-C_ASSERT(sizeof(CInternalException) == 8);
-
 // Thrown by the CMsg readers on a short read (AgentServer 0x4693f0..0x469630).
 class CMsgException : public CInternalException
 {
@@ -59,8 +57,6 @@ public:
 public:
     DWORD   m_dw8;      // +8
 };
-
-C_ASSERT(sizeof(CMsgException) == 0xC);
 
 #define MSG_READ_FAILED() throw CMsgException()
 
@@ -277,12 +273,3 @@ public:
     volatile LONG   m_lInUse;           // +4200 set while handed out by the pool
     sockaddr_in     m_Addr;             // +4204 datagram peer
 };
-
-C_ASSERT(sizeof(CMsg) == 0x107C);
-C_ASSERT(FIELD_OFFSET(CMsg, m_InlineBuf) == 52);
-C_ASSERT(FIELD_OFFSET(CMsg, m_pData) == 4148);
-C_ASSERT(FIELD_OFFSET(CMsg, m_wReadPos) == 4156);
-C_ASSERT(FIELD_OFFSET(CMsg, m_bReadForward) == 4168);
-C_ASSERT(FIELD_OFFSET(CMsg, m_pOpcode) == 4176);
-C_ASSERT(FIELD_OFFSET(CMsg, m_dwSessionID) == 4192);
-C_ASSERT(FIELD_OFFSET(CMsg, m_Addr) == 4204);

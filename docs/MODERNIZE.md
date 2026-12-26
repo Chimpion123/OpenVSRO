@@ -54,7 +54,7 @@ headers of the game server. `PCH=0` shows an `#include` that is missing without 
 |---|---|---|
 | A failed check of a container (`vector[]`, `end()` of a map or list) | throws `std::out_of_range`, which the packet handlers catch | the same. The current library would end the process. `tools\gen_stl.py` makes checked copies of its headers, `JMX_Library\BSLib\Toolset.h` turns the failure into the exception |
 | Floating point | x87 | SSE2, x64 has no other. About 360 of 1.8 million integer results of the game math are 1 off, none more |
-| Class layouts | 32-bit | 64-bit. The `C_ASSERT`s next to the classes record the original ones and are not checked |
+| Class layouts | 32-bit | 64-bit. The offsets in the comments are the original ones |
 | `printf` of a float | rounds half away from zero | the same, through `legacy_stdio_float_rounding.obj` |
 | DEP | off | on (`/NXCOMPAT`) |
 | Address layout | fixed | fixed (`/DYNAMICBASE:NO`) |

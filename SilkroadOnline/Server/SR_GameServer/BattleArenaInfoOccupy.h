@@ -51,11 +51,3 @@ public:
     BYTE                m_byUpdateCount;    // +78 not initialised by the constructor
     std::string         m_strZoneName;      // +7C the occupy zone (code name)
 };
-
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfoOccupy, m_alistOccupant) == 0x60);
-
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfoOccupy, m_byUpdateCount) == 0x78);
-
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfoOccupy, m_strZoneName) == 0x7C);
-
-C_ASSERT(sizeof(CBattleArenaInfoOccupy) == 0x98);

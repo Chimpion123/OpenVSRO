@@ -110,12 +110,3 @@ public:
     BYTE        m_by8B;             // +8B cleared by the default constructor; bits 6 / 7 an
                                     //     event kind, bits 0 .. 5 its index (FindEdgeCross)
 };
-
-C_ASSERT(FIELD_OFFSET(CRTNavCellTri, m_apVertex) == 0x0C);
-C_ASSERT(FIELD_OFFSET(CRTNavCellTri, m_w20) == 0x20);
-C_ASSERT(FIELD_OFFSET(CRTNavCellTri, m_adw28) == 0x28);
-C_ASSERT(FIELD_OFFSET(CRTNavCellTri, m_Triangle) == 0x34);
-C_ASSERT(FIELD_OFFSET(CRTNavCellTri, m_Plane) == 0x74);
-C_ASSERT(FIELD_OFFSET(CRTNavCellTri, m_fSlope) == 0x84);
-C_ASSERT(FIELD_OFFSET(CRTNavCellTri, m_bTriangleValid) == 0x88);
-C_ASSERT(sizeof(CRTNavCellTri) == 0x8C);

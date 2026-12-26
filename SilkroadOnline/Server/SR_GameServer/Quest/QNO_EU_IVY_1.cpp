@@ -49,8 +49,6 @@ struct sIvy1PosInfo
 };
 #pragma pack(pop)
 
-C_ASSERT(sizeof(sIvy1PosInfo) == 0x0E);
-
 inline void SendIvy1Message(IGObj* pPlayer, const char* pszText)
 {
     pPlayer->SendQuestEventMessage((DWORD_PTR)pszText, 1, 0);

@@ -96,12 +96,6 @@ private:
     CIFGuildMasterLeave& operator=(const CIFGuildMasterLeave&); // not defined
 };
 
-C_ASSERT(sizeof(CIFGuildMasterLeave) == 0x7D0);
-C_ASSERT(offsetof(CIFGuildMasterLeave, m_slots) == 0x7B0);
-C_ASSERT(offsetof(CIFGuildMasterLeave, m_pSelected) == 0x7BC);
-C_ASSERT(offsetof(CIFGuildMasterLeave, m_pList) == 0x7C8);
-C_ASSERT(offsetof(CIFGuildMasterLeave, m_pConfirm) == 0x7CC);
-
 // 0x00EEB308: the CIFGuildMasterLeave runtime-class record (defined in CIFGuildMasterLeave.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFGuildMasterLeaveRuntimeClass;

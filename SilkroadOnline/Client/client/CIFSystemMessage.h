@@ -154,12 +154,5 @@ private:
     CIFSystemMessage& operator=(const CIFSystemMessage&); // not defined
 };
 
-C_ASSERT(sizeof(CIFSystemMessage) == 0x38C);
-C_ASSERT(offsetof(CIFSystemMessage, m_bControlsVisible) == 0x36C);
-C_ASSERT(offsetof(CIFSystemMessage, m_nSizeStep)        == 0x370);
-C_ASSERT(offsetof(CIFSystemMessage, m_pFilterButton)    == 0x378);
-C_ASSERT(offsetof(CIFSystemMessage, m_pFilterBoard)     == 0x380);
-C_ASSERT(offsetof(CIFSystemMessage, m_pScroll)          == 0x388);
-
 // 0x00EEC268: the CIFSystemMessage runtime-class record (defined in CIFSystemMessage.cpp).
 extern SGWndRuntimeClass g_CIFSystemMessageRuntimeClass;

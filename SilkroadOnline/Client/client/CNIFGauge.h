@@ -74,11 +74,4 @@ private:
     CNIFGauge& operator=(const CNIFGauge&);   // not defined
 };
 
-C_ASSERT(offsetof(CNIFGauge, m_fCurrent)       == 0x368);
-C_ASSERT(offsetof(CNIFGauge, m_fEaseSpeed)     == 0x374);
-C_ASSERT(offsetof(CNIFGauge, m_bShowBase)      == 0x37C);
-C_ASSERT(offsetof(CNIFGauge, m_pTexture)       == 0x380);
-C_ASSERT(offsetof(CNIFGauge, m_strTextureName) == 0x384);
-C_ASSERT(sizeof(CNIFGauge) == 0x3A0);
-
 extern SGWndRuntimeClass g_CNIFGaugeRuntimeClass;

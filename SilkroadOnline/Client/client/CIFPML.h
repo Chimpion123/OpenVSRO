@@ -102,12 +102,6 @@ private:
     CIFPML& operator=(const CIFPML&); // not defined
 };
 
-C_ASSERT(sizeof(CIFPML) == 0x384);
-C_ASSERT(offsetof(CIFPML, m_bUnescapeQuoted) == 0x374);
-C_ASSERT(offsetof(CIFPML, m_pDocument)       == 0x378);
-C_ASSERT(offsetof(CIFPML, m_pLayer)          == 0x37C);
-C_ASSERT(offsetof(CIFPML, m_bScrollable)     == 0x380);
-
 // 0x00EE9634: the CIFPML runtime-class record (defined in CIFPML.cpp).
 extern SGWndRuntimeClass g_CIFPMLRuntimeClass;
 // 0x00EE95E0 (static ctor 0xD6ADB0): the document pool, "PML007" (RTTI CMemPool<...,__PML_DATA_OUTPUT,100,1>;

@@ -96,15 +96,6 @@ private:
     CIDPHawk& operator=(const CIDPHawk&);   // not defined
 };
 
-C_ASSERT(sizeof(CIDPHawk) == 0x158);
-C_ASSERT(offsetof(CIDPHawk, m_dwTargetGID)      == 0x13C);
-C_ASSERT(offsetof(CIDPHawk, m_wDamage)          == 0x140);
-C_ASSERT(offsetof(CIDPHawk, m_nFlightState)     == 0x144);
-C_ASSERT(offsetof(CIDPHawk, m_nAttackTimeLeft)  == 0x148);
-C_ASSERT(offsetof(CIDPHawk, m_pAttackAnimation) == 0x14C);
-C_ASSERT(offsetof(CIDPHawk, m_fTargetYaw)       == 0x150);
-C_ASSERT(offsetof(CIDPHawk, m_fCurrentYaw)      == 0x154);
-
 // 0x0110A92C: the CIDPHawk runtime-class record (defined in CIDPHawk.cpp).
 extern SGWndRuntimeClass g_CIDPHawkRuntimeClass;
 

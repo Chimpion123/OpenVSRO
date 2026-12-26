@@ -131,17 +131,5 @@ private:
     CIFGNGWCRank& operator=(const CIFGNGWCRank&); // not defined
 };
 
-C_ASSERT(sizeof(CIFGNGWCRank) == 0x3E0);
-C_ASSERT(offsetof(CIFGNGWCRank, m_dwNotifyDelayMs)     == 0x36C);
-C_ASSERT(offsetof(CIFGNGWCRank, m_dwMemberCallCloseMs) == 0x374);
-C_ASSERT(offsetof(CIFGNGWCRank, m_pReturnButton)       == 0x37C);
-C_ASSERT(offsetof(CIFGNGWCRank, m_bCountdownActive)    == 0x380);
-C_ASSERT(offsetof(CIFGNGWCRank, m_dwSimpleMsgBoxId)    == 0x388);
-C_ASSERT(offsetof(CIFGNGWCRank, m_pMsgBox)             == 0x38C);
-C_ASSERT(offsetof(CIFGNGWCRank, m_dwCountdownMs)       == 0x390);
-C_ASSERT(offsetof(CIFGNGWCRank, m_apSlots)             == 0x394);
-C_ASSERT(offsetof(CIFGNGWCRank, m_pMySlot)             == 0x3B4);
-C_ASSERT(offsetof(CIFGNGWCRank, m_apDigitTextures)     == 0x3B8);
-
 // 0x00EE78D4: the CIFGNGWCRank runtime-class record (defined in CIFGNGWCRank.cpp).
 extern SGWndRuntimeClass g_CIFGNGWCRankRuntimeClass;

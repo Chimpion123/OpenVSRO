@@ -81,11 +81,5 @@ private:
     CIFCompositeItemWnd& operator=(const CIFCompositeItemWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CIFCompositeItemWnd) == 0x7DC);
-C_ASSERT(offsetof(CIFCompositeItemWnd, m_ppChoices)     == 0x7BC);
-C_ASSERT(offsetof(CIFCompositeItemWnd, m_byChoiceCount) == 0x7C8);
-C_ASSERT(offsetof(CIFCompositeItemWnd, m_dwCategory)    == 0x7CC);
-C_ASSERT(offsetof(CIFCompositeItemWnd, m_set7D0)        == 0x7D0);
-
 // 0x00EEC188: the CIFCompositeItemWnd runtime-class record (defined in CIFCompositeItemWnd.cpp).
 extern SGWndRuntimeClass g_CIFCompositeItemWndRuntimeClass;

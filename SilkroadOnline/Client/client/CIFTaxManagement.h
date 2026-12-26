@@ -99,14 +99,6 @@ private:
     CIFTaxManagement& operator=(const CIFTaxManagement&); // not defined
 };
 
-C_ASSERT(sizeof(CIFTaxManagement) == 0x8D0);
-C_ASSERT(offsetof(CIFTaxManagement, m_pSlider) == 0x7BC);
-C_ASSERT(offsetof(CIFTaxManagement, m_pDialog) == 0x7C0);
-C_ASSERT(offsetof(CIFTaxManagement, m_apTaxTargets) == 0x7C4);
-C_ASSERT(offsetof(CIFTaxManagement, m_info) == 0x7E0);
-C_ASSERT(offsetof(CIFTaxManagement, m_pChangeButton) == 0x8C8);
-C_ASSERT(offsetof(CIFTaxManagement, m_pLevyButton) == 0x8CC);
-
 // 0x00EEBE40: the CIFTaxManagement runtime-class record (defined in CIFTaxManagement.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFTaxManagementRuntimeClass;

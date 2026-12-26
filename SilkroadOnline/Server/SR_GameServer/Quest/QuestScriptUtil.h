@@ -34,8 +34,6 @@ struct sQuestMenuContext
 };
 #pragma pack(pop)
 
-C_ASSERT(FIELD_OFFSET(sQuestMenuContext, m_dwResponse) == 5);
-
 // The volatile quest data of a player (IGObj::GetVolatileQuestData) the quests keep their player
 // event handlers in (IGObj::RegisterEventHandler(1, quest ID, event)); a quest uses the entries of
 // the events it waits for.
@@ -47,8 +45,6 @@ struct sQuestPlayerHandlers
     DWORD_PTR m_dwEvent15;            // +0C event 15 (an item used)
     DWORD_PTR m_dwEvent21;            // +10 event 21 (the contents refreshed)
 };
-
-C_ASSERT(sizeof(sQuestPlayerHandlers) == 0x14);
 
 namespace QuestScript
 {

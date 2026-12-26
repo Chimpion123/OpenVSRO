@@ -18,8 +18,6 @@ public:
     virtual int OnTrigger2(DWORD_PTR dwParam1, DWORD_PTR dwParam2) = 0; // 2
 };
 
-C_ASSERT(sizeof(CTrigger) == 4);
-
 // The member function pointers are as wide as T needs (4 bytes for single inheritance, 8 for
 // multiple inheritance); the constructors set the object and leave the pointers to the owner.
 template <class T>

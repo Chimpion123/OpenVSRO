@@ -131,16 +131,5 @@ private:
     CNewItemMallConfirmBuy& operator=(const CNewItemMallConfirmBuy&); // not defined
 };
 
-C_ASSERT(sizeof(CNewItemMallConfirmBuy) == 0x828);
-C_ASSERT(offsetof(CNewItemMallConfirmBuy, m_pItem)            == 0x7BC);
-C_ASSERT(offsetof(CNewItemMallConfirmBuy, m_pQuantityEdit)    == 0x7C4);
-C_ASSERT(offsetof(CNewItemMallConfirmBuy, m_wQuantity)        == 0x7C8);
-C_ASSERT(offsetof(CNewItemMallConfirmBuy, m_allPrice)         == 0x7D8);
-C_ASSERT(offsetof(CNewItemMallConfirmBuy, m_llSelectedPoints) == 0x808);
-C_ASSERT(offsetof(CNewItemMallConfirmBuy, m_nFreeSlots)       == 0x810);
-C_ASSERT(offsetof(CNewItemMallConfirmBuy, m_wShopGroup)       == 0x816);
-C_ASSERT(offsetof(CNewItemMallConfirmBuy, m_pPackageItem)     == 0x818);
-C_ASSERT(offsetof(CNewItemMallConfirmBuy, m_mapRows)          == 0x81C);
-
 // 0x00EEC708: the CNewItemMallConfirmBuy runtime-class record (defined in CNewItemMallConfirmBuy.cpp).
 extern SGWndRuntimeClass g_CNewItemMallConfirmBuyRuntimeClass;

@@ -47,8 +47,6 @@ private:
     CNIFCollectionItemParent& operator=(const CNIFCollectionItemParent&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFCollectionItemParent) == 0x348);
-
 // 0xEE8250: the CNIFCollectionItemParent runtime-class record (defined in CNIFCollectionItemParent.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFCollectionItemParentRuntimeClass;

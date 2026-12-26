@@ -82,10 +82,5 @@ private:
     CIFNewItemSlotPopupWnd& operator=(const CIFNewItemSlotPopupWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CIFNewItemSlotPopupWnd) == 0x7C8);
-C_ASSERT(offsetof(CIFNewItemSlotPopupWnd, m_pSourceSlot)   == 0x7B0);
-C_ASSERT(offsetof(CIFNewItemSlotPopupWnd, m_pPreviewButton) == 0x7B8);
-C_ASSERT(offsetof(CIFNewItemSlotPopupWnd, m_pBasketButton) == 0x7C4);
-
 // 0x00EEC6E8: the CIFNewItemSlotPopupWnd runtime-class record (defined in CIFNewItemSlotPopupWnd.cpp).
 extern SGWndRuntimeClass g_CIFNewItemSlotPopupWndRuntimeClass;

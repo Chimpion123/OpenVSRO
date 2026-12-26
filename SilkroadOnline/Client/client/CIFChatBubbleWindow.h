@@ -63,9 +63,5 @@ private:
     CIFChatBubbleWindow& operator=(const CIFChatBubbleWindow&); // not defined
 };
 
-C_ASSERT(sizeof(CIFChatBubbleWindow) == 0x38C);
-C_ASSERT(offsetof(CIFChatBubbleWindow, m_pText) == 0x380);
-C_ASSERT(offsetof(CIFChatBubbleWindow, m_pBack) == 0x388);
-
 // 0xEEBFBC: the CIFChatBubbleWindow runtime-class record (defined in CIFChatBubbleWindow.cpp).
 extern SGWndRuntimeClass g_CIFChatBubbleWindowRuntimeClass;

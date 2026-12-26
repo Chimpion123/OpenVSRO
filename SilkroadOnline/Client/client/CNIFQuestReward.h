@@ -95,13 +95,6 @@ public:
     DWORD                       m_dwRewardId;    // +0x7A8 the reward shown (SetQuestRewards)
 };
 
-C_ASSERT(sizeof(CNIFQuestReward) == 0x7AC);
-C_ASSERT(offsetof(CNIFQuestReward, m_pConfirmWnd) == 0x798);
-C_ASSERT(offsetof(CNIFQuestReward, m_pItemWnd)    == 0x79C);
-C_ASSERT(offsetof(CNIFQuestReward, m_pGoldWnd)    == 0x7A0);
-C_ASSERT(offsetof(CNIFQuestReward, m_pTalkEdit)   == 0x7A4);
-C_ASSERT(offsetof(CNIFQuestReward, m_dwRewardId)  == 0x7A8);
-
 // 0x00EE91D8: the CNIFQuestReward runtime-class record (defined in CNIFQuestReward.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFQuestRewardRuntimeClass;

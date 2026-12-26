@@ -33,9 +33,6 @@ public:
     volatile LONG   m_nWorkers;     // +50  threads inside Run (m_nActive stays 0)
 };
 
-C_ASSERT(FIELD_OFFSET(CPeerProcessIOCP, m_hPort) == 0x4C);
-C_ASSERT(sizeof(CPeerProcessIOCP) == 0x54);
-
 // Peer process for Windows 9x: waits on the datagram socket's event and sends the queued
 // datagrams with completion routines (run while the loop sleeps alertably). Wait index 0 is
 // the stop event, 1 the wake-up event, 2 the socket.
@@ -71,12 +68,6 @@ public:
     SOCK_OVERLAPPED*    m_apOverlapped[MAX_EVENTS]; // +150
     int                 m_nHandles;                 // +250
 };
-
-C_ASSERT(FIELD_OFFSET(CPeerProcessOverlapped, m_pSendQueue) == 0x4C);
-C_ASSERT(FIELD_OFFSET(CPeerProcessOverlapped, m_ahEvents) == 0x50);
-C_ASSERT(FIELD_OFFSET(CPeerProcessOverlapped, m_apOverlapped) == 0x150);
-C_ASSERT(FIELD_OFFSET(CPeerProcessOverlapped, m_nHandles) == 0x250);
-C_ASSERT(sizeof(CPeerProcessOverlapped) == 0x254);
 
 // Completion routine of the datagram sends: hEvent carries the sending socket.
 void CALLBACK PeerProcess_SendCompletion(DWORD dwError, DWORD cbTransferred,

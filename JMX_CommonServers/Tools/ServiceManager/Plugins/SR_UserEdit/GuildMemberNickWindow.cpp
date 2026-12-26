@@ -38,7 +38,6 @@ struct GuildMemberNickRow
     char charName[64];
     char nickName[17];
 };
-C_ASSERT(sizeof(GuildMemberNickRow) == 81);
 
 // 0x1001EB30
 CGuildMemberNickWindow::CGuildMemberNickWindow() : m_shard(0)

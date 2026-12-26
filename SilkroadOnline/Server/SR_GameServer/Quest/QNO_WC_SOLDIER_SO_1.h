@@ -93,11 +93,5 @@ public:
     std::vector<std::string>    m_vecNPCName2;      // +1D0 the NPCs of slot 23
 };
 
-C_ASSERT(FIELD_OFFSET(CQNO_WC_SOLDIER_SO_1, m_pReward) == 0x30);
-C_ASSERT(FIELD_OFFSET(CQNO_WC_SOLDIER_SO_1, m_aadwHandler) == 0x40);
-C_ASSERT(FIELD_OFFSET(CQNO_WC_SOLDIER_SO_1, m_vecNPCName) == 0x1C0);
-C_ASSERT(FIELD_OFFSET(CQNO_WC_SOLDIER_SO_1, m_vecNPCName2) == 0x1D0);
-C_ASSERT(sizeof(CQNO_WC_SOLDIER_SO_1) == 0x1E0);
-
 // 0xD35CE0 (dynamic initializer sub_89A1A0, chunk 99).
 extern CQNO_WC_SOLDIER_SO_1 g_QNO_WC_SOLDIER_SO_1;

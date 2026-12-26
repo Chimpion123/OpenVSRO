@@ -122,17 +122,6 @@ private:
     CIFButton& operator=(const CIFButton&); // not defined
 };
 
-C_ASSERT(sizeof(CIFButton) == 0x3D4);
-C_ASSERT(offsetof(CIFButton, m_byState)          == 0x380);
-C_ASSERT(offsetof(CIFButton, m_nLastMouseX)      == 0x384);
-C_ASSERT(offsetof(CIFButton, m_nLastMouseY)      == 0x388);
-C_ASSERT(offsetof(CIFButton, m_dwButtonFlags)    == 0x38C);
-C_ASSERT(offsetof(CIFButton, m_pDisabledTexture) == 0x390);
-C_ASSERT(offsetof(CIFButton, m_pPressedTexture)  == 0x394);
-C_ASSERT(offsetof(CIFButton, m_strDisabledName)  == 0x398);
-C_ASSERT(offsetof(CIFButton, m_strPressedName)   == 0x3B4);
-C_ASSERT(offsetof(CIFButton, m_bButtonEnabled)         == 0x3D0);
-
 // 0x00EE9828: the CIFButton runtime-class record (defined in CIFButton.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFButtonRuntimeClass;

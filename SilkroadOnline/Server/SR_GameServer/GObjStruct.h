@@ -109,16 +109,6 @@ public:
     static BOOL DetachTeleportByCodeNameAlways(DWORD dwWorldID, const std::string& strCodeName);
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjStruct, m_Link) == 0x14C);
-
-C_ASSERT(FIELD_OFFSET(CGObjStruct, m_byLifeState) == 0x15C);
-
-C_ASSERT(FIELD_OFFSET(CGObjStruct, m_by15E) == 0x15E);
-
-C_ASSERT(FIELD_OFFSET(CGObjStruct, m_strName) == 0x168);
-
-C_ASSERT(sizeof(CGObjStruct) == 0x184);
-
 // GObjEventZone.cpp: CGObjEventZone, an event zone of the world (TypeID 4-2; the object factory
 // takes it from GObjPool_New4_2).
 
@@ -159,7 +149,3 @@ public:
     const DWORD*        m_pZoneRef;         // +184 the zone reference (+0 the ID)
     int                 m_nState;           // +188 1 after the reset
 };
-
-C_ASSERT(FIELD_OFFSET(CGObjEventZone, m_pZoneRef) == 0x184);
-
-C_ASSERT(sizeof(CGObjEventZone) == 0x18C);

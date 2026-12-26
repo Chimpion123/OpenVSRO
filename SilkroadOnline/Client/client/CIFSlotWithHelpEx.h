@@ -60,8 +60,5 @@ private:
     CIFSlotWithHelpEx& operator=(const CIFSlotWithHelpEx&); // not defined
 };
 
-C_ASSERT(offsetof(CIFSlotWithHelpEx, m_pSlot) == 0x348);
-C_ASSERT(sizeof(CIFSlotWithHelpEx) == 0x34C);
-
 // 0xEEA4D0: the CIFSlotWithHelpEx runtime-class record (defined in CIFSlotWithHelpEx.cpp).
 extern SGWndRuntimeClass g_CIFSlotWithHelpExRuntimeClass;

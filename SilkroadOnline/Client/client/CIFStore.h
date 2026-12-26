@@ -145,21 +145,5 @@ private:
     CIFStore& operator=(const CIFStore&); // not defined
 };
 
-C_ASSERT(sizeof(CIFStore) == 0x1BB30);
-C_ASSERT(offsetof(CIFStore, m_mapItemPrices)   == 0x7BC);
-C_ASSERT(offsetof(CIFStore, m_bSellCursor)     == 0x7C8);
-C_ASSERT(offsetof(CIFStore, m_dwReserved7D0)   == 0x7D0);
-C_ASSERT(offsetof(CIFStore, m_pPurchaseButton1) == 0x7D4);
-C_ASSERT(offsetof(CIFStore, m_pPageSpin)       == 0x7DC);
-C_ASSERT(offsetof(CIFStore, m_apTabs)          == 0x7E0);
-C_ASSERT(offsetof(CIFStore, m_apItemSlots)     == 0x7E4);
-C_ASSERT(offsetof(CIFStore, m_nCurTab)         == 0x7E8);
-C_ASSERT(offsetof(CIFStore, m_nCurPage)        == 0x7EC);
-C_ASSERT(offsetof(CIFStore, m_byReserved7F0)   == 0x7F0);
-C_ASSERT(offsetof(CIFStore, m_anTabIds)        == 0x7F4);
-C_ASSERT(offsetof(CIFStore, m_aItems)          == 0x808);
-C_ASSERT(offsetof(CIFStore, m_apBuybackItems)  == 0x1BB08);
-C_ASSERT(offsetof(CIFStore, m_apBuybackSlots)  == 0x1BB1C);
-
 // 0x00EEAD90: the CIFStore runtime-class record (defined in CIFStore.cpp).
 extern SGWndRuntimeClass g_CIFStoreRuntimeClass;

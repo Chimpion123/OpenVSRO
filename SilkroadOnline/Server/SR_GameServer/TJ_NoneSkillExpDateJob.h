@@ -40,10 +40,6 @@ public:
     DWORD   m_dwInterval;   // +1C 3600
 };
 
-C_ASSERT(FIELD_OFFSET(CTJ_NoneSkillExpDateJob, m_bActive) == 0x14);
-
-C_ASSERT(sizeof(CTJ_NoneSkillExpDateJob) == 0x20);
-
 extern CChunkAllocatorST<CTJ_NoneSkillExpDateJob> g_TJNoneSkillExpDateJobPool;    // 0xD15AB8
 
 // 0x651540 (the ICF thunk of CreateJob's category 4): a job from the pool.

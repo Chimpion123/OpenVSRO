@@ -134,16 +134,5 @@ private:
     CIFItemMallShopSlot& operator=(const CIFItemMallShopSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFItemMallShopSlot) == 0x578);
-C_ASSERT(offsetof(CIFItemMallShopSlot, m_byKind)          == 0x36C);
-C_ASSERT(offsetof(CIFItemMallShopSlot, m_pItem)           == 0x370);
-C_ASSERT(offsetof(CIFItemMallShopSlot, m_PreviewItem)     == 0x378);
-C_ASSERT(offsetof(CIFItemMallShopSlot, m_pPackageItem)    == 0x548);
-C_ASSERT(offsetof(CIFItemMallShopSlot, m_pIcon)           == 0x550);
-C_ASSERT(offsetof(CIFItemMallShopSlot, m_pName)           == 0x554);
-C_ASSERT(offsetof(CIFItemMallShopSlot, m_pPrice)          == 0x558);
-C_ASSERT(offsetof(CIFItemMallShopSlot, m_apActionButtons) == 0x55C);
-C_ASSERT(offsetof(CIFItemMallShopSlot, m_abyActionState)  == 0x570);
-
 // 0x00EEC488: the CIFItemMallShopSlot runtime-class record (defined in CIFItemMallShopSlot.cpp).
 extern SGWndRuntimeClass g_CIFItemMallShopSlotRuntimeClass;

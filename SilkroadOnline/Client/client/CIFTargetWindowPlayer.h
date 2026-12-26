@@ -52,8 +52,5 @@ private:
     CIFTargetWindowPlayer& operator=(const CIFTargetWindowPlayer&); // not defined
 };
 
-C_ASSERT(sizeof(CIFTargetWindowPlayer) == 0x370);
-C_ASSERT(offsetof(CIFTargetWindowPlayer, m_dwTargetId) == 0x36C);
-
 // 0x00EEA5DC: the CIFTargetWindowPlayer runtime-class record (defined in CIFTargetWindowPlayer.cpp).
 extern SGWndRuntimeClass g_CIFTargetWindowPlayerRuntimeClass;

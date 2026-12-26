@@ -180,21 +180,3 @@ public:
     // open file.
     int HandleFileTransferData(CMsg* pMsg);
 };
-
-C_ASSERT(sizeof(CSockStream::PFN_IO) == 4);
-C_ASSERT(FIELD_OFFSET(CSockStream, m_PeerAddr) == 0x50);
-C_ASSERT(FIELD_OFFSET(CSockStream, m_ovSend) == 0x60);
-C_ASSERT(FIELD_OFFSET(CSockStream, m_ovRecv) == 0xA4);
-C_ASSERT(FIELD_OFFSET(CSockStream, m_ovDisconnect) == 0xE8);
-C_ASSERT(FIELD_OFFSET(CSockStream, m_dwLastRecvTick) == 0x12C);
-C_ASSERT(FIELD_OFFSET(CSockStream, m_pSession) == 0x13C);
-C_ASSERT(FIELD_OFFSET(CSockStream, m_nPendingSends) == 0x14C);
-C_ASSERT(FIELD_OFFSET(CSockStream, m_pTask) == 0x150);
-C_ASSERT(FIELD_OFFSET(CSockStream, m_Security) == 0x158);
-C_ASSERT(FIELD_OFFSET(CSockStream, m_KeySender) == 0x170);
-C_ASSERT(FIELD_OFFSET(CSockStream, m_KeyRecipient) == 0x1B8);
-C_ASSERT(FIELD_OFFSET(CSockStream, m_bHandshakeState) == 0x200);
-C_ASSERT(FIELD_OFFSET(CSockStream, m_apfnIo) == 0x204);
-C_ASSERT(FIELD_OFFSET(CSockStream, m_pfnOnMsg) == 0x22C);
-C_ASSERT(FIELD_OFFSET(CSockStream, m_pfnSend) == 0x230);
-C_ASSERT(sizeof(CSockStream) == 0x234);

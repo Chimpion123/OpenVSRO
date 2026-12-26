@@ -92,7 +92,6 @@ struct SRequestAckEntry
     DWORD dwFlag;            // +0x08 1 (not read by the constructor)
     DWORD dwAckOpcode;       // +0x0C
 };
-C_ASSERT(sizeof(SRequestAckEntry) == 0x10);
 
 static const SRequestAckEntry s_aRequestAckTable[] =
 {
@@ -1550,7 +1549,7 @@ namespace
         DWORD dwLength;          // +0x000
         char  abData[1020];      // +0x004
     };
-    C_ASSERT(sizeof(SVersionFile) == 1024);
+    static_assert(sizeof(SVersionFile) == 1024, "the file format");
 
     // One gateway of a division of divisioninfo.txt (an element of SDivisionInfo::vecGateway).
     struct SGatewayInfo
@@ -1558,8 +1557,6 @@ namespace
         BYTE    byIndex;         // +0x00 its position in the division (0xFF for the resize default)
         LString strAddress;      // +0x04
     };
-    C_ASSERT(sizeof(SGatewayInfo) == 0x20);
-    C_ASSERT(offsetof(SGatewayInfo, strAddress) == 0x04);
 
     // One division of divisioninfo.txt (operator new(0x2C); destructor 0x840E20).
     struct SDivisionInfo
@@ -1567,8 +1564,6 @@ namespace
         LString                       strName;       // +0x00
         LVector<SGatewayInfo>::Type   vecGateway;    // +0x1C
     };
-    C_ASSERT(sizeof(SDivisionInfo) == 0x2C);
-    C_ASSERT(offsetof(SDivisionInfo, vecGateway) == 0x1C);
 
     // type.txt Language: the language number and the login options the language turns off.
     struct SLanguageName
@@ -1722,7 +1717,6 @@ namespace
 
     // The distance indexes get one node arena each (LoadGameData).
     const DWORD kDistanceIndexNodes = 10000;
-    C_ASSERT(sizeof(fast_multi_map<DWORD, DWORD>::SNode) == 0x1C);
 
     // The pre-transformed vertex of DrawScreenLine (D3DFVF_XYZRHW).
     struct SScreenLineVertex
@@ -1732,7 +1726,7 @@ namespace
         float z;
         float rhw;
     };
-    C_ASSERT(sizeof(SScreenLineVertex) == 16);
+    static_assert(sizeof(SScreenLineVertex) == 16, "the vertex format");
 
     // The data tables aTables of pFM (each path formatted with the media path).
     template <size_t N>

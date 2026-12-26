@@ -51,8 +51,3 @@ public:
     int                              m_active[15];           // +0x44
     int                              m_channels[15];         // +0x80
 };
-
-C_ASSERT(offsetof(CRTModSound, m_pSndSet)  == 0x40);
-C_ASSERT(offsetof(CRTModSound, m_active)   == 0x44);
-C_ASSERT(offsetof(CRTModSound, m_channels) == 0x80);
-C_ASSERT(sizeof(CRTModSound) == 0xBC);

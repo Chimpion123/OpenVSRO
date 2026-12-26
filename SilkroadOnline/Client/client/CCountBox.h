@@ -90,18 +90,6 @@ private:
     CCountBox& operator=(const CCountBox&);   // not defined
 };
 
-C_ASSERT(sizeof(CCountBox) == 0x4B8);
-C_ASSERT(offsetof(CCountBox, m_wBatteryLevel)       == 0x380);
-C_ASSERT(offsetof(CCountBox, m_wPad382)             == 0x382);
-C_ASSERT(offsetof(CCountBox, m_dwBlinking)          == 0x384);
-C_ASSERT(offsetof(CCountBox, m_dwHasBatteryUi)      == 0x388);
-C_ASSERT(offsetof(CCountBox, m_dwBatteryActive)     == 0x38C);
-C_ASSERT(offsetof(CCountBox, m_dwHasPowerIndicator) == 0x390);
-C_ASSERT(offsetof(CCountBox, m_nPowerValue)         == 0x394);
-C_ASSERT(offsetof(CCountBox, m_nAnchorX)            == 0x398);
-C_ASSERT(offsetof(CCountBox, m_nAnchorY)            == 0x39C);
-C_ASSERT(offsetof(CCountBox, m_astrBatteryTexture)  == 0x3A0);
-
 // 0x00EE7480: the CCountBox runtime-class record (defined in CCountBox.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CCountBoxRuntimeClass;

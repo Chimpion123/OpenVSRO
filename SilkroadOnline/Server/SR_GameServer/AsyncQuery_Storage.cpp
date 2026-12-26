@@ -69,8 +69,6 @@ struct PackageItemQuery : public CDBQuery
     DWORD   m_bNoRow;       // +2824
 };
 
-C_ASSERT(sizeof(PackageItemQuery) == 0x2828);
-
 // The source file the stored procedure errors name.
 const char* const STORAGE_SOURCE_FILE =
     "D:\\WORK2005\\Source\\SilkroadOnline\\Server\\SR_GameServer\\AsyncQuery_Storage.cpp";

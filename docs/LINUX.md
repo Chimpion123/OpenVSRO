@@ -45,7 +45,7 @@ Wine may run these exes as they are. That was not tried.
    handler may not throw safely. A port needs either `-fnon-call-exceptions` with a
    `SIGSEGV` handler that throws (GCC, works in practice, not guaranteed), or the faults have to
    be fixed and the process restarts on one. This decides how stable a port is, so it comes first.
-4. **The compiler.** The code builds with MSVC only: `__declspec`, `C_ASSERT` layouts, MSVC
+4. **The compiler.** The code builds with MSVC only: `__declspec`, MSVC
    container layouts (`BSLib\Toolset.h`, `tools\gen_stl.py`), `#pragma pack`, `__thiscall`
    function pointers, `<windows.h>` types in the packet structures (`DWORD` must stay 4 bytes,
    `long` is 8 on 64-bit Linux). clang with a small `windows.h` replacement is the shortest way.

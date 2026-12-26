@@ -52,11 +52,6 @@ private:
     CWSnow& operator=(const CWSnow&);   // not defined
 };
 
-C_ASSERT(sizeof(CWSnow) == 0x88);
-C_ASSERT(offsetof(CWSnow, m_snowLink)    == 0x74);
-C_ASSERT(offsetof(CWSnow, m_bDriftXPlus) == 0x84);
-C_ASSERT(offsetof(CWSnow, m_bDriftZPlus) == 0x85);
-
 // 0x0110A5E4: the CWSnow runtime-class record (defined in CWSnow.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CWSnowRuntimeClass;

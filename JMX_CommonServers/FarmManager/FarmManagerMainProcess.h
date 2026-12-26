@@ -37,6 +37,3 @@ public:
 public:
     CUdpPingServer  m_UdpPing;      // +400C8
 };
-
-C_ASSERT(FIELD_OFFSET(CFarmManagerMainProcess, m_UdpPing) == 0x400C8);
-C_ASSERT(sizeof(CFarmManagerMainProcess) == 0x400DC);

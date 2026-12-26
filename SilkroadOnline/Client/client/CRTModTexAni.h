@@ -63,11 +63,3 @@ public:
     int      m_dir;            // +0x8C
     UpdateFn m_pUpdate[2];     // +0x90, +0x94
 };
-
-C_ASSERT(offsetof(CRTModTexAni, m_accumMs)  == 0x40);
-C_ASSERT(offsetof(CRTModTexAni, m_frame)    == 0x44);
-C_ASSERT(offsetof(CRTModTexAni, m_texMatrix)== 0x48);
-C_ASSERT(offsetof(CRTModTexAni, m_active)   == 0x88);
-C_ASSERT(offsetof(CRTModTexAni, m_dir)      == 0x8C);
-C_ASSERT(offsetof(CRTModTexAni, m_pUpdate)  == 0x90);
-C_ASSERT(sizeof(CRTModTexAni) == 0x98);

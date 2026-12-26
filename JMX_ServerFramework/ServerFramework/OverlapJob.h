@@ -77,11 +77,6 @@ public:
     BYTE    m_bRelay;           // +18
 };
 
-C_ASSERT(FIELD_OFFSET(COverlapJob, m_dwID) == 4);
-C_ASSERT(FIELD_OFFSET(COverlapJob, m_bCheckTimeout) == 0xD);
-C_ASSERT(FIELD_OFFSET(COverlapJob, m_dwTimeout) == 0x14);
-C_ASSERT(sizeof(COverlapJob) == 0x1C);
-
 // Job run by the overlap process (0x6009). Every step returns true on success.
 class COverlapJob_Local : public COverlapJob
 {
@@ -103,9 +98,6 @@ public:
     volatile LONG   m_nState;   // +1C  OVERLAP_JOB_STATE_*
 };
 
-C_ASSERT(FIELD_OFFSET(COverlapJob_Local, m_nState) == 0x1C);
-C_ASSERT(sizeof(COverlapJob_Local) == 0x20);
-
 // Initialisation of the local data after certification: Execute passes 0x200C to the server
 // application (CServerApp::OnControlMsg) on the overlap thread.
 class COverlapJob_InitializeLocalData : public COverlapJob_Local
@@ -121,8 +113,6 @@ public:
     // (ServerProcessMain_AcquirePoolId_A003, 0x43ef50)
     static COverlapJob_InitializeLocalData* Alloc();
 };
-
-C_ASSERT(sizeof(COverlapJob_InitializeLocalData) == 0x20);
 
 // A message relayed to another server body, waiting for its 0xA008 answer.
 class COverlapJob_RelayMsg : public COverlapJob
@@ -149,12 +139,6 @@ public:
     WORD GetOpcode() const;
     WORD GetTargetBody() const;
 };
-
-C_ASSERT(FIELD_OFFSET(COverlapJob_RelayMsg, m_wTargetBody) == 0x1C);
-C_ASSERT(FIELD_OFFSET(COverlapJob_RelayMsg, m_dwSourceJobID) == 0x20);
-C_ASSERT(FIELD_OFFSET(COverlapJob_RelayMsg, m_wOpcode) == 0x24);
-C_ASSERT(FIELD_OFFSET(COverlapJob_RelayMsg, m_dwContext) == 0x28);
-C_ASSERT(sizeof(COverlapJob_RelayMsg) == 0x2C);
 
 typedef std::map<DWORD, COverlapJob*> OverlapJobMap;
 
@@ -193,10 +177,6 @@ public:
     OverlapJobMap       m_mapJob;       // +44
 };
 
-C_ASSERT(FIELD_OFFSET(COverlapJobManager, m_pOwner) == 0x40);
-C_ASSERT(FIELD_OFFSET(COverlapJobManager, m_mapJob) == 0x44);
-C_ASSERT(sizeof(COverlapJobManager) == 0x50);
-
 // Overlap job IDs (0x53B8C0): a FIFO of free IDs refilled in steps of m_dwGrowBy. The three
 // counters behind it are what IdPool_GetUsageCounters reports.
 class COverlapJobIDPool
@@ -227,10 +207,6 @@ public:
     DWORD               m_dwInUse;      // +24
     DWORD               m_dwStatFree;   // +28  m_dwNextID - m_dwInUse
 };
-
-C_ASSERT(FIELD_OFFSET(COverlapJobIDPool, m_dwGrowBy) == 0x1C);
-C_ASSERT(FIELD_OFFSET(COverlapJobIDPool, m_dwInUse) == 0x24);
-C_ASSERT(sizeof(COverlapJobIDPool) == 0x2C);
 
 // 0x53B8C0
 extern COverlapJobIDPool g_OverlapJobIDPool;

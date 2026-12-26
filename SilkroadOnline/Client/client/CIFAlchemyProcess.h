@@ -160,18 +160,5 @@ private:
     CIFAlchemyProcess& operator=(const CIFAlchemyProcess&); // not defined
 };
 
-C_ASSERT(offsetof(CIFAlchemyProcess, m_nMode)            == 0x36C);
-C_ASSERT(offsetof(CIFAlchemyProcess, m_dwRequested)      == 0x378);
-C_ASSERT(offsetof(CIFAlchemyProcess, m_abySendSlots)     == 0x381);
-C_ASSERT(offsetof(CIFAlchemyProcess, m_aSlots)           == 0x38C);
-C_ASSERT(offsetof(CIFAlchemyProcess, m_abyMaterialOps)   == 0x420);
-C_ASSERT(offsetof(CIFAlchemyProcess, m_byMinMaterialOps) == 0x424);
-C_ASSERT(offsetof(CIFAlchemyProcess, m_mapMaterials)     == 0x428);
-C_ASSERT(offsetof(CIFAlchemyProcess, m_bProcessing)      == 0x434);
-C_ASSERT(offsetof(CIFAlchemyProcess, m_pEffect)          == 0x438);
-C_ASSERT(offsetof(CIFAlchemyProcess, m_ppSlots)          == 0x43C);
-C_ASSERT(offsetof(CIFAlchemyProcess, m_pButton30)        == 0x440);
-C_ASSERT(sizeof(CIFAlchemyProcess) == 0x444);
-
 // 0x00EEB630: the CIFAlchemyProcess runtime-class record (defined in CIFAlchemyProcess.cpp).
 extern SGWndRuntimeClass g_CIFAlchemyProcessRuntimeClass;

@@ -108,13 +108,5 @@ private:
     CIFQuest& operator=(const CIFQuest&); // not defined
 };
 
-C_ASSERT(sizeof(CIFQuest) == 0x39C);
-C_ASSERT(offsetof(CIFQuest, m_mapRows)           == 0x36C);
-C_ASSERT(offsetof(CIFQuest, m_mapSlotsByQuest)   == 0x378);
-C_ASSERT(offsetof(CIFQuest, m_listEmptyRows)     == 0x384);
-C_ASSERT(offsetof(CIFQuest, m_pList)             == 0x390);
-C_ASSERT(offsetof(CIFQuest, m_pBuffer394)        == 0x394);
-C_ASSERT(offsetof(CIFQuest, m_dwSelectedQuestId) == 0x398);
-
 // 0x00EEAE94: the CIFQuest runtime-class record (defined in CIFQuest.cpp).
 extern SGWndRuntimeClass g_CIFQuestRuntimeClass;

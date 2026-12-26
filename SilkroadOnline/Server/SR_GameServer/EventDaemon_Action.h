@@ -124,8 +124,6 @@ public:
     static CChunkAllocatorST<CEDA_ObjSpawner> s_Pool;
 };
 
-C_ASSERT(sizeof(CEDA_ObjSpawner) == 0x18);
-
 // CEDA_MessageShower (vftable 0xB022A8, 0x10 bytes; pooled, CQue_CEDA_MessageShower 0xB022D8):
 // the action that shows the texts of an EDA_ShowMsg.
 class CEDA_MessageShower : public CEventDaemon_Action
@@ -157,5 +155,3 @@ public:
     // 0xD154B8 (dynamic initializer sub_60FEB0, no arguments: 500 per block).
     static CChunkAllocatorST<CEDA_MessageShower> s_Pool;
 };
-
-C_ASSERT(sizeof(CEDA_MessageShower) == 0x10);

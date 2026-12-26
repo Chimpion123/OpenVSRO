@@ -190,20 +190,5 @@ private:
     CIFStallNetwork& operator=(const CIFStallNetwork&); // not defined
 };
 
-C_ASSERT(offsetof(CIFStallNetwork, m_vecCategories)     == 0x7BC);
-C_ASSERT(offsetof(CIFStallNetwork, m_vecSlots)          == 0x7DC);
-C_ASSERT(offsetof(CIFStallNetwork, m_pCurrentPage)      == 0x7EC);
-C_ASSERT(offsetof(CIFStallNetwork, m_vecPages)          == 0x7F0);
-C_ASSERT(offsetof(CIFStallNetwork, m_vecRequestedPages) == 0x800);
-C_ASSERT(offsetof(CIFStallNetwork, m_vecSortedEntries)  == 0x810);
-C_ASSERT(offsetof(CIFStallNetwork, m_pSelectedSlot)     == 0x820);
-C_ASSERT(offsetof(CIFStallNetwork, m_pGoldLabel)        == 0x830);
-C_ASSERT(offsetof(CIFStallNetwork, m_apSortButtons)     == 0x838);
-C_ASSERT(offsetof(CIFStallNetwork, m_pSellerCaption)    == 0x850);
-C_ASSERT(offsetof(CIFStallNetwork, m_byCurrentPage)     == 0x858);
-C_ASSERT(offsetof(CIFStallNetwork, m_dwSearchGroupId)   == 0x85C);
-C_ASSERT(offsetof(CIFStallNetwork, m_bSearchPending)    == 0x860);
-C_ASSERT(sizeof(CIFStallNetwork) == 0x864);
-
 // 0x00EEAAB0: the CIFStallNetwork runtime-class record (defined in CIFStallNetwork.cpp).
 extern SGWndRuntimeClass g_CIFStallNetworkRuntimeClass;

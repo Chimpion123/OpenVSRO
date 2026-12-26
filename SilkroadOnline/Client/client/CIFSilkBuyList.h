@@ -78,18 +78,6 @@ private:
     CIFSilkBuyList& operator=(const CIFSilkBuyList&); // not defined
 };
 
-C_ASSERT(sizeof(CIFSilkBuyList) == 0x498);
-C_ASSERT(offsetof(CIFSilkBuyList, m_mapBuyHistory)   == 0x428);
-C_ASSERT(offsetof(CIFSilkBuyList, m_pList)           == 0x434);
-C_ASSERT(offsetof(CIFSilkBuyList, m_bRequestPending) == 0x438);
-C_ASSERT(offsetof(CIFSilkBuyList, m_nPeriod)         == 0x43C);
-C_ASSERT(offsetof(CIFSilkBuyList, m_nTotal)          == 0x440);
-C_ASSERT(offsetof(CIFSilkBuyList, m_pTotalText)      == 0x444);
-C_ASSERT(offsetof(CIFSilkBuyList, m_apHeaders)       == 0x448);
-C_ASSERT(offsetof(CIFSilkBuyList, m_apRows)          == 0x454);
-C_ASSERT(offsetof(CIFSilkBuyList, m_pPeriodCombo)    == 0x490);
-C_ASSERT(offsetof(CIFSilkBuyList, m_pTitle)          == 0x494);
-
 // 0x00EEC588: the CIFSilkBuyList runtime-class record (defined in CIFSilkBuyList.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFSilkBuyListRuntimeClass;

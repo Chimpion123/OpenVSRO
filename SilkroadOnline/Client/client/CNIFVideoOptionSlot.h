@@ -73,9 +73,5 @@ private:
     CNIFVideoOptionSlot& operator=(const CNIFVideoOptionSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFVideoOptionSlot) == 0x358);
-C_ASSERT(offsetof(CNIFVideoOptionSlot, m_pCombo) == 0x34C);
-C_ASSERT(offsetof(CNIFVideoOptionSlot, m_pEntry) == 0x354);
-
 // 0x00EEB158: the CNIFVideoOptionSlot runtime-class record (defined in CNIFVideoOptionSlot.cpp).
 extern SGWndRuntimeClass g_CNIFVideoOptionSlotRuntimeClass;

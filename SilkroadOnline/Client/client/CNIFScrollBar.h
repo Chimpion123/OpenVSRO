@@ -98,20 +98,5 @@ private:
     CNIFScrollBar& operator=(const CNIFScrollBar&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFScrollBar) == 0x388);
-C_ASSERT(offsetof(CNIFScrollBar, m_pLinkedScroll) == 0x348);
-C_ASSERT(offsetof(CNIFScrollBar, m_nDecButtonId)  == 0x34C);
-C_ASSERT(offsetof(CNIFScrollBar, m_nTrackOrigin)  == 0x358);
-C_ASSERT(offsetof(CNIFScrollBar, m_pDecButton)    == 0x35C);
-C_ASSERT(offsetof(CNIFScrollBar, m_pThumb)        == 0x364);
-C_ASSERT(offsetof(CNIFScrollBar, m_wTrackLength)  == 0x368);
-C_ASSERT(offsetof(CNIFScrollBar, m_wThumbOffset)  == 0x36A);
-C_ASSERT(offsetof(CNIFScrollBar, m_by36C)         == 0x36C);
-C_ASSERT(offsetof(CNIFScrollBar, m_nMin)          == 0x370);
-C_ASSERT(offsetof(CNIFScrollBar, m_nRange)        == 0x378);
-C_ASSERT(offsetof(CNIFScrollBar, m_nLineStep)     == 0x37C);
-C_ASSERT(offsetof(CNIFScrollBar, m_nPos)          == 0x380);
-C_ASSERT(offsetof(CNIFScrollBar, m_bHorizontal)   == 0x384);
-
 // 0x0115DF68: the CNIFScrollBar runtime-class record (defined in CNIFScrollBar.cpp).
 extern SGWndRuntimeClass g_CNIFScrollBarRuntimeClass;

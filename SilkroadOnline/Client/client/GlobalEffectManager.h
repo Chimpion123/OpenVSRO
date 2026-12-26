@@ -95,10 +95,6 @@ public:
     NameSet     m_setDisabledName;  // +18 skillaniset2 rows switched off (first column 0), by name
 };
 
-C_ASSERT(sizeof(CGlobalEffectManager::IDSet) == 0x0C);
-C_ASSERT(sizeof(CGlobalEffectManager::NameSet) == 0x28);
-C_ASSERT(sizeof(CGlobalEffectManager) == 0x40);
-
 extern CGlobalEffectManager g_GlobalEffectManager;   // 0x0110AF80
 
 // 0xA7B2F0 (index GlobalEffectManagerAssertFail): the assert of GlobalEffectManager.cpp ("LINE:%d

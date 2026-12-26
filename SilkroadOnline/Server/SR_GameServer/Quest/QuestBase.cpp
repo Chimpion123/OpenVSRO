@@ -2213,7 +2213,7 @@ const sQuestScriptFunction s_aQuestScriptFunction[] =
     { LuaSetDisableQuest,                  "LuaSetDisableQuest" },
 };
 
-C_ASSERT(_countof(s_aQuestScriptFunction) == 111);
+static_assert(_countof(s_aQuestScriptFunction) == 111, "entries of the original table");
 
 }  // namespace
 

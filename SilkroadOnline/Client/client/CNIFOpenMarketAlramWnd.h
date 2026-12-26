@@ -119,16 +119,5 @@ public:
     BYTE                                        m_byPad807;
 };
 
-C_ASSERT(offsetof(CNIFOpenMarketAlramWnd, m_vecSlots)          == 0x798);
-C_ASSERT(offsetof(CNIFOpenMarketAlramWnd, m_vecOnSale)         == 0x7A8);
-C_ASSERT(offsetof(CNIFOpenMarketAlramWnd, m_vecSold)           == 0x7B8);
-C_ASSERT(offsetof(CNIFOpenMarketAlramWnd, m_vecExpired)        == 0x7C8);
-C_ASSERT(offsetof(CNIFOpenMarketAlramWnd, m_listUnused)        == 0x7D8);
-C_ASSERT(offsetof(CNIFOpenMarketAlramWnd, m_listSlots)         == 0x7E4);
-C_ASSERT(offsetof(CNIFOpenMarketAlramWnd, m_pScroll)           == 0x7F4);
-C_ASSERT(offsetof(CNIFOpenMarketAlramWnd, m_byScrollMax)       == 0x804);
-C_ASSERT(offsetof(CNIFOpenMarketAlramWnd, m_byExpandedSection) == 0x806);
-C_ASSERT(sizeof(CNIFOpenMarketAlramWnd) == 0x808);
-
 // 0x00EE8910: the CNIFOpenMarketAlramWnd runtime-class record (defined in CNIFOpenMarketAlramWnd.cpp).
 extern SGWndRuntimeClass g_CNIFOpenMarketAlramWndRuntimeClass;

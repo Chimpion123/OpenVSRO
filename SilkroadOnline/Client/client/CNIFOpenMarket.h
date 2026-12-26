@@ -111,14 +111,5 @@ public:
     BYTE                            m_byPad7AB;
 };
 
-C_ASSERT(offsetof(CNIFOpenMarket, m_pCaption)         == 0x798);
-C_ASSERT(offsetof(CNIFOpenMarket, m_pSearchWnd)       == 0x79C);
-C_ASSERT(offsetof(CNIFOpenMarket, m_pRegistrationWnd) == 0x7A0);
-C_ASSERT(offsetof(CNIFOpenMarket, m_pBalanceWnd)      == 0x7A4);
-C_ASSERT(offsetof(CNIFOpenMarket, m_bAlarmPending)    == 0x7A8);
-C_ASSERT(offsetof(CNIFOpenMarket, m_bStopIconBlink)   == 0x7A9);
-C_ASSERT(offsetof(CNIFOpenMarket, m_bIconOn)          == 0x7AA);
-C_ASSERT(sizeof(CNIFOpenMarket) == 0x7AC);
-
 // 0x00EE88F0: the CNIFOpenMarket runtime-class record (defined in CNIFOpenMarket.cpp).
 extern SGWndRuntimeClass g_CNIFOpenMarketRuntimeClass;

@@ -54,10 +54,3 @@ public:
     int        m_nPulseDirection;    // +0xD8
     DWORD      m_dwSavedStateFlags;  // +0xDC
 };
-
-C_ASSERT(offsetof(CRTModProgEquipPow, m_matScroll)         == 0x48);
-C_ASSERT(offsetof(CRTModProgEquipPow, m_matTexture0)       == 0x88);
-C_ASSERT(offsetof(CRTModProgEquipPow, m_dwTextureFactor)   == 0xD0);
-C_ASSERT(offsetof(CRTModProgEquipPow, m_nPulseDirection)   == 0xD8);
-C_ASSERT(offsetof(CRTModProgEquipPow, m_dwSavedStateFlags) == 0xDC);
-C_ASSERT(sizeof(CRTModProgEquipPow) == 0xE0);

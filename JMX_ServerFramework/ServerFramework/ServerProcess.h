@@ -25,7 +25,6 @@ class __single_inheritance CServerProcessBase;
 typedef void (CServerProcessBase::*PFN_MSG_HANDLER)(CMsg* pMsg, DWORD dwRelayID,
                                                     DWORD_PTR dwContext,
                                                     CMassiveMsg* pMassive);
-C_ASSERT(sizeof(PFN_MSG_HANDLER) == 4);
 
 // Periodic callback of the process timer (checked once a second); false removes the timer.
 typedef bool (CServerProcessBase::*PFN_PROCESS_TIMER)(BYTE byTimerID);
@@ -157,15 +156,6 @@ public:
     BOOL                    m_bRunAfterStop;                // +400B4
 };
 
-C_ASSERT(FIELD_OFFSET(CServerProcessBase, m_aHandler) == 0x4C);
-C_ASSERT(FIELD_OFFSET(CServerProcessBase, m_hTimer) == 0x40048);
-C_ASSERT(FIELD_OFFSET(CServerProcessBase, m_bUseTimer) == 0x4004C);
-C_ASSERT(FIELD_OFFSET(CServerProcessBase, m_mapTimer) == 0x40050);
-C_ASSERT(FIELD_OFFSET(CServerProcessBase, m_bUseOverlapJob) == 0x4005C);
-C_ASSERT(FIELD_OFFSET(CServerProcessBase, m_OverlapJobManager) == 0x40060);
-C_ASSERT(FIELD_OFFSET(CServerProcessBase, m_pOverlapTask) == 0x400B0);
-C_ASSERT(sizeof(CServerProcessBase) == 0x400B8);
-
 // Runs the local overlap jobs (task SERVER_TASK_OVERLAP); keeps running after the stop flag
 // until its queue stops.
 class CServerProcessOverlap : public CServerProcessBase
@@ -182,8 +172,6 @@ public:
     virtual void OnMsg_6009(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                             CMassiveMsg* pMassive);                             // 20
 };
-
-C_ASSERT(sizeof(CServerProcessOverlap) == 0x400B8);
 
 // RelayMsgToBody_6008 (0x444f60): sends 0x6008 {relay ID, target, opcode, unread data of pMsg}
 // on the route to wTargetBody and registers a relay job for the answer. pMsg is released

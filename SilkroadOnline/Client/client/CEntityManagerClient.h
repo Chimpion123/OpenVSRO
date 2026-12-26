@@ -34,7 +34,5 @@ private:
     CEntityManagerClient& operator=(const CEntityManagerClient&);   // not defined
 };
 
-C_ASSERT(sizeof(CEntityManagerClient) == 0x48);
-
 // 0x00EEF690: the CEntityManagerClient runtime-class record (defined in CEntityManagerClient.cpp).
 extern SGWndRuntimeClass g_CEntityManagerClientRuntimeClass;

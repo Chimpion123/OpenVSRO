@@ -90,15 +90,6 @@ private:
     CIDamageText& operator=(const CIDamageText&);   // not defined
 };
 
-C_ASSERT(sizeof(CIDamageText) == 0x1E8);
-C_ASSERT(offsetof(CIDamageText, m_link)          == 0x170);
-C_ASSERT(offsetof(CIDamageText, m_vertical)      == 0x180);
-C_ASSERT(offsetof(CIDamageText, m_scale)         == 0x1A0);
-C_ASSERT(offsetof(CIDamageText, m_alpha)         == 0x1C0);
-C_ASSERT(offsetof(CIDamageText, m_pVictim)       == 0x1E0);
-C_ASSERT(offsetof(CIDamageText, m_byKind)        == 0x1E4);
-C_ASSERT(offsetof(CIDamageText, m_byDirection)   == 0x1E5);
-
 // 0x0110A730: the CIDamageText runtime-class record (defined in CIDamageText.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIDamageTextRuntimeClass;

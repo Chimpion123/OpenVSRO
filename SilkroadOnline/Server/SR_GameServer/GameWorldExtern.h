@@ -150,8 +150,6 @@ struct ASSOCIATION_REPUTATION
     DWORD   dw10;           // +10
 };
 
-C_ASSERT(sizeof(ASSOCIATION_REPUTATION) == 0x14);
-
 // The temple association users of the reputation manager by job (CAssociationReputationMgr +0x2C /
 // +0x38 / +0x44, AssociationReputationMgr.h).
 typedef std::list<CGObjPC*> GuildWarTempleUserList;

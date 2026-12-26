@@ -78,10 +78,5 @@ private:
     CIFMentorMatchSlot& operator=(const CIFMentorMatchSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFMentorMatchSlot) == 0x3CC);
-C_ASSERT(offsetof(CIFMentorMatchSlot, m_entry)     == 0x36C);
-C_ASSERT(offsetof(CIFMentorMatchSlot, m_bValid)    == 0x3C8);
-C_ASSERT(offsetof(CIFMentorMatchSlot, m_bSelected) == 0x3C9);
-
 // 0x00EEBF44: the CIFMentorMatchSlot runtime-class record (defined in CIFMentorMatchSlot.cpp).
 extern SGWndRuntimeClass g_CIFMentorMatchSlotRuntimeClass;

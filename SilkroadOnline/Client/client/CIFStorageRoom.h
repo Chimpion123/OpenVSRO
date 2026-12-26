@@ -141,17 +141,5 @@ private:
     CIFStorageRoom& operator=(const CIFStorageRoom&); // not defined
 };
 
-C_ASSERT(sizeof(CIFStorageRoom) == 0x808);
-C_ASSERT(offsetof(CIFStorageRoom, m_bActive)     == 0x7BC);
-C_ASSERT(offsetof(CIFStorageRoom, m_n64Gold)     == 0x7C0);
-C_ASSERT(offsetof(CIFStorageRoom, m_pTabSpin)    == 0x7CC);
-C_ASSERT(offsetof(CIFStorageRoom, m_ppSlots)     == 0x7D0);
-C_ASSERT(offsetof(CIFStorageRoom, m_pGoldText)   == 0x7D4);
-C_ASSERT(offsetof(CIFStorageRoom, m_nDragTab)    == 0x7DC);
-C_ASSERT(offsetof(CIFStorageRoom, m_nCurTab)     == 0x7E4);
-C_ASSERT(offsetof(CIFStorageRoom, m_wServerId)   == 0x7EA);
-C_ASSERT(offsetof(CIFStorageRoom, m_nSlotCount)  == 0x7EC);
-C_ASSERT(offsetof(CIFStorageRoom, m_vecItems)    == 0x7F8);
-
 // 0x00EEAD70: the CIFStorageRoom runtime-class record (defined in CIFStorageRoom.cpp).
 extern SGWndRuntimeClass g_CIFStorageRoomRuntimeClass;

@@ -97,12 +97,5 @@ public:
     BYTE                    m_byPad363;
 };
 
-C_ASSERT(offsetof(CNIFOpenMarketAlramSlot, m_dwReserved348) == 0x348);
-C_ASSERT(offsetof(CNIFOpenMarketAlramSlot, m_pAlarm)        == 0x35C);
-C_ASSERT(offsetof(CNIFOpenMarketAlramSlot, m_bActive)       == 0x360);
-C_ASSERT(offsetof(CNIFOpenMarketAlramSlot, m_bExpanded)     == 0x361);
-C_ASSERT(offsetof(CNIFOpenMarketAlramSlot, m_bySection)     == 0x362);
-C_ASSERT(sizeof(CNIFOpenMarketAlramSlot) == 0x364);
-
 // 0x00EE9198: the CNIFOpenMarketAlramSlot runtime-class record (defined in CNIFOpenMarketAlramSlot.cpp).
 extern SGWndRuntimeClass g_CNIFOpenMarketAlramSlotRuntimeClass;

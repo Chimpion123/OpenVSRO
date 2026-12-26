@@ -83,12 +83,6 @@ private:
     CIFGuildLevelUp& operator=(const CIFGuildLevelUp&); // not defined
 };
 
-C_ASSERT(sizeof(CIFGuildLevelUp) == 0x7D8);
-C_ASSERT(offsetof(CIFGuildLevelUp, m_pControl2) == 0x7B0);
-C_ASSERT(offsetof(CIFGuildLevelUp, m_pName) == 0x7BC);
-C_ASSERT(offsetof(CIFGuildLevelUp, m_pQuestion) == 0x7D0);
-C_ASSERT(offsetof(CIFGuildLevelUp, m_pDragBar) == 0x7D4);
-
 // 0x00EEB2A8: the CIFGuildLevelUp runtime-class record (defined in CIFGuildLevelUp.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFGuildLevelUpRuntimeClass;

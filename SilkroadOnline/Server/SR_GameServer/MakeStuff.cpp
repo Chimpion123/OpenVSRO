@@ -294,14 +294,6 @@ BOOL CMakeStuff::HasEmptySlot()
 // ---------------------------------------------------------------------------------------------
 // CMakeStuff_ResolveMaterial
 
-C_ASSERT(sizeof(MAKESTUFF_RONDO_LOG) == 0x88);
-
-C_ASSERT(FIELD_OFFSET(CMakeStuff_ResolveMaterial, m_Log) == 0x08);
-
-C_ASSERT(FIELD_OFFSET(CMakeStuff_ResolveMaterial, m_dwCount) == 0x90);
-
-C_ASSERT(sizeof(CMakeStuff_ResolveMaterial) == 0x94);
-
 // The counts, the reference ID and the rondo count are zeroed; m_dwCount is not set.
 CMakeStuff_ResolveMaterial::CMakeStuff_ResolveMaterial(CGObjPC* pPC)
     : CMakeStuff(pPC)

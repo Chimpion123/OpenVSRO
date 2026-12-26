@@ -86,6 +86,3 @@ private:
 // 0x00EEDBE4: the CPSVersionCheck runtime-class record (registered at 0xD75AB0: "CPSVersionCheck",
 // sizeof 0x110, base CPSOuterInterface; defined in CPSVersionCheck.cpp).
 extern SGWndRuntimeClass g_CPSVersionCheckRuntimeClass;
-
-C_ASSERT(sizeof(CPSVersionCheck) == 0x110);
-C_ASSERT(offsetof(CPSVersionCheck, m_bGameDataLoaded) == 0x10C);

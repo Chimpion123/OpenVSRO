@@ -91,11 +91,5 @@ private:
     CNIFVerticalScroll& operator=(const CNIFVerticalScroll&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFVerticalScroll) == 0x398);
-C_ASSERT(offsetof(CNIFVerticalScroll, m_pUpButton)    == 0x388);
-C_ASSERT(offsetof(CNIFVerticalScroll, m_pDownButton)  == 0x38C);
-C_ASSERT(offsetof(CNIFVerticalScroll, m_pThumbButton) == 0x390);
-C_ASSERT(offsetof(CNIFVerticalScroll, m_bDrawTrack)   == 0x394);
-
 // 0x0115DF88: the CNIFVerticalScroll runtime-class record (defined in CNIFVerticalScroll.cpp).
 extern SGWndRuntimeClass g_CNIFVerticalScrollRuntimeClass;

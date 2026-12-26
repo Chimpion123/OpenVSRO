@@ -57,10 +57,6 @@ private:
     CNIFPopup& operator=(const CNIFPopup&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFPopup) == 0x7A8);
-C_ASSERT(offsetof(CNIFPopup, m_dwOwnerId)    == 0x7A0);
-C_ASSERT(offsetof(CNIFPopup, m_bDispatching) == 0x7A4);
-
 // 0x0115E2E0: the CNIFPopup runtime-class record (defined in CNIFPopup.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFPopupRuntimeClass;

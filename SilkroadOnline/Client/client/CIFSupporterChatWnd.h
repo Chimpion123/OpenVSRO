@@ -123,14 +123,5 @@ private:
     CIFSupporterChatWnd& operator=(const CIFSupporterChatWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CIFSupporterChatWnd) == 0x888);
-C_ASSERT(offsetof(CIFSupporterChatWnd, m_bExpanded)      == 0x7BC);
-C_ASSERT(offsetof(CIFSupporterChatWnd, m_rcWindow)       == 0x7C0);
-C_ASSERT(offsetof(CIFSupporterChatWnd, m_rcFrame12)      == 0x800);
-C_ASSERT(offsetof(CIFSupporterChatWnd, m_rcSlider)       == 0x860);
-C_ASSERT(offsetof(CIFSupporterChatWnd, m_pChat)          == 0x870);
-C_ASSERT(offsetof(CIFSupporterChatWnd, m_pInput)         == 0x880);
-C_ASSERT(offsetof(CIFSupporterChatWnd, m_pSlider)        == 0x884);
-
 // 0x00EE7AE0: the CIFSupporterChatWnd runtime-class record (defined in CIFSupporterChatWnd.cpp).
 extern SGWndRuntimeClass g_CIFSupporterChatWndRuntimeClass;

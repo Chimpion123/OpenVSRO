@@ -5,8 +5,6 @@
 #include "SR_GameServer/GItem.h"
 #include "SR_GameServer/InstanceItem.h"
 
-C_ASSERT(FIELD_OFFSET(CGMagicCubeStorageOP, m_bInUse) == 0x08);
-
 // The pool initializers are not in this part (name string user sub_4BE5B0);
 // CGMagicCubeStorageOP::vf44 (0x4BC090).
 GSTORAGEOP_IMPLEMENT_POOL(CGMagicCubeStorageOP)

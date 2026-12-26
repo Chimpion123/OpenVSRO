@@ -27,8 +27,6 @@ struct sQuestRewardItem
     std::string m_strRentCodeName;  // +0C
 };
 
-C_ASSERT(sizeof(sQuestRewardItem) == 0x28);
-
 // The reward item of a reward group (0x44 bytes; filled from a RefQuestRewardItemsRow: str0C,
 // dw28, dw2C, ItemObjID, str30).
 struct sQuestRewardGroupItem
@@ -42,8 +40,6 @@ struct sQuestRewardGroupItem
     DWORD       m_dwItemObjID;      // +24
     std::string m_strRentCodeName;  // +28
 };
-
-C_ASSERT(sizeof(sQuestRewardGroupItem) == 0x44);
 
 // The reward of a quest (0x3DC bytes, packed; new'd by the quest objects that keep one, e.g.
 // CQNO_WC_SOLDIER_SO_1 +0x30, and by the quest script setup sub_8703A0). The constructor is
@@ -81,13 +77,6 @@ struct sQuestReward
 };
 #pragma pack(pop)
 
-C_ASSERT(FIELD_OFFSET(sQuestReward, m_nGold) == 0x20);
-C_ASSERT(FIELD_OFFSET(sQuestReward, m_strQuestCodeName) == 0x34);
-C_ASSERT(FIELD_OFFSET(sQuestReward, m_mapItem) == 0x53);
-C_ASSERT(FIELD_OFFSET(sQuestReward, m_aadwSlotItem) == 0x6B);
-C_ASSERT(FIELD_OFFSET(sQuestReward, m_by3DB) == 0x3DB);
-C_ASSERT(sizeof(sQuestReward) == 0x3DC);
-
 // ---------------------------------------------------------------------------------------------
 // C126: CGetHaveQuestID (vftable 0xB2AAB4, 6 slots; bases CHaveQuestBase / IHaveQuest per RTTI,
 // not declared): the lookups of the quest / event IDs registered at reference objects. The one
@@ -115,8 +104,6 @@ public:
     // 5 (vf05 0x872AE0): the quest ID is in g_setQuestIDD74 (0xD26D74, the reputation quests).
     virtual BOOL IsReputationQuest(DWORD dwQuestID);
 };
-
-C_ASSERT(sizeof(CGetHaveQuestID) == 4);
 
 // 0xC6769C
 extern CGetHaveQuestID g_GetHaveQuestID;

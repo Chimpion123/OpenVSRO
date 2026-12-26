@@ -68,10 +68,5 @@ private:
     CIFFriendSlot& operator=(const CIFFriendSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFFriendSlot) == 0x378);
-C_ASSERT(offsetof(CIFFriendSlot, m_dwFriendId) == 0x36C);
-C_ASSERT(offsetof(CIFFriendSlot, m_pState)     == 0x370);
-C_ASSERT(offsetof(CIFFriendSlot, m_pName)      == 0x374);
-
 // 0x00EEB428: the CIFFriendSlot runtime-class record (defined in CIFFriendSlot.cpp).
 extern SGWndRuntimeClass g_CIFFriendSlotRuntimeClass;

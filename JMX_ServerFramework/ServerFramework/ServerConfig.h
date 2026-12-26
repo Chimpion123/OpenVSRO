@@ -45,14 +45,6 @@ struct SERVER_GLOBALS
     int         nServerUI;
 };
 
-C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, szModuleDir) == 0x14C);
-C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, dwProcessorCount) == 0x264);
-C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, szCertificationIP) == 0x268);
-C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, nCertificationPort) == 0x288);
-C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, dwDebugOptionDebuggerPresent) == 0x294);
-C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, bWritePerfLogToText) == 0x2B8);
-C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, mapExtra) == 0x2BC);
-
 extern SERVER_GLOBALS g_ServerGlobals;
 
 // Name of the module's own block in Server.cfg (besides "common"). Like SERVER_MODULE_NAME

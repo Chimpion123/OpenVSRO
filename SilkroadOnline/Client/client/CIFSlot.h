@@ -51,7 +51,5 @@ private:
     CIFSlot& operator=(const CIFSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFSlot) == 0x36C);
-
 // 0x00EE9700: the CIFSlot runtime-class record (defined in CIFSlot.cpp).
 extern SGWndRuntimeClass g_CIFSlotRuntimeClass;

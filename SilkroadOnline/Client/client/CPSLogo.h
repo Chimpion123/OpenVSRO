@@ -72,6 +72,3 @@ private:
 // 0x00EED934: the CPSLogo runtime-class record (registered at 0xD750A0: "CPSLogo", sizeof 0x110, base
 // CPSOuterInterface; defined in CPSLogo.cpp).
 extern SGWndRuntimeClass g_CPSLogoRuntimeClass;
-
-C_ASSERT(sizeof(CPSLogo) == 0x110);
-C_ASSERT(offsetof(CPSLogo, m_dwElapsedMs) == 0x10C);

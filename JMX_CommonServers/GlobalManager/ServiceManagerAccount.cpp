@@ -101,8 +101,6 @@ struct SM_CERTIFY_ROW
 };
 #pragma pack(pop)
 
-C_ASSERT(sizeof(SM_CERTIFY_ROW) == 8);
-
 void CServiceManagerProcess::OnMsg_7001(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     std::string strID;

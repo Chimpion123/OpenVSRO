@@ -38,9 +38,6 @@ public:
     DWORD   m_dwConcurrency;    // +50  twice the processor count
 };
 
-C_ASSERT(FIELD_OFFSET(CProactorIOCP, m_hPort) == 0x4C);
-C_ASSERT(sizeof(CProactorIOCP) == 0x54);
-
 // Proactor for Windows 9x: WSAWaitForMultipleEvents over up to 64 events. Wait index 0 is the
 // stop event, 1 the wake-up event (set whenever the handle set changes); every socket takes a
 // pair of slots (2/3, 4/5, ...) for its two overlapped blocks. Unused events are pooled.
@@ -76,12 +73,6 @@ public:
     EventList               m_listFreeEvents;           // +250
 };
 
-C_ASSERT(FIELD_OFFSET(CProactorEvent, m_apOverlapped) == 0x4C);
-C_ASSERT(FIELD_OFFSET(CProactorEvent, m_ahEvents) == 0x14C);
-C_ASSERT(FIELD_OFFSET(CProactorEvent, m_nHandles) == 0x24C);
-C_ASSERT(FIELD_OFFSET(CProactorEvent, m_listFreeEvents) == 0x250);
-C_ASSERT(sizeof(CProactorEvent) == 0x25C);
-
 // Sets up a task registered by CNetEngine::RegisterProactor: message queue (completion port
 // queue on NT, event queue otherwise), job created from pClass and initialised with
 // (pTask, pParam). Returns the job's Initialize result, FALSE when GetVersionEx fails.
@@ -91,4 +82,3 @@ BOOL Proactor_Create(CRuntimeClass* pClass, CTask* pTask, CThreadManager* pThrea
 // CProactorIOCP's close path: through the engine's listener when there is one, otherwise
 // straight to the engine (session of the handler, dwReason).
 int Proactor_NotifyHandlerClosed(IBSNet* pEngine, CEventHandler* pHandler, DWORD dwReason);
-

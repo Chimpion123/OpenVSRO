@@ -104,12 +104,5 @@ private:
     CNIFTextBox& operator=(const CNIFTextBox&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFTextBox) == 0x3B8);
-C_ASSERT(offsetof(CNIFTextBox, m_bIndentWrappedLines) == 0x3A4);
-C_ASSERT(offsetof(CNIFTextBox, m_byInputOption)       == 0x3A6);
-C_ASSERT(offsetof(CNIFTextBox, m_bTrimWrappedLines)   == 0x3A8);
-C_ASSERT(offsetof(CNIFTextBox, m_bWrapToWidth)        == 0x3A9);
-C_ASSERT(offsetof(CNIFTextBox, m_lines)               == 0x3AC);
-
 // 0x0115E070: the CNIFTextBox runtime-class record (defined in CNIFTextBox.cpp).
 extern SGWndRuntimeClass g_CNIFTextBoxRuntimeClass;

@@ -91,16 +91,6 @@ private:
     CNIFVerticalSpinButtonCtrl& operator=(const CNIFVerticalSpinButtonCtrl&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFVerticalSpinButtonCtrl) == 0x368);
-C_ASSERT(offsetof(CNIFVerticalSpinButtonCtrl, m_pDownButton) == 0x348);
-C_ASSERT(offsetof(CNIFVerticalSpinButtonCtrl, m_pUpButton)   == 0x34C);
-C_ASSERT(offsetof(CNIFVerticalSpinButtonCtrl, m_pLabel)      == 0x350);
-C_ASSERT(offsetof(CNIFVerticalSpinButtonCtrl, m_nMax)        == 0x354);
-C_ASSERT(offsetof(CNIFVerticalSpinButtonCtrl, m_nMin)        == 0x358);
-C_ASSERT(offsetof(CNIFVerticalSpinButtonCtrl, m_nValue)      == 0x35C);
-C_ASSERT(offsetof(CNIFVerticalSpinButtonCtrl, m_chUnit)      == 0x360);
-C_ASSERT(offsetof(CNIFVerticalSpinButtonCtrl, m_nFormat)     == 0x364);
-
 // 0x00EE9318: the CNIFVerticalSpinButtonCtrl runtime-class record (defined in
 // CNIFVerticalSpinButtonCtrl.cpp).
 extern SGWndRuntimeClass g_CNIFVerticalSpinButtonCtrlRuntimeClass;

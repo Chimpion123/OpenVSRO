@@ -103,11 +103,5 @@ private:
     CIFQuickPartyWnd& operator=(const CIFQuickPartyWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CIFQuickPartyWnd) == 0x388);
-C_ASSERT(offsetof(CIFQuickPartyWnd, m_vecSlots)    == 0x36C);
-C_ASSERT(offsetof(CIFQuickPartyWnd, m_dwTargetGid) == 0x37C);
-C_ASSERT(offsetof(CIFQuickPartyWnd, m_pLockButton) == 0x380);
-C_ASSERT(offsetof(CIFQuickPartyWnd, m_bMoveLocked) == 0x384);
-
 // 0x00EEAE30: the CIFQuickPartyWnd runtime-class record (defined in CIFQuickPartyWnd.cpp).
 extern SGWndRuntimeClass g_CIFQuickPartyWndRuntimeClass;

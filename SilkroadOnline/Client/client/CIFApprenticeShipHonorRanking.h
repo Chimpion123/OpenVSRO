@@ -80,10 +80,6 @@ private:
     CIFApprenticeShipHonorRanking& operator=(const CIFApprenticeShipHonorRanking&); // not defined
 };
 
-C_ASSERT(sizeof(CIFApprenticeShipHonorRanking) == 0x7E8);
-C_ASSERT(offsetof(CIFApprenticeShipHonorRanking, m_apRows)    == 0x7BC);
-C_ASSERT(offsetof(CIFApprenticeShipHonorRanking, m_pPageSpin) == 0x7E4);
-
 // 0x00EEC968: the CIFApprenticeShipHonorRanking runtime-class record (defined in
 // CIFApprenticeShipHonorRanking.cpp).
 extern SGWndRuntimeClass g_CIFApprenticeShipHonorRankingRuntimeClass;

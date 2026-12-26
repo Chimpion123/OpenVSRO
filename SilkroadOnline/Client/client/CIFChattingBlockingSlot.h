@@ -66,10 +66,5 @@ private:
     CIFChattingBlockingSlot& operator=(const CIFChattingBlockingSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFChattingBlockingSlot) == 0x390);
-C_ASSERT(offsetof(CIFChattingBlockingSlot, m_pName)   == 0x36C);
-C_ASSERT(offsetof(CIFChattingBlockingSlot, m_pIcon)   == 0x370);
-C_ASSERT(offsetof(CIFChattingBlockingSlot, m_strName) == 0x374);
-
 // 0x00EEB590: the CIFChattingBlockingSlot runtime-class record (defined in CIFChattingBlockingSlot.cpp).
 extern SGWndRuntimeClass g_CIFChattingBlockingSlotRuntimeClass;

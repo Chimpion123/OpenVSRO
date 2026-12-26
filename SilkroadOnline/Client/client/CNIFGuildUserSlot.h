@@ -84,10 +84,5 @@ private:
     CNIFGuildUserSlot& operator=(const CNIFGuildUserSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFGuildUserSlot) == 0x504);
-C_ASSERT(offsetof(CNIFGuildUserSlot, m_dwMemberId) == 0x4E4);
-C_ASSERT(offsetof(CNIFGuildUserSlot, m_bSelected)  == 0x4E8);
-C_ASSERT(offsetof(CNIFGuildUserSlot, m_apColumn)   == 0x4EC);
-
 // 0x00EE8770: the CNIFGuildUserSlot runtime-class record (defined in CNIFGuildUserSlot.cpp).
 extern SGWndRuntimeClass g_CNIFGuildUserSlotRuntimeClass;

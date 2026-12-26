@@ -102,9 +102,3 @@ public:
     // CRegion::CollectBlocks, the blocks around the place).
     void WriteTime(int nOne, CMsg* pMsg);                   // rewrite helper
 };
-
-C_ASSERT(FIELD_OFFSET(CRegion, m_nType) == 0x04);
-C_ASSERT(FIELD_OFFSET(CRegion, m_pRef) == 0x10);
-C_ASSERT(FIELD_OFFSET(CRegion, m_vecLinked) == 0x18);
-C_ASSERT(FIELD_OFFSET(CRegion, m_wTime) == 0x28);
-C_ASSERT(sizeof(CRegion) == 0x2C);

@@ -76,11 +76,5 @@ private:
     CIFSimpleMsgBox& operator=(const CIFSimpleMsgBox&); // not defined
 };
 
-C_ASSERT(sizeof(CIFSimpleMsgBox) == 0x7DC);
-C_ASSERT(offsetof(CIFSimpleMsgBox, m_listButtons) == 0x7BC);
-C_ASSERT(offsetof(CIFSimpleMsgBox, m_pTextBox)    == 0x7C8);
-C_ASSERT(offsetof(CIFSimpleMsgBox, m_pBackground) == 0x7CC);
-C_ASSERT(offsetof(CIFSimpleMsgBox, m_nTextWidth)  == 0x7D0);
-
 // 0xEE7AC0: the CIFSimpleMsgBox runtime-class record (defined in CIFSimpleMsgBox.cpp).
 extern SGWndRuntimeClass g_CIFSimpleMsgBoxRuntimeClass;

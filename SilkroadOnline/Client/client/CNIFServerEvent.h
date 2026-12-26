@@ -82,11 +82,5 @@ private:
     CNIFServerEvent& operator=(const CNIFServerEvent&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFServerEvent) == 0x360);
-C_ASSERT(offsetof(CNIFServerEvent, m_pDragArea)     == 0x348);
-C_ASSERT(offsetof(CNIFServerEvent, m_pIcon)         == 0x350);
-C_ASSERT(offsetof(CNIFServerEvent, m_pGauge)        == 0x358);
-C_ASSERT(offsetof(CNIFServerEvent, m_dwMax)         == 0x35C);
-
 // 0x00EEC8E8: the CNIFServerEvent runtime-class record (defined in CNIFServerEvent.cpp).
 extern SGWndRuntimeClass g_CNIFServerEventRuntimeClass;

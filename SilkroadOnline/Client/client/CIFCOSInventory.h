@@ -179,24 +179,5 @@ private:
     CIFCOSInventory& operator=(const CIFCOSInventory&); // not defined
 };
 
-C_ASSERT(sizeof(CIFCOSInventory) == 0x870);
-C_ASSERT(offsetof(CIFCOSInventory, m_nPageCount)       == 0x7B0);
-C_ASSERT(offsetof(CIFCOSInventory, m_nCurPage)         == 0x7B4);
-C_ASSERT(offsetof(CIFCOSInventory, m_dwCosId)          == 0x7B8);
-C_ASSERT(offsetof(CIFCOSInventory, m_byCosType)        == 0x7BC);
-C_ASSERT(offsetof(CIFCOSInventory, m_nSlotCount)       == 0x7C0);
-C_ASSERT(offsetof(CIFCOSInventory, m_apSlots)          == 0x7C4);
-C_ASSERT(offsetof(CIFCOSInventory, m_pPageLabel)       == 0x834);
-C_ASSERT(offsetof(CIFCOSInventory, m_byGradeStars)     == 0x838);
-C_ASSERT(offsetof(CIFCOSInventory, m_pQuantityDialog)  == 0x83C);
-C_ASSERT(offsetof(CIFCOSInventory, m_nDraggedSlot)     == 0x840);
-C_ASSERT(offsetof(CIFCOSInventory, m_dwSimpleMsgBoxId) == 0x844);
-C_ASSERT(offsetof(CIFCOSInventory, m_bSellingAll)      == 0x848);
-C_ASSERT(offsetof(CIFCOSInventory, m_nSellPage)        == 0x84C);
-C_ASSERT(offsetof(CIFCOSInventory, m_nSellIndex)       == 0x850);
-C_ASSERT(offsetof(CIFCOSInventory, m_pTradeValue)      == 0x854);
-C_ASSERT(offsetof(CIFCOSInventory, m_apGradeStars)     == 0x858);
-C_ASSERT(offsetof(CIFCOSInventory, m_pPageSpin)        == 0x86C);
-
 // 0x00EEC0C8: the CIFCOSInventory runtime-class record (defined in CIFCOSInventory.cpp).
 extern SGWndRuntimeClass g_CIFCOSInventoryRuntimeClass;

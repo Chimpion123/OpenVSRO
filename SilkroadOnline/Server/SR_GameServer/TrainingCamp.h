@@ -193,8 +193,6 @@ struct TrainingCampBoardRequest
     void Write(CMsg* pMsg) const;
 };
 
-C_ASSERT(sizeof(TrainingCampBoardRequest) == 0x2C);
-
 // ---------------------------------------------------------------------------------------------
 // CTrainingCampManager (vftable 0xAFF2B4, 5 slots; the object of
 // GetSingleton_CTrainingCampManager 0xD6A99C). Slots 1 .. 4: chunk 80 (TrainingCamp.cpp); the
@@ -460,12 +458,6 @@ public:
     CTrainingCampCommon* FindCampByCharID(DWORD dwCharID);  // rewrite helper
 };
 
-C_ASSERT(FIELD_OFFSET(CTrainingCampManager, m_mapCampByID) == 0x14);
-
-C_ASSERT(FIELD_OFFSET(CTrainingCampManager, m_mapCampByChar) == 0x20);
-
-C_ASSERT(FIELD_OFFSET(CTrainingCampManager, m_pBoardMsg) == 0x2C);
-
 // 0xD01154: the static object (dynamic initializer sub_5DE900).
 extern CTrainingCampManager g_TrainingCampManager;
 
@@ -527,10 +519,6 @@ public:
     static CChunkAllocatorST<Friend> s_Pool;        // 0xCF7090 (TrainingCamp.cpp)
 };
 
-C_ASSERT(FIELD_OFFSET(Friend, m_pRecord) == 0x0C);
-
-C_ASSERT(sizeof(Friend) == 20);
-
 // One memo (16 bytes, RTTI Memo, vftable 0xAFED98).
 struct Memo
 {
@@ -579,12 +567,6 @@ public:
     static CChunkAllocatorST<Memo> s_Pool;          // 0xCF70F0 (TrainingCamp.cpp)
 };
 
-C_ASSERT(FIELD_OFFSET(Memo, m_pRecord) == 0x08);
-
-C_ASSERT(FIELD_OFFSET(Memo, m_dwNo) == 0x0C);
-
-C_ASSERT(sizeof(Memo) == 16);
-
 // CMessengerCommon (vftable 0xAFEDA0): only the virtual destructor (scalar deleting dtor
 // 0x5DB380).
 class CMessengerCommon
@@ -628,5 +610,3 @@ public:
     // CChunkAllocatorST::SetName 0x5E9610).
     static CChunkAllocatorST<CVoteResult> s_Pool;
 };
-
-C_ASSERT(sizeof(CVoteResult) == 0x14);

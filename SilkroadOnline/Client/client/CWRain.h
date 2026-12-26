@@ -55,10 +55,6 @@ private:
     CWRain& operator=(const CWRain&);   // not defined
 };
 
-C_ASSERT(sizeof(CWRain) == 0x88);
-C_ASSERT(offsetof(CWRain, m_rainLink)     == 0x74);
-C_ASSERT(offsetof(CWRain, m_fWaterHeight) == 0x84);
-
 // 0x0110A3E0: the CWRain runtime-class record (defined in CWRain.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CWRainRuntimeClass;

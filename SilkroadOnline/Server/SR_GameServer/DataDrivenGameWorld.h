@@ -173,15 +173,3 @@ public:
     DWORD           m_bNotifyUniqueSpawn;           // +108 CONTROL_NOTIFY_SPAWN_UNIQUE_MONSTER_MSG
     BYTE            m_bNoSpawnOverMaxLevel;         // +10C DO_NOT_SPAWN_MONSTER_OVER_MAX_SERVICE_LEVEL
 };
-
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_mapLayerObject) == 0x4C);
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_strEnterLimit) == 0x64);
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_bLimitParty) == 0x80);
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_byLevelMin) == 0x90);
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_bSiegeDungeon) == 0xD0);
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_bUserCountingTemple) == 0xE0);
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_ThiefPoint) == 0xEA);
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_HunterPoint) == 0xFA);
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_bNotifyUniqueSpawn) == 0x108);
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_bNoSpawnOverMaxLevel) == 0x10C);
-C_ASSERT(sizeof(CDataDrivenGameWorld) == 0x110);

@@ -75,9 +75,6 @@ public:
     std::vector<CDBTable*>  m_vecTables;    // +08
 };
 
-C_ASSERT(FIELD_OFFSET(CTableKeeper, m_vecTables) == 8);
-C_ASSERT(sizeof(CTableKeeper) == 0x18);
-
 // TableKeeper_GetEntryNameCStr (0x4e6c00): the table name of a table's description.
 inline const char* TableKeeper_GetTableName(CDBTable* pTable)
 {

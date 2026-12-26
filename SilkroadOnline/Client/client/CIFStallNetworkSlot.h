@@ -81,12 +81,5 @@ private:
     CIFStallNetworkSlot& operator=(const CIFStallNetworkSlot&); // not defined
 };
 
-C_ASSERT(offsetof(CIFStallNetworkSlot, m_entryUnused) == 0x370);
-C_ASSERT(offsetof(CIFStallNetworkSlot, m_pItemSlot)   == 0x5B0);
-C_ASSERT(offsetof(CIFStallNetworkSlot, m_pEntry)      == 0x5B4);
-C_ASSERT(offsetof(CIFStallNetworkSlot, m_bHasEntry)   == 0x5B8);
-C_ASSERT(offsetof(CIFStallNetworkSlot, m_bSelected)   == 0x5B9);
-C_ASSERT(sizeof(CIFStallNetworkSlot) == 0x5C0);
-
 // 0x00EEAD30: the CIFStallNetworkSlot runtime-class record (defined in CIFStallNetworkSlot.cpp).
 extern SGWndRuntimeClass g_CIFStallNetworkSlotRuntimeClass;

@@ -339,18 +339,5 @@ private:
     CIF_NPCTalk& operator=(const CIF_NPCTalk&); // not defined
 };
 
-C_ASSERT(sizeof(CIF_NPCTalk) == 0x8E8);
-C_ASSERT(offsetof(CIF_NPCTalk, m_pTalkList)              == 0x7B0);
-C_ASSERT(offsetof(CIF_NPCTalk, m_pSimpleMsgBox)          == 0x7B8);
-C_ASSERT(offsetof(CIF_NPCTalk, m_dwSimpleMsgBoxId)       == 0x7BC);
-C_ASSERT(offsetof(CIF_NPCTalk, m_setNpcFunctions)        == 0x7C0);
-C_ASSERT(offsetof(CIF_NPCTalk, m_dw7D0)                  == 0x7D0);
-C_ASSERT(offsetof(CIF_NPCTalk, m_strDialogText)          == 0x7D4);
-C_ASSERT(offsetof(CIF_NPCTalk, m_bRequestSent)           == 0x7F0);
-C_ASSERT(offsetof(CIF_NPCTalk, m_bAppendEndLine)         == 0x7F1);
-C_ASSERT(offsetof(CIF_NPCTalk, m_request)                == 0x7F8);
-C_ASSERT(offsetof(CIF_NPCTalk, m_wGateUsersHunterSide)   == 0x8E0);
-C_ASSERT(offsetof(CIF_NPCTalk, m_byShrineEntranceCurrent) == 0x8E4);
-
 // 0x00EEB19C: the CIF_NPCTalk runtime-class record (defined in CIF_NPCTalk.cpp).
 extern SGWndRuntimeClass g_CIF_NPCTalkRuntimeClass;

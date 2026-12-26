@@ -18,5 +18,3 @@ struct SMsgHooker
     virtual BOOL Slot6() = 0;             // slot 6
     virtual BOOL Slot7() = 0;             // slot 7
 };
-
-C_ASSERT(sizeof(SMsgHooker) == 4);

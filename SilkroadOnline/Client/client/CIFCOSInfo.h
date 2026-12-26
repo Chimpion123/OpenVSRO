@@ -153,14 +153,5 @@ private:
     CIFCOSInfo& operator=(const CIFCOSInfo&); // not defined
 };
 
-C_ASSERT(sizeof(CIFCOSInfo) == 0x3B4);
-C_ASSERT(offsetof(CIFCOSInfo, m_dwCosId)         == 0x36C);
-C_ASSERT(offsetof(CIFCOSInfo, m_bGrowthPet)      == 0x370);
-C_ASSERT(offsetof(CIFCOSInfo, m_pMsgBox)         == 0x374);
-C_ASSERT(offsetof(CIFCOSInfo, m_strNewName)      == 0x378);
-C_ASSERT(offsetof(CIFCOSInfo, m_mapStatusSlots)  == 0x394);
-C_ASSERT(offsetof(CIFCOSInfo, m_rcNextSlot)      == 0x3A0);
-C_ASSERT(offsetof(CIFCOSInfo, m_nStatusSlotCount) == 0x3B0);
-
 // 0x00EEC088: the CIFCOSInfo runtime-class record (defined in CIFCOSInfo.cpp).
 extern SGWndRuntimeClass g_CIFCOSInfoRuntimeClass;

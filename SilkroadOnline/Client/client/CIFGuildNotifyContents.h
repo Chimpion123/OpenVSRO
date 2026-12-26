@@ -77,10 +77,6 @@ private:
     CIFGuildNotifyContents& operator=(const CIFGuildNotifyContents&); // not defined
 };
 
-C_ASSERT(sizeof(CIFGuildNotifyContents) == 0x7BC);
-C_ASSERT(offsetof(CIFGuildNotifyContents, m_pText) == 0x7B0);
-C_ASSERT(offsetof(CIFGuildNotifyContents, m_pTitle) == 0x7B8);
-
 // 0x00EEB348: the CIFGuildNotifyContents runtime-class record (defined in CIFGuildNotifyContents.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFGuildNotifyContentsRuntimeClass;

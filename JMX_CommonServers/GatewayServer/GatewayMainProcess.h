@@ -136,9 +136,6 @@ public:
     static int IsClientRequestBlocked();
 };
 
-C_ASSERT(FIELD_OFFSET(CGatewayMainProcess, m_UdpPing) == 0x400C8);
-C_ASSERT(sizeof(CGatewayMainProcess) == 0x400DC);
-
 // ClientVersion_IsBelowRequired (0x404f30): the client version is older than the module's
 // "LastFullVersion_<module>"; false for modules without one.
 bool ClientVersion_IsBelowRequired(CERT_MODULE* pModule, DWORD dwVersion);

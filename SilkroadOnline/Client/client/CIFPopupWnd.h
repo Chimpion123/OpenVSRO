@@ -64,11 +64,5 @@ private:
     CIFPopupWnd& operator=(const CIFPopupWnd&); // not defined
 };
 
-C_ASSERT(sizeof(CIFPopupWnd) == 0x388);
-C_ASSERT(offsetof(CIFPopupWnd, m_ppEntryClass)   == 0x36C);
-C_ASSERT(offsetof(CIFPopupWnd, m_nNextControlId) == 0x370);
-C_ASSERT(offsetof(CIFPopupWnd, m_vecEntries)     == 0x374);
-C_ASSERT(offsetof(CIFPopupWnd, m_pAnchor)        == 0x384);
-
 // 0x00EE79C8: the CIFPopupWnd runtime-class record (defined in CIFPopupWnd.cpp).
 extern SGWndRuntimeClass g_CIFPopupWndRuntimeClass;

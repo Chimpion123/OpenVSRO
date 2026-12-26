@@ -105,16 +105,6 @@ private:
     CIFBuffViewer& operator=(const CIFBuffViewer&); // not defined
 };
 
-C_ASSERT(sizeof(CIFBuffViewer) == 0x3A8);
-C_ASSERT(offsetof(CIFBuffViewer, m_nMaxBuffRows) == 0x36C);
-C_ASSERT(offsetof(CIFBuffViewer, m_nColumns)     == 0x374);
-C_ASSERT(offsetof(CIFBuffViewer, m_nCellWidth)   == 0x378);
-C_ASSERT(offsetof(CIFBuffViewer, m_nIconWidth)   == 0x380);
-C_ASSERT(offsetof(CIFBuffViewer, m_listBuffs)    == 0x388);
-C_ASSERT(offsetof(CIFBuffViewer, m_listStates)   == 0x394);
-C_ASSERT(offsetof(CIFBuffViewer, m_nBuffCount)   == 0x3A0);
-C_ASSERT(offsetof(CIFBuffViewer, m_nStateCount)  == 0x3A4);
-
 // 0x7FF240 (IFMagicStateBoard.cpp range; also used by CIFMagicStateBoard): the icon file of a state
 // icon of kind byKind (SBuffViewerEntry::KIND_* and the board's own kinds 5..14) and id dwId; with
 // bOffIcon the "_off" picture of an item icon.

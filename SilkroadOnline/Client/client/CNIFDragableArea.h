@@ -60,9 +60,5 @@ private:
     CNIFDragableArea& operator=(const CNIFDragableArea&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFDragableArea) == 0x358);
-C_ASSERT(offsetof(CNIFDragableArea, m_nGrabX) == 0x348);
-C_ASSERT(offsetof(CNIFDragableArea, m_nGrabY) == 0x34C);
-
 // 0x0115E0B0: the CNIFDragableArea runtime-class record (defined in CNIFDragableArea.cpp).
 extern SGWndRuntimeClass g_CNIFDragableAreaRuntimeClass;

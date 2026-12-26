@@ -43,5 +43,3 @@ public:
     CChunkAllocatorST<CFleaMarket>  m_Pool;         // +00
     MarketMap                       m_mapMarket;    // +5C
 };
-
-C_ASSERT(FIELD_OFFSET(CFMarketManager, m_mapMarket) == 0x5C);

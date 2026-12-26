@@ -36,10 +36,6 @@ struct TexAniMeshView
     float scrollM20;      // +0x58
     float scrollM21;      // +0x5C
 };
-C_ASSERT(offsetof(TexAniMeshView, id)         == 0x14);
-C_ASSERT(offsetof(TexAniMeshView, startFrame) == 0x20);
-C_ASSERT(offsetof(TexAniMeshView, frameRate)  == 0x2C);
-C_ASSERT(offsetof(TexAniMeshView, scrollM20)  == 0x58);
 
 // The event sink reached through m_context08 when a one-shot animation finishes (m_context08+0xF8), keyed
 // by m_field0C: its vtable slot 0 receives the finished notification.

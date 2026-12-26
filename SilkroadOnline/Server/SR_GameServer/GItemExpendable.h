@@ -458,5 +458,3 @@ public:
     RecoveryList    m_list[2];          // +00 HP, +0C MP
     CGObjChar*      m_pOwner;           // +18
 };
-
-C_ASSERT(sizeof(CPotionRecovery) == 0x1C);

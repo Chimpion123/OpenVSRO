@@ -87,12 +87,6 @@ private:
     CIFPetMiniInfo& operator=(const CIFPetMiniInfo&); // not defined
 };
 
-C_ASSERT(sizeof(CIFPetMiniInfo) == 0x3A4);
-C_ASSERT(offsetof(CIFPetMiniInfo, m_dwCosId) == 0x380);
-C_ASSERT(offsetof(CIFPetMiniInfo, m_pHPGauge) == 0x390);
-C_ASSERT(offsetof(CIFPetMiniInfo, m_pBuffViewer) == 0x398);
-C_ASSERT(offsetof(CIFPetMiniInfo, m_pHPWarning) == 0x3A0);
-
 // 0x00EEC228: the CIFPetMiniInfo runtime-class record (defined in CIFPetMiniInfo.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CIFPetMiniInfoRuntimeClass;

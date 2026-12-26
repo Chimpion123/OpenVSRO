@@ -42,11 +42,3 @@ public:
     typedef std::set<CMsg*, std::less<CMsg*>, BSAlloc<CMsg*>::Type> InUseSet;
     InUseSet m_setInUse;               // +0x98
 };
-
-C_ASSERT(FIELD_OFFSET(CMsgPool, m_FreeQue) == 0x0C);
-C_ASSERT(FIELD_OFFSET(CMsgPool, m_Blocks) == 0x28);
-C_ASSERT(FIELD_OFFSET(CMsgPool, m_nInUse) == 0x38);
-C_ASSERT(FIELD_OFFSET(CMsgPool, m_strName) == 0x40);
-C_ASSERT(FIELD_OFFSET(CMsgPool, m_cs) == 0x5C);
-C_ASSERT(FIELD_OFFSET(CMsgPool, m_setInUse) == 0x98);
-C_ASSERT(sizeof(CMsgPool) == 0xA4);

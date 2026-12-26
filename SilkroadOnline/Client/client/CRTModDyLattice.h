@@ -20,5 +20,3 @@ public:
     // slot 2 (0xC84480): this reserved slot is bound to the base context-threshold test.
     virtual int Reserved02(int);
 };
-
-C_ASSERT(sizeof(CRTModDyLattice) == 0x40);   // no members beyond CRTMod

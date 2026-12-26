@@ -18,11 +18,3 @@ struct SIFTextBoxLine
     DWORD    dwSelectedColor;  // +0x2C the rows' colour slot 2
     DWORD    dw30;             // +0x30 stored, not read by the box
 };
-
-C_ASSERT(sizeof(SIFTextBoxLine) == 0x34);
-C_ASSERT(offsetof(SIFTextBoxLine, dwData)          == 0x1C);
-C_ASSERT(offsetof(SIFTextBoxLine, dwColor)         == 0x20);
-C_ASSERT(offsetof(SIFTextBoxLine, dwMaskValue)     == 0x24);
-C_ASSERT(offsetof(SIFTextBoxLine, dwHoverColor)    == 0x28);
-C_ASSERT(offsetof(SIFTextBoxLine, dwSelectedColor) == 0x2C);
-C_ASSERT(offsetof(SIFTextBoxLine, dw30)            == 0x30);

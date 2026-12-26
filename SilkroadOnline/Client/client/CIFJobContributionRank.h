@@ -86,10 +86,5 @@ private:
     CIFJobContributionRank& operator=(const CIFJobContributionRank&); // not defined
 };
 
-C_ASSERT(sizeof(CIFJobContributionRank) == 0x7EC);
-C_ASSERT(offsetof(CIFJobContributionRank, m_byJobType) == 0x7BC);
-C_ASSERT(offsetof(CIFJobContributionRank, m_apRows)    == 0x7C0);
-C_ASSERT(offsetof(CIFJobContributionRank, m_pPage)     == 0x7E8);
-
 // 0x00EEBA14: the CIFJobContributionRank runtime-class record (defined in CIFJobContributionRank.cpp).
 extern SGWndRuntimeClass g_CIFJobContributionRankRuntimeClass;

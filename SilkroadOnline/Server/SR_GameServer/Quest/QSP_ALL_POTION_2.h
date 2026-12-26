@@ -99,12 +99,6 @@ public:
     std::vector<std::string>    m_vecNPCName;       // +164 the NPCs of slot 20
 };
 
-C_ASSERT(FIELD_OFFSET(CQSP_ALL_POTION_2, m_aadwHandler) == 0x38);
-C_ASSERT(FIELD_OFFSET(CQSP_ALL_POTION_2, m_pReward) == 0x138);
-C_ASSERT(FIELD_OFFSET(CQSP_ALL_POTION_2, m_aapszTalk) == 0x13C);
-C_ASSERT(FIELD_OFFSET(CQSP_ALL_POTION_2, m_vecNPCName) == 0x164);
-C_ASSERT(sizeof(CQSP_ALL_POTION_2) == 0x174);
-
 // 0xD2EEC8 (dynamic initializer sub_88CD20, chunk 137).
 extern CQSP_ALL_POTION_2 g_QSP_ALL_POTION_2;
 

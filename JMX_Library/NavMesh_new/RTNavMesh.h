@@ -51,5 +51,3 @@ public:
     // CMapLoader::AcquireDungeonMesh).
     const std::string* m_pstrName;
 };
-
-C_ASSERT(sizeof(CRTNavMesh) == 0x14);

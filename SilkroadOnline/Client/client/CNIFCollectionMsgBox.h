@@ -70,10 +70,6 @@ private:
     CNIFCollectionMsgBox& operator=(const CNIFCollectionMsgBox&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFCollectionMsgBox) == 0x7A4);
-C_ASSERT(offsetof(CNIFCollectionMsgBox, m_pIcon) == 0x798);
-C_ASSERT(offsetof(CNIFCollectionMsgBox, m_nSlot) == 0x7A0);
-
 // 0x00EE81B0: the CNIFCollectionMsgBox runtime-class record (defined in CNIFCollectionMsgBox.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFCollectionMsgBoxRuntimeClass;

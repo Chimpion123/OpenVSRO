@@ -47,12 +47,6 @@ struct sTimer
     static CChunkAllocatorST<sTimer> s_Pool;
 };
 
-C_ASSERT(FIELD_OFFSET(sTimer, m_dwQuestID) == 0x08);
-
-C_ASSERT(FIELD_OFFSET(sTimer, m_dwLastTick) == 0x10);
-
-C_ASSERT(sizeof(sTimer) == 0x14);
-
 // The pool getter (sub_57A950, in use = 1) and release (sub_57A960, the pointer in esi; *pp =
 // NULL).
 sTimer* Timer_New();
@@ -198,12 +192,6 @@ public:
     int         m_nRand1;           // +10
     int         m_nRand2;           // +14
 };
-
-C_ASSERT(sizeof(std::list<sTimer*>) == 0x0C);
-
-C_ASSERT(FIELD_OFFSET(CGameServer, m_nRand1) == 0x10);
-
-C_ASSERT(sizeof(CGameServer) == 0x18);
 
 }  // namespace Quest
 

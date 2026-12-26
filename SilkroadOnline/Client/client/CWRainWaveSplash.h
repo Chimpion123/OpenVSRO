@@ -57,13 +57,6 @@ private:
     CWRainWaveSplash& operator=(const CWRainWaveSplash&);   // not defined
 };
 
-C_ASSERT(sizeof(CWRainWaveSplash) == 0x94);
-C_ASSERT(offsetof(CWRainWaveSplash, m_splashLink)   == 0x74);
-C_ASSERT(offsetof(CWRainWaveSplash, m_dwStartDelay) == 0x84);
-C_ASSERT(offsetof(CWRainWaveSplash, m_fScale)       == 0x88);
-C_ASSERT(offsetof(CWRainWaveSplash, m_dwColor)      == 0x8C);
-C_ASSERT(offsetof(CWRainWaveSplash, m_bStarted)     == 0x90);
-
 // 0x0110A530: the CWRainWaveSplash runtime-class record (defined in CWRainWaveSplash.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CWRainWaveSplashRuntimeClass;

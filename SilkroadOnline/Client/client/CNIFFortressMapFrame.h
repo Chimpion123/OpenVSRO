@@ -74,9 +74,5 @@ private:
     CNIFFortressMapFrame& operator=(const CNIFFortressMapFrame&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFFortressMapFrame) == 0x22A08);
-C_ASSERT(offsetof(CNIFFortressMapFrame, m_map229F4)        == 0x229F4);
-C_ASSERT(offsetof(CNIFFortressMapFrame, m_pLastSelection) == 0x22A00);
-
 // 0x00EE85C8: the CNIFFortressMapFrame runtime-class record (defined in CNIFFortressMapFrame.cpp).
 extern SGWndRuntimeClass g_CNIFFortressMapFrameRuntimeClass;

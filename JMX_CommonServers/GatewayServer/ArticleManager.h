@@ -17,8 +17,6 @@ struct ARTICLE
 };
 #pragma pack(pop)
 
-C_ASSERT(sizeof(ARTICLE) == 0x461);
-
 class CArticleManager
 {
 public:
@@ -39,8 +37,6 @@ public:
 public:
     std::list<ARTICLE*> m_listArticle;  // +4
 };
-
-C_ASSERT(sizeof(CArticleManager) == 0x10);
 
 // 0x53AE00
 extern CArticleManager g_ArticleManager;

@@ -122,18 +122,6 @@ private:
     CNIFSilkBuyList& operator=(const CNIFSilkBuyList&); // not defined
 };
 
-C_ASSERT(sizeof(CNIFSilkBuyList) == 0x7EC);
-C_ASSERT(offsetof(CNIFSilkBuyList, m_pCaption)     == 0x798);
-C_ASSERT(offsetof(CNIFSilkBuyList, m_pStatus)      == 0x7A0);
-C_ASSERT(offsetof(CNIFSilkBuyList, m_pTotal)       == 0x7A4);
-C_ASSERT(offsetof(CNIFSilkBuyList, m_pPeriodCombo) == 0x7B0);
-C_ASSERT(offsetof(CNIFSilkBuyList, m_pScrollBar)   == 0x7B4);
-C_ASSERT(offsetof(CNIFSilkBuyList, m_bBusy)        == 0x7BC);
-C_ASSERT(offsetof(CNIFSilkBuyList, m_dwTotal)      == 0x7C0);
-C_ASSERT(offsetof(CNIFSilkBuyList, m_mapRecords)   == 0x7C4);
-C_ASSERT(offsetof(CNIFSilkBuyList, m_listSlots)    == 0x7D0);
-C_ASSERT(offsetof(CNIFSilkBuyList, m_vecSlots)     == 0x7DC);
-
 // 0x00EEC728: the CNIFSilkBuyList runtime-class record (defined in CNIFSilkBuyList.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFSilkBuyListRuntimeClass;

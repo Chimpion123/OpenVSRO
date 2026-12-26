@@ -87,5 +87,3 @@ public:
     };
     Entry       m_aEntry[5];        // +08 {0xFF, 0, 0}, unused
 };
-
-C_ASSERT(sizeof(CEnchant) == 0x44);

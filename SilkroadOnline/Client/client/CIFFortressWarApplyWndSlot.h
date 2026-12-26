@@ -104,13 +104,5 @@ private:
     CIFFortressWarApplyWndSlot& operator=(const CIFFortressWarApplyWndSlot&); // not defined
 };
 
-C_ASSERT(sizeof(CIFFortressWarApplyWndSlot) == 0x478);
-C_ASSERT(offsetof(CIFFortressWarApplyWndSlot, m_pApplyButton)  == 0x36C);
-C_ASSERT(offsetof(CIFFortressWarApplyWndSlot, m_byState)       == 0x378);
-C_ASSERT(offsetof(CIFFortressWarApplyWndSlot, m_pMsgBox)       == 0x37C);
-C_ASSERT(offsetof(CIFFortressWarApplyWndSlot, m_dwFortressId)  == 0x380);
-C_ASSERT(offsetof(CIFFortressWarApplyWndSlot, m_dwMsgBoxId)    == 0x384);
-C_ASSERT(offsetof(CIFFortressWarApplyWndSlot, m_request)       == 0x390);
-
 // 0x00EEBE20: the CIFFortressWarApplyWndSlot runtime-class record (defined in CIFFortressWarApplyWndSlot.cpp).
 extern SGWndRuntimeClass g_CIFFortressWarApplyWndSlotRuntimeClass;

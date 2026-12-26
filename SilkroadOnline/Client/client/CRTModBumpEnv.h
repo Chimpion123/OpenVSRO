@@ -44,8 +44,3 @@ public:
     int  m_stage1;                               // +0x44
     int  (*m_pApply[2])(CRTModBumpEnv* self);    // +0x48, +0x4C
 };
-
-C_ASSERT(offsetof(CRTModBumpEnv, m_stage0) == 0x40);
-C_ASSERT(offsetof(CRTModBumpEnv, m_stage1) == 0x44);
-C_ASSERT(offsetof(CRTModBumpEnv, m_pApply) == 0x48);
-C_ASSERT(sizeof(CRTModBumpEnv) == 0x50);

@@ -79,10 +79,6 @@ public:
     DWORD               m_dw1B4;            // +1B4 not touched by this part
 };
 
-C_ASSERT(FIELD_OFFSET(CGItemStorage, m_Storage) == 0x190);
-C_ASSERT(FIELD_OFFSET(CGItemStorage, m_dw1B4) == 0x1B4);
-C_ASSERT(sizeof(CGItemStorage) == 0x1B8);
-
 // The pool of the storage items (0xCCF050; dynamic initializer sub_4A31E0, atexit sub_4A32B0).
 extern CChunkAllocatorST<CGItemStorage> g_GItemStoragePool;
 

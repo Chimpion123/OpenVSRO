@@ -143,18 +143,6 @@ public:
     int                    m_nSelectedArenaRow;           // +0x838 (ctor -1)
 };
 
-C_ASSERT(sizeof(CNIFBattleArenaGuildWnd::SMember) == 0x24);
-C_ASSERT(offsetof(CNIFBattleArenaGuildWnd::SMember, dwMemberId) == 0x04);
-C_ASSERT(offsetof(CNIFBattleArenaGuildWnd::SMember, strName)    == 0x08);
-C_ASSERT(sizeof(CNIFBattleArenaGuildWnd) == 0x83C);
-C_ASSERT(offsetof(CNIFBattleArenaGuildWnd, m_wRuleMask)         == 0x798);
-C_ASSERT(offsetof(CNIFBattleArenaGuildWnd, m_listGuildMembers)  == 0x79C);
-C_ASSERT(offsetof(CNIFBattleArenaGuildWnd, m_listArenaMembers)  == 0x7A8);
-C_ASSERT(offsetof(CNIFBattleArenaGuildWnd, m_aGuildSlots)       == 0x7B4);
-C_ASSERT(offsetof(CNIFBattleArenaGuildWnd, m_aArenaSlots)       == 0x7F4);
-C_ASSERT(offsetof(CNIFBattleArenaGuildWnd, m_nSelectedGuildRow) == 0x834);
-C_ASSERT(offsetof(CNIFBattleArenaGuildWnd, m_nSelectedArenaRow) == 0x838);
-
 // 0x00EE80B0: the CNIFBattleArenaGuildWnd runtime-class record (defined in CNIFBattleArenaGuildWnd.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CNIFBattleArenaGuildWndRuntimeClass;

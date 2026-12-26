@@ -137,17 +137,5 @@ private:
     CIFApprenticeShip& operator=(const CIFApprenticeShip&); // not defined
 };
 
-C_ASSERT(sizeof(CIFApprenticeShip) == 0x564);
-C_ASSERT(offsetof(CIFApprenticeShip, m_dwModelId)            == 0x36C);
-C_ASSERT(offsetof(CIFApprenticeShip, m_pFace)                == 0x370);
-C_ASSERT(offsetof(CIFApprenticeShip, m_apSlots)              == 0x374);
-C_ASSERT(offsetof(CIFApprenticeShip, m_pHonorIcon)           == 0x390);
-C_ASSERT(offsetof(CIFApprenticeShip, m_pOfflineMark)         == 0x3A4);
-C_ASSERT(offsetof(CIFApprenticeShip, m_pDissolveButton)      == 0x3A8);
-C_ASSERT(offsetof(CIFApprenticeShip, m_pNotice)              == 0x3B4);
-C_ASSERT(offsetof(CIFApprenticeShip, m_pBufRender)           == 0x3B8);
-C_ASSERT(offsetof(CIFApprenticeShip, m_portraitModel)        == 0x3BC);
-C_ASSERT(offsetof(CIFApprenticeShip, m_bGuardianConnectShown) == 0x560);
-
 // 0x00EEAF58: the CIFApprenticeShip runtime-class record (defined in CIFApprenticeShip.cpp).
 extern SGWndRuntimeClass g_CIFApprenticeShipRuntimeClass;

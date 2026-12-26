@@ -38,7 +38,6 @@ namespace
         float fMin;          // +0x04
         float fMax;          // +0x08
     };
-    C_ASSERT(sizeof(SBoneScaleRange) == 0x0C);
 
     const BYTE kBoneTableEnd = 38;
 

@@ -108,9 +108,10 @@ public:
         return std::pair<iterator, iterator>(m_tree.lower_bound(key), m_tree.upper_bound(key));
     }
 
-    // A new entry is NULL, as in a std::map.
-    BS_THIN T*& operator[](const K& key) { return reinterpret_cast<T*&>(m_tree[key]); }
-    BS_THIN T*& at(const K& key) { return reinterpret_cast<T*&>(m_tree.at(key)); }
+    // A new entry is NULL, as in a std::map. (T*&): T may be a const type, which reinterpret_cast
+    // does not accept here.
+    BS_THIN T*& operator[](const K& key) { return (T*&)m_tree[key]; }
+    BS_THIN T*& at(const K& key) { return (T*&)m_tree.at(key); }
     BS_THIN T* at(const K& key) const { return static_cast<T*>(m_tree.at(key)); }
 
     // Any pair whose parts convert to the key and the pointer (std::make_pair, value_type).

@@ -41,7 +41,8 @@ public:
                                            std::is_convertible_v<TBase2, TBase> > >
         BS_THIN CIter(const CIter<TBase2, TRef2>& it) : m_it(it.m_it) {}
 
-        BS_THIN reference operator*() const { return reinterpret_cast<reference>(*m_it); }
+        // (reference): T may be a const type, which reinterpret_cast does not accept here.
+        BS_THIN reference operator*() const { return (reference)*m_it; }
         BS_THIN pointer operator->() const { return &**this; }
         BS_THIN CIter& operator++() { ++m_it; return *this; }
         BS_THIN CIter& operator--() { --m_it; return *this; }
@@ -77,8 +78,8 @@ public:
     BS_THIN void clear() { m_list.clear(); }
     BS_THIN void swap(CPointerList& other) { m_list.swap(other.m_list); }
 
-    BS_THIN reference front() { return reinterpret_cast<reference>(m_list.front()); }
-    BS_THIN reference back() { return reinterpret_cast<reference>(m_list.back()); }
+    BS_THIN reference front() { return (reference)m_list.front(); }
+    BS_THIN reference back() { return (reference)m_list.back(); }
     BS_THIN T* front() const { return static_cast<T*>(m_list.front()); }
     BS_THIN T* back() const { return static_cast<T*>(m_list.back()); }
 

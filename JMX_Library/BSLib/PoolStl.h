@@ -10,6 +10,8 @@
 #include <string>
 #include <utility>
 #include <vector>
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 
 // The client's container allocator is std::allocator_nonthread (the RTTI name; the unlocked pool),
 // the launcher's CPoolAllocator (the locked pool).
@@ -38,6 +40,13 @@ struct LList
     typedef std::list<T, POOLSTL_ALLOCATOR<T> > Type;
 };
 
+// Lists of pointers share the code of one list (PointerList.h).
+template <class T>
+struct LList<T*>
+{
+    typedef CPointerList<T, POOLSTL_ALLOCATOR<void*> > Type;
+};
+
 template <class T>
 struct LDeque
 {
@@ -48,6 +57,13 @@ template <class K, class V, class Pr = std::less<K> >
 struct LMap
 {
     typedef std::map<K, V, Pr, POOLSTL_ALLOCATOR<std::pair<const K, V> > > Type;
+};
+
+// Maps of pointers share the code of one tree (PointerMap.h).
+template <class K, class T, class Pr>
+struct LMap<K, T*, Pr>
+{
+    typedef CPointerMap<K, T, Pr, POOLSTL_ALLOCATOR<std::pair<const K, void*> > > Type;
 };
 
 template <class K, class V, class Pr = std::less<K> >

@@ -482,7 +482,7 @@ def describe(b, o):
         return result
 
     tests = [test(name, cc(['tests\\%s.cpp' % name]) + LIBS + GATEWAY_SYSLIBS)
-             for name in ('StlChecks', 'ThreadDep', 'LockFree')]
+             for name in ('StlChecks', 'ThreadDep', 'LockFree', 'PointerContainers')]
     # The committed output is that of the originals' compiler (VC++ 2005), but for what 64 bits change.
     expected = 'tests\\expected\\CrtRuntime.txt'
     tests.append(test('CrtRuntime', cc(['tests\\CrtRuntime.cpp']) + LIBS + GATEWAY_SYSLIBS,

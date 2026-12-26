@@ -58,6 +58,8 @@
     <ClInclude Include="..\JMX_Library\BSLib\IDPool.h" />
     <ClInclude Include="..\JMX_Library\BSLib\LockFreeQueue.h" />
     <ClInclude Include="..\JMX_Library\BSLib\Pch.h" />
+    <ClInclude Include="..\JMX_Library\BSLib\PointerList.h" />
+    <ClInclude Include="..\JMX_Library\BSLib\PointerMap.h" />
     <ClInclude Include="..\JMX_Library\BSLib\PoolAlloc.h" />
     <ClInclude Include="..\JMX_Library\BSLib\PoolAllocator.h" />
     <ClInclude Include="..\JMX_Library\BSLib\PoolSpinLock.h" />

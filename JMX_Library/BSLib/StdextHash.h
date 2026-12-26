@@ -18,6 +18,8 @@
 #include <unordered_set>
 #include <utility>
 
+#include "BSLib/PointerMap.h"
+
 namespace stdext
 {
 
@@ -97,11 +99,26 @@ struct EquivalentOf
     }
 };
 
+template <class K, class V, class Tr, class A>
+struct HashMapOf
+{
+    typedef std::unordered_map<K, V, HashOf<K, Tr>, EquivalentOf<K, Tr>, A> Type;
+};
+
+// Hash maps of pointers share the code of one table (PointerMap.h).
+template <class K, class T, class Tr, class A>
+struct HashMapOf<K, T*, Tr, A>
+{
+    typedef typename std::allocator_traits<A>::template rebind_alloc<std::pair<const K, void*> > PtrAlloc;
+    typedef CPointerMap<K, T, std::less<K>, PtrAlloc,
+                    std::unordered_map<K, void*, HashOf<K, Tr>, EquivalentOf<K, Tr>, PtrAlloc> > Type;
+};
+
 } // namespace detail
 
 template <class K, class V, class Tr = hash_compare<K, std::less<K> >,
           class A = std::allocator<std::pair<const K, V> > >
-using hash_map = std::unordered_map<K, V, detail::HashOf<K, Tr>, detail::EquivalentOf<K, Tr>, A>;
+using hash_map = typename detail::HashMapOf<K, V, Tr, A>::Type;
 
 template <class K, class V, class Tr = hash_compare<K, std::less<K> >,
           class A = std::allocator<std::pair<const K, V> > >

@@ -29,7 +29,7 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(RepoRoot)build\bin\</OutDir>
     <IntDir>$(RepoRoot)build\obj\ide\$(ProjectName)\$(Configuration)\</IntDir>
-    <NMakePreprocessorDefinitions>$(OpenVsroDefines);_WIN64;_M_X64;_M_AMD64;SR_SHARDMANAGER;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakePreprocessorDefinitions>$(OpenVsroDefines);_WIN64;_M_X64;_M_AMD64;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)build\stl;$(RepoRoot)SilkroadOnline\Server</NMakeIncludeSearchPath>
   </PropertyGroup>
   <ItemGroup>
@@ -39,6 +39,7 @@
     <ClCompile Include="..\SilkroadOnline\Server\ServerCommon\GuildCommon.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\ServerCommon\InstanceRecords.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\ServerCommon\PartyInfo.cpp" />
+    <ClCompile Include="..\SilkroadOnline\Server\ServerCommon\Pch.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\ServerCommon\PoolObject.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\ServerCommon\RefDataDrop.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\ServerCommon\RefDataGacha.cpp" />
@@ -67,6 +68,7 @@
     <ClInclude Include="..\SilkroadOnline\Server\ServerCommon\GuildCommon.h" />
     <ClInclude Include="..\SilkroadOnline\Server\ServerCommon\InstanceRecords.h" />
     <ClInclude Include="..\SilkroadOnline\Server\ServerCommon\PartyInfo.h" />
+    <ClInclude Include="..\SilkroadOnline\Server\ServerCommon\Pch.h" />
     <ClInclude Include="..\SilkroadOnline\Server\ServerCommon\PoolObject.h" />
     <ClInclude Include="..\SilkroadOnline\Server\ServerCommon\RecordT.h" />
     <ClInclude Include="..\SilkroadOnline\Server\ServerCommon\RefDataDrop.h" />

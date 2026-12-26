@@ -15,6 +15,7 @@
 #include "ServerFramework/ServerConfig.h"
 #include "ServerFramework/ServerDataExtern.h"
 #include "ServerFramework/ServerProcess.h"
+#include "ServerCommon/ReferenceData.h"
 #include "ServerCommon/ShardDB.h"
 #include "SR_GameServer/GameServerExtern.h"
 #include "SR_GameServer/MainProcess.h"
@@ -29,6 +30,8 @@ using namespace ServerFramework;
 extern IBSNet* g_pBSNet;
 
 CGameServer g_GameServer;
+
+const BOOL g_bGameServer = TRUE;
 
 volatile LONG g_bGameServerWatchdogRun = 1;
 HANDLE g_hGameServerWatchdogThread;

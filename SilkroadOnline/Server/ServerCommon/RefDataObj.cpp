@@ -754,12 +754,8 @@ int RefObjChar::Read(CRefRow& row, int nReserved)
                   "Can't find associated character data [RefObjCommon ID: %d, RefChar ID: %d]",
                   nID, Link);
         BSAssertFail();
-#ifdef SR_GAMESERVER
         // The game server's copy (RefObjChar::vf01 0x6A58F0) returns 0 here (xor eax, eax).
-        return 0;
-#else
-        return nID;
-#endif
+        return g_bGameServer ? 0 : nID;
     }
 
     CRefRow ch(pCharRow);
@@ -1317,12 +1313,11 @@ void CRefInstanceGenerator::BuildRefSkillByCodename()
         if (bExists
             && !BSAssertDialog(2383,
                    // The header's path as each project saw it (GS 0x6F6A36).
-#ifdef SR_GAMESERVER
-                   "d:\\work2005\\source\\silkroadonline\\server\\sr_gameserver\\../"
-#else
-                   "d:\\work2005\\source\\silkroadonline\\server\\sr_shardmanager\\../"
-#endif
-                   "ServerCommon/RefInstanceGenerator.h",
+                   g_bGameServer
+                   ? "d:\\work2005\\source\\silkroadonline\\server\\sr_gameserver\\../"
+                     "ServerCommon/RefInstanceGenerator.h"
+                   : "d:\\work2005\\source\\silkroadonline\\server\\sr_shardmanager\\../"
+                     "ServerCommon/RefInstanceGenerator.h",
                    "m_RefSkillByCodename.end() == "
                    "m_RefSkillByCodename.find(pRefSkill->m_Basic_Code.c_str())"))
             DebugBreak();

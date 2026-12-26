@@ -1392,9 +1392,12 @@ protected:
     ~CReferenceDataInstance();
 };
 
-#ifdef SR_GAMESERVER
 struct GOBJ_HWAN_BONUS;         // SR_GameServer\GObjChar.h
-#endif
+
+// This file's sources are compiled once for SR_ShardManager and SR_GameServer. Where the two
+// originals differ they ask for the program: TRUE in GameServer.cpp, FALSE in SR_ShardManager's
+// WinMain.cpp.
+extern const BOOL g_bGameServer;
 
 class CReferenceData : public CReferenceDataInstance
 {
@@ -1793,7 +1796,6 @@ public:
     // CRefInstanceGenerator::FindObjByCodeName (0x4a0980, the name of the analysis): the rent item
     // of a code name (m_hashRentItem), NULL when there is none.
     RefRentItem* FindRentItem(const char* pszCodeName);     // SM address at the definition
-#ifdef SR_GAMESERVER
     // The game server's lookups (former GameReferenceData_* free functions; their bodies are in
     // the SR_GameServer files that use them). Rows the port has no type for yet come back as
     // const BYTE*.
@@ -1857,7 +1859,6 @@ public:
     // The ID of the quest with the code name, 0 when there is none.
     DWORD FindQuestID(const std::string* pstrCodeName);                             // 0x4F9380
     RefEventRewardItemList* FindEventRewardItems(DWORD dwEventID);                  // 0x930750
-#endif
 };
 
 // dword_8a8944.
@@ -1882,7 +1883,6 @@ const char* RefData_GetObjectCodeName(int nRefObjID);
 // RefData_GetRegionName (0x486590): name of a region, "Unknown Region" for an unknown id.
 const char* RefData_GetRegionName(WORD wRegionID);
 
-#ifdef SR_GAMESERVER
 // ---------------------------------------------------------------------------------------------
 // CGlobalDB (vftable 0xB09020, 1 slot, 8 bytes; a CSingletonT-style singleton of the game
 // server): the static object 0xD16C4C, g_pGlobalDB 0xD6AA08. Its constructor is the dynamic
@@ -1901,4 +1901,3 @@ public:
 
 extern CGlobalDB  g_GlobalDB;       // 0xD16C4C
 #define g_pGlobalDB (CSingletonT<CGlobalDB>::ms_pInstance)
-#endif

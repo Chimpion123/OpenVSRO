@@ -418,7 +418,20 @@ def describe(b, o):
         'SilkroadOnline\\Server\\ServerCommon': 'ServerCommon',
         'SilkroadOnline\\Server\\SR_ShardManager': 'SR_ShardManager'},
         pch=('SR_ShardManager\\Pch.h', 'SilkroadOnline\\Server\\SR_ShardManager\\Pch.cpp'), unity=True)
-    shard = {name: cc(lst) for name, lst in SHARD_PARTS}
+    # The ServerCommon sources of both programs are compiled once, without either define: the
+    # members the defines select are functions the shared sources do not use.
+    cc_common = b.compiler(CFLAGS + ['/ISilkroadOnline\\Server'], OBJ + '\\ServerCommon', {
+        'SilkroadOnline\\Server\\ServerCommon': ''},
+        pch=('ServerCommon\\Pch.h', 'SilkroadOnline\\Server\\ServerCommon\\Pch.cpp'))
+
+    def in_order(sources, own, *shared):
+        """The objects of the sources in their order: of the shared compilers (list, compiler),
+        the others of own."""
+        def compiler_of(src):
+            return next((c for lst, c in shared if src in lst), own)
+        return sum((c(list(group)) for c, group in itertools.groupby(sources, compiler_of)), [])
+
+    shard = {name: in_order(lst, cc, (SERVER_COMMON, cc_common)) for name, lst in SHARD_PARTS}
     SHARD_SYSLIBS = server_syslibs(['kernel32.lib', 'user32.lib', 'wininet.lib', 'iphlpapi.lib', 'ws2_32.lib',
                                     'gdi32.lib', 'advapi32.lib', 'ole32.lib', 'odbc32.lib', 'comctl32.lib'])
     b.link(BIN + '\\SR_ShardManager.exe', LDFLAGS_ICF,
@@ -442,7 +455,7 @@ def describe(b, o):
     # WinMain (0x401110) is in GameServer.cpp, the first object). ServerCommon, the game server
     # and its quest scripts, the navigation and Lua 5.1.4 are compiled with GS_DEFS into
     # obj\gs\<source folder>; the objects of BSLib, BSNet and the framework are those of the
-    # libraries (gs_objects). GS is the link order of the original (the address order of the
+    # libraries (in_order). GS is the link order of the original (the address order of the
     # objs, work\LINKGAP_engine_objs.txt section A; the Quest\ objects in their
     # work\plan\files.tsv address order).
     GS_DEFS = ['/DSR_GAMESERVER']
@@ -451,15 +464,9 @@ def describe(b, o):
     cc_gs = b.compiler(CFLAGS + GS_DEFS + ['/ISilkroadOnline\\Server'], OBJ + '\\gs',
                        pch=lambda src: GS_PCH if src.startswith('SilkroadOnline\\') else True,
                        unity=True)
-    shared = set(BSLIB + BSNET + SRVFW)
-
-    def gs_objects():
-        """The objects of GS in its order, the ones of the libraries from there."""
-        objs = []
-        for own, sources in itertools.groupby(server_files(GS), lambda src: src not in shared):
-            objs += (cc_gs if own else cc_fw)(list(sources))
-        return objs
-
+    # The libraries' objects and those of ServerCommon are shared with the other servers.
+    gs_objs = in_order(server_files(GS), cc_gs, (BSLIB + BSNET + SRVFW, cc_fw),
+                       (SERVER_COMMON, cc_common))
     lua = b.compiler(CFLAGS + GS_DEFS, OBJ + '\\gs')
     # The DLLs of the original's import table: ADVAPI32 GDI32 iphlpapi KERNEL32 ODBC32 ole32
     # SHELL32 (ShellExecuteA of the endless loop checker) USER32 WININET WS2_32. Unlike
@@ -470,7 +477,7 @@ def describe(b, o):
     GS_SYSLIBS = server_syslibs(['kernel32.lib', 'user32.lib', 'gdi32.lib', 'shell32.lib', 'wininet.lib',
                                  'iphlpapi.lib', 'ws2_32.lib', 'advapi32.lib', 'ole32.lib', 'odbc32.lib'])
     b.link(BIN + '\\SR_GameServer.exe', LDFLAGS_ICF + ['/LARGEADDRESSAWARE'],
-           gs_objects() + lua(GS_LUA) + GS_SYSLIBS, manifest=1)
+           gs_objs + lua(GS_LUA) + GS_SYSLIBS, manifest=1)
     b.alias('gameserver', BIN + '\\SR_GameServer.exe')
 
     # ------------------------------------------------------------------ the tests
@@ -503,7 +510,7 @@ def describe(b, o):
 
     # The game server with another main: the objects of SR_GameServer.exe and tests\GameMath.cpp.
     gm = b.compiler(CFLAGS + GS_DEFS + ['/ISilkroadOnline\\Server'], TEST_OBJ, {'tests': ''})
-    b.alias('gamemath', test('GameMath', gm(['tests\\GameMath.cpp']) + gs_objects() + lua(GS_LUA) +
+    b.alias('gamemath', test('GameMath', gm(['tests\\GameMath.cpp']) + gs_objs + lua(GS_LUA) +
                              GS_SYSLIBS, TEST + '\\GameMath.txt', link=['/LARGEADDRESSAWARE']))
 
     # ------------------------------------------------------------------ GFXFileManager.dll
@@ -1122,6 +1129,28 @@ SHARD_MAIN = files(r"""
     SilkroadOnline\Server\SR_ShardManager\PackedDateTime.cpp
     SilkroadOnline\Server\SR_ShardManager\ShardDBQueries.cpp
     SilkroadOnline\Server\ServerCommon\StringUtil.cpp
+""")
+
+# The ServerCommon sources SR_ShardManager and SR_GameServer share, compiled once; each program
+# links them at their place in its own lists. (ShardDB.cpp and ShardInfo.cpp differ.)
+SERVER_COMMON = files(r"""
+    SilkroadOnline\Server\ServerCommon\PoolObject.cpp
+    SilkroadOnline\Server\ServerCommon\PartyInfo.cpp
+    SilkroadOnline\Server\ServerCommon\GuildCommon.cpp
+    SilkroadOnline\Server\ServerCommon\TrainingCampCommon.cpp
+    SilkroadOnline\Server\ServerCommon\GMLevelManager.cpp
+    SilkroadOnline\Server\ServerCommon\GameWorldCommon.cpp
+    SilkroadOnline\Server\ServerCommon\ReferenceData.cpp
+    SilkroadOnline\Server\ServerCommon\RefDataQuest.cpp
+    SilkroadOnline\Server\ServerCommon\RefDataObj.cpp
+    SilkroadOnline\Server\ServerCommon\RefDataDrop.cpp
+    SilkroadOnline\Server\ServerCommon\RefDataTeleport.cpp
+    SilkroadOnline\Server\ServerCommon\RefDataShop.cpp
+    SilkroadOnline\Server\ServerCommon\RefDataMisc.cpp
+    SilkroadOnline\Server\ServerCommon\RefDataGacha.cpp
+    SilkroadOnline\Server\ServerCommon\RefRecords.cpp
+    SilkroadOnline\Server\ServerCommon\InstanceRecords.cpp
+    SilkroadOnline\Server\ServerCommon\TableKeeper.cpp
 """)
 
 # The SR_ShardManager parts in link order (after WinMain).

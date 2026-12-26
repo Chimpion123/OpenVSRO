@@ -16,13 +16,11 @@
 
 CReferenceData* g_pReferenceData = NULL;
 
-#ifdef SR_GAMESERVER
 // The game server has one pointer, 0xD6AA14, set by the dynamic initializer of the static object
 // (sub_7158F0) and cleared last by its atexit destructor (sub_6F8950). Its code reaches it as
 // g_pGameReferenceData (GameReferenceData.h); the rewrite keeps it in step with
-// g_pReferenceData.
+// g_pReferenceData (in SR_ShardManager too, which does not use it).
 CReferenceData* g_pGameReferenceData = NULL;
-#endif
 
 // The static object of the original (0x89b020).
 static CRefInstanceGenerator s_ReferenceData;
@@ -389,11 +387,10 @@ int CRefRow::Read(RefOptionalTeleport& r)
     if (!pRegion)
     {
         LogPrintf(0x2000001, "Invalid Region!![ID:%d][ObjName128:%s]", r.ID, r.ObjName128.c_str());
-#ifdef SR_GAMESERVER
         // The game server's copy (sub_6AC880) rejects the row here (the region map +4 of the
         // reference data through MapFindValue; AddRowUniqueStream frees it).
-        return 0;
-#endif
+        if (g_bGameServer)
+            return 0;
     }
     r.dwRegion = (DWORD_PTR)pRegion;
     r.w24 = 0;
@@ -2146,17 +2143,13 @@ CReferenceDataInstance::CReferenceDataInstance()
     if (g_pReferenceData)
         BSAssertFail();
     g_pReferenceData = static_cast<CReferenceData*>(this);
-#ifdef SR_GAMESERVER
     g_pGameReferenceData = g_pReferenceData;
-#endif
 }
 
 CReferenceDataInstance::~CReferenceDataInstance()
 {
     g_pReferenceData = NULL;
-#ifdef SR_GAMESERVER
     g_pGameReferenceData = NULL;
-#endif
 }
 
 CReferenceData::CReferenceData()
@@ -2522,25 +2515,6 @@ DWORD RefRentItem::PickValue() const
         return vecValue[0];
     return vecValue[rand() % dwCount];
 }
-
-#ifdef SR_GAMESERVER
-// ---------------------------------------------------------------------------------------------
-// CGlobalDB (the game server only; SR_ShardManager has no such object)
-
-
-// sub_6A2790 (chunk 96)
-CGlobalDB::CGlobalDB()
-{
-    m_dw04 = 0;
-}
-
-// sub_6A2820 (chunk 111)
-CGlobalDB::~CGlobalDB()
-{
-}
-
-CGlobalDB g_GlobalDB;
-#endif
 
 // sub_6A7320 (SR_GameServer)
 DWORD RefSetItemGroup::GetMagicOptGroup(DWORD dwMask)

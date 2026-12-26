@@ -226,11 +226,9 @@ struct ITEM_OPTION_BLOCK
     DWORD       dwData;             // +10
     BYTE        byMagParamNum;      // +14
     __int64     anMagParam[12];     // +18
-#ifdef SR_GAMESERVER
     // sub_4F8E90 (block in eax; sub_4ED910; SR_GameServer\GObjPCTokenMap.cpp): every field 0 (the
     // mask is set field by field and cleared at the end).
     void Reset();
-#endif
 };
 
 typedef CPointerList<CDBRecord> CDBRecordList;  // as BSLib\DB\Database.h

@@ -150,7 +150,6 @@ RefObjCommonRow* CReferenceData::PickEventItem(int nKey, BYTE byKind)
     return pVec->at(nIndex);
 }
 
-#ifdef SR_GAMESERVER
 // ---------------------------------------------------------------------------------------------
 // The game server's item helper in this .obj range (chunk 97)
 
@@ -162,4 +161,20 @@ int CInstanceItem::InitVariance()
 {
     return ItemVariance_Init(NULL, this, static_cast<const RefObjItem*>(m_pRefObj));
 }
-#endif
+
+// ---------------------------------------------------------------------------------------------
+// CGlobalDB (the game server only; SR_ShardManager has no such object)
+
+
+// sub_6A2790 (chunk 96)
+CGlobalDB::CGlobalDB()
+{
+    m_dw04 = 0;
+}
+
+// sub_6A2820 (chunk 111)
+CGlobalDB::~CGlobalDB()
+{
+}
+
+CGlobalDB g_GlobalDB;

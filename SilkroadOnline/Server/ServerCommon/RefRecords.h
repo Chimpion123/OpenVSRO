@@ -145,7 +145,6 @@ struct RefSkill : RefSkillRow
     DWORD GetDurationSec() const;                           // rewrite helper
     DWORD GetID() const;                                    // rewrite helper
 
-#ifdef SR_GAMESERVER
     // The game server's skill engine (skill\SkillGlobal.cpp, ZoeZoeRnd.cpp).
     // sub_587630 (skill in esi): parses Param2 .. Param50 into m_apParamValue (0x16C on, at
     // most 50 DWORDs; 0xC63F60 / 0xC826BC hold the count and the position); the parse ends at
@@ -166,7 +165,6 @@ struct RefSkill : RefSkillRow
     // overlap is 29 and the same byte of pSkill is 29, or it is 35 and the byte is 35 or 29;
     // FALSE when either skill is NULL (the original tests both).
     static BYTE IsOverlappedBy(const RefSkill* pSkill, const RefSkill* pOther);
-#endif
 };
 
 // AvailItemGroupN / ReqClassN pair of _RefMagicOpt (0x52e9d0 / 0x52ea20).

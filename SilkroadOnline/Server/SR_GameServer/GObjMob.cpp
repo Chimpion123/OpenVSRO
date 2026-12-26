@@ -18,6 +18,7 @@
 #include "SR_GameServer/FleaMarket.h"          // CGObj::SendToRegion
 #include "SR_GameServer/GameTime.h"
 #include "SR_GameServer/GameExtern.h"
+#include "SR_GameServer/GameWorldExtern.h"        // CGObj::GetPlace
 #include "EngineCommon/EngineMath.h"
 #include "SR_GameServer/GObjRelationMgr.h"
 #include "SR_GameServer/GItemExpendable.h"

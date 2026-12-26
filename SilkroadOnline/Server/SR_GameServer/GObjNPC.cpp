@@ -20,6 +20,7 @@
 #include "SR_GameServer/FleaMarket.h"
 #include "SR_GameServer/Formulae.h"
 #include "SR_GameServer/GameTime.h"
+#include "SR_GameServer/GameWorldExtern.h"        // CGObj::GetPlace
 #include "SR_GameServer/GObjRelationMgr.h"
 #include "SR_GameServer/GameServerExtern.h"
 #include "SR_GameServer/GItem.h"

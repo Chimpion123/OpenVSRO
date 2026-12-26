@@ -83,14 +83,13 @@ inline BOOL InstanceRecord_IsCOSTypeID4_3or4(WORD wTypeID)
 // 9 / 10. RTC 0x7815c4, ctor 0x520ad0, dtor 0x520b80 (slot 1 0x520b60).
 class CInstanceObj : public CDBRecord
 {
-    BS_DECLARE_RUNTIME_CLASS(CInstanceObj)
-
 public:
+    static CRuntimeClass classCInstanceObj;
+
     CInstanceObj();
     virtual ~CInstanceObj();
 
     // 0x520b40 / 0x520b50: the base has no table.
-    virtual const char* GetTableName();                                     // 2
     virtual CDBTableInfo* GetTableInfo();                                   // 3
     // 0x520b30
     virtual void InitData();                                                // 5
@@ -118,9 +117,9 @@ public:
 // dtor 0x520c30 (slot 1 0x520c90).
 class CInstanceChar : public CInstanceObj
 {
-    BS_DECLARE_RUNTIME_CLASS(CInstanceChar)
-
 public:
+    static CRuntimeClass classCInstanceChar;
+
     CInstanceChar();
     virtual ~CInstanceChar();
 
@@ -138,9 +137,9 @@ public:
 // 0x781614, ctor 0x5321f0, dtor 0x532250 (slot 1 0x5323a0).
 class CInstanceSlot : public CDBRecord
 {
-    BS_DECLARE_RUNTIME_CLASS(CInstanceSlot)
-
 public:
+    static CRuntimeClass classCInstanceSlot;
+
     CInstanceSlot();
     virtual ~CInstanceSlot();
 

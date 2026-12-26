@@ -43,7 +43,8 @@ RefSiegeQuest::RefSiegeQuest()
 // Object, skill and magic option records
 
 // RTC 0x780c50; CRefObjDerived::ctor / 0x52e780 (destructor).
-BS_IMPLEMENT_RUNTIME_CLASS(CRefObjDerived, NULL, NULL, &CDBRecStream::classCDBRecStream)
+CRuntimeClass CRefObjDerived::classCRefObjDerived =
+    { "CRefObjDerived", sizeof(CRefObjDerived), NULL, NULL, &CDBRecStream::classCDBRecStream };
 
 CRefObjDerived::CRefObjDerived()
 {

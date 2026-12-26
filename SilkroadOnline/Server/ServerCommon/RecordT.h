@@ -3,13 +3,15 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <new>
 #include <string>
 
+#include "BSLib/BSDebug.h"
 #include "BSLib/DB/Database.h"
 
 // The record classes of the SR_ShardManager table records (reference and instance
 // records). Every record class of the original has the same generated parts:
-// - a runtime class with factory (CreateObject = new T, DeleteObject = delete);
+// - a runtime class (the factory of the original is the constructor in the table description);
 // - slot 0 GetRuntimeClass, slot 2 GetTableName (m_strTable.c_str()), slot 3 GetTableInfo;
 // - a static CDBTableInfo filled by a dynamic initializer (the StaticInit_TableInfo functions of
 //   the analysis, e.g. CRefLevel 0x61cd80, CInstanceUser 0x62ffe0);
@@ -46,23 +48,36 @@ struct DBRecordColumnDef
     int         nSize;
 };
 
+// What SR_IMPLEMENT_RECORD says about a record class: constant data, one per class.
+struct DBRecordDef
+{
+    const char*                 pszTable;
+    DWORD                       dwFlags;        // DBTABLE_*
+    const DBRecordColumnDef*    pColumns;
+    int                         nColumns;
+    CRuntimeClass*              pRecordClass;
+    void                        (*pfnConstruct)(void* pMemory);
+    int                         nDataOffset;
+};
+
 // The table description initializer: table name, flags, the empty field groups 0 and 1, one
 // DBColumnInfo per declared column in its group, the record class, m_nDataOffset and the column
-// offsets made relative to it. A sample record is constructed (and destroyed) first.
-// The filling is one function for every record class (TableKeeper.cpp), the original has a copy in
-// each initializer.
-void DBRecord_FillTableInfo(CDBTableInfo& info, const char* pszTable, DWORD dwFlags,
-                            const DBRecordColumnDef* pColumns, int nColumns,
-                            CRuntimeClass* pRecordClass, int nDataOffset);
+// offsets made relative to it.
+// One function for every record class (TableKeeper.cpp). The original has a copy in each
+// initializer, which also constructs and destroys a sample record that nothing uses.
+CDBTableInfo DBRecord_MakeTableInfo(const DBRecordDef& def);
 
+// CRuntimeClass::m_pfnDeleteObject of the record classes.
+void __stdcall DBRecord_DeleteObject(CBase* pObject);
+
+// DBRecordDef::pfnConstruct. The pools take the memory of a record for its CDBRecord part, which has
+// to be the first one.
 template <class T>
-int DBRecord_InitTableInfo(CDBTableInfo& info, const char* pszTable, DWORD dwFlags,
-                           const DBRecordColumnDef* pColumns, int nColumns,
-                           CRuntimeClass* pRecordClass, int nDataOffset)
+void DBRecord_Construct(void* pMemory)
 {
-    T record;
-    DBRecord_FillTableInfo(info, pszTable, dwFlags, pColumns, nColumns, pRecordClass, nDataOffset);
-    return 0;
+    CDBRecord* pRecord = ::new (pMemory) T;
+    if (pRecord != pMemory)
+        BSAssertFail();
 }
 
 template <class T>
@@ -135,12 +150,12 @@ inline void DBRecord_SetColumn(CDBRecord* pRecord, const CDBTableInfo& info,
 }
 
 // The field group of the column at nOffset in a column list (-1 when there is none).
-inline int DBRecord_FindColumnGroup(const DBRecordColumnDef* pColumns, int nColumns, int nOffset)
+inline int DBRecord_FindColumnGroup(const DBRecordDef& def, int nOffset)
 {
-    for (int i = 0; i < nColumns; ++i)
+    for (int i = 0; i < def.nColumns; ++i)
     {
-        if (pColumns[i].nOffset == nOffset)
-            return pColumns[i].nGroup;
+        if (def.pColumns[i].nOffset == nOffset)
+            return def.pColumns[i].nGroup;
     }
     BSAssertFail();
     return -1;
@@ -153,7 +168,7 @@ inline int DBRecord_FindColumnGroup(const DBRecordColumnDef* pColumns, int nColu
 //   per column there, e.g. CInstanceCOS::SetName 0x522aa0): stores the value when it differs and
 //   marks the update group the table description gives the column. Columns whose setter behaves
 //   otherwise have a setter of their own.
-// - the factory of the runtime class and slots 0, 2 and 3.
+// - slot 3. Slots 0 and 2 read the table description too, CDBRecord has them for every class.
 #define SR_RECORD_PARTS(class_name)                                                        \
 public:                                                                                     \
     template <class V>                                                                      \
@@ -162,28 +177,7 @@ public:                                                                         
         V& member = this->*pColumn;                                                         \
         int nOffset = (int)((const BYTE*)&member - (const BYTE*)this);                      \
         DBRecord_SetColumn(this, s_TableInfo, member, value,                                \
-                           DBRecord_FindColumnGroup(s_pColumns, s_nColumns, nOffset));      \
-    }                                                                                       \
-                                                                                            \
-    static CBase* __cdecl CreateObject()                                                    \
-    {                                                                                       \
-        return new class_name;                                                              \
-    }                                                                                       \
-                                                                                            \
-    static void __stdcall DeleteObject(CBase* pObject)                                      \
-    {                                                                                       \
-        if (pObject)                                                                        \
-            delete pObject;                                                                 \
-    }                                                                                       \
-                                                                                            \
-    virtual CRuntimeClass* GetRuntimeClass() const  /* 0 */                                 \
-    {                                                                                       \
-        return ThisClass();                                                                 \
-    }                                                                                       \
-                                                                                            \
-    virtual const char* GetTableName()  /* 2 */                                             \
-    {                                                                                       \
-        return s_TableInfo.m_strTable.c_str();                                              \
+                           DBRecord_FindColumnGroup(s_RecordDef, nOffset));                 \
     }                                                                                       \
                                                                                             \
     virtual CDBTableInfo* GetTableInfo()  /* 3 */                                           \
@@ -196,9 +190,7 @@ public:                                                                         
 public:                                                                                     \
     static CRuntimeClass class##class_name;                                                 \
     static CDBTableInfo s_TableInfo;                                                        \
-    static const DBRecordColumnDef* const s_pColumns;                                       \
-    static const int s_nColumns;                                                            \
-    static int InitTableInfo();                                                             \
+    static const DBRecordDef s_RecordDef;                                                   \
     static CRuntimeClass* ThisClass()                                                       \
     {                                                                                       \
         return &class##class_name;                                                          \
@@ -221,16 +213,8 @@ public:                                                                         
 #define SR_IMPLEMENT_RECORD_RTC(class_name, base_name, pBaseClass, table_name, flags, columns, \
                                 column_count)                                               \
     CRuntimeClass class_name::class##class_name =                                           \
-        { #class_name, sizeof(class_name), class_name::CreateObject,                        \
-          class_name::DeleteObject, pBaseClass };                                           \
-    CDBTableInfo class_name::s_TableInfo;                                                   \
-    const DBRecordColumnDef* const class_name::s_pColumns = columns;                        \
-    const int class_name::s_nColumns = column_count;                                        \
-    int class_name::InitTableInfo()                                                         \
-    {                                                                                       \
-        return DBRecord_InitTableInfo<class_name>(s_TableInfo, table_name, flags, columns,  \
-                                                  column_count,                             \
-                                                  &class_name::class##class_name,           \
-                                                  sizeof(base_name));                       \
-    }                                                                                       \
-    static int s_nTableInfo##class_name = class_name::InitTableInfo();
+        { #class_name, sizeof(class_name), NULL, DBRecord_DeleteObject, pBaseClass };       \
+    constinit const DBRecordDef class_name::s_RecordDef =                                   \
+        { table_name, flags, columns, column_count, &class_name::class##class_name,         \
+          &DBRecord_Construct<class_name>, sizeof(base_name) };                             \
+    CDBTableInfo class_name::s_TableInfo = DBRecord_MakeTableInfo(class_name::s_RecordDef);

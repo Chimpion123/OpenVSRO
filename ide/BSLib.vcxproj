@@ -34,11 +34,13 @@
   </PropertyGroup>
   <ItemGroup>
     <ClCompile Include="..\JMX_Library\BSLib\BSDebug.cpp" />
+    <ClCompile Include="..\JMX_Library\BSLib\ChunkAllocator.cpp" />
     <ClCompile Include="..\JMX_Library\BSLib\CrashReport.cpp" />
     <ClCompile Include="..\JMX_Library\BSLib\Pch.cpp" />
     <ClCompile Include="..\JMX_Library\BSLib\PointerContainers.cpp" />
     <ClCompile Include="..\JMX_Library\BSLib\PoolSpinLock.cpp" />
     <ClCompile Include="..\JMX_Library\BSLib\WirePtr.cpp" />
+    <ClCompile Include="..\JMX_Library\BSLib\DB\CustomAllocator.cpp" />
     <ClCompile Include="..\JMX_Library\BSLib\DB\Database.cpp" />
     <ClCompile Include="..\JMX_Library\BSLib\DB\DBQuery.cpp" />
     <ClCompile Include="..\JMX_Library\BSLib\file\FileLegacy.cpp" />

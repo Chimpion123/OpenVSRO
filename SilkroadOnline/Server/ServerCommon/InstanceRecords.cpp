@@ -12,7 +12,8 @@
 // ---------------------------------------------------------------------------------------------
 // Base classes
 
-BS_IMPLEMENT_RUNTIME_CLASS(CInstanceObj, NULL, NULL, &CDBRecord::classCDBRecord)
+CRuntimeClass CInstanceObj::classCInstanceObj =
+    { "CInstanceObj", sizeof(CInstanceObj), NULL, NULL, &CDBRecord::classCDBRecord };
 
 CInstanceObj::CInstanceObj()
 {
@@ -21,12 +22,6 @@ CInstanceObj::CInstanceObj()
 
 CInstanceObj::~CInstanceObj()
 {
-}
-
-const char* CInstanceObj::GetTableName()
-{
-    BSAssertFail();
-    return "Unknown";
 }
 
 CDBTableInfo* CInstanceObj::GetTableInfo()
@@ -41,7 +36,8 @@ void CInstanceObj::InitData()
     ClearAllDirty();
 }
 
-BS_IMPLEMENT_RUNTIME_CLASS(CInstanceChar, NULL, NULL, &CInstanceObj::classCInstanceObj)
+CRuntimeClass CInstanceChar::classCInstanceChar =
+    { "CInstanceChar", sizeof(CInstanceChar), NULL, NULL, &CInstanceObj::classCInstanceObj };
 
 CInstanceChar::CInstanceChar()
 {
@@ -56,7 +52,8 @@ int CInstanceChar::GetRefObjDword250()
     return static_cast<const RefObjChar*>(m_pRefObj)->ExpToGive;
 }
 
-BS_IMPLEMENT_RUNTIME_CLASS(CInstanceSlot, NULL, NULL, &CDBRecord::classCDBRecord)
+CRuntimeClass CInstanceSlot::classCInstanceSlot =
+    { "CInstanceSlot", sizeof(CInstanceSlot), NULL, NULL, &CDBRecord::classCDBRecord };
 
 CInstanceSlot::CInstanceSlot()
 {

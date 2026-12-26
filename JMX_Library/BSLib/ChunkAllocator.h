@@ -2,8 +2,9 @@
 
 #include <windows.h>
 #include <list>
-#include <string.h>
+#include <new>
 #include <string>
+#include <type_traits>
 
 #include "BSLib/BSAlloc.h"
 #include "BSLib/BSDebug.h"
@@ -16,83 +17,52 @@ void NetEngineLog(DWORD dwFlags, const char* pszFormat, ...);
 // AgentServer 0x468170 (and the other instances)
 #define CHUNK_ALLOCATOR_LOG_FLAGS 0x2000000
 
-// The part of a chunk pool that does not depend on the type of its objects: the free list, the
-// blocks and the counters. Not in the original, where every pool has its own copy of this code: the
-// compiler would have to generate it for each of the several hundred pooled classes.
+// The type of the objects of a chunk pool, as data. pfnConstruct makes one object in raw memory,
+// pfnDestroy ends one; NULL when the type needs nothing done.
+struct CHUNK_ITEM_TYPE
+{
+    size_t  nSize;
+    void    (*pfnConstruct)(void* pItem);
+    void    (*pfnDestroy)(void* pItem);
+};
+
+// A chunk pool of objects that it knows only as a CHUNK_ITEM_TYPE: the free list, the blocks and
+// the counters. Not in the original, where every pool has its own copy of this code: the compiler
+// would have to generate it for each of the several hundred pooled classes.
 class CChunkPool
 {
 public:
+    CChunkPool(const CHUNK_ITEM_TYPE& type, DWORD dwInitParam, int nItemsPerBlock,
+               const char* pszName);
+    ~CChunkPool();
+
     // 0x46e980: NULL or empty -> "Unknown".
-    void SetName(const char* pszName)
-    {
-        if (pszName && lstrlenA(pszName) > 0)
-            m_strName.assign(pszName, strlen(pszName));
-        else
-            m_strName.assign("Unknown", 7);
-    }
+    void SetName(const char* pszName);
 
-    void GetStats(DWORD& dwTotal, DWORD& dwUsed, DWORD& dwFree)
-    {
-        dwTotal = m_nCapacity;
-        dwUsed = m_nInUse;
-        if (m_nInUse > m_nCapacity)
-            BSAssertFail();
-        dwFree = dwTotal >= dwUsed ? dwTotal - dwUsed : 0;
-    }
+    void GetStats(DWORD& dwTotal, DWORD& dwUsed, DWORD& dwFree);
 
-protected:
-    CChunkPool(DWORD dwInitParam, int nItemsPerBlock, const char* pszName)
-    {
-        m_nItemsPerBlock = nItemsPerBlock;
-        m_nInUse = 0;
-        m_dwInitParam = dwInitParam;
-        m_dw4 = 0;
-        m_nCapacity = 0;
-        SetName(pszName);
-    }
+    // The next free object, from a new block when the free list is empty. NULL when there is none.
+    void* TakeItem();
+    // NULL asserts.
+    void ReturnItem(void* pItem);
 
-    ~CChunkPool()
-    {
-    }
+    // Adds one block when the free list is empty.
+    BOOL AllocItemBlock();
+    // Destroys every object, also those in use.
+    void FreeAllBlocks();
 
-    // The next free object, NULL when the free list is empty.
-    void* TakeFreeItem()
+private:
+    // What a block starts with; the objects follow. m_nItemsPerBlock may change between two blocks.
+    struct alignas(__STDCPP_DEFAULT_NEW_ALIGNMENT__) BLOCK_HEADER
     {
-        void* p;
-        m_FreeQue.Pop(p);
-        return p;
-    }
+        int nItems;
+    };
 
-    void ReturnItem(void* p)
-    {
-        if (!p)
-        {
-            BSAssertFail();
-            return;
-        }
-        m_FreeQue.Push(p);
-        --m_nInUse;
-    }
+    CChunkPool(const CChunkPool&);
+    CChunkPool& operator=(const CChunkPool&);
 
-    // Takes over an array of m_nItemsPerBlock objects of nItemSize bytes.
-    void AddBlock(void* pBlock, size_t nItemSize)
-    {
-        m_Blocks.push_back(pBlock);
-        for (int i = 0; i < m_nItemsPerBlock; ++i)
-            m_FreeQue.Push((BYTE*)pBlock + i * nItemSize);
-        m_nCapacity = m_nItemsPerBlock * (DWORD)m_Blocks.size();
-    }
-
-    // Forgets every block; pfnDelete deletes one.
-    void ReleaseBlocks(void (*pfnDelete)(void* pBlock))
-    {
-        for (BlockList::iterator it = m_Blocks.begin(); it != m_Blocks.end(); ++it)
-            pfnDelete(*it);
-        m_Blocks.clear();
-        m_FreeQue.m_Que.clear();
-        m_nInUse = 0;
-        m_nCapacity = 0;
-    }
+    void* NewBlock(int nItems) const;
+    void DestroyItems(BYTE* pItems, int nItems) const;
 
     typedef std::list<void*, BSAlloc<void*>::Type> BlockList;
 
@@ -105,6 +75,9 @@ public:
     DWORD         m_nInUse;
     DWORD         m_nCapacity;
     std::string   m_strName;
+
+private:
+    const CHUNK_ITEM_TYPE m_Type;
 };
 
 // Pool that allocates T in arrays of m_nItemsPerBlock and hands them out from a free list.
@@ -118,27 +91,17 @@ public:
     // AgentServer 0x46f8d0: the pool has a name (m_strName), "Unknown" when none is given.
     CChunkAllocatorST(PFN_INIT pfnInit = NULL, DWORD dwInitParam = 0, int nItemsPerBlock = 500,
                       const char* pszName = NULL)
-        : CChunkPool(dwInitParam, nItemsPerBlock, pszName)
+        : CChunkPool(ItemType(), dwInitParam, nItemsPerBlock, pszName)
     {
         m_pfnInit = pfnInit;
     }
 
-    ~CChunkAllocatorST()
-    {
-        FreeAllBlocks();
-    }
-
     T* Alloc()
     {
-        T* p = PopFree();
-        if (!p)
-        {
-            AllocItemBlock();
-            p = PopFree();
-        }
-        if (!p)
-            return NULL;
-        ++m_nInUse;
+        static_assert(!std::is_abstract_v<T>);
+        T* p = static_cast<T*>(TakeItem());
+        if (p && m_pfnInit)
+            (p->*m_pfnInit)(m_dwInitParam);
         return p;
     }
 
@@ -147,39 +110,28 @@ public:
         ReturnItem(p);
     }
 
-    T* PopFree()
-    {
-        T* p = static_cast<T*>(TakeFreeItem());
-        if (p && m_pfnInit)
-            (p->*m_pfnInit)(m_dwInitParam);
-        return p;
-    }
-
-    // Adds one block when the free list is empty.
-    BOOL AllocItemBlock()
-    {
-        if (m_nItemsPerBlock <= 0 || m_FreeQue.GetSize())
-            return FALSE;
-
-        T* pBlock = new T[m_nItemsPerBlock];
-        if (!pBlock)
-        {
-            NetEngineLog(CHUNK_ALLOCATOR_LOG_FLAGS, "CChunkAllocatorST::AllocItemBlock() Failed");
-            return FALSE;
-        }
-        AddBlock(pBlock, sizeof(T));
-        return TRUE;
-    }
-
-    void FreeAllBlocks()
-    {
-        ReleaseBlocks(&DeleteBlock);
-    }
-
 private:
-    static void DeleteBlock(void* pBlock)
+    // As in new T[n]: the members that no constructor sets are left as they are.
+    static void ConstructItem(void* pItem)
     {
-        delete[] static_cast<T*>(pBlock);
+        ::new (pItem) T;
+    }
+
+    static void DestroyItem(void* pItem)
+    {
+        static_cast<T*>(pItem)->~T();
+    }
+
+    static CHUNK_ITEM_TYPE ItemType()
+    {
+        static_assert(alignof(T) <= __STDCPP_DEFAULT_NEW_ALIGNMENT__);
+        CHUNK_ITEM_TYPE type = { sizeof(T), NULL, NULL };
+        // An abstract class has a pool too (AQ_StorageUpdaterForCashPacakageItem), which stays empty.
+        if constexpr (!std::is_trivially_default_constructible_v<T> && !std::is_abstract_v<T>)
+            type.pfnConstruct = &ConstructItem;
+        if constexpr (!std::is_trivially_destructible_v<T>)
+            type.pfnDestroy = &DestroyItem;
+        return type;
     }
 
 public:

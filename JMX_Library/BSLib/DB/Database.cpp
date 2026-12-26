@@ -578,8 +578,10 @@ int CDatabase::HandleSQLError(SQLRETURN nRet, SQLHANDLE hStmt, const char* pszQu
 // CDBRecord, CDBRecStream
 
 // The abstract record classes have no factory.
-BS_IMPLEMENT_RUNTIME_CLASS(CDBRecord, NULL, NULL, &CBase::classCBase)
-BS_IMPLEMENT_RUNTIME_CLASS(CDBRecStream, NULL, NULL, &CDBRecord::classCDBRecord)
+CRuntimeClass CDBRecord::classCDBRecord =
+    { "CDBRecord", sizeof(CDBRecord), NULL, NULL, &CBase::classCBase };
+CRuntimeClass CDBRecStream::classCDBRecStream =
+    { "CDBRecStream", sizeof(CDBRecStream), NULL, NULL, &CDBRecord::classCDBRecord };
 
 CDBRecord::CDBRecord()
 {
@@ -589,6 +591,16 @@ CDBRecord::CDBRecord()
 
 CDBRecord::~CDBRecord()
 {
+}
+
+CRuntimeClass* CDBRecord::GetRuntimeClass() const
+{
+    return const_cast<CDBRecord*>(this)->GetTableInfo()->m_pRecordClass;
+}
+
+const char* CDBRecord::GetTableName()
+{
+    return GetTableInfo()->m_strTable.c_str();
 }
 
 // SR_ShardManager 0x404080
@@ -992,7 +1004,15 @@ _record_allocator::~_record_allocator()
 
 CDBRecord* _record_allocator::AllocRecord()
 {
-    return (CDBRecord*)m_pTable->m_pInfo->m_pRecordClass->CreateObject();
+    // The record classes of the servers have a constructor in the description, not a factory.
+    const CDBTableInfo* pInfo = m_pTable->m_pInfo;
+    if (pInfo->m_pfnConstruct)
+    {
+        void* pMemory = operator new(pInfo->m_pRecordClass->m_nObjectSize);
+        pInfo->m_pfnConstruct(pMemory);
+        return static_cast<CDBRecord*>(pMemory);
+    }
+    return (CDBRecord*)pInfo->m_pRecordClass->CreateObject();
 }
 
 // CRuntimeClass deleter (0x487ed0): m_pfnDeleteObject inside a structured exception handler.

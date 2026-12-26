@@ -785,6 +785,7 @@ GS_ALONE = files(r"""
 """)
 
 CLIENT_ALONE = files(r"""
+    SilkroadOnline\Client\client\CGlobalDataManager.cpp     # the longest compile: a fixed name lets Ninja start it first
 """)
 
 FW_MODULE = files(r"""

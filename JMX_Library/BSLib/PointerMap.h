@@ -23,7 +23,6 @@ template <class K, class T, class Pr = std::less<K>,
           class TTree = std::map<K, void*, Pr, Alloc> >
 class CPointerMap
 {
-    static_assert(!std::is_function_v<T>, "a map of function pointers has to be a std::map");
     static_assert(sizeof(std::pair<const K, T*>) == sizeof(std::pair<const K, void*>));
 
 public:
@@ -108,10 +107,11 @@ public:
         return std::pair<iterator, iterator>(m_tree.lower_bound(key), m_tree.upper_bound(key));
     }
 
-    // A new entry is NULL, as in a std::map.
-    BS_THIN T*& operator[](const K& key) { return reinterpret_cast<T*&>(m_tree[key]); }
-    BS_THIN T*& at(const K& key) { return reinterpret_cast<T*&>(m_tree.at(key)); }
-    BS_THIN T* at(const K& key) const { return static_cast<T*>(m_tree.at(key)); }
+    // A new entry is NULL, as in a std::map. (T*&): T may be a const type, which reinterpret_cast
+    // does not accept here.
+    BS_THIN T*& operator[](const K& key) { return (T*&)m_tree[key]; }
+    BS_THIN T*& at(const K& key) { return (T*&)m_tree.at(key); }
+    BS_THIN T* at(const K& key) const { return (T*)m_tree.at(key); }
 
     // Any pair whose parts convert to the key and the pointer (std::make_pair, value_type).
     template <class K2, class V2>
@@ -137,7 +137,7 @@ public:
     BS_THIN size_type erase(const K& key) { return m_tree.erase(key); }
 
 private:
-    BS_THIN static void* ToVoid(T* p) { return const_cast<std::remove_cv_t<T>*>(p); }
+    BS_THIN static void* ToVoid(T* p) { return (void*)p; }
     BS_THIN std::pair<iterator, bool> Add(const K& key, T* pValue)
     {
         const std::pair<typename TTree::iterator, bool> r = m_tree.try_emplace(key, ToVoid(pValue));

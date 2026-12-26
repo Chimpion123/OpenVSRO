@@ -1,6 +1,6 @@
 """Compares the packets two farms sent to the same test client.
 
-  python tests/compare_packets.py <vc80 log> <x64 log>
+  python tests/compare_packets.py <reference log> <other log>
 
 The logs are what world_client.py --log and world_play.py --log write (run_servers.py --play
 --log <folder> puts the second one into <folder>/play_packets.txt). Every opcode is compared:

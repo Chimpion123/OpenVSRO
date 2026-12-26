@@ -1,23 +1,15 @@
 #pragma once
 
-// stdext::hash_map / hash_multimap / hash_set / hash_multiset / hash_compare for every compiler of
-// the build (targets.py TOOLSET). VC++ 2005 has them in <hash_map> and <hash_set>; the current MSVC
-// library no longer does (deprecated in favour of the C++11 unordered containers, then removed).
-// There the names and template parameters of VC++ 2005 (stdext::hash_map<K, V,
-// stdext::hash_compare<K, Pr>, Alloc>) stand for the standard unordered containers:
+// stdext::hash_map / hash_multimap / hash_set / hash_multiset / hash_compare, which the originals
+// have from VC++ 2005 and the current library no longer does. The names and template parameters
+// (stdext::hash_map<K, V, stdext::hash_compare<K, Pr>, Alloc>) stand for the standard unordered
+// containers:
 // - the hash is stdext::hash_value of the key (std::hash, strings of any allocator hashed by
 //   their characters), the equality the equivalence of the traits' ordering predicate
 //   (!(a < b) && !(b < a)), as in hash_compare;
 // - the allocator is passed on unchanged (the pooled BSLib allocators rebind like any other);
-// - the iteration order is the unordered container's, not the VC++ 2005 bucket order of the
-//   originals. No code may depend on it (docs/MODERNIZE.md, "Hash containers").
-
-#if defined(_MSC_VER) && _MSC_VER < 1900
-
-#include <hash_map>
-#include <hash_set>
-
-#else
+// - the iteration order is the unordered container's, not the bucket order of the originals. No
+//   code may depend on it (docs/MODERNIZE.md, "Hash containers").
 
 #include <stddef.h>
 #include <functional>
@@ -124,5 +116,3 @@ using hash_multiset =
     std::unordered_multiset<K, detail::HashOf<K, Tr>, detail::EquivalentOf<K, Tr>, A>;
 
 } // namespace stdext
-
-#endif

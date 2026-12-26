@@ -1,12 +1,13 @@
-r"""Compares two result files of tests\GameMath.cpp (the math of SR_GameServer, two compilers).
+r"""Compares two result files of tests\GameMath.cpp (the math of SR_GameServer, two builds).
 
     python -I tools\compare_math.py <reference> <other> [--show N] [--allow N] [--step N]
 
 A line is "<kind> <integers> [f <floats as their bits>]". The integers (damage, prices, regions,
 truncated positions: what players and the database see) have to be equal; the floats are reported
 with the largest difference in units in the last place. The exit code is 1 when more than --allow
-lines (default 0) differ in an integer by more than --step (default 0; 1 for an x64 build, whose
-SSE2 math rounds a truncated value to the other side now and then).
+lines (default 0) differ in an integer by more than --step (default 0; 1 against a reference that
+was computed on the x87 unit, as the originals do: SSE2 math rounds a truncated value to the other
+side now and then).
 """
 import argparse
 import collections

@@ -74,7 +74,7 @@ BOOL CDxSound::SetPrimaryBufferFormat(int nRateCode, WORD wBitsPerSample, WORD w
 {
     DSBUFFERDESC desc;
     ZeroMemory(&desc, sizeof(desc));
-    desc.dwSize  = offsetof(DSBUFFERDESC, guid3DAlgorithm);   // 20: DSBUFFERDESC1 (pre-DX8) layout (24 on x64)
+    desc.dwSize  = offsetof(DSBUFFERDESC, guid3DAlgorithm);   // 24 (20 in the original): DSBUFFERDESC1 (pre-DX8) layout
     desc.dwFlags = DSBCAPS_PRIMARYBUFFER | DSBCAPS_CTRLVOLUME;   // 0x81
 
     IDirectSoundBuffer* pPrimary = NULL;

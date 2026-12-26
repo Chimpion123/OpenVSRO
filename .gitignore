@@ -1,15 +1,10 @@
-# downloaded by toolchain/fetch_ninja.ps1, fetch_msvc8.ps1 (TOOLSET=vc80) and fetch_msvc143.py
-# (upstream DIFF=1), never committed
-toolchain/msvc143/
+# downloaded by toolchain/fetch_ninja.ps1, fetch_msvc145.py and fetch_d3dx.py, never committed
 toolchain/msvc145/
 toolchain/d3dx/
 toolchain/ninja/
-toolchain/msvc8sp1/
 toolchain/_dl/
-toolchain/_dl143/
 toolchain/_dl145/
-# junction to the DirectX SDK and the machine specific variables, both from tools/setup.ps1
-toolchain/dxsdk
+# the machine specific variables, from tools/setup.ps1
 toolchain/local.cmd
 # build outputs
 build/

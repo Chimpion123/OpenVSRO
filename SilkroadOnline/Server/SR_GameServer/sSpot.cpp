@@ -39,11 +39,9 @@ void sSpot::Release()
 sSpot* sSpot::New()
 {
     sSpot* pSpot = PoolObject_Alloc<sSpot>();
-#ifdef _WIN64
     static volatile LONG s_nLastID;
     if (pSpot)
         pSpot->m_dwID = (DWORD)InterlockedIncrement(&s_nLastID);
-#endif
     return pSpot;
 }
 

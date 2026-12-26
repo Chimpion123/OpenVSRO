@@ -6,7 +6,9 @@ Every porter/cleanup fork reads this before writing code. It consolidates the ru
 Not 100% byte-identical. The bar is, in order:
 1. **Works as expected** — behaviour-equivalent to the original binary. Reproduce the intended logic faithfully; do not redesign or add features.
 2. **Readable** — idiomatic C++: real library types, named structs/fields, semantic names.
-3. **Compiles clean** on the repo VC2005 SP1 toolchain (`cmd //c "build.cmd FAST=1 client_lib"`).
+3. **Compiles clean** with the build of the repository (`cmd //c "build.cmd FAST=1 client_lib"`).
+
+The original is a 32-bit program, the build is a 64-bit one. Sizes and offsets below and in the `C_ASSERT`s are those of the original: they are for reading its code, the build does not check them. A member or parameter that carries a pointer is `DWORD_PTR`, never `DWORD`; do not use fixed offsets.
 
 Original **bugs/quirks** are catalogued in `docs/original-bugs/` (ID-tagged, e.g. `BUG(CL-2309)`), fixed LAST. If you spot one, add a `// BUG(ID)` comment and keep going — do not go out of your way to bit-reproduce it.
 

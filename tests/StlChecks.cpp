@@ -2,8 +2,8 @@
 //
 // The servers run every message handler inside a catch (...): a bad index from a message or a
 // NULL object drops the message, and the server goes on. That needs every failed check of the C++
-// library to throw out of the functions it is made in, with every compiler of the build: VC++ 2005
-// threw (_SECURE_SCL_THROWS=1), the current library ends the process unless BSLib\Toolset.h and
+// library to throw out of the functions it is made in, as in the originals
+// (_SECURE_SCL_THROWS=1); the current library ends the process unless BSLib\Toolset.h and
 // tools\gen_stl.py change it. Every case runs in a process of its own (StlChecks.exe <number>),
 // without an argument the exe runs all of them. (--begin() of a map is no case: VC++ 2005 does not
 // check it.)

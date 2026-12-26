@@ -4,7 +4,7 @@ printf
   [-1234567890123 18446744073709551615 abcdef0123456789]
   [03 003 0003  3 3   | +3]
   [ff FF 0000beef 0000BEEF 000A 0a 0xa a]
-  [0000BEEF BEEF 00001234]
+  [0000BEEF BEEF 0000000000001234]
   [abc    xy|xy   |xy]
   [(null)]
   [wide narrow wide]
@@ -94,8 +94,6 @@ bad arguments
   i  _stricmp(pszNull, "a")
   -  _splitpath_s("C:\\a\\a long file name.txt", NULL, 0, NULL, 0, sz, 8, NULL, 0)
   i  strtok_s(NULL, ",", &(char*&)pNull)
-  i  fopen(pszNull, "r")
-  i  fopen("x", pszNull)
   i  fclose(NULL)
   i  fprintf(NULL, "a")
   -  { time_t t = -5; struct tm u; localtime_s(&u, &t); }

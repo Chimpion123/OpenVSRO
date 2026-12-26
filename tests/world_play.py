@@ -7,7 +7,7 @@ SR_GameServer and SR_ShardManager as possible, not to judge the game rules.
 --id is the account of the first player, the second one uses <id>1. Both need the GM level 5
 (sec_content, the security group of SR_GM_Lvl5 and _PrivilegedIP in the account database). Every
 step prints the first bytes of the answer; --results writes them to a file, so the runs of two
-builds (x86 / x64, old / new compiler) can be compared. A step that gets no answer at all or a
+builds can be compared. A step that gets no answer at all or a
 lost connection is a failure; a refusal ("02 ..") is an answer.
 """
 import struct, sys, threading, time

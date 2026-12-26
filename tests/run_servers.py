@@ -20,7 +20,7 @@ Dump files are listed only: a failed assertion of the original code writes one a
 --ui window   the servers run with their windows; what they log cannot be read then
 --stop        quit (console command), ctrlc (needs --io console), event (what MachineManager
               uses) or close (WM_CLOSE, window mode)
---replace     NAME=FOLDER: take this server from another build, to mix compilers or x86 and x64
+--replace     NAME=FOLDER: take this server from another build, to mix two builds
 --restart     NAME,...: after the client these servers are stopped and started again by
               MachineManager (the service manager's commands), then the client plays again. They
               get no command line there: --ui console needs ServerUI "console" in server.cfg

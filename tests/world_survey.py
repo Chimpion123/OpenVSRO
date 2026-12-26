@@ -1,6 +1,6 @@
 """Goes through lists of reference IDs on the running servers: drops, takes and uses items, calls
 and fights monsters, casts skills, talks to NPCs. For finding code that only breaks at run time
-(an offset of the x86 layout, a pointer cut to 32 bits).
+(an offset of the 32-bit layout, a pointer cut to 32 bits).
 
   python tests/world_survey.py --id gm [--items-file f] [--monsters-file f]
                                [--skills-file f] [--npcs-file f] [--results file] ...

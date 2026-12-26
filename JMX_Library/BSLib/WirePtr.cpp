@@ -1,6 +1,5 @@
 #include "BSLib/WirePtr.h"
 
-#ifdef _WIN64
 
 #include <map>
 
@@ -68,4 +67,3 @@ void* BSWireHandle_ToPtr(DWORD dwHandle)
     return (void*)s_apBlock[dwHandle / WIRE_PTR_BLOCK][dwHandle % WIRE_PTR_BLOCK];
 }
 
-#endif

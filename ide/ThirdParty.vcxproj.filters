@@ -3,9 +3,6 @@
      directory. Written by tools\gen_ide_projects.py. -->
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="DirectX">
-      <UniqueIdentifier>{46C9BC7E-E06C-5530-BA8C-5D6A60293F00}</UniqueIdentifier>
-    </Filter>
     <Filter Include="jpeg-6b">
       <UniqueIdentifier>{5C017EF0-9A93-50F4-9EAC-C9EDDBB55B80}</UniqueIdentifier>
     </Filter>
@@ -21,9 +18,6 @@
     <Filter Include="zlib-1.1.4">
       <UniqueIdentifier>{92CD26A2-EF57-50FC-B61A-6967A125C080}</UniqueIdentifier>
     </Filter>
-    <Filter Include="DirectX\DX90">
-      <UniqueIdentifier>{64B46055-0754-5A75-85FB-E3FC89DEF4B8}</UniqueIdentifier>
-    </Filter>
     <Filter Include="libogg-1.1.3\include">
       <UniqueIdentifier>{25EA4E29-D54C-5915-BB7B-DF5CFF5D6827}</UniqueIdentifier>
     </Filter>
@@ -38,9 +32,6 @@
     </Filter>
     <Filter Include="lua-5.1\src">
       <UniqueIdentifier>{18B2ABA0-B4A6-5CF7-87B7-A92597D76FD0}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="DirectX\DX90\Include">
-      <UniqueIdentifier>{49ADDA1D-D355-5B71-AEF9-A1F0198A97F1}</UniqueIdentifier>
     </Filter>
     <Filter Include="libogg-1.1.3\include\ogg">
       <UniqueIdentifier>{2B849381-7FAC-5286-818E-173026888BC0}</UniqueIdentifier>
@@ -167,22 +158,6 @@
     <ClCompile Include="..\ThirdParty\zlib-1.1.4\zutil.c"><Filter>zlib-1.1.4</Filter></ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\ThirdParty\DirectX\DX90\Include\d3d9.h"><Filter>DirectX\DX90\Include</Filter></ClInclude>
-    <ClInclude Include="..\ThirdParty\DirectX\DX90\Include\d3d9caps.h"><Filter>DirectX\DX90\Include</Filter></ClInclude>
-    <ClInclude Include="..\ThirdParty\DirectX\DX90\Include\d3d9types.h"><Filter>DirectX\DX90\Include</Filter></ClInclude>
-    <ClInclude Include="..\ThirdParty\DirectX\DX90\Include\d3dx9.h"><Filter>DirectX\DX90\Include</Filter></ClInclude>
-    <ClInclude Include="..\ThirdParty\DirectX\DX90\Include\d3dx9anim.h"><Filter>DirectX\DX90\Include</Filter></ClInclude>
-    <ClInclude Include="..\ThirdParty\DirectX\DX90\Include\d3dx9core.h"><Filter>DirectX\DX90\Include</Filter></ClInclude>
-    <ClInclude Include="..\ThirdParty\DirectX\DX90\Include\d3dx9effect.h"><Filter>DirectX\DX90\Include</Filter></ClInclude>
-    <ClInclude Include="..\ThirdParty\DirectX\DX90\Include\d3dx9math.h"><Filter>DirectX\DX90\Include</Filter></ClInclude>
-    <ClInclude Include="..\ThirdParty\DirectX\DX90\Include\d3dx9math.inl"><Filter>DirectX\DX90\Include</Filter></ClInclude>
-    <ClInclude Include="..\ThirdParty\DirectX\DX90\Include\d3dx9mesh.h"><Filter>DirectX\DX90\Include</Filter></ClInclude>
-    <ClInclude Include="..\ThirdParty\DirectX\DX90\Include\d3dx9shader.h"><Filter>DirectX\DX90\Include</Filter></ClInclude>
-    <ClInclude Include="..\ThirdParty\DirectX\DX90\Include\d3dx9shape.h"><Filter>DirectX\DX90\Include</Filter></ClInclude>
-    <ClInclude Include="..\ThirdParty\DirectX\DX90\Include\d3dx9tex.h"><Filter>DirectX\DX90\Include</Filter></ClInclude>
-    <ClInclude Include="..\ThirdParty\DirectX\DX90\Include\ddraw.h"><Filter>DirectX\DX90\Include</Filter></ClInclude>
-    <ClInclude Include="..\ThirdParty\DirectX\DX90\Include\dsound.h"><Filter>DirectX\DX90\Include</Filter></ClInclude>
-    <ClInclude Include="..\ThirdParty\DirectX\DX90\Include\dxfile.h"><Filter>DirectX\DX90\Include</Filter></ClInclude>
     <ClInclude Include="..\ThirdParty\jpeg-6b\jchuff.h"><Filter>jpeg-6b</Filter></ClInclude>
     <ClInclude Include="..\ThirdParty\jpeg-6b\jconfig.h"><Filter>jpeg-6b</Filter></ClInclude>
     <ClInclude Include="..\ThirdParty\jpeg-6b\jdct.h"><Filter>jpeg-6b</Filter></ClInclude>

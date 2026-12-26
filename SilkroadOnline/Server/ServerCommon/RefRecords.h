@@ -136,7 +136,7 @@ struct RefSkill : RefSkillRow
     }
 
     // The slots from the place nOffset on (the five 'reqi' / 'setv' slots); the original adds
-    // the byte offset to the skill, which is wrong on x64.
+    // the byte offset to the skill, which is wrong with 8-byte pointers.
     const DWORD* const* ParamSlotsAt(int nOffset) const
     {
         return &m_apParamValue[(nOffset - PARAM_VALUE_FIRST) / 4];

@@ -13,12 +13,11 @@ targets.py describes the build (see its header); this script only turns it into 
   includes and rebuilds it when one changes. The source path stays relative to the repository
   root (cl puts it into __FILE__, the assert texts);
 - the command line belongs to every edge, so a changed flag or define rebuilds what it changes;
-- with the Visual Studio 2026 toolset every set of compiler flags gets a precompiled header with
+- every set of compiler flags gets a precompiled header with
   the system headers (BSLib\Pch.h; Builder.finish_pch);
 - a lib / link with a long command line gets a response file; the manifest step (mt) runs in
   the link edge, after the link;
-- with the Visual Studio 2026 toolset the checked C++ library headers (tools\gen_stl.py) are
-  written first, from the compiler toolchain\env.cmd has put on PATH;
+- the checked C++ library headers (tools\gen_stl.py) are written first, from the compiler toolchain\env.cmd has put on PATH;
 - every alias of targets.py becomes a phony edge, "all" the default; the build file writes
   itself again (with the same options) when targets.py or this script changes.
 Ninja creates the folder of every output, so no folder appears in targets.py.
@@ -81,8 +80,7 @@ class Builder:
 
     def __init__(self):
         self.out = None
-        self.toolchain = None   # what toolchain\env.cmd must have set up, "v145-x86"
-        self.stl = None         # folder of the checked C++ library headers, None for vc80
+        self.stl = None         # folder of the checked C++ library headers
         self.edges = {}      # output (lower case) -> edge dict
         self.order = []      # outputs in the order they were added
         self.aliases = {}    # name -> [targets]
@@ -161,7 +159,7 @@ class Builder:
                     line = edge['line']
                     edge['cmd'] = edge['cmd'].replace(line, line + ' ' + ' '.join(extra), 1)
 
-    def _tool(self, output, tool, args, ins, post=(), fail_msg=None, desc=None):
+    def _tool(self, output, tool, args, ins, post=(), desc=None):
         seen = set()
         for i in ins:
             if i.lower() in seen:
@@ -172,8 +170,7 @@ class Builder:
         rsp = None
         if len(line) > RSP_OVER - 400:      # (finish_pch adds a few objects)
             rsp, line = line, '@%s.rsp' % output
-        parts = ([('echo %s && exit 1' % fail_msg)] if fail_msg else []) + \
-                ['%s %s' % (tool, line)] + list(post)
+        parts = ['%s %s' % (tool, line)] + list(post)
         cmd = ' && '.join(parts)
         if len(parts) > 1:
             cmd = 'cmd /c ' + cmd
@@ -183,12 +180,11 @@ class Builder:
     def lib(self, path, objs):
         self._tool(path, 'lib', ['/nologo', '/out:' + path] + objs, objs)
 
-    def link(self, path, flags, inputs, manifest=None, deps=(), fail=None):
+    def link(self, path, flags, inputs, manifest=None, deps=()):
         post = ['mt /nologo /manifest %s.manifest /outputresource:%s;%d' % (path, path, manifest)
                 ] if manifest else []
         ins = [i for i in inputs if i.lower() in self.edges] + list(deps)
-        self._tool(path, 'link', list(flags) + ['/out:' + path] + list(inputs), ins, post,
-                   fail_msg=fail)
+        self._tool(path, 'link', list(flags) + ['/out:' + path] + list(inputs), ins, post)
 
     def command(self, output, inputs, cmd, desc):
         self._add(output, {'kind': 'run', 'out': output, 'ins': list(inputs), 'cmd': cmd,
@@ -203,8 +199,8 @@ def describe(macros):
     opts, changed = resolve_options(mod, macros)
     b = Builder()
     mod.describe(b, opts)
-    if not b.out or not b.toolchain:
-        fail('targets.py sets no b.out / b.toolchain')
+    if not b.out or not b.stl:
+        fail('targets.py sets no b.out / b.stl')
     b.finish_pch()
     for name, targets in b.aliases.items():
         for t in targets:
@@ -234,11 +230,9 @@ def config_key(changed):
     return json.loads(json.dumps(dict(changed, **{'(toolchain)': toolchain()}), sort_keys=True))
 
 
-def check_toolchain(b):
-    env = os.environ.get('OPENVSRO_ENV', '')
-    if env.lower() != b.toolchain.lower():
-        fail('this configuration needs toolchain\\env.cmd %s (build.cmd calls it); the shell has '
-             '"%s"' % (b.toolchain.replace('-', ' '), env))
+def check_toolchain():
+    if not os.environ.get('OPENVSRO_ENV'):
+        fail('the shell has no compiler: run build.cmd, or toolchain\\env.cmd before this')
 
 
 def drop_old_objects(b, manifest):
@@ -261,15 +255,14 @@ def drop_old_objects(b, manifest):
 
 def write_stl(b):
     """The checked C++ library headers of the v145 toolset (tools\\gen_stl.py)."""
-    if b.stl:
-        sys.path.insert(0, os.path.join(ROOT, 'tools'))
-        import gen_stl
-        gen_stl.write(os.environ['VCToolsInstallDir'], os.path.join(ROOT, b.stl))
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import gen_stl
+    gen_stl.write(os.environ['VCToolsInstallDir'], os.path.join(ROOT, b.stl))
 
 
 def generate(macros):
     b, changed = describe(macros)
-    check_toolchain(b)
+    check_toolchain()
     write_stl(b)
     manifest = os.path.join(b.out, 'build.ninja')
     regen = ' '.join(subprocess.list2cmdline(['%s=%s' % (n, v)]) for n, v in macros)
@@ -368,7 +361,7 @@ def build(args):
               'or only\n'
               '    powershell -ExecutionPolicy Bypass -File toolchain\\fetch_ninja.ps1')
         return 1
-    check_toolchain(b)
+    check_toolchain()
     manifest = os.path.join(b.out, 'build.ninja')
     if stored_key(os.path.join(ROOT, manifest)) != config_key(changed):
         generate(macros)

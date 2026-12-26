@@ -1,18 +1,18 @@
 r"""Downloads the portable Visual C++ 14.52 (Visual Studio 2026 18.13, toolset v145) toolchain for
-x86 and x64 with MFC / ATL and the Windows 10.0.26100 SDK into toolchain\msvc145 (nothing is
+x64 with MFC / ATL and the Windows 10.0.26100 SDK into toolchain\msvc145 (nothing is
 installed).
 
     python -I toolchain\fetch_msvc145.py
 
-This is the default compiler of the repository. toolchain\env.cmd takes this folder when it exists
+This is the compiler of the repository. toolchain\env.cmd takes this folder when it exists
 and an installed Visual Studio 2026 otherwise.
 
 14.52 is the newest release toolset of that channel (it also carries 14.53, a preview).
 
 The MSVC packages come from Microsoft's VisualStudio.vsman of the 18 stable channel, pinned by its
 SHA-256; every package is checked against the SHA-256 the manifest gives for it (the VSIX packages
-are zip files). The SDK comes from the official NuGet packages Microsoft.Windows.SDK.CPP / .CPP.x86
-/ .CPP.x64, pinned by version; NuGet's own SHA-512 of each package is checked.
+are zip files). The SDK comes from the official NuGet packages Microsoft.Windows.SDK.CPP and
+.CPP.x64, pinned by version; NuGet's own SHA-512 of each package is checked.
 """
 import base64
 import hashlib
@@ -33,13 +33,11 @@ VSMAN_URL = ('https://download.visualstudio.microsoft.com/download/pr/'
 VSMAN_SHA = '3f82f14d31c63915cdf1e3caee5c562bb937727423e0d557abe52594addfc29f'
 
 VSIX = ['Microsoft.VC.14.52.' + name for name in (
-    'Tools.HostX64.TargetX86.base', 'Tools.HostX64.TargetX86.Res.base',
     'Tools.HostX64.TargetX64.base', 'Tools.HostX64.TargetX64.Res.base',
     'CRT.Headers.base', 'CRT.Source.base',
-    'CRT.x86.Desktop.base', 'CRT.x86.Store.base',     # Store: oldnames.lib, legacy_stdio_*.lib
-    'CRT.x64.Desktop.base', 'CRT.x64.Store.base',
-    'ATL.Headers.base', 'ATL.X86.base', 'ATL.X64.base',
-    'MFC.Headers.base', 'MFC.X86.base', 'MFC.X64.base',
+    'CRT.x64.Desktop.base', 'CRT.x64.Store.base',     # Store: oldnames.lib, legacy_stdio_*.lib
+    'ATL.Headers.base', 'ATL.X64.base',
+    'MFC.Headers.base', 'MFC.X64.base',
     'MFC.MBCS.base', 'MFC.MBCS.X64.base')]
 
 SDK_VERSION = '10.0.26100.9457'
@@ -50,8 +48,6 @@ SDK_NUPKG = {   # package: {folder in the package: folder below "Windows Kits\10
     'microsoft.windows.sdk.cpp': {
         'c/Include/%s/' % SDK_DIR: 'Include/%s/' % SDK_DIR,
         'c/bin/%s/x64/' % SDK_DIR: 'bin/%s/x64/' % SDK_DIR},   # rc.exe, mt.exe
-    'microsoft.windows.sdk.cpp.x86': {
-        'c/ucrt/x86/': 'Lib/%s/ucrt/x86/' % SDK_DIR, 'c/um/x86/': 'Lib/%s/um/x86/' % SDK_DIR},
     'microsoft.windows.sdk.cpp.x64': {
         'c/ucrt/x64/': 'Lib/%s/ucrt/x64/' % SDK_DIR, 'c/um/x64/': 'Lib/%s/um/x64/' % SDK_DIR},
 }
@@ -146,9 +142,8 @@ def main():
     version = max(os.listdir(tools), key=lambda v: [int(x) for x in v.split('.')])
     with open(os.path.join(DST, 'version.txt'), 'w') as f:   # read by toolchain\env.cmd
         f.write(version + '\n')
-    for arch in ('x86', 'x64'):
-        cl = os.path.join(tools, version, 'bin', 'Hostx64', arch, 'cl.exe')
-        print(subprocess.run([cl], capture_output=True, text=True).stderr.splitlines()[0])
+    cl = os.path.join(tools, version, 'bin', 'Hostx64', 'x64', 'cl.exe')
+    print(subprocess.run([cl], capture_output=True, text=True).stderr.splitlines()[0])
     shutil.rmtree(DL)
     print('OK: toolchain in', DST)
 

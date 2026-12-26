@@ -811,15 +811,10 @@ public:
         m_vec[--m_nTop] = dw;
     }
 
-    // A 64-bit integer or a double: two DWORDs on x86, one slot on x64.
+    // A 64-bit integer or a double: one slot (two DWORDs in the original).
     void PushQword(const void* p)
     {
-#ifdef _WIN64
         Push(*(const DWORD64*)p);
-#else
-        Push(((const DWORD*)p)[1]);
-        Push(((const DWORD*)p)[0]);
-#endif
     }
 
     // Pushes the value of one column the way the original's switch does.
@@ -1328,7 +1323,7 @@ void CDBTable::GetRecordUsage(DWORD* pdwUsed, DWORD* pdwTotal)
         m_pAllocator->vf03(pdwTotal, pdwUsed);
 }
 
-// The length or NULL mark of a bound value: 4 bytes, 8 in an x64 build.
+// The length or NULL mark of a bound value: 8 bytes (4 in the original).
 enum { DB_INDICATOR_SIZE = sizeof(SQLLEN) };
 
 // Fetch helpers: the shared tail of the three fetch functions.
@@ -1353,17 +1348,15 @@ static void ClearNullValue(const DBColumnInfo& col, BYTE* pValue)
     }
 }
 
-// Each bound column includes a four-byte indicator. Check before multiplying.
+// Each bound column includes an indicator. Check before multiplying.
 static int BoundRowSize(const CDBTableInfo* pInfo)
 {
     if (!pInfo || pInfo->m_nRowSize <= 0 || pInfo->m_nColumns <= 0
         || pInfo->m_nRowSize > DB_FETCH_BUFFER_SIZE
         || pInfo->m_nColumns > (DB_FETCH_BUFFER_SIZE - pInfo->m_nRowSize) / DB_INDICATOR_SIZE)
         return 0;
-    // Each bound value is followed by its indicator, which is a SQLLEN (DB_INDICATOR_SIZE: 4 on
-    // x86, 8 on x64); the row layout below spaces them by DB_INDICATOR_SIZE, so the row must
-    // reserve that, not a hard-coded 4. A plain 4 undersizes the row on x64 and the array fetch
-    // overruns abBuffer.
+    // Each bound value is followed by its indicator, which is a SQLLEN; the row
+    // layout below spaces them by DB_INDICATOR_SIZE, so the row has to reserve that.
     return pInfo->m_nRowSize + DB_INDICATOR_SIZE * pInfo->m_nColumns;
 }
 

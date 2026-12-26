@@ -5,8 +5,7 @@
 // The pointers inside structures that go over the network or come out of a file as they are (the
 // certification lists of ServerFramework\ServerBody.h: "set locally"). The originals send the
 // structure with the pointer in it, so the slot is 4 bytes wide for every other server, old or
-// new. BS_WIRE_PTR(T) is a T* in an x86 build and a 4-byte handle of one in an x64 build.
-#ifdef _WIN64
+// new. BS_WIRE_PTR(T) is a 4-byte handle of a T*.
 
 // The handle of a pointer: 0 for NULL, the same handle for the same address. The table only
 // grows (by the number of different addresses), any thread may ask.
@@ -33,8 +32,3 @@ private:
 
 #define BS_WIRE_PTR(T) BSWirePtr< T >
 
-#else
-
-#define BS_WIRE_PTR(T) T*
-
-#endif

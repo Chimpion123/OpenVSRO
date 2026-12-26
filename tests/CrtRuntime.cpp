@@ -3,16 +3,15 @@
 //     CrtRuntime.exe [<result file>]
 //
 // Writes what the CRT and library functions used by the servers return, for ordinary and for bad
-// arguments. tests\expected\CrtRuntime.txt is the output of the VC++ 2005 SP1 build (the compiler
-// of the originals); the output of every build has to be the same (targets.py "tests").
+// arguments. tests\expected\CrtRuntime.txt is what the compiler of the originals (VC++ 2005 SP1)
+// gave, but for the two differences below; the build has to write the same (targets.py "tests").
 //
 // Known differences of the current CRT, left out here because no program depends on them: atof
 // reads "0x10" (VC++ 2005: 0), "inf" and "nan"; strtoul of a negative number out of range;
 // sscanf(NULL) calls the invalid parameter handler instead of faulting (both end in catch (...));
 // _gmtime64 accepts years after 3000; printf("%n") to a FILE ends the process.
 //
-// An x64 build has its own expected file (CrtRuntime_x64.txt) with two differences: %p prints 16
-// digits, and the two fopen(NULL) lines are missing. There the CRT is compiled so that an
+// 64 bits make two differences: %p prints 16 digits, and there are no fopen(NULL) lines. The CRT is compiled so that an
 // exception cannot leave fopen, _wfopen, fopen_s (a NULL name), fgets, fseek (a NULL file) and
 // getenv: the int of the invalid parameter handler ends the process. The servers call none of
 // them like that.
@@ -291,10 +290,6 @@ void Handlers()
     THROWS(_stricmp(pszNull, "a"))
     THROWS(_splitpath_s("C:\\a\\a long file name.txt", NULL, 0, NULL, 0, sz, 8, NULL, 0))
     THROWS(strtok_s(NULL, ",", &(char*&)pNull))
-#ifndef _WIN64
-    THROWS(fopen(pszNull, "r"))
-    THROWS(fopen("x", pszNull))
-#endif
     THROWS(fclose(NULL))
     THROWS(fprintf(NULL, "a"))
     THROWS({ time_t t = -5; struct tm u; localtime_s(&u, &t); })
@@ -324,11 +319,7 @@ SStatic g_Static3(3);
 void Fpu()
 {
     fprintf(g_fp, "fpu\n");
-#ifdef _M_IX86
-    fprintf(g_fp, "  control word %08x\n", _controlfp(0, 0) & (_MCW_PC | _MCW_RC | _MCW_EM));
-#else
     fprintf(g_fp, "  control word %08x\n", (_controlfp(0, 0) & (_MCW_RC | _MCW_EM)) | _PC_53);
-#endif
     volatile double dZero = 0.0;
     volatile double dBig = 1e30;
     fprintf(g_fp, "  (int)1e30 %08x (int)NaN %08x\n", (int)dBig, (int)(dZero / dZero));

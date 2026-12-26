@@ -13,7 +13,7 @@
 BYTE g_bCrashDumpWritten = 0;
 
 // MiniDumpWriteDump of dbghelp.h, which the build does not need otherwise. Packed as there
-// (pshpack4.h): on x64 the pointer is at +4.
+// (pshpack4.h): the pointer is at +4.
 #pragma pack(push, 4)
 struct CRASHDUMP_EXCEPTION_INFORMATION
 {

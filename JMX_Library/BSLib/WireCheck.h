@@ -2,13 +2,13 @@
 
 #include <stddef.h>
 
-// The packet check of an x64 build (not in the originals; docs\MODERNIZE.md). With WIRE_CHECK=1
+// The packet check (not in the originals; docs\MODERNIZE.md). With WIRE_CHECK=1
 // (targets.py) every type that is written into or read from a message, a byte stream or a
 // reference data row, or read from or written to a file, leaves a symbol with its name and its
 // size in the .obj.
-// tools\check_packets.py compares those symbols of an x86 and an x64 build: they have to be the
-// same, as both builds have to read and write the same bytes. tools\check_layouts.py compares
-// the fields of the structures among them. Other builds compile nothing here.
+// tools\check_packets.py compares those symbols with tests\expected\PacketTypes.txt: the
+// bytes have to stay the same. tools\check_layouts.py compares the fields of the structures among
+// them. Other builds compile nothing here.
 #if defined(OPENVSRO_WIRE_CHECK) && defined(__cplusplus)
 
 template <class T, size_t nSize>

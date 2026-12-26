@@ -3,27 +3,26 @@
 C++ rewrite of the Joymax Silkroad Online (vSRO) server modules, based on the IDA analysis in
 `..\VSRO_Analysis` (function names, behaviour comments, per-module progress markdown).
 
-Built with **Visual Studio 2026** (MSVC v145, `cl 19.5x`, x86, static CRT) by default. The
-original binaries were built with Visual C++ 2005 SP1, which stays selectable
-(`build.cmd TOOLSET=vc80`); the code generation options stay the originals' with both. What differs
-between the two, and how it was checked, is in [docs/MODERNIZE.md](docs/MODERNIZE.md).
+Built with **Visual Studio 2026** (MSVC v145, `cl 19.5x`, static CRT) as C++20 and as 64-bit programs. The
+original binaries are 32-bit programs of Visual C++ 2005 SP1. What differs from them, and how it was
+checked, is in [docs/MODERNIZE.md](docs/MODERNIZE.md).
 
 ## Layout
 
 | Path | Content |
 |---|---|
-| `toolchain/` | Environment script for the compilers, the fetch scripts (Ninja, the portable VC++ 2005 SP1) and a smoke test |
+| `toolchain/` | Environment script for the compiler, the fetch scripts (Ninja, D3DX, a portable compiler) and a smoke test |
 | `JMX_Library/` | Shared libraries, laid out like the original `D:\WORK2005\JMX_Library` tree (BSLib, BSNet) |
 | `JMX_ServerFramework/` | Server framework, laid out like `D:\WORK2005\JMX_ServerFramework` (server application base, processes, overlap jobs, server data, config, monitor GUI, NT service) |
 | `JMX_CommonServers/` | Server applications: GatewayServer, DownloadServer, MachineManager, FarmManager (`build.cmd gateway download machine farm`). All servers use one [framework](JMX_ServerFramework/FRAMEWORK.md) |
 | `docs/address-map.tsv` | Original function address and IDA name for every ported function |
 | `docs/original-bugs/` | Bugs found in the originals; reproduced on purpose and marked `BUG(<ID>)` in the code |
 | `docs/hotfixes/` | Deliberate deviations from the originals, with the binary evidence behind each one |
-| `toolchain/test/` | Smoke test: `hello.cpp` reports the compiler (`_MSC_VER` 1950 or later, 1400 with VC++ 2005) |
+| `toolchain/test/` | Smoke test: `hello.cpp` reports the compiler (`_MSC_VER` 1950 or later) |
 
 ## Build
 
-A step by step setup -- Visual Studio 2026, the DirectX SDK, the server keys in `Server.cfg`,
+A step by step setup -- Visual Studio 2026, D3DX, the server keys in `Server.cfg`,
 and the command line, Visual Studio, Rider and CLion builds -- is in
 [docs/INSTALL.md](docs/INSTALL.md).
 
@@ -31,7 +30,6 @@ and the command line, Visual Studio, Rider and CLion builds -- is in
 build.cmd
 build.cmd servers
 build.cmd FAST=1 gameserver
-build.cmd ARCH=x64 servers gameserver gfxfilemanager
 build.cmd NO_UI=1 servers gameserver gfxfilemanager
 build.cmd tests gamemath
 ```
@@ -47,7 +45,7 @@ exactly what it affects, the targets compile in parallel and a build with nothin
 fraction of a second. `tools\gen_ninja.py` also writes `compile_commands.json` next to the build
 file for clangd / editors.
 
-`ARCH=x64` builds 64-bit servers, `NO_UI=1` servers without any window code and `tests gamemath` the
+`NO_UI=1` builds servers without any window code and `tests gamemath` the
 tests that need no database. Each combination has its own folder below `build`. The options and
 what was tested with each are in [docs/MODERNIZE.md](docs/MODERNIZE.md), the way to Linux in
 [docs/LINUX.md](docs/LINUX.md).
@@ -59,12 +57,10 @@ SR_GameServer (plus `/LARGEADDRESSAWARE`), system libraries in the original impo
 manifest embedded with `mt.exe` (without UAC settings, like the originals'). See the comments in
 `targets.py`.
 
-The class layouts of the originals are recorded next to the classes as `C_ASSERT`s, which x86
-builds check. The few sizes
-and offsets that depend on the compiler's C++ library or MFC name both values:
-`BS_LAYOUT(<VC++ 2005>, <Visual Studio 2026>)`. The build uses the checked-iterator mode of the
-originals (`_ITERATOR_DEBUG_LEVEL=1`, VC++ 2005's `_SECURE_SCL=1`), which also gives the originals'
-`std::string` and container sizes; a failed check throws `std::out_of_range` as in the originals
+The class layouts of the 32-bit originals are recorded next to the classes as `C_ASSERT`s, for
+comparing with their code; the build does not check them. `BS_WIRE_ASSERT` checks the structures of
+packets, files and database rows. The build uses the checked-iterator mode of the
+originals (`_ITERATOR_DEBUG_LEVEL=1`, once `_SECURE_SCL=1`); a failed check throws `std::out_of_range` as in the originals
 (`JMX_Library/BSLib/Toolset.h`, `tools/gen_stl.py`).
 
 The original source paths survive in assert strings (`D:\WORK2005\JMX_Library\BSLib\...`,
@@ -92,13 +88,12 @@ checks behind this are in [docs/hotfixes/client-language.md](docs/hotfixes/clien
 ## Toolchain
 
 ```bat
-toolchain\env.cmd                                    :: per shell: PATH/INCLUDE/LIB of VS 2026 (x86)
+toolchain\env.cmd                                    :: per shell: PATH/INCLUDE/LIB of VS 2026 (x64)
 cl /nologo /O2 /MT /EHsc toolchain\test\hello.cpp
-toolchain\env.cmd vc80                               :: VC++ 2005 SP1 instead (toolchain\fetch_msvc8.ps1)
 ```
 
 `toolchain\env.cmd` finds the newest Visual Studio 2026 install with the C++ build tools through
-`vswhere` and runs its `vcvarsall.bat` for x86 (64-bit hosted on a 64-bit Windows);
+`vswhere` and runs its `vcvarsall.bat` for x64;
 `OPENVSRO_VS=<install folder>` picks a specific install. The launcher additionally needs the MFC
 component. Setup details: [docs/INSTALL.md](docs/INSTALL.md).
 

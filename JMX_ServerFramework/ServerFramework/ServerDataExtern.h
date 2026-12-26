@@ -11,8 +11,8 @@
 int LogPrintf(DWORD dwFlags, const char* pszFormat, ...);
 
 // LoadLibraryA of a DLL that comes without source (not in the originals): a failure is logged with
-// its reason, above all that the DLL is made for the other kind of process (the known ones are all
-// 32-bit, an x64 server cannot use them). The last error is kept.
+// its reason, above all that the DLL is a 32-bit one (the known ones all are, the server cannot use
+// them). The last error is kept.
 HMODULE LoadServerDll(const char* pszDll);
 
 // StrCmpI_Locale (0x41f430): CompareStringA(0x400, NORM_IGNORECASE | NORM_IGNOREKANATYPE)

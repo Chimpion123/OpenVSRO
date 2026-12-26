@@ -252,7 +252,7 @@ BOOL CRegionManagerBody::ReleaseRegion(WORD wRegionID, bool bVisit)
 
 void* CRegionManagerBody::GetDungeonInfo(WORD wDungeonID)
 {
-    return &CMapLoader::GetInstance()->GetDungeonInfo(wDungeonID)->m_sDofName;     // +4 on x86
+    return &CMapLoader::GetInstance()->GetDungeonInfo(wDungeonID)->m_sDofName;     // +4 in the original
 }
 
 CRTNavMesh* CRegionManagerBody::GetRegionMesh(WORD wRegionID)
@@ -265,8 +265,8 @@ void* CRegionManagerBody::GetRegionNav(WORD wRegionID)
     CRTNavMesh* pMesh = GetRegionMesh(wRegionID);
     if (pMesh)
     {
-        // The IDungeon part of a CRTNavMeshDungeon, right after its CRTNavMesh part: +0x14 on
-        // x86 as in the original; on x64 the bases are wider, so the offset comes from the cast.
+        // The IDungeon part of a CRTNavMeshDungeon, right after its CRTNavMesh part: +0x14 in
+        // the original.
         return static_cast<IDungeon*>(static_cast<CRTNavMeshDungeon*>(pMesh));
     }
     return NULL;

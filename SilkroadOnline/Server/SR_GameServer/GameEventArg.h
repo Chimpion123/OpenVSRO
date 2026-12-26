@@ -17,16 +17,12 @@ public:
         memset(m_abData, 0, sizeof(m_abData));
     }
 
-    // The place a value of nSize bytes takes. x86: its size, as in the original. x64: always a
-    // pointer's, so that a handler may skip an object with a DWORD it does not use; every value is
+    // The place a value of nSize bytes takes. always a pointer's (its size in
+    // the original), so that a handler may skip an object with a DWORD it does not use; every value is
     // read by one Read as it was written by one Write.
     static DWORD SlotSize(size_t nSize)
     {
-#ifdef _WIN64
         return (DWORD)((nSize + sizeof(void*) - 1) & ~(sizeof(void*) - 1));
-#else
-        return (DWORD)nSize;
-#endif
     }
 
     void WriteDWORD(DWORD dwValue)

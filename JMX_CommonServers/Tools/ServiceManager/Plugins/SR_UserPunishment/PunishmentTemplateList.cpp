@@ -10,12 +10,8 @@
 
 using namespace ServerFramework;
 
-// The owner of a template that is being read (C++17 removed auto_ptr, VC++ 2005 has no unique_ptr).
-#if _MSC_VER < 1900
-typedef std::auto_ptr<UP_PUNISH_TEMPLATE> UP_TEMPLATE_PTR;
-#else
+// The owner of a template that is being read.
 typedef std::unique_ptr<UP_PUNISH_TEMPLATE> UP_TEMPLATE_PTR;
-#endif
 
 // The buffers of Load.
 enum

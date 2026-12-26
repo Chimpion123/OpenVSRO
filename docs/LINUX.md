@@ -49,7 +49,6 @@ Wine may run these exes as they are. That was not tried.
    container layouts (`BSLib\Toolset.h`, `tools\gen_stl.py`), `#pragma pack`, `__thiscall`
    function pointers, `<windows.h>` types in the packet structures (`DWORD` must stay 4 bytes,
    `long` is 8 on 64-bit Linux). clang with a small `windows.h` replacement is the shortest way.
-   The x64 build (`ARCH=x64`) has to come first; 32-bit Linux is not worth a port.
 5. **The database.** `BSLib\DB\Database.cpp` and `DBQuery.cpp` use plain ODBC, which unixODBC
    offers with the same functions. The driver is the Microsoft ODBC Driver for SQL Server or
    FreeTDS; the connection strings name the driver (`DRIVER={SQL Server}`) and have to change.
@@ -72,7 +71,7 @@ Wine may run these exes as they are. That was not tried.
 | ServerFramework `ServerConfig` | `CreateFileA`, module path | `open`, `/proc/self/exe` |
 | ServerFramework `SimpleFTP` | WinINet FTP (crests) | libcurl |
 | **GatewayServer** `CertifyDB` | WinINet and `UrlEscapeA` (web login) | libcurl |
-| GatewayServer `IBUVProcess` | `ImageTrans.dll` (image code at the login), closed 32-bit DLL | its own drawing code, or the server without image code (`IBUVEnabled "0"`) |
+| GatewayServer `IBUVProcess` | `ImageTrans.dll` (image code at the login; its source is in `GatewayServer\ImageTrans`) | its own drawing code, or the server without image code (`IBUVEnabled "0"`) |
 | **AgentServer** `XTrap` | `XTrap4Server.dll`, closed 32-bit DLL | none; the server runs without it |
 | **GlobalManager** `Billing\BaseBillingMgr` | billing DLLs, closed | the built-in dummy billing |
 | GlobalManager `GlobalManagerMainProcess` | `GetPrivateProfileStringA` (ini file) | a small ini reader |
@@ -92,11 +91,10 @@ Wine may run these exes as they are. That was not tried.
 
 ## A sensible order
 
-1. Fix what the x64 build needs (done in this branch, see [MODERNIZE.md](MODERNIZE.md)).
-2. Compile BSLib with clang on Linux, with the tests in `tests\`.
-3. BSNet on `io_uring` or `epoll`; check it against `tests\world_client.py` with DownloadServer
+1. Compile BSLib with clang on Linux, with the tests in `tests\`.
+2. BSNet on `io_uring` or `epoll`; check it against `tests\world_client.py` with DownloadServer
    and FarmManager, which need no database.
-4. GlobalManager and GatewayServer (ODBC), then MachineManager, AgentServer, SR_ShardManager and
+3. GlobalManager and GatewayServer (ODBC), then MachineManager, AgentServer, SR_ShardManager and
    last SR_GameServer.
 
 Linux and Windows servers can work in one farm meanwhile: the packets between them do not change

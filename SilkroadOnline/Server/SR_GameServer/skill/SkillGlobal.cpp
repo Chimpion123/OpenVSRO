@@ -2806,7 +2806,7 @@ SKILL_ACTION_HANDLER g_apfnSkillActionHandler[7] =
 void RefSkill::ParseParams()
 {
     // The parameter pointers and the four links (0x37C bytes from +0x230).
-    // On x64 the pointers are 8 bytes, so the size is that of the members, not 0x37C.
+    // The pointers are 8 bytes, so the size is that of the members, not the 0x37C of the original.
     memset(SkillRow(this)->m_apParamValue, 0,
            (BYTE*)(&SkillRow(this)->m_pChainedFrom + 1) - (BYTE*)SkillRow(this)->m_apParamValue);
     DWORD nCount = 1;

@@ -12,7 +12,7 @@
 // Show pText as a notice unless it is empty (index name ShowNotificationIfNonEmpty42).
 
 // Not in the original (fix): the slots are pointer sized, because the entries are handed to vswprintf_s as
-// its va_list (8 bytes per argument on x64; the same 4 bytes as before on x86).
+// its va_list (8 bytes per argument).
 // Allocate the +0x44 entry buffer for a given entry count: the 3 reserved header DWORDs plus one DWORD
 // per entry. Ordinary operator new, as in the original (which then frees it with CRT free; operator new
 // maps to malloc in this CRT, so the new/free pairing is the original's own).

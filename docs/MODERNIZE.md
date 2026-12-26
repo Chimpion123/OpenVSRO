@@ -1,33 +1,29 @@
-# VS2026, console mode, 64-bit servers
+# Visual Studio 2026, 64-bit, console mode
 
-What the branch `modernize` adds to the rewrite, how it was checked and what is open.
+What differs from the original programs, how it was checked and what is open.
 
-1. Visual Studio 2026 (MSVC v145) is the default compiler, VC++ 2005 SP1 stays selectable.
-2. The servers run with their window or as console programs; `NO_UI=1` leaves the window code out.
-3. Every program also builds as a 64-bit one: the servers, the service manager, `GFXFileManager.dll`,
-   the [client](#64-bit-client), the launcher and `Replacer.exe`. The default is still 32-bit.
-4. The code is compiled as C++20, with precompiled headers and in parallel.
+1. The only compiler is Visual Studio 2026 (MSVC v145), and every program and DLL is a 64-bit one. The
+   originals are 32-bit programs of VC++ 2005 SP1; the last commit that still builds with
+   that compiler and for x86 is `70a180e27`.
+2. The code is compiled as C++20, with precompiled headers and in parallel.
+3. The servers run with their window or as console programs; `NO_UI=1` leaves the window code out.
 
-One source tree serves all of it. The bytes of the packets, to the client and between the servers,
-are the same in every build, so servers of different builds work in one farm.
+The bytes of the packets, to the client and between the servers, are those of the originals.
 
 ## Options
 
 ```bat
-build.cmd servers gameserver gfxfilemanager client launcher
-build.cmd TOOLSET=vc80 servers gameserver gfxfilemanager client launcher
-build.cmd ARCH=x64 servers gameserver gfxfilemanager smc_all client launcher replacer
+build.cmd servers gameserver gfxfilemanager client launcher replacer smc_all
 build.cmd NO_UI=1 servers gameserver gfxfilemanager
 ```
 
-| Option | Values | Output |
+| Option | Meaning | Output |
 |---|---|---|
-| `TOOLSET` | `v145` (default), `vc80` | `build`, `build\vc80` |
-| `ARCH` | `x86` (default), `x64` (v145 only) | `build\x64` |
-| `NO_UI=1` | servers and `GFXFileManager.dll` without window code | `build\noui`, `build\x64\noui` |
+| | the release build | `build` |
+| `FAST=1` | no link time code generation, for development | `build\fast` |
+| `NO_UI=1` | servers and `GFXFileManager.dll` without window code | `build\noui` |
+| `WIRE_CHECK=1` | writes the packet types into the objects, see [Packets](#packets) | `build\wire` |
 | `PCH=0` | without the precompiled headers, shows a missing `#include` | |
-| `FAST=1` | no link time code generation, for development | `...\fast` |
-| `WIRE_CHECK=1` | writes the packet types into the objects, see [Packets](#packets) | `...\wire` |
 
 At run time:
 
@@ -44,30 +40,25 @@ the window does. No message box and no assertion dialog waits there, they go to 
 
 ## C++20 and precompiled headers
 
-The Visual Studio 2026 builds use `/std:c++20`, which includes `/permissive-`. Under these rules a
-string literal does not convert to `char*`, a name of a dependent base class needs `this->` or a
-qualifier, and an array passed to an overloaded template may pick another overload. The last one
-changes data without a warning: a `char[N]` went out raw instead of as a string. The
-[packet check](#packets) between vc80 and v145 finds that.
+`/std:c++20` includes `/permissive-`. Under these rules a string literal does not convert to `char*`,
+a name of a dependent base class needs `this->` or a qualifier, and an array passed to an overloaded
+template may pick another overload. The last one changes data without a warning: a `char[N]` went
+out raw instead of as a string. The [packet check](#packets) finds that.
 
 `JMX_Library\BSLib\Pch.h` holds the Windows and C++ library headers, `SR_GameServer\Pch.h` also the
-headers of the game server. The VC++ 2005 build has no precompiled header, so it needs every
-`#include` in its place.
+headers of the game server. `PCH=0` shows an `#include` that is missing without them.
 
-## Visual Studio 2026 instead of VC++ 2005
+## What differs from VC++ 2005
 
-The base is Wegs96's pull request 22. What differs between the two compilers and what was done:
-
-| Subject | VC++ 2005 | Now, both compilers |
+| Subject | The originals | Now |
 |---|---|---|
 | A failed check of a container (`vector[]`, `end()` of a map or list) | throws `std::out_of_range`, which the packet handlers catch | the same. The current library would end the process. `tools\gen_stl.py` makes checked copies of its headers, `JMX_Library\BSLib\Toolset.h` turns the failure into the exception |
-| Container sizes | checked iterators | `_ITERATOR_DEBUG_LEVEL=1` gives the same sizes. Iterators have 12 instead of 8 bytes; a layout that holds one names both values, `BS_LAYOUT(<VC++ 2005>, <v145>)` |
-| Floating point | x87 | `/arch:IA32`. With SSE2 3,588 of 1,000,000 results of a float to integer test were 1 off, with x87 none |
-| Layout asserts | | the 200 that did not compile any more are back, with a value for each compiler |
+| Floating point | x87 | SSE2, x64 has no other. About 360 of 1.8 million integer results of the game math are 1 off, none more |
+| Class layouts | 32-bit | 64-bit. The `C_ASSERT`s next to the classes record the original ones and are not checked |
 | `printf` of a float | rounds half away from zero | the same, through `legacy_stdio_float_rounding.obj` |
-| DEP | off | on (`/NXCOMPAT`). The thread thunk is gone since 9662e4d7 |
+| DEP | off | on (`/NXCOMPAT`) |
 | Address layout | fixed | fixed (`/DYNAMICBASE:NO`) |
-| Heap | a damaged block is often survived | the same on x86, because the exes say subsystem 5.01. A 64-bit process always ends |
+| Heap | a damaged block is often survived | the process ends |
 | An exception out of a destructor | allowed | the same, `/Zc:implicitNoexcept-` |
 | `<hash_map>` | `stdext::hash_map` | `JMX_Library\BSLib\StdextHash.h`, see below |
 
@@ -79,7 +70,7 @@ could matter.
 ### Hash containers
 
 The current library has no `stdext::hash_map`. `StdextHash.h` provides the same interface over
-`std::unordered_map`; only its VC++ 2005 branch still includes `<hash_map>` and `<hash_set>`.
+`std::unordered_map`.
 Servers, client and service manager all use this header.
 
 A loop over such a container visits the elements in another order than before. The compiler marked
@@ -103,59 +94,44 @@ A loop over such a container visits the elements in another order than before. T
     console (F1, waypoints), its waypoint list and file, and the window statistics in the debug
     output.
 
-## 64-bit servers
+## 64 bits
 
-- A network, file or database structure keeps its size (`BS_WIRE_ASSERT`). The layout asserts of
-  the originals count in x86 builds only.
+- A network, file or database structure keeps its size (`BS_WIRE_ASSERT`).
 - `SERVER_BODY`, `CERT_SHARD` and `CERT_FARM_CONTENT` hold pointers that the originals send along.
   They keep 4 bytes there (`JMX_Library\BSLib\WirePtr.h`). The same goes for the job pointers that
   travel to another server and back.
-- Parameters that carry a pointer are `DWORD_PTR`, which is `DWORD` on x86. Offsets in the game
-  server became named members. Some were wrong on x86 as well: the code names of triggered actors,
-  temple gates and fortress logs were read 4 bytes too far.
+- Parameters that carry a pointer are `DWORD_PTR`. Offsets in the game server became named members.
 - ODBC lengths are `SQLLEN`. Values bound by the column type keep the size of that type.
 - The compiled event scripts come from a 32-bit `luac`; Lua reads them in a 64-bit server too.
-- Floating point is SSE2, x64 has no other. Compared with x86, about 360 of 1.8 million integer
-  results of the game math are 1 off, none more.
 - `ServerFrameworkRes.dll` is opened for its resources only, so the 32-bit one works.
-- A 32-bit DLL in a 64-bit server is refused with a line in the log. AgentServer then runs without
-  XTrap and GlobalManager without billing. GatewayServer does not start without `ImageTrans.dll`
-  unless `IBUVEnabled` is `"0"`.
+- A 32-bit DLL is refused with a line in the log. AgentServer then runs without XTrap and
+  GlobalManager without billing. GatewayServer does not start without `ImageTrans.dll` unless
+  `IBUVEnabled` is `"0"`.
+- The client: the originals keep pointers in 32-bit members in about 900 source lines (list box
+  data, window parameters, animation events, the keys of the texture and geometry maps). They are
+  `DWORD_PTR`/`INT_PTR` now. Members that are read from a file keep 4 bytes, for example the element
+  indices of a mesh.
+- With `set CL=/w34263 /w34264` before the build the compiler names a virtual function that no longer
+  overrides its base because only one of the two was widened.
+- The client uses the last D3DX 9 (`toolchain\fetch_d3dx.py`). `D3DX9_43.dll` and the
+  `GFXFileManager.dll` of the build go next to it. The pk2 files are those of the original.
 
 ### Packets
 
 ```bat
-build.cmd WIRE_CHECK=1 servers gameserver
-build.cmd WIRE_CHECK=1 ARCH=x64 servers gameserver
-python tools\check_packets.py
-python tools\check_layouts.py
+build.cmd WIRE_CHECK=1 servers gameserver smc_all launcher replacer gfxfilemanager client
+python -I tools\check_packets.py
+python -I tools\check_layouts.py
 ```
 
 `check_packets.py` lists every type that goes into or comes out of a message, a byte stream, a
-reference data row or a game file, with its size, for both builds. It fails when one differs or
-when it is a pointer. `check_layouts.py` reads the PDB files and compares every field of these
-structures: offset, size and kind. That finds a member that moved while the size stayed the same.
-With the targets `smc_all client_lib` added to both builds they cover the service manager and the
-client too. They cannot see a wrong length in a raw `WriteBytes`; the farm tests cover that.
-
-### 64-bit client
-
-```bat
-python -I toolchain\fetch_d3dx.py
-build.cmd ARCH=x64 client gfxfilemanager
-```
-
-- The script downloads the last D3DX 9 (`toolchain\d3dx`). `D3DX9_43.dll` from its `bin\x64` folder
-  and the 64-bit `GFXFileManager.dll` go next to the client. The other DirectX parts are in the
-  Windows SDK, `DXSDK_LIB` is not used. The pk2 files are the same.
-- The original keeps pointers in 32-bit members in about 900 source lines: list box data, window
-  parameters, animation events, the keys of the texture and geometry maps. They are
-  `DWORD_PTR`/`INT_PTR` now, which is the old type on x86. The exe may use addresses above 2 GB.
-- Members that are read from a file keep 4 bytes, for example the element indices of a mesh.
-- Code that read another class through fixed x86 offsets now uses that class's members, in the
-  32-bit client too.
-- With `set CL=/w34263 /w34264` before the build the compiler names a virtual function that no
-  longer overrides its base because only one of the two was widened.
+reference data row or a game file, with its size, and compares the list with
+`tests\expected\PacketTypes.txt`. It fails when one differs or when it is a pointer.
+`check_layouts.py` reads the PDB files and compares every field of these structures (offset, size and
+kind) with `tests\expected\PacketLayouts.txt`. That finds a member that moved while the size stayed the
+same. Both lists were written when the 32-bit build still existed and had the same types
+and fields. After a change that is meant, `--update` writes them again; the diff shows what changed on
+the network. A wrong length in a raw `WriteBytes` is not seen; the farm tests cover that.
 
 ## Tests
 
@@ -167,14 +143,13 @@ Without a database (`build.cmd tests gamemath`, also in CI):
 | `tests\ThreadDep.cpp` | threads of all kinds start with DEP on |
 | `tests\CrtRuntime.cpp` | `printf`, `scanf`, sorting and the C library behave as recorded from VC++ 2005 |
 | `tests\GameMath.cpp` | prints parameters, damage and positions (with map data also cells, moves and sight); `tools\compare_math.py` compares two builds |
-| `tools\check_packets.py` | packet and file types of x86 and x64, or of the two compilers |
-| `tools\check_layouts.py` | the fields of these structures |
+| `tools\check_packets.py`, `check_layouts.py` | packet and file types and their fields |
 | `tools\check_imports.py <folder>` | a NO_UI build imports no window DLL |
 
 With a farm ([INSTALL.md](INSTALL.md) describes the setup):
 
 ```bat
-python tests\run_servers.py --bin build\x64\bin --run <server folder> --gateway <ip>:15779 --manager <ip>:15880
+python tests\run_servers.py --bin build\bin --run <server folder> --gateway <ip>:15779 --manager <ip>:15880
 ```
 
 It starts the certification server and the eight servers, puts the farm into service, plays with a
@@ -189,86 +164,26 @@ account `smc`. The account for `world_play.py` and `world_survey.py` needs `sec_
 rights 1 and 28 to 32 of group 1 in `_SecurityDescriptionGroupAssign`, and its address in
 `_PrivilegedIP`.
 
-## Results
+## Results against the 32-bit builds
 
-State of 12 December 2026, Windows 11, Visual Studio 2026 (14.51).
+Before x86 and VC++ 2005 were dropped (December 2026), the 64-bit build was compared with them:
 
-### Builds
-
-All end with 0 errors.
-
-| Configuration | Targets | Where |
-|---|---|---|
-| vc80 x86 | 8 servers, `GFXFileManager.dll`, client, launcher | here and in CI |
-| v145 x86 | the same | here and in CI |
-| v145 x64 | 8 servers, `GFXFileManager.dll`; no C4302, C4311 or C4312 | here and in CI |
-| v145 x86 and x64, `NO_UI=1` | 8 servers, `GFXFileManager.dll`; no window DLL imported | here and in CI |
-| v145 x86 and vc80 | service manager and its plugins (`smc_all`) | here |
-| v145 x64 | client, launcher, `Replacer.exe`, service manager and its plugins; no C4302, C4311 or C4312 | here |
-
-CI is `.github\workflows\modernize.yml`. It also runs the tests, compares the game math of the
-three compilers and checks the packet types.
-
-### Tests without a farm
-
-| Test | Result |
+| Subject | Result |
 |---|---|
-| `StlChecks`, `ThreadDep`, `CrtRuntime` | pass on vc80 x86, v145 x86 and v145 x64 |
-| `GameMath`, 1,819,834 lines | vc80 and v145 x86 are identical byte for byte. x64: 361 integers 1 off, none more; sight and navigation identical |
-| Packet and file types, servers, service manager, client and launcher | 160 types in 2,554 objects, no difference between x86 and x64 |
-| Fields of these structures | 93 structures, no difference between x86 and x64 |
+| Packet and file types of servers, service manager, client and launcher | 160 types, no difference; 93 structures, no difference in a field |
+| Packets to the client during `world_play.py` | 96 opcodes, none with another size, more than 50 equal byte for byte. The rest differs in object IDs, session keys, random numbers and positions, as between two runs of one build |
+| `GameMath`, 1,819,834 lines | 361 integers 1 off, none more; sight and navigation identical |
+| Farms of mixed builds (VC++ 2005, x86, x64) | login, world, chat, logout and stop passed in every mix |
+| `world_play.py`, `world_survey.py` | the same results |
 
-### Farm
-
-A real start each time: certification server, eight servers, farm into service, login of a scripted
-client, enter the world, walk, chat, logout, clean stop with exit code 0. "Play" is
-`world_play.py` and five clients at once.
-
-| Servers | Mode | Stop | Result |
-|---|---|---|---|
-| vc80 x86 | console | `quit` | pass, play |
-| vc80 x86 | window | close | pass |
-| v145 x86 | console | `quit` | pass, play |
-| v145 x86 | window | close | pass |
-| v145 x86, `NO_UI` | console | stop event | pass |
-| v145 x64 | console | `quit` | pass, play |
-| v145 x64 | window | close | pass |
-| v145 x64 | console | Ctrl+C | pass |
-| v145 x64 | console | MachineManager stops and starts SR_GameServer and AgentServer | pass |
-| v145 x64, `NO_UI` | console | stop event | pass |
-| v145 x86 with the game server, gateway, farm manager and machine manager of x64 | console | `quit` | pass, play |
-| v145 x64 with the same four of x86 | console | `quit` | pass, play |
-| v145 x64 with GlobalManager and SR_ShardManager of vc80, AgentServer of x86 `NO_UI` | console | `quit` | pass |
-| v145 x86 with game server and gateway of x64, AgentServer of x64 `NO_UI`, GlobalManager of vc80 | console | `quit` | pass, play |
-
-The certification server in these runs is an existing build of `Replace.Certification` with the
-databases in SQL Server LocalDB.
-
-GlobalManager writes one dump file in each run, for an assertion about the certification data that
-the VC++ 2005 build reports as well. The servers run on.
-
-One more run of the vc80 farm failed while two full builds were running on the same machine: the
-database did not answer a skill request in time. The repetition without other load passed.
-
-### Packets to the client
-
-`tests\compare_packets.py` compares what the farms sent to the same client during "play", with the
-vc80 farm as the reference: v145 x86, v145 x64 and the mixed farms. 96 opcodes are in all
-logs. None has another size, more than 50 are equal byte for byte. The rest differs in object IDs,
-session keys, random numbers and positions, as between two runs of one build.
-
-### Game client
-
-| Client | Farm | Seen |
-|---|---|---|
-| v145 x86 | x64 | login, character selection, world, walking, inventory, exit through the menu; position and logout time were stored |
-| vc80 x86 | x64 | the same |
-| v145 x64 | x64 | the same, also the windows for character, skills, community, alchemy and quests |
-| v145 x64 | x86 and x64, C++20 | login, character selection, a dungeon with monsters, exit through the menu code |
+The 64-bit servers were started and stopped in window and console mode, with `quit`, Ctrl+C, the
+closed window, the stop event and a restart through MachineManager. The 64-bit client was used for
+login, character selection, world, walking, a dungeon with monsters and the windows for inventory,
+character, skills, community, alchemy and quests.
 
 A character that was given skills without skill point costs (38 of the 247 that `world_survey.py`
 learns) ends every client when it enters the world: the skill window of the original checks
-`pSkill->pSkillData->GetData()->m_nReq_Sp`. The vc80 client stops at the same line.
+`pSkill->pSkillData->GetData()->m_nReq_Sp`.
 
 ### Launcher and Replacer.exe
 
@@ -279,38 +194,26 @@ starts the launcher again. All eight files were in the pk2 files byte for byte.
 
 | Build | Seen |
 |---|---|
-| v145 x64 | the patch; the options written to `silkcfg.dat`; Start runs the client, which closes the launcher; Exit |
-| v145 x86 | the patch; the same bytes in `silkcfg.dat`; Exit |
+| x64 | the patch; the options written to `silkcfg.dat`; Start runs the client, which closes the launcher; Exit |
 
 A patch with files outside the pk2 files was not tried.
 
-### Other comparisons
-
-`world_play.py` gives the same 127 results on x86 and x64 servers, `world_survey.py` the same
-answers for all items and monsters.
-
 ## Open
 
-- **Packets between the servers** were not recorded. Their types have the same sizes
-  (`check_packets.py`) and servers of different builds work together.
-- **Image code, XTrap and billing on x64.** There is no 64-bit `XTrap4Server.dll` or billing
-  DLL. `ImageTrans.dll` builds for x64 from the source here, its images were not looked at there. Refusing the 32-bit ones was tested, working ones could not be.
-- **Certification server.** The Rust server in this repository was not built here (no Rust
-  toolchain on the machine).
+- **XTrap and billing.** There is no 64-bit `XTrap4Server.dll` or billing DLL. `ImageTrans.dll` builds
+  from the source here, its images were not looked at.
 - **Linux.** Nothing was compiled or run there. [LINUX.md](LINUX.md) lists what is missing.
-- **Launcher.** It builds here with the MFC of toolset 14.44, because the MFC component of 14.51 is
-  not installed; CI uses the runner's.
 - **Service manager.** It builds. `tests\service_manager.py` talks to the servers in its place; the
   program itself was not clicked through.
 - **Load and time.** The longest run was some hours with a handful of clients. Nothing was tested
   with many players or over days.
 - **Fortress war, job caravans, guild functions and quests** have no scripted test. Their code was
   compiled and read, not played.
-- **64-bit client.** Chat by keyboard, NPCs, fights, skills, teleporting, sound and long sessions
-  were not tested.
+- **Client.** Chat by keyboard, NPCs, fights, skills, teleporting, sound and long sessions were not
+  tested in the 64-bit client.
 - **Dungeon paths of monsters.** In the Tomb of Qin-Shi the servers assert in
   `CRefBlock::GetPortalPoints`: the cell of a monster that walks home is not in the table of its
-  block (cell 541 of 485). x86 and x64 do the same. It was not compared with the original yet.
+  block (cell 541 of 485). It was not compared with the original yet.
 
 ## Bugs fixed on the way
 
@@ -328,66 +231,14 @@ Not caused by a compiler, found by these tests:
 | | the XTrap functions were called when the DLL was missing |
 | | a bound database fetch reserved 4 bytes for each column's indicator, but the row layout spaces them by a `SQLLEN`; on x64 (8-byte `SQLLEN`) loading the reference tables overran the fetch buffer |
 
-## Merging upstream
+## Taking over code written for the 32-bit build
 
-```bat
-git fetch origin
-git switch modernize
-git merge origin/master
-```
-
-Upstream code is x86 code. After a merge:
-
-1. `build.cmd FAST=1 ...`, `build.cmd TOOLSET=vc80 FAST=1 ...` and `build.cmd ARCH=x64 FAST=1 ...`.
-   New code has to compile with both compilers. In the x64 build warnings C4302, C4311 and C4312 (a
-   pointer cut to 32 bits) have to stay at zero in the servers.
-2. New code that includes `<hash_map>` or `<hash_set>` takes `BSLib/StdextHash.h` instead, the
-   current library has neither. Read every new loop over such a container: its order differs between
-   the compilers, see [Hash containers](#hash-containers).
-3. A new `C_ASSERT` with an iterator in the structure needs `BS_LAYOUT`. A structure that goes into
-   a message, a file or a database row takes `BS_WIRE_ASSERT`.
-4. The x64 build does not notice new code that uses a fixed offset, `*(DWORD*)((BYTE*)p + 0x1C)`.
-   Search the merge for it and use the member.
+1. Warnings C4302, C4311 and C4312 (a pointer cut to 32 bits) have to stay at zero in the servers.
+2. A fixed offset, `*(DWORD*)((BYTE*)p + 0x1C)`, compiles and is wrong. Use the member.
+3. `<hash_map>` and `<hash_set>` do not exist any more: `BSLib/StdextHash.h`. Read every new loop over
+   such a container, see [Hash containers](#hash-containers).
+4. A structure that goes into a message, a file or a database row takes `BS_WIRE_ASSERT`.
 5. `build.cmd NO_UI=1 servers gameserver gfxfilemanager`, then
    `python -I tools\check_imports.py build\noui\bin`. New window code in a server shows up here.
-6. `check_packets.py`, then the farm tests.
+6. `check_packets.py` and `check_layouts.py`, then the farm tests.
 7. Files that were added or removed: `python tools\gen_ide_projects.py`.
-
-A push to `modernize` runs the builds, `check_imports.py` and `check_packets.py` in CI. It does not
-fail on the warnings of step 1; look for them in the log of the x64 build.
-
-Conflicts are likely in `targets.py`, `ServerApp.cpp`, `MachineManagerMainProcess.cpp` and in
-message handlers, whose context parameter is now `DWORD_PTR`. For a handler take upstream's body
-and keep the type.
-
-### When upstream takes pull request 22
-
-This branch contains Wegs96's pull request 22 (`ba77caef`), merged in `a795989e`. On 12 December
-2026 it was still open upstream. What a later merge does depends on how upstream takes it. Both
-cases were simulated with `git merge-tree`, with the conflicts of the pull request solved as in
-`a795989e`:
-
-| Upstream takes it as | Conflicts here |
-|---|---|
-| a merge commit | 1, `QuestGameServer.cpp` |
-| a squash or rebase | 56 for the squash: git does not see that the changes are already here |
-
-For a squash, `<squash>` being its commit on `origin/master`:
-
-```bat
-git merge <squash>~1
-git diff a795989e <squash>
-git merge -s ours <squash>
-git merge origin/master
-```
-
-The first line brings everything before the squash. `-s ours` records the squash as merged and
-changes no file, so anything in it that this branch does not have is lost. The `git diff` shows that
-part, next to what the first line has merged already; carry it over by hand. The last line merges the
-rest as usual. After a rebase do the same with the first and last commit of the pull request:
-`<first>~1` in the first line, `<last>` in the other two.
-
-Do not merge a squash the plain way. Apart from the conflicts, git then deletes three files without
-asking: the pull request drops VC++ 2005, this branch brought them back. They are
-`toolchain\fetch_msvc8.ps1`, `JMX_Library\BSLib\allocator.h` and
-`JMX_Library\BSLib\ClientStl\xmemory`. The steps above and a merge commit keep them.

@@ -1,34 +1,15 @@
 #pragma once
 
-// What the compilers of the build (targets.py TOOLSET: VC++ 2005 SP1 and Visual Studio 2026) need
-// to give the same program. Included into every compile ahead of the source (/FI, targets.py), C
-// sources too, so that it is in place before any library header. It declares nothing the sources
-// depend on in the VC++ 2005 build, which is the originals'.
+// Included into every compile ahead of the source (/FI, targets.py), C sources too, so that it is
+// in place before any library header.
 
-// The value of a layout assert that depends on the C++ library or MFC of the compiler:
-//     C_ASSERT(sizeof(CGame) == BS_LAYOUT(0x22E0, 0x2300));
-// is 0x22E0 in the originals (VC++ 2005) and 0x2300 with the current library. Nearly all classes
-// have the same layout with both (std::string 28, vector 16, list / map / set 12, hash_map 40
-// bytes); the members that differ are the library's iterators (8 and 12 bytes) and MFC's classes.
-#if defined(_MSC_VER) && _MSC_VER < 1900
-#define BS_LAYOUT(vc2005, current) (vc2005)
-#else
-#define BS_LAYOUT(vc2005, current) (current)
-#endif
+#ifdef __cplusplus
 
-// What the pooled allocators throw when the memory is used up. VC++ 2005's std::bad_alloc takes a
-// message (the originals pass NULL), the current one takes none.
-#if defined(_MSC_VER) && _MSC_VER < 1900
-#define BS_BAD_ALLOC() std::bad_alloc(NULL)
-#else
-#define BS_BAD_ALLOC() std::bad_alloc()
-#endif
-
-// C_ASSERT pins the layouts of the originals, which are 32-bit: in an x64 build every class with a
-// pointer has another one, so it checks nothing there. BS_WIRE_ASSERT is for what has to be the
-// same everywhere: the structures that go over the network, come out of a file or are a row of the
-// database. (The check of all packet types is tools\check_packets.py.)
-#if defined(_WIN64) && defined(__cplusplus)
+// C_ASSERT records the layouts of the originals next to the classes, for comparing with their code.
+// The originals are 32-bit: a class with a pointer has another layout here, so it checks nothing.
+// BS_WIRE_ASSERT checks what has to stay the same: the structures that go over the network, come
+// out of a file or are a row of the database. (The check of all packet types is
+// tools\check_packets.py.)
 #include <windows.h>
 #ifndef STRSAFE_NO_DEPRECATE
 #define STRSAFE_NO_DEPRECATE
@@ -38,15 +19,8 @@
 #undef C_ASSERT
 // (The expression is still compiled: a sizeof lays a class template out with the packing in effect
 // at the assert, and GObjPC_QuestManager.h depends on that.)
-#define C_ASSERT(e) static_assert((e) || true, "x86 layout")
-#endif
-#if defined(_MSC_VER) && _MSC_VER < 1900
-#define BS_WIRE_ASSERT(e) typedef char __C_ASSERT__[(e)?1:-1]
-#else
+#define C_ASSERT(e) static_assert((e) || true, "layout of the original")
 #define BS_WIRE_ASSERT(e) static_assert(e, #e)
-#endif
-
-#if defined(__cplusplus) && _MSC_VER >= 1900
 
 // What a failed check of the C++ library's checked iterators and subscripts does.
 //
@@ -75,4 +49,4 @@ extern "C++" [[noreturn]] void __cdecl _Xout_of_range(const char*);
 #endif
 #endif
 
-#endif // the current library
+#endif // __cplusplus

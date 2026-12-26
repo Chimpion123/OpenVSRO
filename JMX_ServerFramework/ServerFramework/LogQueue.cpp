@@ -74,16 +74,10 @@ HMODULE LoadServerDll(const char* pszDll)
     DWORD dwError = GetLastError();
     if (dwError == ERROR_BAD_EXE_FORMAT)
     {
-#ifdef _WIN64
         LogPrintf(0x2000000,
-                  "%s cannot be loaded: it is not a 64-bit DLL and this is the x64 build "
-                  "of the server. Use a 64-bit version of the DLL or the x86 build of this server.",
+                  "%s cannot be loaded: it is not a 64-bit DLL. "
+                  "The server needs a 64-bit version of it.",
                   pszDll);
-#else
-        LogPrintf(0x2000000,
-                  "%s cannot be loaded: it is not a 32-bit DLL and this is the x86 build "
-                  "of the server.", pszDll);
-#endif
     }
     else if (dwError == ERROR_MOD_NOT_FOUND)
     {

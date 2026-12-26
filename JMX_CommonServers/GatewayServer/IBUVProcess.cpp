@@ -101,11 +101,7 @@ WCHAR* CIBUVProcess::GetCharSet()
 }
 
 // int fnImageTransToMemW(BYTE*, long, long, long, wchar_t*, long x 7), as the compiler writes it.
-#ifdef _WIN64
 #define IMAGETRANS_TO_MEM_W_NAME "?fnImageTransToMemW@@YAHPEAEJJJPEA_WJJJJJJJ@Z"
-#else
-#define IMAGETRANS_TO_MEM_W_NAME "?fnImageTransToMemW@@YAHPAEJJJPA_WJJJJJJJ@Z"
-#endif
 
 CIBUVProcess::CIBUVProcess()
 {

@@ -1,23 +1,18 @@
-r"""Compares the packet types of an x86 and an x64 build: the bytes to the client and between the
-servers have to be the same in both.
+r"""Checks the packet types: the bytes to the client and between the servers have to stay the same.
 
-    build.cmd WIRE_CHECK=1 servers gameserver
-    build.cmd WIRE_CHECK=1 ARCH=x64 servers gameserver
-    python tools\check_packets.py [build\wire\obj build\x64\wire\obj]
+    build.cmd WIRE_CHECK=1 servers gameserver smc_all launcher replacer gfxfilemanager client
+    python -I tools\check_packets.py [--update] [build\wire\obj]
 
 A WIRE_CHECK build leaves the symbol BSWireType<T, sizeof(T)>::Mark in an object for every type T
 that the object writes into or reads from a message, a byte stream or a reference data row
-(JMX_Library\BSLib\WireCheck.h). Per object, both builds must hold the same types with the same
-sizes: a DWORD that became a DWORD_PTR is another type, a struct with a pointer has another size,
-and a pointer itself is refused in both. Exit code 1 with a list when something differs.
+(JMX_Library\BSLib\WireCheck.h). tests\expected\PacketTypes.txt lists them per object with their
+sizes; it was made from a build whose types were the same as those of the 32-bit build. A DWORD
+that became a DWORD_PTR is another type, a structure that got a pointer has another size, a
+character array sent raw instead of as a string is the type char[N]. A pointer itself is always
+refused.
 
-The same comparison between compilers shows a call that takes another overload (a character array
-sent raw instead of as a string is the type char[N] in one build only):
-
-    build.cmd WIRE_CHECK=1 TOOLSET=vc80 servers gameserver
-    python tools\check_packets.py build\vc80\wire\obj build\wire\obj
-
-Here the objects that only one build has are not counted.
+Exit code 1 with a list when something differs. After a change that is meant (a new message, a new
+source file) --update writes the file again; its diff shows what goes over the network now.
 """
 
 import os
@@ -25,9 +20,9 @@ import re
 import struct
 import sys
 
-# ?Mark@?$BSWireType@<type and size>@@SAXXZ (static void __cdecl); x86 and x64 decorate it alike
-# but for the pointers in T ("E": __ptr64).
+# ?Mark@?$BSWireType@<type and size>@@SAXXZ (static void __cdecl)
 MARK = re.compile(rb'\?Mark@\?\$BSWireType@(.+)@@SAXXZ$')
+EXPECTED = os.path.join('tests', 'expected', 'PacketTypes.txt')
 BIGOBJ = bytes.fromhex('c7a1bad1eebaa94baf20faf66aa4dcb8')
 
 
@@ -74,7 +69,7 @@ def objects(root):
 
 SIMPLE = {'C': 'signed char', 'D': 'char', 'E': 'BYTE', 'F': 'short', 'G': 'WORD', 'H': 'int',
           'I': 'UINT', 'J': 'long', 'K': 'DWORD', 'M': 'float', 'N': 'double',
-          '_J': '__int64', '_K': 'unsigned __int64 (DWORD_PTR of x64)', '_N': 'bool',
+          '_J': '__int64', '_K': 'unsigned __int64', '_N': 'bool',
           '_W': 'wchar_t'}
 
 
@@ -99,31 +94,54 @@ def readable(text):
     return '%s, %d bytes' % (name, number(size))
 
 
+def compare(expected, lines, update):
+    """Compares lines with the committed file, or writes it. A line that starts without a blank
+    names the block the blank ones below belong to. Returns the differences."""
+    if update:
+        with open(expected, 'w', encoding='ascii', newline='\n') as f:
+            f.write('\n'.join(lines) + '\n')
+        print('wrote', expected)
+        return []
+
+    def blocks(text):
+        found, block = {}, None
+        for line in text:
+            if not line.startswith(' '):
+                block = found.setdefault(line, [])
+            else:
+                block.append(line.strip())
+        return found
+    with open(expected, encoding='ascii') as f:
+        old, new = blocks(f.read().splitlines()), blocks(lines)
+    errors = ['%s: only in %s' % (n, expected) for n in sorted(set(old) - set(new))]
+    errors += ['%s: not in %s' % (n, expected) for n in sorted(set(new) - set(old))]
+    for name in sorted(set(old) & set(new)):
+        errors += ['%s: gone: %s' % (name, t) for t in old[name] if t not in new[name]]
+        errors += ['%s: new: %s' % (name, t) for t in new[name] if t not in old[name]]
+    return errors
+
+
 def main():
-    roots = sys.argv[1:] or ['build\\wire\\obj', 'build\\x64\\wire\\obj']
-    if len(roots) != 2:
+    args = sys.argv[1:]
+    update = '--update' in args
+    folders = [a for a in args if a != '--update'] or ['build\\wire\\obj']
+    if len(folders) != 1:
         sys.exit(__doc__)
-    x86, x64 = objects(roots[0]), objects(roots[1])
-    errors = []
-    compilers = 'vc80' in roots[0] + roots[1]
-    for name in () if compilers else sorted(set(x86) ^ set(x64)):
-        errors.append('%s: only in %s' % (name, roots[0] if name in x86 else roots[1]))
-    total, types = 0, set()
-    left, right = ('first', 'second') if compilers else ('x86', 'x64')
-    for name in sorted(set(x86) & set(x64)):
-        a, b = x86[name], x64[name]
-        total += len(a)
-        types |= a
-        errors += ['%s: %s only: %s' % (name, left, readable(t)) for t in sorted(a - b)]
-        errors += ['%s: %s only: %s' % (name, right, readable(t)) for t in sorted(b - a)]
-        errors += ['%s: a pointer in a packet: %s' % (name, readable(t))
-                   for t in sorted(a & b) if t.startswith('P')]
-    if not total:
-        errors.append('no packet types found: are these WIRE_CHECK=1 builds?')
+    found = {n: t for n, t in objects(folders[0]).items() if t}
+    if not found:
+        sys.exit('no packet types found: is %s a WIRE_CHECK=1 build?' % folders[0])
+    errors = ['%s: a pointer in a packet: %s' % (name, readable(t))
+              for name in sorted(found) for t in sorted(found[name]) if t.startswith('P')]
+    lines = []
+    for name in sorted(found):
+        lines.append(name)
+        lines += ['  ' + t for t in sorted(readable(t) for t in found[name])]
+    errors += compare(EXPECTED, lines, update)
     for e in errors:
         print(e)
     print('%d objects, %d uses, %d types, %d differences'
-          % (len(set(x86) & set(x64)), total, len(types), len(errors)))
+          % (len(found), sum(map(len, found.values())), len(set().union(*found.values())),
+             len(errors)))
     return 1 if errors else 0
 
 

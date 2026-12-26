@@ -1,7 +1,6 @@
 // ThreadDep.cpp: the threads of BSLib with data execution prevention on.
 //
-// Turns DEP on for the process for good (what /NXCOMPAT does for the servers; the x86 exes of
-// other builds may run without), checks that code in heap memory faults, then starts threads
+// Turns DEP on for the process for good (what /NXCOMPAT does for the servers), checks that code in heap memory faults, then starts threads
 // through CSimpleThread - the originals started them through a code thunk inside the object
 // (docs/original-bugs THREAD-001) - and lets each run and end.
 
@@ -58,13 +57,6 @@ int main()
     BOOL bPermanent = FALSE;
     if (pfnGet && pfnGet(GetCurrentProcess(), &dwFlags, &bPermanent))
         printf("ThreadDep: DEP at the start %lu, permanent %d\n", dwFlags, bPermanent);
-#if _MSC_VER >= 1900 && defined(_M_IX86)
-    if (!(dwFlags & 1))
-    {
-        printf("ThreadDep: FAILED, the exe is not linked with /NXCOMPAT\n");
-        return 1;
-    }
-#endif
     if (pfnSet)
         pfnSet(1);          // fails when it is on for good already
     if (!HeapCodeFaults())

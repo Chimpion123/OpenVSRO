@@ -50,7 +50,6 @@
     <ClCompile Include="..\JMX_Library\BSLib\Util\TimeSpan.cpp"><Filter>Util</Filter></ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\JMX_Library\BSLib\allocator.h" />
     <ClInclude Include="..\JMX_Library\BSLib\allocator_nonthread.h" />
     <ClInclude Include="..\JMX_Library\BSLib\BSAlloc.h" />
     <ClInclude Include="..\JMX_Library\BSLib\BSDebug.h" />
@@ -66,7 +65,6 @@
     <ClInclude Include="..\JMX_Library\BSLib\SingletonT.h" />
     <ClInclude Include="..\JMX_Library\BSLib\StdextHash.h" />
     <ClInclude Include="..\JMX_Library\BSLib\Toolset.h" />
-    <ClInclude Include="..\JMX_Library\BSLib\Vc143Compat.h" />
     <ClInclude Include="..\JMX_Library\BSLib\WireCheck.h" />
     <ClInclude Include="..\JMX_Library\BSLib\WirePtr.h" />
     <ClInclude Include="..\JMX_Library\BSLib\DB\CustomAllocator.h"><Filter>DB</Filter></ClInclude>

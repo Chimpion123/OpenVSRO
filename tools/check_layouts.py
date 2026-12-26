@@ -1,18 +1,15 @@
-r"""Compares the field layouts of the structures that go over the network or into a file between two
-builds, an x86 and an x64 one (or VC++ 2005 and the current compiler):
+r"""Checks the field layouts of the structures that go over the network or into a file:
 
-    build.cmd WIRE_CHECK=1 servers gameserver
-    build.cmd WIRE_CHECK=1 ARCH=x64 servers gameserver
-    python tools\check_layouts.py [build\wire build\x64\wire]
+    build.cmd WIRE_CHECK=1 servers gameserver smc_all launcher replacer gfxfilemanager client
+    python -I tools\check_layouts.py [--update] [build\wire]
 
-tools\check_packets.py compares the size of every such type. That misses a member that moved
-while the size stayed the same: {DWORD a; __int64 b;} and {void* a; __int64 b;} both have 16 bytes
-on x86 and on x64, because the padding takes up the wider pointer. This script reads the types out
-of the PDB files (<folder>\bin\*.pdb), takes every type a WIRE_CHECK build marked in the objects
-(<folder>\obj), breaks it down to its plain fields and compares offset, size and kind of each.
-A pointer in such a type is an error too, unless the type is in POINTERS_ALLOWED.
+tools\check_packets.py checks the size of every such type. That misses a member that moved while
+the size stayed the same: {DWORD a; __int64 b;} and {void* a; __int64 b;} both have 16 bytes. This
+script reads the types out of the PDB files (<folder>\bin\*.pdb), takes every type the build marked
+in the objects (<folder>\obj), breaks it down to its plain fields and compares offset, size and
+kind of each with tests\expected\PacketLayouts.txt. A pointer in such a type is an error too.
 
-Exit code 1 with a list when something differs.
+Exit code 1 with a list when something differs; --update writes the file again.
 """
 import os
 import re
@@ -22,9 +19,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_packets  # noqa: E402
 
-# Structures that carry a pointer of the sending process which nobody reads (the originals send
-# them like that). Their pointer is a 4-byte slot in every build, see BSLib\WirePtr.h.
-POINTERS_ALLOWED = {'SERVER_BODY', 'CERT_SHARD', 'CERT_FARM_CONTENT'}
+EXPECTED = os.path.join('tests', 'expected', 'PacketLayouts.txt')
 
 SIMPLE = {0x10: ('i', 1), 0x20: ('u', 1), 0x68: ('i', 1), 0x69: ('u', 1), 0x70: ('i', 1),
           0x7c: ('u', 1), 0x30: ('b', 1), 0x11: ('i', 2), 0x21: ('u', 2), 0x71: ('u', 2),
@@ -107,7 +102,7 @@ class Types:
         if kind == 0x1001:                      # LF_MODIFIER
             return self.leaves(struct.unpack_from('<I', d, pos + 4)[0], base, depth)
         if kind == 0x1002:                      # LF_POINTER
-            size = struct.unpack_from('<I', d, pos + 8)[0] >> 13 & 0x3f or 4   # VC++ 2005 writes 0
+            size = struct.unpack_from('<I', d, pos + 8)[0] >> 13 & 0x3f
             return [(base, 'pointer', size)], size
         if kind == 0x1507:                      # LF_ENUM
             return self.leaves(struct.unpack_from('<I', d, pos + 8)[0], base, depth)
@@ -201,40 +196,33 @@ def marked_names(folder):
 
 
 def main():
-    roots = [a for a in sys.argv[1:] if not a.startswith('-')] or ['build\\wire', 'build\\x64\\wire']
-    if len(roots) != 2:
+    args = sys.argv[1:]
+    update = '--update' in args
+    folders = [a for a in args if a != '--update'] or ['build\\wire']
+    if len(folders) != 1:
         sys.exit(__doc__)
-    names = marked_names(roots[0]) | marked_names(roots[1])
-    left, right = pdb_types(roots[0]), pdb_types(roots[1])
-    errors, checked, missing = set(), set(), set(names)
-    for pdb in sorted(set(left) & set(right)):
-        a, b = left[pdb], right[pdb]
-        for name in names:
-            if name not in a.named or name not in b.named:
-                continue
-            missing.discard(name)
-            checked.add(name)
-            la, sa = a.leaves(a.named[name][0])
-            lb, sb = b.leaves(b.named[name][0])
-            la, lb = sorted(la), sorted(lb)
-            if sa != sb:
-                errors.add('%s (%s): %d and %d bytes' % (name, pdb, sa, sb))
-            if name in POINTERS_ALLOWED:
-                # (checked for the same offset and 4 bytes: u4 is the handle of the x64 build)
-                la, lb = ([(o, 'u' if k == 'pointer' and n == 4 else k, n) for o, k, n in x]
-                          for x in (la, lb))
-            if la != lb:
-                first = next((p for p in zip(la, lb) if p[0] != p[1]), (la[-1:], lb[-1:]))
-                errors.add('%s (%s): the fields differ, first %s and %s' % ((name, pdb) + first))
-            if name not in POINTERS_ALLOWED and any('pointer' in k for _, k, _ in la + lb):
+    names = marked_names(folders[0])
+    errors, layouts = set(), {}
+    for pdb, types in pdb_types(folders[0]).items():
+        for name in names & set(types.named):
+            fields, size = types.leaves(types.named[name][0])
+            fields = sorted(fields)
+            if any('pointer' in kind for _, kind, _ in fields):
                 errors.add('%s (%s): has a pointer' % (name, pdb))
-    for e in sorted(errors):
+            layout = ['%s, %d bytes' % (name, size)] + ['  %d %s %d' % f for f in fields]
+            if layouts.setdefault(name, layout) != layout:
+                errors.add('%s (%s): not the same in every program' % (name, pdb))
+    if not layouts:
+        sys.exit('no structures found: is %s a WIRE_CHECK=1 build?' % folders[0])
+    missing = names - set(layouts)
+    lines = [line for name in sorted(layouts) for line in layouts[name]]
+    lines += ['not in a PDB file: ' + name for name in sorted(missing)]
+    errors = sorted(errors) + check_packets.compare(EXPECTED, lines, update)
+    for e in errors:
         print(e)
-    for name in sorted(missing):
-        print('not in a pair of PDB files: ' + name)
-    print('%d structures compared field by field, %d differences, %d not found'
-          % (len(checked), len(errors), len(missing)))
-    return 1 if errors or not checked else 0
+    print('%d structures checked field by field, %d differences, %d in no PDB file'
+          % (len(layouts), len(errors), len(missing)))
+    return 1 if errors else 0
 
 
 if __name__ == '__main__':

@@ -655,7 +655,7 @@ int CQuestBase::RegisterAtItemObj(const char* pszCodeName)
         BSAssertFail();
         return 0;
     }
-    const DWORD dwRefObjID = (DWORD)((const RefObjCommon*)pRefObj)->ID;     // +8 on x86
+    const DWORD dwRefObjID = (DWORD)((const RefObjCommon*)pRefObj)->ID;     // +8 in the original
     RefObjQuestIDMap::iterator it = g_mapRefObjItemQuestIDs.find(dwRefObjID);
     if (it == g_mapRefObjItemQuestIDs.end())
     {

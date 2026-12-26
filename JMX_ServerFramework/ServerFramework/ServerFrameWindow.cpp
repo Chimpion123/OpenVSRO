@@ -41,25 +41,9 @@ namespace
 LVITEMA s_LogItem;          // 0x53DE18
 char    s_szLogTime[255];   // 0x53DD08
 
-// The Visual Studio release and platform toolset of the compiler that built this file (its own
-// _MSC_VER), for the footer: "VS 2026 (v145" there, closed after the cl version.
-#if _MSC_VER >= 1950
-#define OPENVSRO_BUILD_TOOLS "VS 2026 (v145"
-#elif _MSC_VER >= 1930
-#define OPENVSRO_BUILD_TOOLS "VS 2022 (v143"
-#elif _MSC_VER >= 1920
-#define OPENVSRO_BUILD_TOOLS "VS 2019 (v142"
-#elif _MSC_VER >= 1910
-#define OPENVSRO_BUILD_TOOLS "VS 2017 (v141"
-#elif _MSC_VER >= 1400
-#define OPENVSRO_BUILD_TOOLS "VC++ 2005 (vc80"
-#else
-#define OPENVSRO_BUILD_TOOLS "VS 2015 or older (v140"
-#endif
-
 // Not in the original: the one-line footer
-// "<x86 | x64> | <Release | FAST> | VS <release> (<toolset>, MSVC <cl version>) | Built <date time>"
-// at the bottom of the window. The build tools are those of the compiler that built this file
+// "x64 | <Release | FAST> | VS 2026 (v145, MSVC <cl version>) | Built <date time>"
+// at the bottom of the window. The compiler version is that of this file
 // (_MSC_VER / _MSC_FULL_VER: MSVC 19.52.37025 is cl 19.52, toolset 14.52); the time is when the
 // module was linked (the TimeDateStamp of its own PE header, in local time), so it is right even
 // when this library was not recompiled.
@@ -82,18 +66,13 @@ void CreateBuildInfoFooter(CServerFrameWindow* pFrame, HINSTANCE hInstance)
             strftime(szBuilt, sizeof(szBuilt), "%Y-%m-%d %H:%M:%S", &tmLocal);
     }
     char szText[192];
-    StringCchPrintfA(szText, sizeof(szText), "%s | %s | %s, MSVC %d.%02d.%05d) | Built %s",
-#ifdef _WIN64
-                     "x64",
-#else
-                     "x86",
-#endif
+    StringCchPrintfA(szText, sizeof(szText), "x64 | %s | VS 2026 (v145, MSVC %d.%02d.%05d) | Built %s",
 #ifdef OPENVSRO_FAST_BUILD
                      "FAST",
 #else
                      "Release",
 #endif
-                     OPENVSRO_BUILD_TOOLS, _MSC_VER / 100, _MSC_VER % 100,
+                     _MSC_VER / 100, _MSC_VER % 100,
                      (int)(_MSC_FULL_VER % 100000), szBuilt);
 
     HWND hFooter = CreateWindowExA(0, STATUSCLASSNAMEA, szText,

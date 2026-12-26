@@ -484,7 +484,7 @@ int CPrimSound::CreateSoundBuffer(const LString* pName, int nLoop)
     // parameter block (or the module default when the 3D flag bit is clear).
     DSBUFFERDESC desc;
     memset(&desc, 0, sizeof(desc));
-    desc.dwSize        = sizeof(desc);   // 36 (40 on x64)
+    desc.dwSize        = sizeof(desc);   // 40 (36 in the original)
     desc.dwFlags       = m_desc.dwFlags;
     desc.dwBufferBytes = (DWORD)dataSize;
     desc.lpwfxFormat   = const_cast<WAVEFORMATEX*>(wave.GetFormat());

@@ -1,15 +1,15 @@
-r"""Downloads D3DX 9 for the 64-bit client (build.cmd ARCH=x64 client) into toolchain\d3dx:
+r"""Downloads D3DX 9 for the client (build.cmd client) into toolchain\d3dx:
 
     python -I toolchain\fetch_d3dx.py
 
-The static d3dx9.lib of the 32-bit client comes from the DirectX 9.0 SDK, which has no 64-bit
-libraries. The last D3DX 9 (d3dx9_43.dll, DirectX SDK of June 2010) does. Microsoft publishes its
-headers, import libraries and DLLs as the NuGet package Microsoft.DXSDK.D3DX, pinned here by its
-version and SHA-256. The other DirectX headers and libraries are in the Windows SDK.
+The original client has the D3DX of the DirectX 9.0 SDK built in, which exists as a 32-bit library
+only. The last D3DX 9 (d3dx9_43.dll, DirectX SDK of June 2010) has a 64-bit one. Microsoft
+publishes its headers, import libraries and DLLs as the NuGet package Microsoft.DXSDK.D3DX, pinned
+here by its version and SHA-256. The other DirectX headers and libraries are in the Windows SDK.
 
     toolchain\d3dx\Include       d3dx9*.h
     toolchain\d3dx\Lib\x64       d3dx9.lib
-    toolchain\d3dx\bin\x64       D3DX9_43.dll, which the 64-bit client needs next to it
+    toolchain\d3dx\bin\x64       D3DX9_43.dll, which the client needs next to it
 """
 import hashlib
 import io

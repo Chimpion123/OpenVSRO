@@ -30,11 +30,7 @@ static bool  g_bDbgHelpFailed;
 static HMODULE g_hDbgHelp;
 
 // The functions that take addresses have another name for 64-bit ones; <dbghelp.h> maps the types.
-#ifdef _WIN64
 #define DBGHELP_NAME(name) name "64"
-#else
-#define DBGHELP_NAME(name) name
-#endif
 
 typedef BOOL  (WINAPI* PFN_STACKWALK)(DWORD, HANDLE, HANDLE, LPSTACKFRAME, PVOID,
                                       PREAD_PROCESS_MEMORY_ROUTINE,
@@ -118,7 +114,6 @@ static void BuildSymbolSearchPath(char* pszPath)
 HMODULE BSLoadDbgHelp()
 {
     HMODULE hModule = LoadLibraryA("dbghelp.dll");
-#ifdef _WIN64
     // Next to the servers is the 32-bit one of the originals, which hides that of Windows.
     if (!hModule)
     {
@@ -130,7 +125,6 @@ HMODULE BSLoadDbgHelp()
             hModule = LoadLibraryA(szPath);
         }
     }
-#endif
     return hModule;
 }
 
@@ -430,7 +424,6 @@ static void WalkStack(CONTEXT* pContext)
     FrameVector frames;
     STACKFRAME sf;
     memset(&sf, 0, sizeof(sf));
-#ifdef _WIN64
     // The stack walk unwinds this context as it goes.
     CONTEXT context = *pContext;
     const DWORD dwMachine = IMAGE_FILE_MACHINE_AMD64;
@@ -438,13 +431,6 @@ static void WalkStack(CONTEXT* pContext)
     sf.AddrFrame.Offset = context.Rbp;
     sf.AddrStack.Offset = context.Rsp;
     void* pWalkContext = &context;
-#else
-    const DWORD dwMachine = IMAGE_FILE_MACHINE_I386;
-    sf.AddrPC.Offset = pContext->Eip;
-    sf.AddrFrame.Offset = pContext->Ebp;
-    sf.AddrStack.Offset = pContext->Esp;
-    void* pWalkContext = NULL;
-#endif
     sf.AddrPC.Mode = AddrModeFlat;
     sf.AddrFrame.Mode = AddrModeFlat;
     sf.AddrStack.Mode = AddrModeFlat;

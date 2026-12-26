@@ -482,7 +482,7 @@ def describe(b, o):
         return result
 
     tests = [test(name, cc(['tests\\%s.cpp' % name]) + LIBS + GATEWAY_SYSLIBS)
-             for name in ('StlChecks', 'ThreadDep', 'LockFree')]
+             for name in ('StlChecks', 'ThreadDep', 'LockFree', 'ChunkPool')]
     # The committed output is that of the originals' compiler (VC++ 2005), but for what 64 bits change.
     expected = 'tests\\expected\\CrtRuntime.txt'
     tests.append(test('CrtRuntime', cc(['tests\\CrtRuntime.cpp']) + LIBS + GATEWAY_SYSLIBS,
@@ -796,6 +796,7 @@ BSLIB = files(r"""
     JMX_Library\BSLib\thread\Task.cpp
     JMX_Library\BSLib\thread\System.cpp
     JMX_Library\BSLib\thread\ServiceObject.cpp
+    JMX_Library\BSLib\ChunkAllocator.cpp            # not in the original (the pools' common code)
     JMX_Library\BSLib\file\IFile.cpp
     JMX_Library\BSLib\file\FileMem.cpp
     JMX_Library\BSLib\file\FileLegacy.cpp
@@ -806,6 +807,7 @@ BSLIB = files(r"""
     JMX_Library\BSLib\Util\StringUtil.cpp
     JMX_Library\BSLib\Util\Registry.cpp
     JMX_Library\BSLib\DB\Database.cpp
+    JMX_Library\BSLib\DB\CustomAllocator.cpp        # not in the original
     JMX_Library\BSLib\DB\DBQuery.cpp
     JMX_Library\BSLib\Util\StringCheck.cpp
     JMX_Library\BSLib\NewSchedule\Schedule.cpp
@@ -1559,6 +1561,7 @@ GS = files(r"""
     JMX_Library\BSNet\MsgPool.cpp
     JMX_Library\BSNet\Msg.cpp
     JMX_Library\BSLib\DB\Database.cpp
+    JMX_Library\BSLib\DB\CustomAllocator.cpp        # not in the original
     JMX_Library\BSLib\Util\TimeSpan.cpp
     JMX_Library\BSLib\Util\FStream.cpp
     JMX_Library\BSLib\thread\SynchObject.cpp
@@ -1580,6 +1583,7 @@ GS = files(r"""
     JMX_Library\BSLib\thread\Task.cpp
     JMX_Library\BSLib\thread\System.cpp
     JMX_Library\BSLib\thread\ServiceObject.cpp
+    JMX_Library\BSLib\ChunkAllocator.cpp            # not in the original (the pools' common code)
     JMX_Library\BSNet\Proactor.cpp
     JMX_Library\BSNet\Maintainer.cpp
     JMX_Library\BSLib\thread\threadmanager.cpp
@@ -2755,6 +2759,7 @@ CLIENT = files(r"""
     JMX_Library\BSLib\thread\Task.cpp
     JMX_Library\BSLib\thread\System.cpp
     JMX_Library\BSLib\thread\ServiceObject.cpp
+    JMX_Library\BSLib\ChunkAllocator.cpp            # not in the original (the pools' common code)
     JMX_Library\BSLib\file\IFile.cpp
     JMX_Library\BSLib\file\FileMem.cpp
     JMX_Library\BSLib\file\FileLegacy.cpp

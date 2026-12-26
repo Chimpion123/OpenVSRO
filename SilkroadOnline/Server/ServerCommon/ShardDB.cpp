@@ -159,15 +159,14 @@ void CShardDB::Disconnect()
 // Propagate a failed registration before any caller can consume a partial table set.
 struct SHARD_TABLE_DEF
 {
-    CDBTableInfo*                       pInfo;
-    CTableKeeper::PFN_CREATE_ALLOCATOR  pfnCreateAllocator;
-    unsigned int                        nIndex;
-    BOOL                                bMT;
-    BOOL                                bDescribe;
+    CDBTableInfo*   pInfo;
+    unsigned int    nIndex;
+    BOOL            bMT;
+    BOOL            bDescribe;
 };
 
 #define SHARD_TABLE(record_class, slot, mt, describe) \
-    { &record_class::s_TableInfo, &TableKeeper_CreateAllocator<record_class>, slot, mt, describe }
+    { &record_class::s_TableInfo, slot, mt, describe }
 
 // RegisterRefTables, always first.
 static const SHARD_TABLE_DEF s_aRefClimate[] =
@@ -430,8 +429,7 @@ static BOOL ShardDB_RegisterTables(CTableKeeper& keeper, const SHARD_TABLE_DEF (
     for (int i = 0; i < nCount; ++i)
     {
         const SHARD_TABLE_DEF& def = aTable[i];
-        if (!keeper.RegisterTable(def.nIndex, def.pInfo, def.pfnCreateAllocator, def.bMT,
-                                  def.bDescribe))
+        if (!keeper.RegisterTable(def.nIndex, def.pInfo, def.bMT, def.bDescribe))
             return FALSE;
     }
     return TRUE;

@@ -488,9 +488,9 @@ struct RefGameWorldGroupConfig
 // Base of the item / character / structure records (no factory, slots 2 and 3 pure).
 class CRefObjDerived : public CDBRecStream
 {
-    BS_DECLARE_RUNTIME_CLASS(CRefObjDerived)
-
 public:
+    static CRuntimeClass classCRefObjDerived;
+
     CRefObjDerived();
     virtual ~CRefObjDerived();
 };

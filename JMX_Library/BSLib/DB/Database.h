@@ -139,20 +139,28 @@ public:
     // SR_ShardManager 0x402c70 (CDBRecord::GetData): offset of the row data in the record
     // object, set by the application's table description.
     int             m_nDataOffset;      // +104
+    // Not in the original: makes a record of m_pRecordClass in memory of its size. The record pools
+    // (CCustomAllocator) work with it instead of a copy of their code per record class.
+    void            (*m_pfnConstruct)(void* pMemory);
 };
 
 // Base of the record objects (24 bytes). The Gateway contains no record class, so the
 // constructor and slot 2 are not known; the slots the library calls are 3..7.
 class CDBRecord : public CBase
 {
-    BS_DECLARE_RUNTIME_CLASS(CDBRecord)                                     // 0
-
 public:
+    static CRuntimeClass classCDBRecord;
+
+    // The record class of the description. One function instead of the original's copy per record
+    // class; the abstract classes between CDBRecord and a record have no override either.
+    virtual CRuntimeClass* GetRuntimeClass() const;                         // 0
+
     CDBRecord();
     virtual ~CDBRecord();                                                   // 1
 
-    // SR_ShardManager (e.g. CRefLevel 0x51f340): the table name of the description.
-    virtual const char* GetTableName() = 0;                                 // 2
+    // SR_ShardManager (e.g. CRefLevel 0x51f340): the table name of the description. The original
+    // has a copy per record class.
+    virtual const char* GetTableName();                                     // 2
     virtual CDBTableInfo* GetTableInfo() = 0;                               // 3
     // Called once after creation with CDBTableInfo::m_nRowSize.
     // SR_ShardManager 0x402c90: asserts that the description has field groups, then InitData.
@@ -207,9 +215,9 @@ public:
 // with m_nReadPos and m_nFieldCount.
 class CDBRecStream : public CDBRecord
 {
-    BS_DECLARE_RUNTIME_CLASS(CDBRecStream)
-
 public:
+    static CRuntimeClass classCDBRecStream;
+
     CDBRecStream();                                                         // 0x61a850
     virtual ~CDBRecStream();                                                // 1 (0x61a7b0)
 

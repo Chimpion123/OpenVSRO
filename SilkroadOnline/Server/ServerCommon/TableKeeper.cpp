@@ -104,8 +104,7 @@ void RefTableVector_DeleteAll(CReferenceData* pData)
     pData->m_pTables = NULL;
 }
 
-BOOL CTableKeeper::RegisterTable(unsigned int nIndex, CDBTableInfo* pInfo,
-                                 PFN_CREATE_ALLOCATOR pfnCreateAllocator, BOOL bMT, BOOL bDescribe)
+BOOL CTableKeeper::RegisterTable(unsigned int nIndex, CDBTableInfo* pInfo, BOOL bMT, BOOL bDescribe)
 {
     CDBTable* pTable = NULL;
     try
@@ -122,7 +121,7 @@ BOOL CTableKeeper::RegisterTable(unsigned int nIndex, CDBTableInfo* pInfo,
         if (!pTable)
             return FALSE;
         CDBSessionMgr* pSession = (bDescribe == 1) ? m_pSession : NULL;
-        _record_allocator* pAllocator = pfnCreateAllocator(pTable, bMT);
+        _record_allocator* pAllocator = new CCustomAllocator(pTable, pInfo, bMT == 1);
         if (!pAllocator || !pTable->Open(pInfo, pSession, pAllocator))
         {
             BSMessageBoxPrintf("DBTable Registering Failed: %s", pInfo->m_strTable.c_str());
@@ -142,21 +141,26 @@ BOOL CTableKeeper::RegisterTable(unsigned int nIndex, CDBTableInfo* pInfo,
     return FALSE;
 }
 
-void DBRecord_FillTableInfo(CDBTableInfo& info, const char* pszTable, DWORD dwFlags,
-                            const DBRecordColumnDef* pColumns, int nColumns,
-                            CRuntimeClass* pRecordClass, int nDataOffset)
+void __stdcall DBRecord_DeleteObject(CBase* pObject)
 {
-    info.m_strTable.assign(pszTable, strlen(pszTable));
-    info.m_dwFlags = dwFlags;
+    if (pObject)
+        delete pObject;
+}
+
+CDBTableInfo DBRecord_MakeTableInfo(const DBRecordDef& recordDef)
+{
+    CDBTableInfo info = {};
+    info.m_strTable.assign(recordDef.pszTable, strlen(recordDef.pszTable));
+    info.m_dwFlags = recordDef.dwFlags;
     for (int nGroup = DBGROUP_KEY; nGroup <= DBGROUP_ALL; ++nGroup)
     {
         DB_FIELD_GROUP group;
         info.m_mapGroups.insert(DBFieldGroupMap::value_type(nGroup, group));
     }
     DBColumnInfo column;
-    for (int i = 0; i < nColumns; ++i)
+    for (int i = 0; i < recordDef.nColumns; ++i)
     {
-        const DBRecordColumnDef& def = pColumns[i];
+        const DBRecordColumnDef& def = recordDef.pColumns[i];
         if (def.nIndex > 0)
         {
             char szIndex[0x200];
@@ -173,8 +177,9 @@ void DBRecord_FillTableInfo(CDBTableInfo& info, const char* pszTable, DWORD dwFl
             column.nSize = def.nSize;
         info.m_mapGroups[def.nGroup].vecColumns.push_back(column);
     }
-    info.m_pRecordClass = pRecordClass;
-    info.m_nDataOffset = nDataOffset;
+    info.m_pRecordClass = recordDef.pRecordClass;
+    info.m_nDataOffset = recordDef.nDataOffset;
+    info.m_pfnConstruct = recordDef.pfnConstruct;
     for (DBFieldGroupMap::iterator it = info.m_mapGroups.begin(); it != info.m_mapGroups.end();
          ++it)
     {
@@ -182,4 +187,5 @@ void DBRecord_FillTableInfo(CDBTableInfo& info, const char* pszTable, DWORD dwFl
         for (DBColumnVector::iterator col = columns.begin(); col != columns.end(); ++col)
             col->nOffset -= info.m_nDataOffset;
     }
+    return info;
 }

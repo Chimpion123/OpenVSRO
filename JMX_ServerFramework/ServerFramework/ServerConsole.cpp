@@ -307,7 +307,6 @@ void OnLog(const char* pszWhat)
     }
 }
 
-#ifdef JMX_FRAMEWORK_2011
 void OnSuspected(const char* pszWhat)
 {
     if (!lstrcmpiA(pszWhat, "register"))
@@ -319,7 +318,6 @@ void OnSuspected(const char* pszWhat)
     else
         Print("suspected register | unregister | show");
 }
-#endif
 
 void OnQuit()
 {
@@ -341,10 +339,8 @@ void OnHelp()
     Print("dump [version | msg | custom | all]     diagnostic dump");
     Print("log save | clear | saveclear            the log lines since the start (at most %d)",
           MAX_HISTORY);
-#ifdef JMX_FRAMEWORK_2011
     Print("suspected register | unregister | show  suspected users (SR_ShardManager)");
     Print("reload                                  quest scripts (SR_GameServer)");
-#endif
     Print("quit                                    stops the server (as Ctrl+C)");
 }
 
@@ -534,12 +530,10 @@ void ServerConsole_OnCommand(LPOVERLAPPED pCommand)
         OnDump(strArg.c_str());
     else if (!lstrcmpiA(psz, "log"))
         OnLog(strArg.c_str());
-#ifdef JMX_FRAMEWORK_2011
     else if (!lstrcmpiA(psz, "suspected"))
         OnSuspected(strArg.c_str());
     else if (!lstrcmpiA(psz, "reload"))
         g_pServerApp->OnFrameCommand();
-#endif
     else if (!lstrcmpiA(psz, "quit") || !lstrcmpiA(psz, "exit") || !lstrcmpiA(psz, "stop"))
         OnQuit();
     else if (!lstrcmpiA(psz, "help") || !strcmp(psz, "?"))

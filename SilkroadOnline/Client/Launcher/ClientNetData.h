@@ -90,7 +90,7 @@ C_ASSERT(FIELD_OFFSET(CClientNetData, m_byLoginFlag) == 0x208);
 C_ASSERT(FIELD_OFFSET(CClientNetData, m_ServerAddr) == 0x20C);
 C_ASSERT(FIELD_OFFSET(CClientNetData, m_strLocalHostName) == 0x224);
 C_ASSERT(FIELD_OFFSET(CClientNetData, m_PeerTable) == 0x248);
-C_ASSERT(sizeof(CClientNetData) == 0x2A0);
+C_ASSERT(sizeof(CClientNetData) == 0x2BC);
 
 // 0x4cb9f4
 extern CClientNetData* g_pClientNetData;

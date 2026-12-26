@@ -75,8 +75,8 @@ public:
     static size_t CollectFarmManagerAddrs();
 };
 
-C_ASSERT(FIELD_OFFSET(CGatewayServer, m_mapLastFullVersion) == 0x494);
-C_ASSERT(sizeof(CGatewayServer) == 0x4A0);
+C_ASSERT(FIELD_OFFSET(CGatewayServer, m_mapLastFullVersion) == 0x620);
+C_ASSERT(sizeof(CGatewayServer) == 0x62C);
 
 // 0x53AE78, g_pServerApp.
 extern CGatewayServer g_GatewayServer;
@@ -149,6 +149,3 @@ extern std::list<FARM_MANAGER_ADDR> g_listFarmManagerAddr;
 // IPv4ToString (0x4036d0): "a.b.c.d" of an address in network order.
 void IPv4ToString(std::string* pstrOut, DWORD dwIP);
 
-// StringMap53B6BC_FindValueCStr (0x40b840): value of a key of the module's Server.cfg block,
-// NULL without one.
-const char* ServerConfig_FindExtraValue(const char* pszKey);

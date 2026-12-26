@@ -31,10 +31,7 @@ Security mode 2. Monitor graphs: UserCount, TokenCount, MsgSentCount, MsgSentByt
 ## 2011 framework
 
 `AgentServer.exe` was built on 2011-07-01, on a newer JMX_Library / JMX_ServerFramework than the
-2008 servers. Those differences are in the shared sources under `#ifdef JMX_FRAMEWORK_2011`
-(see `JMX_ServerFramework\FRAMEWORK_2011.md`); `build.cmd agent` builds the libraries a second time
-with `AGENT_DEFS` into `build\lib\agent` (`AGENT_LIBS`), and the AgentServer sources are compiled
-with the same defines.
+2008 servers. Every server here now uses one framework, see `JMX_ServerFramework\FRAMEWORK.md`.
 
 ## XTrap
 

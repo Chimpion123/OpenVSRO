@@ -6,9 +6,7 @@
 #include "ServerFramework/ServerBody.h"
 #include "ServerFramework/ServerDataExtern.h"
 
-#ifdef JMX_FRAMEWORK_2011
 #include <strsafe.h>
-#endif
 
 namespace ServerFramework
 {
@@ -32,7 +30,6 @@ static WORD CordPeerBody(SERVER_CORD* pCord)
     return pCord->wToID;
 }
 
-#ifdef JMX_FRAMEWORK_2011
 // AgentServer 0x42b520
 char* Msg_FormatDebugString(char* pszOut, CMsg* pMsg)
 {
@@ -60,7 +57,6 @@ char* Msg_FormatDebugString(char* pszOut, CMsg* pMsg)
     }
     return pszOut;
 }
-#endif
 
 CMsg* Msg_Build2209(WORD wOpcode, DWORD dwSessionID)
 {
@@ -76,13 +72,9 @@ void CheckMsgFullyConsumed(CMsg* pMsg)
     if (pMsg->m_lRefCount == 1 && pMsg->m_wWritePos != pMsg->m_wReadPos)
     {
         char szDesc[256];
-#ifdef JMX_FRAMEWORK_2011
         // AgentServer 0x42b790
         LogPrintf(0x1000000, "msg is not completely used : %s",
                   Msg_FormatDebugString(szDesc, pMsg));
-#else
-        LogPrintf(0x1000000, "msg is not completely used : %s", pMsg->FormatDebugString(szDesc));
-#endif
         pMsg->SkipRemaining();
     }
 }
@@ -210,14 +202,9 @@ void CServerProcessBase::OnUnhandledMsg(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMs
     char szDesc[256];
     if (pMsg)
     {
-#ifdef JMX_FRAMEWORK_2011
         // AgentServer 0x4315d0
         LogPrintf(0x1000000, "unhandled msg received %s : %s",
                   GetRuntimeClass()->m_lpszClassName, Msg_FormatDebugString(szDesc, pMsg));
-#else
-        LogPrintf(0x1000000, "unhandled msg received %s : %s",
-                  GetRuntimeClass()->m_lpszClassName, pMsg->FormatDebugString(szDesc));
-#endif
         pMsg->SkipRemaining();
     }
     if (pMassive)

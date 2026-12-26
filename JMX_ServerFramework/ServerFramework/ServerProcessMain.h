@@ -4,18 +4,6 @@
 #include "ServerFramework/ServerProcess.h"
 #include "ServerFramework/Trigger.h"
 
-// 1: CServerProcessMain has the 0x631D handler (virtual slot 40) and registers it, as in the 2008
-// framework of GatewayServer, DownloadServer and MachineManager. 0: the 2007 framework of
-// FarmManager (JMX_FRAMEWORK_2007) without that slot; the hooks from OnCordEstablished on are one
-// slot lower. Every file that sees CServerProcessMain must be compiled with the same value.
-#ifndef SERVER_MAIN_PROCESS_631D
-#ifdef JMX_FRAMEWORK_2007
-#define SERVER_MAIN_PROCESS_631D 0
-#else
-#define SERVER_MAIN_PROCESS_631D 1
-#endif
-#endif
-
 namespace ServerFramework
 {
 
@@ -38,8 +26,7 @@ public:
     virtual ~CServerProcessMain();                                              // 1
 
     // Base handlers plus the framework opcodes 0x1001..0x1006, 0x2001, 0x2002, 0x6003, 0xA003,
-    // 0x6004, 0xA004, 0x2005, 0x6005, 0x6006, 0xA006, 0x6300, 0x6303, 0x600D, 0x2311, 0x631D (with
-    // SERVER_MAIN_PROCESS_631D).
+    // 0x6004, 0xA004, 0x2005, 0x6005, 0x6006, 0xA006, 0x6300, 0x6303, 0x600D, 0x2311, 0x631D.
     virtual void InitMsgHandlers();                                             // 6
 
     // 0x2001 {string module, BYTE not certified}: a peer server introduces itself.
@@ -100,13 +87,11 @@ public:
     // forwarded to the bodies this server certifies.
     virtual void OnMsg_2311(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                             CMassiveMsg* pMassive);                             // 39
-#if SERVER_MAIN_PROCESS_631D
     // 0x631D: state 7.
     virtual void OnMsg_631D(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                             CMassiveMsg* pMassive);                             // 40
-#endif
 
-    // Hooks, empty here (slots 40..47 without SERVER_MAIN_PROCESS_631D).
+    // Hooks, empty here.
     virtual void OnCordEstablished(SERVER_CORD* pCord, SERVER_BODY* pPeer);    // 41
     virtual void OnCordClosed(SERVER_CORD* pCord, SERVER_BODY* pPeer);         // 42
     virtual void OnServerBodyStateChanged(SERVER_BODY* pBody, int nOldState);  // 43

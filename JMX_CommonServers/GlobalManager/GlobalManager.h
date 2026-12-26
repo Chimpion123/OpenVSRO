@@ -64,9 +64,7 @@ public:
     static void __stdcall PostToSlave(CMsg* pMsg);
 };
 
-#ifdef JMX_FRAMEWORK_2011
 C_ASSERT(sizeof(CGlobalManager) == 0x620);
-#endif
 
 // 0x599F30, g_pServerApp.
 extern CGlobalManager g_GlobalManager;

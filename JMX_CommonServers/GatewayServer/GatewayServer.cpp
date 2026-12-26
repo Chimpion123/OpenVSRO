@@ -51,14 +51,8 @@ static T* GetSingletonChecked()
 // ---------------------------------------------------------------------------------------------
 // Helpers
 
-const char* ServerConfig_FindExtraValue(const char* pszKey)
-{
-    std::string strKey(pszKey);
-    std::map<std::string, std::string>::iterator it = g_ServerGlobals.mapExtra.find(strKey);
-    if (it == g_ServerGlobals.mapExtra.end())
-        return NULL;
-    return it->second.c_str();
-}
+// Connections per database (the 2008 library opened 30 for every pool).
+static const int GATEWAY_DB_SESSION_COUNT = 30;
 
 void IPv4ToString(std::string* pstrOut, DWORD dwIP)
 {
@@ -265,7 +259,7 @@ bool CGatewayServer::OnLocalDataInitialized()
 
     if (!CDatabase::InitEnvironment(g_pSelfBody->pDivision->szDBConnect))
         return false;
-    CDBSessionMgr* pConnection = CDatabase::CreateSession(NULL);
+    CDBSessionMgr* pConnection = CDatabase::CreateSession(GATEWAY_DB_SESSION_COUNT, NULL);
     if (!pConnection)
     {
         LogPrintf(0x2000000, "cannot connect DB");
@@ -296,7 +290,7 @@ bool CGatewayServer::OnLocalDataInitialized()
         std::string strConnect(strHead);
         strConnect.append(strPassword);
         strConnect.append(strTail);
-        CDBSessionMgr* pAccount = CDatabase::CreateSession(strConnect.c_str());
+        CDBSessionMgr* pAccount = CDatabase::CreateSession(GATEWAY_DB_SESSION_COUNT, strConnect.c_str());
         if (!pAccount)
         {
             // The configured string, without the inserted password.
@@ -314,7 +308,7 @@ bool CGatewayServer::OnLocalDataInitialized()
             LogPrintf(0x2000000, "need AccountDBConfig !!!");
             return FailLoadModuleVersions(pModules, pFiles);
         }
-        CDBSessionMgr* pAccount = CDatabase::CreateSession(pszConfig);
+        CDBSessionMgr* pAccount = CDatabase::CreateSession(GATEWAY_DB_SESSION_COUNT, pszConfig);
         if (!pAccount)
         {
             LogPrintf(0x2000000, "cannot connect to DB : %s", pszConfig);

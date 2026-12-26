@@ -31,6 +31,9 @@ using namespace ServerFramework;
 #define GLOBAL_ACCOUNT_DB_PASSWORD ""
 #endif
 
+// Connections per database (GlobalManager 0x4c8590).
+static const int GLOBAL_DB_SESSION_COUNT = 4;
+
 CGlobalManager g_GlobalManager;
 
 // ---------------------------------------------------------------------------------------------
@@ -294,7 +297,7 @@ bool CGlobalManager::OnLocalDataInitialized()
         return false;
     }
     LogPrintf(0, "Successfully DB Initialized!");
-    g_pDefaultDBSession = CDatabase::CreateSession(NULL);
+    g_pDefaultDBSession = CDatabase::CreateSession(GLOBAL_DB_SESSION_COUNT, NULL);
     if (!g_pDefaultDBSession)
     {
         LogPrintf(0x2000000, "Can't connect to account DB");
@@ -333,7 +336,7 @@ bool CGlobalManager::OnLocalDataInitialized()
             strConnect.append(strPassword, 0, std::string::npos);
             strConnect.append(strTail, 0, std::string::npos);
         }
-        g_pAccountDBSession = CDatabase::CreateSession(strConnect.c_str());
+        g_pAccountDBSession = CDatabase::CreateSession(GLOBAL_DB_SESSION_COUNT, strConnect.c_str());
         if (!g_pAccountDBSession)
         {
             LogPrintf(0x2000000, "can't connect to global db");
@@ -349,7 +352,7 @@ bool CGlobalManager::OnLocalDataInitialized()
     pszConfig = ServerConfig_FindExtraValue("SilkDBConfig");
     if (pszConfig)
     {
-        g_pSilkDBSession = CDatabase::CreateSession(pszConfig);
+        g_pSilkDBSession = CDatabase::CreateSession(GLOBAL_DB_SESSION_COUNT, pszConfig);
         if (!g_pSilkDBSession)
         {
             LogPrintf(0x2000000, "Can't connect to Silk DB!!!");

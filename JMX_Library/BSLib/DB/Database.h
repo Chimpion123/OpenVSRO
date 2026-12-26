@@ -17,9 +17,9 @@
 // Pieces:
 // - one ODBC environment (g_hDBEnv, ODBC 3) and a default connection string (g_strDBConnect),
 //   set up by CDatabase::InitEnvironment;
-// - CDBSessionMgr: a pool of DB_SESSION_COUNT connections opened with the same connection
+// - CDBSessionMgr: a pool of connections opened with the same connection
 //   string. Callers pick a connection by index (each worker thread uses its own index);
-//   CDatabase::CreateSession opens one pool per database and keeps it in g_setDBSessionMgr;
+//   CDatabase::CreateSession opens one pool per database and keeps it in g_pSetDBSessionMgr;
 // - statement helpers on a pool connection (CDatabase::AllocStmt, ExecDirect,
 //   ExecDirectWithParams) and the common diagnostic logger CDatabase::HandleSQLError;
 // - CDBQuery (DBQuery.h): the query object the server code uses for stored procedures and
@@ -41,12 +41,6 @@ typedef std::list<CDBRecord*> CDBRecordList;
 
 enum
 {
-#ifdef JMX_FRAMEWORK_2011_01
-    // GlobalManager 0x4c8590: the January 2011 library opens 4 connections per pool.
-    DB_SESSION_COUNT        = 4,        // connections per CDBSessionMgr
-#else
-    DB_SESSION_COUNT        = 30,       // connections per CDBSessionMgr
-#endif
     DB_STATEMENT_SIZE      = 0xC00,    // SQL text buffers of the table code
     DB_FETCH_BUFFER_SIZE    = 0x2000,   // row-wise binding buffer of one SQLFetchScroll
 };
@@ -152,20 +146,16 @@ public:
     int             m_nColumns;         // +F8  columns over all groups
     DBColumnInfo*   m_pIdentity;        // +FC  identity column, if any
     CDBTable*       m_pTable;           // +100 binding that uses this description
-#ifdef JMX_FRAMEWORK_2011_08
     // SR_ShardManager 0x402c70 (CDBRecord::GetData): offset of the row data in the record
     // object, set by the application's table description.
     int             m_nDataOffset;      // +104
-#endif
 };
 
 C_ASSERT(FIELD_OFFSET(CDBTableInfo, m_strKeyWhere) == 0xC8);
 C_ASSERT(FIELD_OFFSET(CDBTableInfo, m_mapGroups) == 0xE4);
 C_ASSERT(FIELD_OFFSET(CDBTableInfo, m_nRowSize) == 0xF0);
 C_ASSERT(FIELD_OFFSET(CDBTableInfo, m_pTable) == 0x100);
-#ifdef JMX_FRAMEWORK_2011_08
 C_ASSERT(FIELD_OFFSET(CDBTableInfo, m_nDataOffset) == 0x104);
-#endif
 
 // Base of the record objects (24 bytes). The Gateway contains no record class, so the
 // constructor and slot 2 are not known; the slots the library calls are 3..7.
@@ -177,36 +167,19 @@ public:
     CDBRecord();
     virtual ~CDBRecord();                                                   // 1
 
-#ifdef JMX_FRAMEWORK_2011_08
     // SR_ShardManager (e.g. CRefLevel 0x51f340): the table name of the description.
     virtual const char* GetTableName() = 0;                                 // 2
-#else
-    virtual void Reserved02() = 0;                                          // 2
-#endif
     virtual CDBTableInfo* GetTableInfo() = 0;                               // 3
     // Called once after creation with CDBTableInfo::m_nRowSize.
-#ifdef JMX_FRAMEWORK_2011_08
     // SR_ShardManager 0x402c90: asserts that the description has field groups, then InitData.
     virtual void AllocData(int nRowSize);                                   // 4
-#else
-    virtual void AllocData(int nRowSize) = 0;                               // 4
-#endif
-#ifdef JMX_FRAMEWORK_2011_08
     // SR_ShardManager 0x404080: the default clears the dirty bits.
     virtual void InitData();                                                // 5
-#else
-    virtual void InitData() = 0;                                            // 5
-#endif
     // Record data; DBColumnInfo::nOffset is relative to it.
-#ifdef JMX_FRAMEWORK_2011_08
     // SR_ShardManager 0x402c70: the default is the record itself plus
     // CDBTableInfo::m_nDataOffset.
     virtual BYTE* GetData();                                                // 6
-#else
-    virtual BYTE* GetData() = 0;                                            // 6
-#endif
     // Stores one fetched column value (pValue points into the fetch buffer).
-#ifdef JMX_FRAMEWORK_2011_08
     // SR_ShardManager 0x402bd0: a string column is cut at its trailing blanks (in the fetch
     // buffer) and assigned to the std::string at GetData() + nOffset; any other column is
     // copied with its nSize bytes.
@@ -214,9 +187,6 @@ public:
     // SR_ShardManager 0x41a890: empty (ret 4). The instance records copy their columns to
     // another record of the same class with it (e.g. CInstanceRentItemInfo 0x521b00).
     virtual void CopyTo(CDBRecord* pDest);                                  // 8
-#else
-    virtual void SetField(const DBColumnInfo* pColumn, const void* pValue) = 0;   // 7
-#endif
 
     // Dirty bits of the update groups (inlined helpers of BuildUpdate).
     BOOL IsDirty(int nGroup) const;                     // 0x476880
@@ -234,26 +204,15 @@ public:
     // nGroup == -1, one statement for all dirty groups. 1 with strOut set (the dirty bits are
     // cleared), 0 when nothing can be built.
     int BuildUpdate(std::string& strOut, int nGroup);
-#ifdef JMX_FRAMEWORK_2011_08
     // SR_ShardManager 0x6b2f60: BuildUpdate + CDatabase::ExecDirectWithReturnValue on
     // connection 0 of the table's pool (no connection argument).
     int Update(CDBTable* pTable, int nGroup);
-#else
-    // CDBTable::ExecUpdate (0x4788a0): BuildUpdate + CDatabase::ExecDirect on the table's pool.
-    int Update(CDBTable* pTable, int nConn, int nGroup);
-#endif
 
 public:
     // GS 0x42F8B0 and SM 0x404020 initialize only the dirty mask and owner.
     // GS 0x42BDB0 also skips the alignment padding at +04 and +14 when copying.
-#ifndef JMX_FRAMEWORK_2011_08
-    DWORD               m_dw04;         // +04
-#endif
     unsigned __int64    m_qwDirty;      // +08  bit n: group n changed
     CDBTable*           m_pOwner;       // +10  table that created the record
-#ifndef JMX_FRAMEWORK_2011_08
-    DWORD               m_dw14;         // +14
-#endif
 public:
     static void TrimTrailingSpaces(char* pszValue, int nSize);
 };
@@ -271,10 +230,8 @@ class CDBRecStream : public CDBRecord
     BS_DECLARE_RUNTIME_CLASS(CDBRecStream)
 
 public:
-#ifdef JMX_FRAMEWORK_2011_08
     CDBRecStream();                                                         // 0x61a850
     virtual ~CDBRecStream();                                                // 1 (0x61a7b0)
-#endif
 
     BYTE*   m_pBuffer;      // +18  row bytes (operator new)
     DWORD   m_nReadPos;     // +1C  read position of the readers
@@ -283,7 +240,6 @@ public:
     DWORD   m_nFieldCount;  // +28  fields read
     DWORD   m_dw2C;         // +2C  not initialised
 
-#ifdef JMX_FRAMEWORK_2011_08
     // SR_ShardManager 0x61a590: a buffer of nRowSize bytes (kept when it is large enough),
     // then InitData.
     virtual void AllocData(int nRowSize);                                   // 4
@@ -297,7 +253,6 @@ public:
     // CDBRecStream::WriteRaw (0x61a510): appends nSize bytes; bytes that do not fit
     // are dropped after the assert.
     void WriteRaw(WORD nSize, const void* pData);
-#endif
 };
 
 C_ASSERT(FIELD_OFFSET(CDBRecStream, m_pBuffer) == 0x18);
@@ -401,16 +356,12 @@ public:
     CDBSessionMgr();                                        // 0x4769a0
     virtual ~CDBSessionMgr();                               // 0 (0x4769c0, 0x4769e0)
 
-    // DBConnPool_OpenConnections (0x4769f0): allocates DB_SESSION_COUNT connection handles
+    // DBConnPool_OpenConnections (0x4769f0): allocates nCount connection handles
     // and connects each with SQLDriverConnect (pszConnect, or g_strDBConnect when NULL or
     // empty). On the first failure all handles are freed and FALSE is returned.
-#ifdef JMX_FRAMEWORK_2011_08
     // SR_ShardManager 0x6b1740: the number of connections is a parameter; 0 or less fails at
     // once (nothing allocated, m_nCount unchanged).
     BOOL Open(const char* pszConnect, int nCount);
-#else
-    BOOL Open(const char* pszConnect);
-#endif
     // DBConnPool_FreeHandles (0x476b00): disconnects and frees the connections.
     void Close();
     // DBConn_HasHandle (0x476b50).
@@ -477,14 +428,10 @@ public:
     // DB_InitODBCEnv (0x476b80): allocates g_hDBEnv with ODBC version 3 and stores
     // pszDefaultConnect as g_strDBConnect. FALSE (and no environment) on failure.
     static BOOL InitEnvironment(const char* pszDefaultConnect);
-    // DBConnMap_CreateConnection (0x476ce0): a new open pool registered in g_setDBSessionMgr,
+    // DBConnMap_CreateConnection (0x476ce0): a new open pool registered in g_pSetDBSessionMgr,
     // NULL without environment or when a connection fails.
-#ifdef JMX_FRAMEWORK_2011_08
     // SR_ShardManager 0x6b1ad0: a pool of nCount connections.
     static CDBSessionMgr* CreateSession(int nCount, const char* pszConnect);
-#else
-    static CDBSessionMgr* CreateSession(const char* pszConnect);
-#endif
     // DBConnMap53BA0C_RemoveAndDelete (0x476da0).
     static void DestroySession(CDBSessionMgr* pSession);
     // GatewayServer 0x476e20 / 0x476e50 / 0x476e90 (nothing calls them; the NOREF servers keep
@@ -535,10 +482,6 @@ int Time_GetScaledTimeOfDay();
 // Globals.
 extern SQLHENV g_hDBEnv;                            // 0x4F9D4C
 extern std::string g_strDBConnect;                  // 0x4F8378
-#ifdef JMX_FRAMEWORK_2011_01
 // GlobalManager 0x559D68: the January 2011 registry is created by InitEnvironment and deleted
 // by DestroyAllSessions.
 extern std::set<CDBSessionMgr*>* g_pSetDBSessionMgr;
-#else
-extern std::set<CDBSessionMgr*> g_setDBSessionMgr;  // 0x53BA0C
-#endif

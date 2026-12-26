@@ -90,7 +90,7 @@ public:
 
 C_ASSERT(FIELD_OFFSET(CPeerTable, m_w14) == 0x14);
 C_ASSERT(FIELD_OFFSET(CPeerTable, m_Pool) == 0x18);
-C_ASSERT(sizeof(CPeerTable) == 0x58);
+C_ASSERT(sizeof(CPeerTable) == 0x74);
 
 // Values of peer pairs (the program's CClientNetData points to one, 0x14 bytes): row b, column a is at
 // a + b * (m_nMax + 1). m_nMax is not initialised by the constructor.

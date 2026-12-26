@@ -8,8 +8,8 @@
 // FarmManager: the manager of one server farm. Besides the framework (certification, server
 // architecture, cords, relays, file transfer) it runs the UDP ping echo service for the clients
 // and, when its cord to the GlobalManager is up, drops the patch file data and asks the
-// GlobalManager for it again (0x6306). It is built on the 2007 framework: compile it, its users
-// and the libraries with JMX_FRAMEWORK_2007 (see README.md and the farm target).
+// GlobalManager for it again (0x6306). The original was built on a 2007 framework, this one uses the
+// framework of the other servers (see README.md).
 
 // The application object.
 class CFarmManager : public ServerFramework::CServerApp
@@ -29,7 +29,7 @@ public:
     virtual bool OnLocalDataInitialized();                                  // 11
 };
 
-C_ASSERT(sizeof(CFarmManager) == 0x494);
+C_ASSERT(sizeof(CFarmManager) == 0x620);
 
 // 0x512558, g_pServerApp.
 extern CFarmManager g_FarmManager;

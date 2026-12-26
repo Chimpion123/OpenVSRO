@@ -51,13 +51,8 @@ static BOOL IsCharType(SQLSMALLINT nType)
     return nType == SQL_CHAR || nType == SQL_VARCHAR || nType == SQL_LONGVARCHAR;
 }
 
-// The query text HandleSQLError logs: the January 2011 library (GlobalManager 0x4869e0) passes
-// m_szQuery, the 2008 one NULL ("[Unknown query]").
-#ifdef JMX_FRAMEWORK_2011_01
+// The query text HandleSQLError logs (GlobalManager 0x4869e0).
 #define DBQUERY_ERROR_TEXT m_szQuery
-#else
-#define DBQUERY_ERROR_TEXT NULL
-#endif
 
 int CDBQuery::Execute()
 {

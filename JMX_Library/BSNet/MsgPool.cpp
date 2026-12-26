@@ -1,11 +1,9 @@
 #include "MsgPool.h"
 
 #include <map>
-#ifdef JMX_FRAMEWORK_2011
 #include <stdio.h>
 #include <string.h>
 #include <strsafe.h>
-#endif
 
 #include "BSNet/NetEngineLog.h"
 
@@ -18,7 +16,6 @@ static WORD DumpOpcode(CMsg* pMsg)
     return wOpcode;
 }
 
-#ifdef JMX_FRAMEWORK_2011
 void CMsgPool::DumpEntries(int nThreshold)
 {
     typedef std::map<DWORD, DWORD> CountMap;
@@ -147,37 +144,6 @@ void CMsgPool::WriteAllocatorExceptionLog()
     fprintf_s(pFile, "Total Count %d\r\n\r\n", dwTotal);
     fclose(pFile);
 }
-#else
-void CMsgPool::DumpEntries()
-{
-    typedef std::map<DWORD, DWORD> CountMap;
-    CountMap mapCount;
-    PFN_DUMP pfnDump = (PFN_DUMP)m_dw4;
-    if (!pfnDump)
-        return;
-
-    // The pool lock keeps the other threads' Alloc / Free out of the set while it is walked.
-    CSingleLockBS lock(&m_cs, TRUE);
-    for (InUseSet::iterator it = m_setInUse.begin(); it != m_setInUse.end(); ++it)
-    {
-        CMsg* pMsg = *it;
-        DWORD dwOpcode = DumpOpcode(pMsg);
-        CountMap::iterator itCount = mapCount.find(dwOpcode);
-        if (itCount == mapCount.end())
-            mapCount.insert(CountMap::value_type(dwOpcode, 1));
-        else
-            ++itCount->second;
-    }
-
-    DWORD dwTotal = 0;
-    for (CountMap::iterator it = mapCount.begin(); it != mapCount.end(); ++it)
-    {
-        pfnDump(it->first, it->second);
-        dwTotal += it->second;
-    }
-    pfnDump(0xFFFF, dwTotal);
-}
-#endif
 
 CMsg* CMsgPool::AllocFromFreeQueue()
 {
@@ -188,14 +154,9 @@ CMsg* CMsgPool::AllocFromFreeQueue()
 
     while (pMsg->m_lInUse)
     {
-#ifdef JMX_FRAMEWORK_2011
         // AgentServer 0x46fcc0
         NetEngineLog(0x2000001, "someone try to allocate msg which is already in use !!! [0x%x]",
                      *pMsg->m_pOpcode);
-#else
-        NetEngineLog(0x2000001, "someone about to allocate msg already in use !!! [0x%x]",
-                     *pMsg->m_pOpcode);
-#endif
         m_FreeQue.Pop(pMsg);
         if (!pMsg)
             return NULL;
@@ -203,10 +164,8 @@ CMsg* CMsgPool::AllocFromFreeQueue()
 
     pMsg->Reset(0);
     InterlockedExchange(&pMsg->m_lInUse, 1);
-#ifndef JMX_FRAMEWORK_2007
     // FarmManager 0x4672b0 does not track the message.
     m_setInUse.insert(pMsg);
-#endif
     return pMsg;
 }
 
@@ -233,24 +192,17 @@ void CMsgPool::Free(CMsg* pMsg)
 
     if (!pMsg->m_lInUse)
     {
-#ifdef JMX_FRAMEWORK_2011
         // AgentServer 0x46e2f0
         NetEngineLog(0x2000001, "someone try to free msg already freed !!! [0x%x]",
                      *pMsg->m_pOpcode);
-#else
-        NetEngineLog(0x2000001, "someone about to free msg already freed !!! [0x%x]",
-                     *pMsg->m_pOpcode);
-#endif
         return;
     }
 
     InterlockedExchange(&pMsg->m_lInUse, 0);
     m_FreeQue.Push(pMsg);
     --m_nInUse;
-#ifndef JMX_FRAMEWORK_2007
     // FarmManager 0x466220 does not track the message.
     InUseSet::iterator it = m_setInUse.find(pMsg);
     if (it != m_setInUse.end())
         m_setInUse.erase(it);
-#endif
 }

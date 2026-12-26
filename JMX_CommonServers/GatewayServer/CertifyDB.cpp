@@ -10,7 +10,8 @@
 #include "BSLib/DB/DBQuery.h"
 #include "BSNet/security/MD5.h"
 #include "ServerFramework/ServerDataExtern.h"
-#include "GatewayServer.h"                      // ServerConfig_FindExtraValue
+#include "GatewayServer.h"
+#include "ServerFramework/ServerConfig.h"       // ServerConfig_FindExtraValue
 #include "UserCertifier.h"
 
 // _CertifyUser takes a fixed publisher key as third argument. The original has it compiled into

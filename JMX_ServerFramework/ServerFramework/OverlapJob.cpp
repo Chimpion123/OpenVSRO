@@ -13,16 +13,11 @@ namespace ServerFramework
 // thread: the ID pool is used under s_csOverlapJobID, the job pools lock themselves.
 COverlapJobIDPool g_OverlapJobIDPool;
 static CCriticalSectionBS s_csOverlapJobID;
-#ifdef JMX_FRAMEWORK_2011
 // AgentServer 0x42de40 / 0x44aed0: the pools are named.
 CChunkAllocatorMT<COverlapJob_InitializeLocalData> g_OverlapJobInitLocalDataPool(
     NULL, 0, 500, "COverlapJob_InitializeLocalData");
 CChunkAllocatorMT<COverlapJob_RelayMsg> g_OverlapJobRelayMsgPool(NULL, 0, 500,
                                                                  "COverlapJob_RelayMsg");
-#else
-CChunkAllocatorMT<COverlapJob_InitializeLocalData> g_OverlapJobInitLocalDataPool;
-CChunkAllocatorMT<COverlapJob_RelayMsg> g_OverlapJobRelayMsgPool;
-#endif
 
 // ---------------------------------------------------------------------------------------------
 // COverlapJobIDPool

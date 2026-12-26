@@ -12,31 +12,19 @@
 // Discarded trace output of the originals (empty function); the argument is still evaluated.
 #define DB_TRACE(x) ((void)(x))
 
-#ifdef JMX_FRAMEWORK_2011_01
 // GlobalManager 0x4caa70: the January 2011 source tree and its line numbers.
 static const char s_szDatabaseCpp[] =
     "D:\\WORK2005\\Source\\JMX_Library\\BSLib\\DB\\Database.cpp";
 #define DB_ASSERT_LINE_STRING_SIZE  1571
 #define DB_ASSERT_LINE_OFFSET       1587
 // The January 2011 tree breaks through the DebugBreak import (GlobalManager / SR_ShardManager /
-// SR_GameServer DescribeColumns); the older one with an int 3.
+// SR_GameServer DescribeColumns).
 #define DB_ASSERT_BREAK()           DebugBreak()
-#else
-#define DB_ASSERT_BREAK()           __debugbreak()
-static const char s_szDatabaseCpp[] = "D:\\WORK2005\\JMX_Library\\BSLib\\DB\\Database.cpp";
-#define DB_ASSERT_LINE_STRING_SIZE  1524
-#define DB_ASSERT_LINE_OFFSET       1540
-#endif
 
 SQLHENV g_hDBEnv = NULL;
 std::string g_strDBConnect;
-#ifdef JMX_FRAMEWORK_2011_01
 std::set<CDBSessionMgr*>* g_pSetDBSessionMgr = NULL;
 #define DB_SESSION_SET (*g_pSetDBSessionMgr)
-#else
-std::set<CDBSessionMgr*> g_setDBSessionMgr;
-#define DB_SESSION_SET g_setDBSessionMgr
-#endif
 
 // ---------------------------------------------------------------------------------------------
 // Type helpers
@@ -196,17 +184,11 @@ CDBSessionMgr::~CDBSessionMgr()
     Close();
 }
 
-#ifdef JMX_FRAMEWORK_2011_08
 // SR_ShardManager 0x6b1740
 BOOL CDBSessionMgr::Open(const char* pszConnect, int nCount)
 {
     if (nCount <= 0)
         return FALSE;
-#else
-BOOL CDBSessionMgr::Open(const char* pszConnect)
-{
-    const int nCount = DB_SESSION_COUNT;
-#endif
     SQLCHAR szConnOut[1024];
     SQLSMALLINT cbConnOut;
 
@@ -261,11 +243,9 @@ SQLHDBC CDBSessionMgr::GetConnection(CDBSessionMgr* pSession, int nIndex)
 
 BOOL CDatabase::InitEnvironment(const char* pszDefaultConnect)
 {
-#ifdef JMX_FRAMEWORK_2011_01
     // GlobalManager 0x4c8720: the registry is created first, also when the environment fails.
     if (g_pSetDBSessionMgr == NULL)
         g_pSetDBSessionMgr = new std::set<CDBSessionMgr*>;
-#endif
     if (!SQL_SUCCEEDED(SQLAllocHandle(SQL_HANDLE_ENV, SQL_NULL_HANDLE, &g_hDBEnv)))
     {
         g_hDBEnv = NULL;
@@ -282,39 +262,26 @@ BOOL CDatabase::InitEnvironment(const char* pszDefaultConnect)
     return TRUE;
 }
 
-#ifdef JMX_FRAMEWORK_2011_08
 // SR_ShardManager 0x6b1ad0
 CDBSessionMgr* CDatabase::CreateSession(int nCount, const char* pszConnect)
-#else
-CDBSessionMgr* CDatabase::CreateSession(const char* pszConnect)
-#endif
 {
     if (g_hDBEnv == NULL)
         return NULL;
 
     CDBSessionMgr* pSession = new CDBSessionMgr;
-#ifdef JMX_FRAMEWORK_2011_08
     if (!pSession->Open(pszConnect, nCount))
-#else
-    if (!pSession->Open(pszConnect))
-#endif
     {
         if (pSession)
             delete pSession;
         return NULL;
     }
-#ifdef JMX_FRAMEWORK_2011_01
     // GlobalManager 0x4c8980
     g_pSetDBSessionMgr->insert(pSession);
-#else
-    g_setDBSessionMgr.insert(pSession);
-#endif
     return pSession;
 }
 
 void CDatabase::DestroySession(CDBSessionMgr* pSession)
 {
-#ifdef JMX_FRAMEWORK_2011_01
     // GlobalManager 0x4c8a40; nothing without a registry (before InitEnvironment, after
     // DestroyAllSessions).
     if (g_pSetDBSessionMgr == NULL)
@@ -324,12 +291,6 @@ void CDatabase::DestroySession(CDBSessionMgr* pSession)
     if (it == setSessions.end())
         return;
     setSessions.erase(it);
-#else
-    std::set<CDBSessionMgr*>::iterator it = g_setDBSessionMgr.find(pSession);
-    if (it == g_setDBSessionMgr.end())
-        return;
-    g_setDBSessionMgr.erase(it);
-#endif
     if (pSession->IsOpen())
         pSession->Close();
     if (pSession)
@@ -366,12 +327,10 @@ BOOL CDatabase::Rollback(CDBSessionMgr* pSession, int nConn)
 
 void CDatabase::DestroyAllSessions()
 {
-#ifdef JMX_FRAMEWORK_2011_01
     // GlobalManager 0x4c8810: nothing at all (not even the environment) without a registry;
     // the registry is deleted at the end.
     if (g_pSetDBSessionMgr == NULL)
         return;
-#endif
     for (std::set<CDBSessionMgr*>::iterator it = DB_SESSION_SET.begin();
          it != DB_SESSION_SET.end(); ++it)
     {
@@ -388,13 +347,11 @@ void CDatabase::DestroyAllSessions()
         SQLFreeHandle(SQL_HANDLE_ENV, g_hDBEnv);
         g_hDBEnv = NULL;
     }
-#ifdef JMX_FRAMEWORK_2011_01
     if (g_pSetDBSessionMgr)
     {
         delete g_pSetDBSessionMgr;
         g_pSetDBSessionMgr = NULL;
     }
-#endif
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -506,14 +463,12 @@ int CDatabase::ExecDirectWithParams(CDBSessionMgr* pSession, int nConn, const ch
             nCType = SQL_C_DOUBLE;
             nSqlType = SQL_DOUBLE;
             break;
-#ifdef JMX_FRAMEWORK_2011_01
         case DBPARAM_VARCHAR:
             // GlobalManager 0x4c9b27: the string itself, cbValue as column size, buffer length
             // and indicator.
             SQLBindParameter(hStmt, nParam + 1, param.nIOType, SQL_C_CHAR, SQL_VARCHAR,
                              param.cbValue, 0, param.pszValue, param.cbValue, &param.cbValue);
             continue;
-#endif
         default:
             NetEngineLog(0x2000001, "unknown parameter type %d : %s", (int)param.nType, pszSql);
             nRet = SQL_ERROR;
@@ -553,12 +508,8 @@ int CDatabase::HandleSQLError(SQLRETURN nRet, SQLHANDLE hStmt, const char* pszQu
     const char* pszText = pszQuery;
     if (pszText == NULL)
         pszText = "[Unknown query]";
-#ifdef JMX_FRAMEWORK_2011_01
     // GlobalManager 0x4cce90: the result code is logged with the query.
     NetEngineLog(0x2000001, "Query Error!!! Query Result : %d, Query : %s", (int)nRet, pszText);
-#else
-    NetEngineLog(0x2000001, "%s", pszText);
-#endif
 
     if (nRet == SQL_NO_DATA)
     {
@@ -632,10 +583,6 @@ BS_IMPLEMENT_RUNTIME_CLASS(CDBRecStream, NULL, NULL, &CDBRecord::classCDBRecord)
 
 CDBRecord::CDBRecord()
 {
-#ifndef JMX_FRAMEWORK_2011_08
-    m_dw04 = 0;
-    m_dw14 = 0;
-#endif
     m_qwDirty = 0;
     m_pOwner = NULL;
 }
@@ -644,7 +591,6 @@ CDBRecord::~CDBRecord()
 {
 }
 
-#ifdef JMX_FRAMEWORK_2011_08
 // SR_ShardManager 0x404080
 void CDBRecord::InitData()
 {
@@ -813,7 +759,6 @@ void CDBRecStream::WriteRaw(WORD nSize, const void* pData)
         m_nWritePos += nSize;
     }
 }
-#endif
 
 // The shift is done on the low byte of the group number (_allshl): 0 from 64 on.
 static unsigned __int64 DirtyBit(int nGroup)
@@ -841,7 +786,6 @@ void CDBRecord::ClearAllDirty()
 
 void CDBRecord::ClearDirty(int nGroup)
 {
-#ifdef JMX_FRAMEWORK_2011_08
     // SR_ShardManager 0x43f920: a group from 64 on asserts; a negative one clears the bit of
     // its low byte like DirtyBit (January 2011: both ignored).
     if (nGroup >= 64)
@@ -849,10 +793,6 @@ void CDBRecord::ClearDirty(int nGroup)
         BSAssertFail();
         return;
     }
-#else
-    if ((unsigned)nGroup > 63)
-        return;
-#endif
     m_qwDirty &= ~DirtyBit(nGroup);
 }
 
@@ -988,15 +928,11 @@ int CDBRecord::BuildUpdate(std::string& strOut, int nGroup)
                 return 0;
             strOut.assign(szText);
         }
-#ifdef JMX_FRAMEWORK_2011_08
         // SR_ShardManager 0x6b52aa: a negative group asserts instead of being cleared.
         if (nGroup < 0)
             BSAssertFail();
         else
             ClearDirty(nGroup);
-#else
-        ClearDirty(nGroup);
-#endif
         return 1;
     }
 
@@ -1037,7 +973,6 @@ int CDBRecord::BuildUpdate(std::string& strOut, int nGroup)
     return 1;
 }
 
-#ifdef JMX_FRAMEWORK_2011_08
 // SR_ShardManager 0x6b2f60: always connection 0, through ExecDirectWithReturnValue without an
 // output parameter.
 int CDBRecord::Update(CDBTable* pTable, int nGroup)
@@ -1047,15 +982,6 @@ int CDBRecord::Update(CDBTable* pTable, int nGroup)
         return 0;
     return CDatabase::ExecDirectWithReturnValue(pTable->m_pSession, 0, strSql.c_str(), 0, NULL);
 }
-#else
-int CDBRecord::Update(CDBTable* pTable, int nConn, int nGroup)
-{
-    std::string strSql;
-    if (BuildUpdate(strSql, nGroup) != 1)
-        return 0;
-    return CDatabase::ExecDirect(strSql.c_str(), pTable->m_pSession, nConn);
-}
-#endif
 
 // ---------------------------------------------------------------------------------------------
 // _record_allocator
@@ -1449,13 +1375,10 @@ int CDBTable::FetchBoundByOrdinal(int nConn, const char* pszSql, CDBRecordList* 
     int nRowSize = BoundRowSize(m_pInfo);
     if (!nRowSize)
         return 0;
-    SQLUINTEGER nRows = DB_FETCH_BUFFER_SIZE / (unsigned)nRowSize;
-#ifdef DB_FETCH_SINGLE_ROW
-    // Not in the original: a rowset of more than one row makes the SQL Server drivers open a
-    // server cursor with one round trip per rowset; one row gets the default result set, which
-    // the server streams in one go. For a database behind a high-latency link.
-    nRows = 1;
-#endif
+    // Not in the original (it fills abBuffer, DB_FETCH_BUFFER_SIZE / nRowSize rows): a rowset of
+    // more than one row makes the SQL Server drivers open a server cursor with one round trip per
+    // rowset; one row gets the default result set, which the server streams in one go.
+    const SQLUINTEGER nRows = 1;
     int nResult = 0;
     SQLULEN nFetched = 0;
     SQLHSTMT hStmt = CDatabase::AllocStmt(m_pSession, nConn);
@@ -1529,10 +1452,7 @@ int CDBTable::FetchBoundSequential(int nConn, const char* pszSql, CDBRecordList*
     int nRowSize = BoundRowSize(m_pInfo);
     if (!nRowSize)
         return 0;
-    SQLUINTEGER nRows = DB_FETCH_BUFFER_SIZE / (unsigned)nRowSize;
-#ifdef DB_FETCH_SINGLE_ROW
-    nRows = 1;      // see FetchBoundByOrdinal
-#endif
+    const SQLUINTEGER nRows = 1;        // see FetchBoundByOrdinal
     int nResult = 0;
     SQLULEN nFetched = 0;
     SQLHSTMT hStmt = CDatabase::AllocStmt(m_pSession, nConn);

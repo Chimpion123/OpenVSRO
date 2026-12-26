@@ -11,11 +11,9 @@
 #ifndef OPENVSRO_NO_UI
 #include "ServerFramework/ServerMoniterView.h"
 #endif
-#ifdef JMX_FRAMEWORK_2011
 #include <stdlib.h>
 #include "ServerFramework/ServerConfig.h"
 #include "ServerFramework/ServerDataExtern.h"
-#endif
 
 ServerFramework::CServerMoniterView* g_pMonitorGraphView = NULL;
 
@@ -36,9 +34,7 @@ std::map<DWORD, std::string> s_mapCounterName;
 // Name of a counter ID without a name of its own (CP949).
 const char s_szUnknownCounter[] = "\xC0\xCC\xB0\xD4\xB9\xB9\xB3\xC4?";
 
-#ifdef JMX_FRAMEWORK_2011
 DWORD               s_dwLastMsgDumpTick;    // AgentServer 0x56BAC0
-#endif
 
 // The graph of a new counter in the monitor view, if there is one, and its name for the console;
 // called with s_csCounter held. False when the view refuses the graph.
@@ -57,7 +53,6 @@ bool ShowCounter(DWORD dwID, const char* pszName, MONITOR_COUNTER* pCounter)
 
 } // namespace
 
-#ifdef JMX_FRAMEWORK_2011
 int     g_nMsgCountOfDumpTrigger = 0;           // AgentServer 0x4E9B2C
 DWORD   g_dwMsgDumpTriggerElapseTick = 0;       // AgentServer 0x4E9B30
 
@@ -86,7 +81,6 @@ static void MonitorGraph_DumpMsgPool(IBSNet* pNet)
         LogPrintf(0x2000001, "It has been failed to write Msg Dump!");
     }
 }
-#endif
 
 void MonitorGraph_StartUpdateThread()
 {
@@ -94,10 +88,8 @@ void MonitorGraph_StartUpdateThread()
     g_pMonitorGraphView = ServerFrameWindow_GetMonitorView();
 #endif
     s_bRunning = true;
-#ifdef JMX_FRAMEWORK_2011
     // AgentServer 0x436130
     MonitorGraph_ReadMsgDumpConfig();
-#endif
     s_hStopEvent = CreateEventA(NULL, FALSE, FALSE, NULL);
     DWORD dwThreadID;
     s_hUpdateThread = CreateThread(NULL, 0, MonitorGraph_UpdateThreadProc, NULL, 0,
@@ -235,7 +227,6 @@ bool __cdecl MonitorGraph_ReadNetEngineCounter(MONITOR_COUNTER* pCounter)
     case MONITOR_COUNTER_MSG:
         pNet->GetStatistics(BSNET_STAT_MSG_POOL, &stats.s);
         dwValue = stats.s.dwMsgUsed;
-#ifdef JMX_FRAMEWORK_2011
         {
             // AgentServer 0x4367e0: the message pool is dumped once the trigger count of
             // messages is in use, at most once per elapse time.
@@ -250,9 +241,6 @@ bool __cdecl MonitorGraph_ReadNetEngineCounter(MONITOR_COUNTER* pCounter)
             }
             return true;
         }
-#else
-        break;
-#endif
     case MONITOR_COUNTER_SESSION:
         pNet->GetStatistics(BSNET_STAT_SESSIONS, &stats.s);
         dwValue = stats.s.dwSessionUsed;

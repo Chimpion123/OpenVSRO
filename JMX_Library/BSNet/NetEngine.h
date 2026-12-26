@@ -138,10 +138,8 @@ public:
     virtual BOOL __stdcall RegisterDatagramProactor(DWORD dwTaskID);                    // 37
     virtual int __stdcall OpenDatagramSocket(WORD wPort);                               // 38
     virtual int __stdcall SendDatagram(const sockaddr* pTo, CMsg* pMsg);                // 39
-#if defined(JMX_FRAMEWORK_2011) || defined(BSNET_WININET_SLOT)
     // CNetEngine::SetWinInetMaxConnectionsKey with the WinINet key; not called in AgentServer.
     virtual bool __stdcall SetWinInetMaxConnections(DWORD dwUnused);                    // 41
-#endif
 
     // keep-alive list (KeepAlive.cpp), all under m_csKeepAlive
     void AddKeepAliveEntry(const KEEPALIVE_ENTRY* pEntry);
@@ -182,7 +180,6 @@ public:
     CSockStream* AllocConnectSocket();
 };
 
-#ifdef JMX_FRAMEWORK_2011
 // AgentServer 0x46b510
 C_ASSERT(FIELD_OFFSET(CNetEngine, m_Config) == 0x8);
 C_ASSERT(FIELD_OFFSET(CNetEngine, m_csKeepAlive) == 0x11C);
@@ -196,21 +193,6 @@ C_ASSERT(FIELD_OFFSET(CNetEngine, m_Datagram) == 0x428);
 C_ASSERT(FIELD_OFFSET(CNetEngine, m_MsgPool) == 0x430);
 C_ASSERT(FIELD_OFFSET(CNetEngine, m_listKeepAlive) == 0x4D4);
 C_ASSERT(sizeof(CNetEngine) == 0x4E0);
-
-#else
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_Config) == 0x8);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_csKeepAlive) == 0x9C);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_csMsg) == 0xD8);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_pListener) == 0x114);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_ConnectPool) == 0x118);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_AcceptPool) == 0x194);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_DatagramPool) == 0x210);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_SessionTable) == 0x28C);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_Datagram) == 0x338);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_MsgPool) == 0x340);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_listKeepAlive) == 0x3C8);
-C_ASSERT(sizeof(CNetEngine) == 0x3D4);
-#endif
 
 // ---------------------------------------------------------------------------------------------
 // What the sockets, proactors and the maintainer read from the engine. They take the IBSNet

@@ -8,16 +8,13 @@
 #include "BSLib/BSAlloc.h"
 
 // UDP round-trip measurement. The client sends 16-byte "REQ" datagrams carrying a timestamp,
-// the server (port 15851) echoes them as "ACK"; the client posts the round-trip time to a
+// the server echoes them as "ACK"; the client posts the round-trip time to a
 // window. Both own a Winsock start-up and a receive thread.
 
 enum
 {
-#ifdef JMX_FRAMEWORK_2007
-    UDPPING_SERVER_PORT = 15850,    // FarmManager 0x459820
-#else
-    UDPPING_SERVER_PORT = 15851,
-#endif
+    UDPPING_SERVER_PORT = 15851,        // GatewayServer (pinged by the launcher)
+    UDPPING_FARM_SERVER_PORT = 15850,   // FarmManager 0x459820 (pinged by the client)
     UDPPING_PACKET_SIZE = 16,
     UDPPING_ID_ANY      = 0xFFFF,
     // High word of wParam of the client's window message when the target is unreachable
@@ -49,9 +46,9 @@ public:
     CUdpPingServer();
     virtual ~CUdpPingServer();                                      // 0
 
-    // UDP socket bound to strHost:15851 and a suspended receive thread. Returns the thread
+    // UDP socket bound to strHost:wPort and a suspended receive thread. Returns the thread
     // handle.
-    HANDLE Open(const std::string& strHost);
+    HANDLE Open(const std::string& strHost, u_short wPort = UDPPING_SERVER_PORT);
     // Closes the socket and waits for the receive thread (resumed first if suspended).
     void Stop();
     // WorkerThread_ResumeFully: resumes until the suspend count is 0. FALSE without a thread

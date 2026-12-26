@@ -27,9 +27,7 @@ FILE* ReportLog_Create(char* pszFile);
 // <module dir>\YYYY-MM-DD_FatalLog.txt.
 void FatalLog_AppendLine(const char* pszText);
 
-#ifdef JMX_FRAMEWORK_2011
 // LogFile_AppendTimestampedLine (AgentServer 0x42b800): formats the text (0x1000 bytes) and
 // appends "date\ttime\ttext\r\n" to pszPath (relative to the current directory). False on
 // NULL arguments or when a formatting step fails.
 bool LogFile_AppendTimestampedLine(const char* pszPath, const char* pszFormat, ...);
-#endif

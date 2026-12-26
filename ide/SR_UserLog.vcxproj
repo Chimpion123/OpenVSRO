@@ -45,7 +45,7 @@
     <NMakeReBuildCommandLine>$(OpenVsroBuild) clean smc_userlog</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) clean</NMakeCleanCommandLine>
     <NMakeOutput>$(RepoRoot)build\bin\SMPlugins\SR_UserLog.dll</NMakeOutput>
-    <NMakePreprocessorDefinitions>$(OpenVsroDefines);BSNET_MSG_EXCEPTIONS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakePreprocessorDefinitions>$(OpenVsroDefines);$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)build\fast\stl</NMakeIncludeSearchPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
@@ -55,7 +55,7 @@
     <NMakeReBuildCommandLine>$(OpenVsroBuild) FAST=1 clean smc_userlog</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) FAST=1 clean</NMakeCleanCommandLine>
     <NMakeOutput>$(RepoRoot)build\fast\bin\SMPlugins\SR_UserLog.dll</NMakeOutput>
-    <NMakePreprocessorDefinitions>$(OpenVsroDefines);OPENVSRO_FAST_BUILD;BSNET_MSG_EXCEPTIONS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakePreprocessorDefinitions>$(OpenVsroDefines);OPENVSRO_FAST_BUILD;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)build\fast\stl</NMakeIncludeSearchPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -65,7 +65,7 @@
     <NMakeReBuildCommandLine>$(OpenVsroBuild) ARCH=x64 clean smc_userlog</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) ARCH=x64 clean</NMakeCleanCommandLine>
     <NMakeOutput>$(RepoRoot)build\x64\bin\SMPlugins\SR_UserLog.dll</NMakeOutput>
-    <NMakePreprocessorDefinitions>$(OpenVsroDefines);_WIN64;_M_X64;_M_AMD64;BSNET_MSG_EXCEPTIONS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakePreprocessorDefinitions>$(OpenVsroDefines);_WIN64;_M_X64;_M_AMD64;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)build\x64\fast\stl</NMakeIncludeSearchPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -75,7 +75,7 @@
     <NMakeReBuildCommandLine>$(OpenVsroBuild) FAST=1 ARCH=x64 clean smc_userlog</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) FAST=1 ARCH=x64 clean</NMakeCleanCommandLine>
     <NMakeOutput>$(RepoRoot)build\x64\fast\bin\SMPlugins\SR_UserLog.dll</NMakeOutput>
-    <NMakePreprocessorDefinitions>$(OpenVsroDefines);OPENVSRO_FAST_BUILD;_WIN64;_M_X64;_M_AMD64;BSNET_MSG_EXCEPTIONS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakePreprocessorDefinitions>$(OpenVsroDefines);OPENVSRO_FAST_BUILD;_WIN64;_M_X64;_M_AMD64;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)build\x64\fast\stl</NMakeIncludeSearchPath>
   </PropertyGroup>
   <ItemGroup>

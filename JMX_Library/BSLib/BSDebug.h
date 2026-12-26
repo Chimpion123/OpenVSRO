@@ -96,19 +96,6 @@ typedef BOOL (WINAPI* PFN_MINIDUMPWRITEDUMP)(HANDLE, DWORD, HANDLE, MINIDUMP_TYP
 extern PFN_MINIDUMPWRITEDUMP g_pfnMiniDumpWriteDump;
 #endif
 
-// The January 2011 framework (GlobalManager) is the July 2011 one plus a few blocks.
-#if defined(JMX_FRAMEWORK_2011_01) && !defined(JMX_FRAMEWORK_2011)
-#error JMX_FRAMEWORK_2011_01 needs JMX_FRAMEWORK_2011 (see GLOBAL_DEFS in the Makefile)
-#endif
-
-// The August 2011 framework (SR_ShardManager) is the July 2011 one with the January 2011 DB layer
-// plus a few blocks.
-#if defined(JMX_FRAMEWORK_2011_08) \
-    && (!defined(JMX_FRAMEWORK_2011) || !defined(JMX_FRAMEWORK_2011_01))
-#error JMX_FRAMEWORK_2011_08 needs JMX_FRAMEWORK_2011 and JMX_FRAMEWORK_2011_01 (see SHARD_DEFS)
-#endif
-
-#ifdef JMX_FRAMEWORK_2011
 // Wide character assert dialog (AgentServer 0x462960): the file name and the formatted text
 // (0x400 characters) are converted to the ANSI code page; with BSDBG_CALLSTACK no minidump is
 // written. Returns FALSE when the caller should break into the debugger.
@@ -116,7 +103,6 @@ bool BSAssertDialogW(int nLine, const wchar_t* pszFile, const wchar_t* pszFormat
 
 // File_AppendString (AgentServer 0x4619f0): appends the text to the file (fopen_s "a").
 void File_AppendString(const char* pszPath, const char* pszText);
-#endif
 
 #ifdef BS_NO_ASSERT_FAIL
 #define BS_ASSERT(expr) ((void)0)

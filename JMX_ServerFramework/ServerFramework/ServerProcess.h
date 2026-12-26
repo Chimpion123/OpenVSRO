@@ -200,12 +200,10 @@ bool RelayMassiveMsgToBody_6008(CMassiveMsg* pMassive, CServerProcessBase* pProc
 // CheckMsgFullyConsumed (0x443fa0): logs a message the last holder did not read completely.
 void CheckMsgFullyConsumed(CMsg* pMsg);
 
-#ifdef JMX_FRAMEWORK_2011
 // Msg_FormatDebugString (AgentServer 0x42b520): the 2011 description of a message in the
 // framework logs, "IP:<peer> Req|Ack|NoDir:0x<opcode> (0x<inner opcode of 0x2209>) (MsgType:<high
 // nibble>), <size> - <unread>" (255 characters). NULL when the text does not fit.
 char* Msg_FormatDebugString(char* pszOut, CMsg* pMsg);
-#endif
 
 // Msg_Build2209Error (SR_ShardManager 0x687f10, not linked by the earlier modules): a new
 // message 0x2209 {DWORD dwSessionID, WORD wOpcode} from the engine, the header of a packet the

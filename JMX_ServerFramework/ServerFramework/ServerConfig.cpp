@@ -93,12 +93,8 @@ CFG_RESULT ReadOption(char*& p, char* pszToken)
         p = Cfg_ReadNextToken(p, pszToken);
         if (!p)
             return CFG_LEAVE_BLOCK;
-#ifdef JMX_FRAMEWORK_2011
         // AgentServer 0x434570: the field size; a longer token fails the load.
         if (StringCchCopyA(g.szCertificationIP, 16, pszToken) != S_OK)
-#else
-        if (StringCchCopyA(g.szCertificationIP, sizeof(g.szCertificationIP), pszToken) != S_OK)
-#endif
         {
             BSAssertFail();
             return CFG_FAIL;
@@ -118,13 +114,8 @@ CFG_RESULT ReadOption(char*& p, char* pszToken)
         p = Cfg_ReadNextToken(p, pszToken);
         if (!p)
             return CFG_LEAVE_BLOCK;
-#ifdef JMX_FRAMEWORK_2011
         // AgentServer 0x434570: the field size; a longer token fails the load.
         if (StringCchCopyA(g.szCertificationBindIP, 16, pszToken) != S_OK)
-#else
-        if (StringCchCopyA(g.szCertificationBindIP, sizeof(g.szCertificationBindIP), pszToken)
-            != S_OK)
-#endif
         {
             BSAssertFail();
             return CFG_FAIL;
@@ -159,11 +150,9 @@ CFG_RESULT ReadOption(char*& p, char* pszToken)
     }
     if (StrCmpI_Locale(pszToken, "PromptAtClose") == 0)
         return ReadBoolOption(p, pszToken, g.bPromptAtClose);
-#ifndef JMX_FRAMEWORK_2007
     // FarmManager 0x40a7b0 has no such key (it ends in mapExtra).
     if (StrCmpI_Locale(pszToken, "WritePerfLogToText") == 0)
         return ReadBoolOption(p, pszToken, g.bWritePerfLogToText);
-#endif
 
     // Not in the originals. Unlike the keys below a later line replaces an earlier one: the
     // module's block can say something else than "common" above it.
@@ -187,7 +176,6 @@ CFG_RESULT ReadOption(char*& p, char* pszToken)
 
 } // namespace
 
-#ifdef JMX_FRAMEWORK_2011
 const char* ServerConfig_FindExtraValue(const char* pszKey)
 {
     std::string strKey(pszKey);
@@ -196,7 +184,6 @@ const char* ServerConfig_FindExtraValue(const char* pszKey)
         return NULL;
     return it->second.c_str();
 }
-#endif
 
 static bool ServerConfig_Parse(char* pText, char* szToken);
 

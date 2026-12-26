@@ -113,9 +113,7 @@ void CServerProcessMain::InitMsgHandlers()
     RegisterHandler(0x6303, &CServerProcessMain::OnMsg_6303);
     RegisterHandler(MASSIVE_MSG_OPCODE, &CServerProcessMain::OnMsg_600D);
     RegisterHandler(0x2311, &CServerProcessMain::OnMsg_2311);
-#if SERVER_MAIN_PROCESS_631D
     RegisterHandler(0x631D, &CServerProcessMain::OnMsg_631D);
-#endif
 }
 
 void CServerProcessMain::OnMsg_2001(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
@@ -139,10 +137,7 @@ void CServerProcessMain::OnMsg_2001(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
         return;
     }
 
-    bool bRefused;
-    SERVER_CORD* pCord = ServerCord_OnEstablished(dwSessionID, strModule.c_str(), &bRefused);
-    if (bRefused)
-        return;
+    SERVER_CORD* pCord = ServerCord_OnEstablished(dwSessionID, strModule.c_str());
     if (!g_pBSNet->GetSessionSocketState(dwSessionID))
     {
         // Accepted session: answer the introduction.
@@ -199,42 +194,6 @@ void CServerProcessMain::OnMsg_2001(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
     pQuery->Write(&b, 1);
     b = 0;
     pQuery->Write(&b, 1);
-#ifdef JMX_FRAMEWORK_2007
-    // FarmManager 0x4029c0: every other body whose route is this cord, then the cords of those
-    // bodies.
-    for (ServerBodyList::iterator it = g_pServerBodyList->begin();
-         it != g_pServerBodyList->end(); ++it)
-    {
-        SERVER_BODY* pBody = *it;
-        if (!pCord || pBody == g_pSelfBody || ServerBody_Find(pBody->wID) != pCord)
-            continue;
-        b = 1;
-        pQuery->Write(&b, 1);
-        pQuery->Write(pBody, 2);
-        if (!pBody->wID)
-            BSAssertFail();
-    }
-    b = 2;
-    pQuery->Write(&b, 1);
-    b = 0;
-    pQuery->Write(&b, 1);
-    for (ServerBodyList::iterator it = g_pServerBodyList->begin();
-         it != g_pServerBodyList->end(); ++it)
-    {
-        SERVER_BODY* pBody = *it;
-        if (!pCord || pBody == g_pSelfBody || ServerBody_Find(pBody->wID) != pCord)
-            continue;
-        ServerCordList lstCords;
-        ServerCord_CollectForBody(pBody->wID, &lstCords);
-        for (ServerCordList::iterator itCord = lstCords.begin(); itCord != lstCords.end();
-             ++itCord)
-        {
-            b = 1;
-            pQuery->Write(&b, 1);
-            pQuery->Write(*itCord, 4);
-        }
-    }
-#else
     DWORD dwPeer = 0;
     if (pCord)
     {
@@ -262,7 +221,6 @@ void CServerProcessMain::OnMsg_2001(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
             pQuery->Write(pPeerCord, 4);
         }
     }
-#endif
     b = 2;
     pQuery->Write(&b, 1);
     pQuery->SendTo(dwSessionID, FALSE);
@@ -550,7 +508,6 @@ void CServerProcessMain::OnSessionLost(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg
     *pMsg >> dwSessionID >> dwReason;
     if (g_ServerGlobals.bReportConnectionLog)
     {
-#ifdef JMX_FRAMEWORK_2011
         // AgentServer 0x42c690: every line also goes to the fatal log.
         switch ((WORD)dwReason)
         {
@@ -571,27 +528,6 @@ void CServerProcessMain::OnSessionLost(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg
             LogPrintf(0x2000001, "Session Lost [%d]: ENGINE_SHUTDOWN", dwSessionID);
             break;
         }
-#else
-        switch ((WORD)dwReason)
-        {
-        case 0:
-            LogPrintf(0x1000000, "Session Lost [%d]: NETENGINE_ERROR-%s", dwSessionID,
-                      NetEngineErrorName(dwReason));
-            break;
-        case 1:
-            LogPrintf(0, "Session Lost [%d]: INTENTIONAL_KILL", dwSessionID);
-            break;
-        case 2:
-            LogPrintf(0x1000000, "Session Lost [%d]: STALE_SESSION", dwSessionID);
-            break;
-        case 3:
-            LogPrintf(0x1000000, "Session Lost [%d]: CLOSED_BY_PEER", dwSessionID);
-            break;
-        case 4:
-            LogPrintf(0x1000000, "Session Lost [%d]: ENGINE_SHUTDOWN", dwSessionID);
-            break;
-        }
-#endif
     }
 
     // Both ordinary sessions and server cords can have an unfinished 0x600D.
@@ -804,14 +740,9 @@ void CServerProcessMain::OnMsg_2311(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
         char* pszShardName = pShard->szName;
         LogPrintf(0, "shard [%d] name changed : %s -> %s", pShard->wID, pszShardName,
                   strName.c_str());
-#ifdef JMX_FRAMEWORK_2011
         // AgentServer 0x42d630: at most 31 characters.
         if (StringCchCopyA(pszShardName, 32, strName.c_str()))
             BSAssertFail();
-#else
-        if (StringCchCopyA(pszShardName, 256, strName.c_str()))
-            BSAssertFail();
-#endif
         for (ServerBodyList::iterator it = g_pServerBodyList->begin();
              it != g_pServerBodyList->end(); ++it)
         {
@@ -853,12 +784,10 @@ void CServerProcessMain::OnMsg_2311(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
     }
 }
 
-#if SERVER_MAIN_PROCESS_631D
 void CServerProcessMain::OnMsg_631D(CMsg*, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     g_pServerApp->SetServerState(7);
 }
-#endif
 
 void CServerProcessMain::OnCordEstablished(SERVER_CORD*, SERVER_BODY*)
 {

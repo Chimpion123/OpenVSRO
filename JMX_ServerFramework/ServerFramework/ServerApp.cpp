@@ -137,16 +137,10 @@ bool Net_GetPublicIPv4Address(char* pszIP, DWORD* pdwIP)
     return *pdwIP != 0 && (!pszIP || FormatIPv4(pszIP, *pdwIP));
 }
 
-#ifdef JMX_FRAMEWORK_2011
 // AgentServer 0x44f1e0
 HANDLE SingleInstance_CreateSemaphore(const char* pszName)
 {
     HANDLE hSemaphore = CreateSemaphoreA(NULL, 0, 1, pszName);
-#else
-HANDLE SingleInstance_CreateSemaphore()
-{
-    HANDLE hSemaphore = CreateSemaphoreA(NULL, 0, 1, SERVER_MODULE_NAME);
-#endif
     if (hSemaphore && GetLastError() == ERROR_ALREADY_EXISTS)
     {
         CloseHandle(hSemaphore);
@@ -369,11 +363,9 @@ bool CServerApp::InitNetEngine()
     m_EngineParam.dw8C = g_ServerGlobals.dwDebugOptionDebuggerPresent;
     m_EngineParam.dw90 = g_ServerGlobals.dwDebugOptionStandAlone;
     m_EngineParam.pfnLog = LogPrintf;
-#ifdef JMX_FRAMEWORK_2011
     // AgentServer 0x430880: the engine names its message pool after the module.
     strcpy_s(m_EngineParam.szMsgPoolName, sizeof(m_EngineParam.szMsgPoolName),
              g_ServerGlobals.szServiceName);
-#endif
     OnEngineConfig();
     m_EngineParam.pfnDumpMsgPool = CServerApp::LogMsgPoolEntry;
     if (!g_pBSNet->Initialize(m_EngineParam))
@@ -392,7 +384,6 @@ bool CServerApp::RegisterServerTasks()
         BSAssertFail();
     THREAD_AFFINITY affinity;
     MakeAffinity(&affinity, 1);
-#ifdef JMX_FRAMEWORK_2011
     // AgentServer 0x430a00: every failed step is shown in a message box.
     if (!g_pBSNet->RegisterProactor(SERVER_TASK_OVERLAP, NULL,
                                     &CServerProcessOverlap::classCServerProcessOverlap, NULL))
@@ -415,17 +406,6 @@ bool CServerApp::RegisterServerTasks()
         BSMessageBoxPrintf("It has been failed to initialize server ftp manager");
         return false;
     }
-#else
-    if (!g_pBSNet->RegisterProactor(SERVER_TASK_OVERLAP, NULL,
-                                    &CServerProcessOverlap::classCServerProcessOverlap, NULL)
-        || !g_pBSNet->StartProactorWorkers(SERVER_TASK_OVERLAP, 1, 0, 0, 0, &affinity)
-        || !RegisterMainProcessTask())
-    {
-        return false;
-    }
-    if (!FileXfer_InitEngineAndName(m_strFileTransDir.c_str()))
-        return false;
-#endif
     LogPrintf(0, "successfully server task registered");
     return true;
 }
@@ -434,7 +414,6 @@ bool CServerApp::RegisterMainProcessTask()
 {
     THREAD_AFFINITY affinity;
     MakeAffinity(&affinity, 0);
-#ifdef JMX_FRAMEWORK_2011
     // AgentServer 0x430b20
     if (!g_pBSNet->RegisterProactor(SERVER_TASK_MAIN, NULL,
                                     &CServerProcessMain::classCServerProcessMain, NULL))
@@ -448,11 +427,6 @@ bool CServerApp::RegisterMainProcessTask()
         return false;
     }
     return true;
-#else
-    return g_pBSNet->RegisterProactor(SERVER_TASK_MAIN, NULL,
-                                      &CServerProcessMain::classCServerProcessMain, NULL)
-        && g_pBSNet->StartProactorWorkers(SERVER_TASK_MAIN, 1, 0, 0, 0, &affinity);
-#endif
 }
 
 bool CServerApp::RequestServerCertification()
@@ -517,12 +491,7 @@ void ThreadAffinity_InitDefault(THREAD_AFFINITY* pAffinity)
 bool CServerApp::Shutdown()
 {
     DWORD dwStart = GetTickCount();
-#ifdef JMX_FRAMEWORK_2007
-    // FarmManager 0x409a10
-    SetServerState(7);
-#else
     SetServerState(SERVER_STATE_STOPPED);
-#endif
     FileXfer_ResetQueueAndState_Global();
     if (GetTickCount() - dwStart < 300)
         Sleep(300);
@@ -541,7 +510,6 @@ void CServerApp::CustomDump()
 {
 }
 
-#ifdef JMX_FRAMEWORK_2011
 void CServerApp::OnFrameCommand()
 {
 }
@@ -549,7 +517,6 @@ void CServerApp::OnFrameCommand()
 void CServerApp::OnSuspectedUserCommand(DWORD, DWORD)
 {
 }
-#endif
 
 LONG CServerApp::OnControlMsg(CMsg* pMsg)
 {
@@ -563,17 +530,10 @@ LONG CServerApp::OnControlMsg(CMsg* pMsg)
             DWORD dwFlags;
             *pMsg >> dwFlags;
             *pMsg >> strText;
-#ifdef JMX_FRAMEWORK_2007
-            // FarmManager 0x409b50
-            if (dwFlags == 0x2000001)
-                FatalLog_AppendLine(strText.c_str());
-            m_pfnLog(dwFlags, strText.c_str());
-#else
             if (dwFlags == 0x2000001 || dwFlags == 0x3000000)
                 FatalLog_AppendLine(strText.c_str());
             if (dwFlags != 0x3000000)
                 m_pfnLog(dwFlags, strText.c_str());
-#endif
         }
         break;
 
@@ -582,29 +542,20 @@ LONG CServerApp::OnControlMsg(CMsg* pMsg)
         break;
 
     case SERVER_CONTROL_INIT_LOCAL_DATA:
-#ifdef JMX_FRAMEWORK_2011
-        InitLocalData();
+    {
+        // Not in the original (it ignores both results and always logs the first line): a module
+        // whose local data is not ready says so in the fatal log, so a script starting the
+        // servers in order knows when to start the next one and when to stop waiting.
+        bool bLocalData = InitLocalData();
         g_dwSelfDivisionID = g_pSelfBody->byDivisionID;
-        OnLocalDataInitialized();
+        bool bInitialized = OnLocalDataInitialized();
         InitMonitorCounters();
         // AgentServer 0x430d20
-        LogPrintf(0x2000001, "%s is initialized successfully", g_ServerGlobals.szServiceName);
-#else
-        {
-            // Not in the original: the 2005 / 2007 frameworks log nothing here (and ignore both
-            // results). Every module now reports in the fatal log whether its local data is
-            // ready, so a script starting the servers in order knows when to start the next one
-            // and when to stop waiting; the ready line is the 2011 framework's.
-            bool bLocalData = InitLocalData();
-            g_dwSelfDivisionID = g_pSelfBody->byDivisionID;
-            bool bInitialized = OnLocalDataInitialized();
-            InitMonitorCounters();
-            if (bLocalData && bInitialized)
-                LogPrintf(0x2000001, "%s is initialized successfully", g_ServerGlobals.szServiceName);
-            else
-                LogPrintf(0x2000001, "%s failed to initialize its local data", g_ServerGlobals.szServiceName);
-        }
-#endif
+        if (bLocalData && bInitialized)
+            LogPrintf(0x2000001, "%s is initialized successfully", g_ServerGlobals.szServiceName);
+        else
+            LogPrintf(0x2000001, "%s failed to initialize its local data", g_ServerGlobals.szServiceName);
+    }
         break;
     }
     if (!g_pBSNet)
@@ -629,7 +580,6 @@ DWORD g_dwServerDumpFlags = 0;
 
 void ServerDump_Write(DWORD dwFlags)
 {
-#ifdef JMX_FRAMEWORK_2011
     // AgentServer 0x4579f0: the headers also go to the fatal log.
     if (dwFlags & SERVER_DUMP_ENGINE_VERSION)
     {
@@ -646,23 +596,6 @@ void ServerDump_Write(DWORD dwFlags)
         LogPrintf(0x2000001, "============== Custom Dump ================");
         g_pServerApp->CustomDump();
     }
-#else
-    if (dwFlags & SERVER_DUMP_ENGINE_VERSION)
-    {
-        LogPrintf(0, "============== Engine Version ================");
-        g_pBSNet->PrintVersion();
-    }
-    if (dwFlags & SERVER_DUMP_MSG_USAGE)
-    {
-        LogPrintf(0, "============== Msg Usage ================");
-        g_pBSNet->DumpMsgPool(1, 0xFFFFFFFF);
-    }
-    if (dwFlags & SERVER_DUMP_CUSTOM)
-    {
-        LogPrintf(0, "============== Custom Dump ================");
-        g_pServerApp->CustomDump();
-    }
-#endif
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -700,17 +633,13 @@ int CServerApp::RunWindowMode()
     g_hServerIOCP = CreateIoCompletionPort(INVALID_HANDLE_VALUE, NULL, 0, 0);
     if (!g_pServerApp->RegisterServerTasks())
     {
-#ifdef JMX_FRAMEWORK_2011
         BSMessageBoxPrintf("It has been failed to Initialize Server Task");
-#endif
         g_pServerApp->Shutdown();
         return -1;
     }
     if (!g_pServerApp->RequestServerCertification())
     {
-#ifdef JMX_FRAMEWORK_2011
         BSMessageBoxPrintf("It has been failed to Request Certification");
-#endif
         g_pServerApp->Shutdown();
         return -1;
     }
@@ -837,7 +766,6 @@ int CServerApp::Startup(HINSTANCE hInstance, const char* pszCmdLine)
     g_ServerGlobals.dwMainThreadID = GetCurrentThreadId();
     g_ServerGlobals.bIOCPMode = FALSE;
     g_ServerGlobals.hInstance = hInstance;
-#ifdef JMX_FRAMEWORK_2011
     // AgentServer 0x433e40: the service name is copied with its field size and the semaphore
     // lives in the global namespace.
     if (StringCchCopyA(g_ServerGlobals.szServiceName, 64, SERVER_MODULE_NAME)
@@ -850,16 +778,6 @@ int CServerApp::Startup(HINSTANCE hInstance, const char* pszCmdLine)
     std::string strSemaphore("Global\\");
     strSemaphore.append(SERVER_MODULE_NAME);
     HANDLE hSemaphore = SingleInstance_CreateSemaphore(strSemaphore.c_str());
-#else
-    if (StringCchCopyA(g_ServerGlobals.szServiceName, 64, SERVER_MODULE_NAME)
-        || StringCchCopyA(g_ServerGlobals.szCommandLine, MAX_PATH, pszCmdLine))
-    {
-        BSAssertFail();
-        return -1;
-    }
-
-    HANDLE hSemaphore = SingleInstance_CreateSemaphore();
-#endif
 
     char szPath[MAX_PATH];
     char szDrive[MAX_PATH];

@@ -45,7 +45,7 @@
     <NMakeReBuildCommandLine>$(OpenVsroBuild) clean agent</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) clean</NMakeCleanCommandLine>
     <NMakeOutput>$(RepoRoot)build\bin\AgentServer.exe</NMakeOutput>
-    <NMakePreprocessorDefinitions>$(OpenVsroDefines);JMX_FRAMEWORK_2011;SERVER_MODULE_NAME=&quot;AgentServer&quot;;SERVER_CONFIG_MODULE_NAME=&quot;AgentServer&quot;;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakePreprocessorDefinitions>$(OpenVsroDefines);$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)build\fast\stl</NMakeIncludeSearchPath>
     <LocalDebuggerCommand>$(RepoRoot)build\bin\AgentServer.exe</LocalDebuggerCommand>
     <LocalDebuggerWorkingDirectory>$(RepoRoot)build\bin</LocalDebuggerWorkingDirectory>
@@ -58,7 +58,7 @@
     <NMakeReBuildCommandLine>$(OpenVsroBuild) FAST=1 clean agent</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) FAST=1 clean</NMakeCleanCommandLine>
     <NMakeOutput>$(RepoRoot)build\fast\bin\AgentServer.exe</NMakeOutput>
-    <NMakePreprocessorDefinitions>$(OpenVsroDefines);OPENVSRO_FAST_BUILD;JMX_FRAMEWORK_2011;SERVER_MODULE_NAME=&quot;AgentServer&quot;;SERVER_CONFIG_MODULE_NAME=&quot;AgentServer&quot;;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakePreprocessorDefinitions>$(OpenVsroDefines);OPENVSRO_FAST_BUILD;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)build\fast\stl</NMakeIncludeSearchPath>
     <LocalDebuggerCommand>$(RepoRoot)build\fast\bin\AgentServer.exe</LocalDebuggerCommand>
     <LocalDebuggerWorkingDirectory>$(RepoRoot)build\fast\bin</LocalDebuggerWorkingDirectory>
@@ -71,7 +71,7 @@
     <NMakeReBuildCommandLine>$(OpenVsroBuild) ARCH=x64 clean agent</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) ARCH=x64 clean</NMakeCleanCommandLine>
     <NMakeOutput>$(RepoRoot)build\x64\bin\AgentServer.exe</NMakeOutput>
-    <NMakePreprocessorDefinitions>$(OpenVsroDefines);_WIN64;_M_X64;_M_AMD64;JMX_FRAMEWORK_2011;SERVER_MODULE_NAME=&quot;AgentServer&quot;;SERVER_CONFIG_MODULE_NAME=&quot;AgentServer&quot;;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakePreprocessorDefinitions>$(OpenVsroDefines);_WIN64;_M_X64;_M_AMD64;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)build\x64\fast\stl</NMakeIncludeSearchPath>
     <LocalDebuggerCommand>$(RepoRoot)build\x64\bin\AgentServer.exe</LocalDebuggerCommand>
     <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x64\bin</LocalDebuggerWorkingDirectory>
@@ -84,7 +84,7 @@
     <NMakeReBuildCommandLine>$(OpenVsroBuild) FAST=1 ARCH=x64 clean agent</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) FAST=1 ARCH=x64 clean</NMakeCleanCommandLine>
     <NMakeOutput>$(RepoRoot)build\x64\fast\bin\AgentServer.exe</NMakeOutput>
-    <NMakePreprocessorDefinitions>$(OpenVsroDefines);OPENVSRO_FAST_BUILD;_WIN64;_M_X64;_M_AMD64;JMX_FRAMEWORK_2011;SERVER_MODULE_NAME=&quot;AgentServer&quot;;SERVER_CONFIG_MODULE_NAME=&quot;AgentServer&quot;;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakePreprocessorDefinitions>$(OpenVsroDefines);OPENVSRO_FAST_BUILD;_WIN64;_M_X64;_M_AMD64;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)build\x64\fast\stl</NMakeIncludeSearchPath>
     <LocalDebuggerCommand>$(RepoRoot)build\x64\fast\bin\AgentServer.exe</LocalDebuggerCommand>
     <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x64\fast\bin</LocalDebuggerWorkingDirectory>

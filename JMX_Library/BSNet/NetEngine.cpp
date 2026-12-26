@@ -14,13 +14,9 @@
 #include "BSNet/SockPool.h"
 #include "BSNet/SockSystem.h"
 #include "BSNet/security/Security.h"
-#if defined(JMX_FRAMEWORK_2011) || defined(BSNET_WININET_SLOT)
 #include "BSLib/Util/Registry.h"
-#endif
-#ifdef JMX_FRAMEWORK_2011
 #include "BSNet/NetEngine.h"
 #include "BSNet/SockStream.h"
-#endif
 
 const GUID IID_IBSNet =
     { 0xA4AF69F3, 0xC8B3, 0x4242, { 0x9A, 0x96, 0x07, 0x8F, 0xF2, 0x7E, 0xB1, 0xF8 } };
@@ -94,16 +90,11 @@ BOOL CNetEngineDatagram::RegisterPeerProcessClass(DWORD dwTaskIDArg)
 // ---------------------------------------------------------------------------------------------
 // CNetEngine
 
-#ifdef JMX_FRAMEWORK_2011
 // AgentServer 0x46b510: the socket pools have names (the datagram pool is "Unknown").
 CNetEngine::CNetEngine()
     : m_ConnectPool(NULL, 0, 500, "NetEngine::ActiveSocketPool"),
       m_AcceptPool(NULL, 0, 500, "NetEngine::PassiveSocketPool")
 {
-#else
-CNetEngine::CNetEngine()
-{
-#endif
     g_pNetEngine = this;
     m_dw4 = 0;
     m_pListener = NULL;
@@ -201,10 +192,8 @@ BOOL CNetEngine::Initialize(BSNET_INIT_PARAM param)
         InterlockedExchange((volatile LONG*)&m_AcceptPool.m_nItemsPerBlock, 5000);
         InterlockedExchange((volatile LONG*)&m_ConnectPool.m_nItemsPerBlock, 50);
         InterlockedExchange((volatile LONG*)&m_MsgPool.m_nItemsPerBlock, 3000);
-#ifdef JMX_FRAMEWORK_2011
         // AgentServer 0x46b920: the message pool of a server is named after the parameter.
         m_MsgPool.SetName(param.szMsgPoolName);
-#endif
     }
     else
     {
@@ -614,27 +603,13 @@ void CNetEngine::CloseAllFiles()
     CFileSystem::GetInstance()->Cleanup();
 }
 
-#if defined(JMX_FRAMEWORK_2007) || defined(SRO_CLIENT)
-// FarmManager 0x464800, sro_client 0x4A0EC0: empty.
-void CNetEngine::DumpMsgPool(BYTE, DWORD)
-{
-}
-#elif defined(JMX_FRAMEWORK_2011)
 // AgentServer 0x46c6c0: the second argument is the threshold of the dump.
 void CNetEngine::DumpMsgPool(BYTE bFlags, DWORD dwThreshold)
 {
     if (bFlags & 1)
         m_MsgPool.DumpEntries((int)dwThreshold);
 }
-#else
-void CNetEngine::DumpMsgPool(BYTE bFlags, DWORD)
-{
-    if (bFlags & 1)
-        m_MsgPool.DumpEntries();
-}
-#endif
 
-#if defined(JMX_FRAMEWORK_2011) || defined(BSNET_WININET_SLOT)
 bool CNetEngine::SetWinInetMaxConnectionsKey(const char* pszSubKey)
 {
     CRegistry reg;
@@ -664,7 +639,6 @@ bool CNetEngine::SetWinInetMaxConnections(DWORD)
     memcpy(szKey, "Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings", 60);
     return CNetEngine::SetWinInetMaxConnectionsKey(szKey);
 }
-#endif
 
 // The flag makes CSimpleThread::Close wait only 100 ms for a thread.
 void CNetEngine::SetDebugAsserted(BYTE bAsserted)

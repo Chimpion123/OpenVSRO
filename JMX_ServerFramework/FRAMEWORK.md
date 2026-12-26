@@ -1,33 +1,44 @@
-# The 2011 framework (AgentServer, GlobalManager)
+# The framework
 
-`AgentServer.exe` was built on 2011-07-01 (PE header time stamp), two and a half years after the
-2008 GatewayServer the shared library sources were written from. It links a newer version of
-JMX_Library (BSLib, BSNet) and JMX_ServerFramework. The rewrite keeps one copy of the sources:
-the 2011 behaviour is written under `#ifdef JMX_FRAMEWORK_2011` next to the 2008 code, each block
-with a comment naming the AgentServer address, like the 2007 blocks of FarmManager
-(`JMX_CommonServers\FarmManager\README.md`). Without the define the sources compile exactly as
-before, so the other servers do not see these blocks.
+Every program here uses one version of JMX_Library (BSLib, BSNet) and JMX_ServerFramework: the
+August 2011 one of SR_ShardManager and SR_GameServer, the newest of the originals. `targets.py`
+builds the three libraries once (`LIBS`) and every server and service manager plugin links them.
+SR_GameServer compiles the same sources into the exe, the launcher and the client compile them
+with their own container allocator.
 
-Code the 2008 servers never linked (the registry class, the UTF-8 helpers, a few lookups) is
-added without a define.
+`CertArch.cpp`, `ServerApp.cpp` and `ServerConfig.cpp` name the module (`SERVER_MODULE_NAME`,
+`SERVER_CONFIG_MODULE_NAME`). They are compiled again for each server and linked before the
+libraries (`module_fw` in `targets.py`).
 
-## How the agent build is put together
+The originals were built on different versions:
 
-Several differences change class layouts (the chunk allocators get a name, the engine parameter
-block and the engine grow, `CServerApp`, `CServerFrameWindow` and `IBSNet` get new virtual
-slots). So that no object of an AgentServer link mixes the 2008 and 2011 versions of a class, the
-three libraries are built a second time from the same sources:
+| Program | Built | Framework |
+|---|---|---|
+| FarmManager | 2007-06-07 | 2007 |
+| GatewayServer, DownloadServer, MachineManager | 2008-11-06 | 2008 |
+| GlobalManager | 2011-01-24 | January 2011 |
+| AgentServer | 2011-07-01 | July 2011 |
+| SR_ShardManager, SR_GameServer | 2011-08-08 | August 2011 |
 
-- `AGENT_DEFS` = `/DJMX_FRAMEWORK_2011 /DSERVER_MODULE_NAME="AgentServer"
-  /DSERVER_CONFIG_MODULE_NAME="AgentServer"` (the exe uses the single string "AgentServer" for
-  the service name, the Server.cfg block and the StartupError file);
-- objects in `build\obj\agent\{BSLib,BSNet,ServerFramework}`, libraries in
-  `build\lib\agent\{BSLib,BSNet,ServerFramework}.lib` (`AGENT_LIBS`);
-- everything linked with `AGENT_LIBS` (the AgentServer sources) is compiled with `AGENT_DEFS`
-  too.
+The sources used to keep the versions apart with `JMX_FRAMEWORK_*` defines. Those are gone, so the
+programs of the first four rows no longer match their originals function by function where the
+versions differ. The tables below record what the versions did; the newest column is what the code
+does. `JMX_CommonServers\FarmManager\README.md` has the 2007 differences.
 
-`build.cmd` tracks header dependencies (Ninja, `/showIncludes`): a changed header recompiles
-the objects of every framework build that include it.
+## Where the code is not the August 2011 version
+
+- `ServerApp.cpp`, `OnControlMsg`: a module whose local data fails to load logs "<module> failed
+  to initialize its local data". The original logs the "is initialized successfully" line anyway.
+- `Database.cpp`, `FetchBoundByOrdinal` / `FetchBoundSequential`: rows are fetched one at a time.
+  The original fetches as many rows as fit in its 8 KB buffer, which makes the SQL Server driver
+  open a server cursor with one round trip per block. A single row uses the default result set, which
+  the server streams in one go.
+- `LogLevel_ToString` returns "" for a level above 3, as in the 2008 version. The original returns
+  NULL.
+- The number of database connections is an argument of `CDatabase::CreateSession` since August 2011.
+  GatewayServer and CertificationServer ask for 30 and GlobalManager for 4, as before.
+- `CUdpPingServer::Open` takes the UDP port: 15851 for GatewayServer (the launcher pings it) and
+  15850 for FarmManager (the client pings it), as before.
 
 ## Layout changes
 
@@ -122,18 +133,7 @@ throw `CMsgException`, the frame window has command 0x9C48 and the suspected-use
 crash dump goes through the worker thread, and so on.
 
 The differences are in code AgentServer does not link: the BSLib ODBC layer (which the rewrite
-has from the 2008 GatewayServer) and a newer copy of `TimeSpan.cpp`. They are written under
-`#ifdef JMX_FRAMEWORK_2011_01`, which is only ever defined together with `JMX_FRAMEWORK_2011`
-(BSDebug.h stops the build otherwise), so the July 2011, 2008 and 2007 builds are unchanged.
-
-- `GLOBAL_DEFS` = `/DJMX_FRAMEWORK_2011 /DJMX_FRAMEWORK_2011_01
-  /DSERVER_MODULE_NAME="GlobalManager" /DSERVER_CONFIG_MODULE_NAME="GlobalManager"` (the exe has
-  the single string "GlobalManager": service, semaphore "Global\GlobalManager", Server.cfg
-  block, StartupError file);
-- objects in `build\obj\global\{BSLib,BSNet,ServerFramework}`, libraries in
-  `build\lib\global` (`GLOBAL_LIBS`); everything linked with them is compiled with
-  `GLOBAL_DEFS`. After a header change delete `build\obj\global` and `build\lib\global`.
-
+has from the 2008 GatewayServer) and a newer copy of `TimeSpan.cpp`.
 No class layout differs from the July 2011 framework. `DB_PARAM` gets a `char* pszValue` union
 member (same size and offsets in every build).
 
@@ -172,17 +172,7 @@ destructors, `CFileTransMgr::Reset` from `CServerApp::Shutdown`, `ModuleVersion_
 (`CDBTable::BuildSqlTemplates`, `DescribeColumns`). `CFileSystem` has the two hash maps of the
 rewrite; `SetDefaultEngineConfig` sets the same fields.
 
-The differences are in the DB layer and in code no earlier module linked. They are written under
-`#ifdef JMX_FRAMEWORK_2011_08`, which is only ever defined together with `JMX_FRAMEWORK_2011` and
-`JMX_FRAMEWORK_2011_01` (BSDebug.h stops the build otherwise), so the other builds are unchanged.
-
-- `SHARD_DEFS` = `/DJMX_FRAMEWORK_2011 /DJMX_FRAMEWORK_2011_01 /DJMX_FRAMEWORK_2011_08
-  /DSERVER_MODULE_NAME="SR_ShardManager" /DSERVER_CONFIG_MODULE_NAME="SR_ShardManager"` (the exe
-  has the single string "SR_ShardManager": service, semaphore, Server.cfg block, StartupError
-  file);
-- objects in `build\obj\shard\{BSLib,BSNet,ServerFramework}`, libraries in `build\lib\shard`
-  (`SHARD_LIBS`); everything linked with them is compiled with `SHARD_DEFS` too. After a header
-  change delete `build\obj\shard` and `build\lib\shard`.
+The differences are in the DB layer and in code no earlier module linked.
 
 Layout: `CDBTableInfo` gets `int m_nDataOffset` at +0x104 (the offset of the row data in a
 record, used by the default `CDBRecord::GetData`); `CDBRecord` and `CDBRecStream` implement
@@ -225,7 +215,7 @@ SR modules link them (`CSimpleFTP` also needs wininet.lib).
 
 `CDateTime` (BSLib\Util\TimeSpan.cpp) of the August 2011 library: `GetLocalTm(struct tm* ptm)`
 with a target (0x6c1d90, added without define; NULL keeps the old behaviour); the component
-constructor (0x6c1e50) under `JMX_FRAMEWORK_2011_08` checks neither the ranges nor the mktime
+constructor (0x6c1e50) checks neither the ranges nor the mktime
 result (the reachable copy in GlobalManager is the 2008 one).
 
 Fixed bugs of this code: periods, events and job infos are cleared through their members

@@ -16,9 +16,7 @@
 extern "C" void* _ReturnAddress();
 #pragma intrinsic(_ReturnAddress)
 
-#ifdef JMX_FRAMEWORK_2011
 #include "BSLib/Util/StringUtil.h"
-#endif
 
 DWORD g_dwBSDebugFlags[2] = { 0x112, 0x12A };
 BOOL  g_bBSDebugAsserted = FALSE;
@@ -318,7 +316,6 @@ LONG BSDebugWriteMiniDump(EXCEPTION_POINTERS* pExceptionInfo)
         return EXCEPTION_CONTINUE_SEARCH;
     _makepath_s(szDumpFile, 260, szDrive, szDir, szName, ".dmp");
 
-#ifdef JMX_FRAMEWORK_2011
     // AgentServer 0x462240: the handle is checked, and a failed MiniDumpWriteDump is reported in
     // very_fatal_log.txt of the current directory. The invalid handle is still closed.
     // Not in the original (fix): written by a helper process; in-process only when none can be started.
@@ -360,32 +357,6 @@ LONG BSDebugWriteMiniDump(EXCEPTION_POINTERS* pExceptionInfo)
         }
     }
     return EXCEPTION_EXECUTE_HANDLER;
-#else
-    // Not in the original (fix): written by a helper process; in-process only when none can be started.
-    DWORD dwExit;
-    if (WriteMiniDumpWithHelper(szModule, szDumpFile, pExceptionInfo, &dwExit))
-    {
-        if (dwExit == MINIDUMP_EXIT_NO_FILE)
-            StringCchPrintfA(g_szBSDebugError, 4096, "cannot create %s", szDumpFile);
-        return EXCEPTION_EXECUTE_HANDLER;
-    }
-    HANDLE hFile = CreateFileA(szDumpFile, GENERIC_WRITE, FILE_SHARE_WRITE, NULL, CREATE_ALWAYS,
-                               FILE_ATTRIBUTE_NORMAL, NULL);
-    if (hFile == INVALID_HANDLE_VALUE)
-    {
-        StringCchPrintfA(g_szBSDebugError, 4096, "cannot create %s (LastError : %d)", szDumpFile,
-                         GetLastError());
-        return EXCEPTION_EXECUTE_HANDLER;
-    }
-    MINIDUMP_EXCEPTION_INFORMATION mei;
-    mei.ThreadId = GetCurrentThreadId();
-    mei.ExceptionPointers = pExceptionInfo;
-    mei.ClientPointers = FALSE;
-    g_pfnMiniDumpWriteDump(GetCurrentProcess(), GetCurrentProcessId(), hFile, MiniDumpNormal, &mei,
-                           NULL, NULL);
-    CloseHandle(hFile);
-    return EXCEPTION_EXECUTE_HANDLER;
-#endif
 }
 
 // "\tmodule: file.cpp (line)\n\t\tsymbol\n\n". Returns the length written.
@@ -689,7 +660,6 @@ bool BSAssertDialog(int nLine, const char* pszFile, const char* pszFormat, ...)
     return (dwFlags & BSDBG_BREAK) == 0;
 }
 
-#ifdef JMX_FRAMEWORK_2011
 // AgentServer 0x462d10: the message part of the assert dialogs, from the callback on (the same
 // steps as the end of BSAssertDialog). The call stack is the buffer g_pszCallStack points to.
 static bool BSAssertDialog_ShowMessage(const char* pszFile, const char* pszExpr, int nLine,
@@ -814,7 +784,6 @@ void File_AppendString(const char* pszPath, const char* pszText)
         fclose(pFile);
     }
 }
-#endif
 
 #ifdef OPENVSRO_NO_UI
 static bool                     s_bHeadless = true;

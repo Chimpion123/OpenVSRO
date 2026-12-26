@@ -23,7 +23,7 @@ Read this first, then `docs/PORTING_RULES.md`. The per-class analyses referenced
    - NIF: CNIFWnd (0x348) → CNIFTileWnd (0x78C) → CNIFFrame (0x78C) → CNIFMainFrame (0x798) → all CNIF* panels.
    - CPS: CProcess → CPSilkroad → CPSOuterInterface (0x10C) → the CPS* screens.
    - App: CGFXMainFrame (0x490) → CGame (own@0x490, global @0xEECE80, 0x960); CD3DApplication (0x34C) → CGFXVideo3d (0xB90).
-4. **Wire the already-ported shared classes** (no re-port — just client build-config + address-map rows): CNetEngine (compile BSNet with `JMX_FRAMEWORK_2011` undefined for the 0x3D4 layout), CRegionManagerBody (NavMesh_new), CMapLoader (NavMesh_new + the 3 client-only members).
+4. **Wire the already-ported shared classes** (no re-port — just client build-config + address-map rows): CNetEngine, CRegionManagerBody (NavMesh_new), CMapLoader (NavMesh_new + the 3 client-only members).
 5. **SWorld** (global `g_World`@0x1101950, `#pragma pack(1)`, sizeof≥0x7BB4): its own multi-fork decomposition — follow the F1-F7 plan in `SWorld_portanalysis.md` (F1 = full packed layout + exact sizeof first; every member needs a C_ASSERT because of pack(1)).
 
 ## Message maps (done 2026-12-05)

@@ -61,7 +61,7 @@ public:
 };
 
 C_ASSERT(FIELD_OFFSET(CClientNet, m_NetEngine) == 8);
-C_ASSERT(sizeof(CClientNet) == 0x3E0);
+C_ASSERT(sizeof(CClientNet) == 0x4EC);
 
 // 0x115E460
 extern SClientNetShared g_ClientNetShared;

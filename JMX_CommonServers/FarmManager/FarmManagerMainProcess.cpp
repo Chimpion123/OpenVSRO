@@ -23,7 +23,7 @@ BOOL CFarmManagerMainProcess::Initialize(void* pOwner, void* pParam)
 {
     {
         std::string strHost("");
-        m_UdpPing.Open(strHost);
+        m_UdpPing.Open(strHost, UDPPING_FARM_SERVER_PORT);
     }
     return CServerProcessBase::Initialize(pOwner, pParam);
 }

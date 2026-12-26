@@ -15,7 +15,7 @@ between the two, and how it was checked, is in [docs/MODERNIZE.md](docs/MODERNIZ
 | `toolchain/` | Environment script for the compilers, the fetch scripts (Ninja, the portable VC++ 2005 SP1) and a smoke test |
 | `JMX_Library/` | Shared libraries, laid out like the original `D:\WORK2005\JMX_Library` tree (BSLib, BSNet) |
 | `JMX_ServerFramework/` | Server framework, laid out like `D:\WORK2005\JMX_ServerFramework` (server application base, processes, overlap jobs, server data, config, monitor GUI, NT service) |
-| `JMX_CommonServers/` | Server applications: GatewayServer, DownloadServer, MachineManager, FarmManager (`build.cmd gateway download machine farm`). FarmManager is built on the older 2007 framework, see [its README](JMX_CommonServers/FarmManager/README.md) |
+| `JMX_CommonServers/` | Server applications: GatewayServer, DownloadServer, MachineManager, FarmManager (`build.cmd gateway download machine farm`). All servers use one [framework](JMX_ServerFramework/FRAMEWORK.md) |
 | `docs/address-map.tsv` | Original function address and IDA name for every ported function |
 | `docs/original-bugs/` | Bugs found in the originals; reproduced on purpose and marked `BUG(<ID>)` in the code |
 | `docs/hotfixes/` | Deliberate deviations from the originals, with the binary evidence behind each one |

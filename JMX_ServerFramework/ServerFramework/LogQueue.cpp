@@ -24,27 +24,10 @@ static const char* const s_apszLogLevel[4] = { "notify", "warnning", "fatal", "u
 const char* LogLevel_ToString(DWORD dwFlags)
 {
     BYTE byLevel = HIBYTE(HIWORD(dwFlags));
-#ifdef JMX_FRAMEWORK_2007
-    // FarmManager 0x409220: higher levels are "unknown".
-    if (byLevel > 3)
-        byLevel = 3;
-    return s_apszLogLevel[byLevel];
-#elif defined(SR_GAMESERVER)
-    if (byLevel <= 3)
-        return s_apszLogLevel[byLevel];
-    // 0x9375CC reads slot 4 of the table at 0xC63C00 for every higher level.
-    return NULL;
-#else
     return byLevel <= 3 ? s_apszLogLevel[byLevel] : "";
-#endif
 }
 
-#ifdef JMX_FRAMEWORK_2007
-// FarmManager 0x40a630: a 0x2800-byte buffer.
-#define LOG_PRINTF_BUFFER_SIZE 0x2800
-#else
 #define LOG_PRINTF_BUFFER_SIZE 0x2000
-#endif
 
 int LogPrintf(DWORD dwFlags, const char* pszFormat, ...)
 {
@@ -123,12 +106,8 @@ void LogQueue_PostToIOCP(CMsg* pMsg)
 
 void __cdecl CServerApp::LogMsgPoolEntry(DWORD dwOpcode, DWORD dwCount)
 {
-#ifdef JMX_FRAMEWORK_2011
     // Upper-case hex in the 2011 framework (Agent, Global, SM, GS 0x935720).
     LogPrintf(0x2000001, "[MsgID: 0x%X >> Count: %d]", dwOpcode, dwCount);
-#else
-    LogPrintf(0x2000001, "[MsgID: 0x%x >> Count: %d]", dwOpcode, dwCount);
-#endif
 }
 
 void CServerApp::WriteStartupErrorFile(const char* pszModule, const char* pszFormat, ...)
@@ -194,20 +173,14 @@ void FatalLog_AppendLine(const char* pszText)
     FILE* pFile;
     if (!fopen_s(&pFile, szFile, "a"))
     {
-#ifdef JMX_FRAMEWORK_2011
         // AgentServer 0x430570: the module name in brackets before the text.
         fprintf(pFile, "%04d-%02d-%02d\t%02d:%02d:%02d\t[%s]\t%s\n", st.wYear, st.wMonth,
                 st.wDay, st.wHour, st.wMinute, st.wSecond, g_ServerGlobals.szServiceName,
                 pszText);
-#else
-        fprintf(pFile, "%04d-%02d-%02d\t%02d:%02d:%02d\t%s\n", st.wYear, st.wMonth, st.wDay,
-                st.wHour, st.wMinute, st.wSecond, pszText);
-#endif
         fclose(pFile);
     }
 }
 
-#ifdef JMX_FRAMEWORK_2011
 // AgentServer 0x42b800
 bool LogFile_AppendTimestampedLine(const char* pszPath, const char* pszFormat, ...)
 {
@@ -237,4 +210,3 @@ bool LogFile_AppendTimestampedLine(const char* pszPath, const char* pszFormat, .
     File_AppendString(szFile, szLine);
     return true;
 }
-#endif

@@ -18,8 +18,7 @@
 // connection to the division manager (g_pSMNet) and the log (SMLog). The console's network
 // engine is kept in the framework's g_pBSNet, which the plugin's own copy of CMassiveMsg uses.
 // Like the 2010 plugins it links the whole BSNet engine (with its CRegistry) without ever
-// constructing a CNetEngine, and the message readers throw CMsgException
-// (BSNET_MSG_EXCEPTIONS).
+// constructing a CNetEngine, and the message readers throw CMsgException.
 
 // What CreatePlugin (0x10001300) keeps of sPluginCreateInfo (g_pfnSMLog is 0x10091024 and
 // g_pBSNet, pNet->GetNetEngine(), 0x10091028).

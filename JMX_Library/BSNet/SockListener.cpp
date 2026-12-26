@@ -55,18 +55,14 @@ BOOL CSockListener::ListenAndPostAccepts(CServiceObjectSock* pProactor)
         return FALSE;
 
     CSingleLockBS lock(&m_cs, TRUE);
-    if (g_nNetIoModel == 0)
+    int nCount = NetEngine_GetAcceptCount(g_pNetEngine);
+    if (nCount < 10)
+        nCount = 10;
+    for (int i = 0; i < nCount; ++i)
     {
-        int nCount = NetEngine_GetAcceptCount(g_pNetEngine);
-        if (nCount < 10)
-            nCount = 10;
-        for (int i = 0; i < nCount; )
-        {
-            if (PostOneAccept(g_pNetEngine) != TRUE)
-                return FALSE;
-            ms_nPendingAccepts += 1;
-            i += 1;
-        }
+        if (PostOneAccept(g_pNetEngine) != TRUE)
+            return FALSE;
+        ms_nPendingAccepts += 1;
     }
     return TRUE;
 }
@@ -92,30 +88,14 @@ int CSockListener::OnIOCompletion(DWORD, LPOVERLAPPED pOverlapped)
     if (m_hSocket == INVALID_SOCKET)
         return 0;
 
-    int nResult;
-    if (g_nNetIoModel == 0)
+    CSockStream* pSock = (CSockStream*)((SOCK_OVERLAPPED*)pOverlapped)->pOwner;
+    ReplenishAcceptsLocked();
+    int nResult = CreateSessionForAccepted(pSock);
+    if (nResult == SOCK_ERR_ACCEPT)
     {
-        CSockStream* pSock = (CSockStream*)((SOCK_OVERLAPPED*)pOverlapped)->pOwner;
-        ReplenishAcceptsLocked();
-        nResult = CreateSessionForAccepted(pSock);
-        if (nResult == SOCK_ERR_ACCEPT)
-        {
-            // AcceptEx has completed and no receive was posted on failure.
-            pSock->CBaseSocket::Close();
-            pSock->ReleaseToAcceptPool(g_pNetEngine);
-        }
-    }
-    else
-    {
-        CSockStream* pSock = NetEngine_GetAcceptPool(g_pNetEngine)->Alloc();
-        if (!pSock)
-            return SOCK_ERR_ACCEPT;
-        nResult = pSock->PrepareAccept(m_hSocket) ? CreateSessionForAccepted(pSock) : SOCK_ERR_ACCEPT;
-        if (nResult == SOCK_ERR_ACCEPT)
-        {
-            pSock->CBaseSocket::Close();
-            pSock->ReleaseToAcceptPool(g_pNetEngine);
-        }
+        // AcceptEx has completed and no receive was posted on failure.
+        pSock->CBaseSocket::Close();
+        pSock->ReleaseToAcceptPool(g_pNetEngine);
     }
     return nResult;
 }
@@ -129,16 +109,10 @@ void CSockListener::ReplenishAcceptsLocked()
     if (nTarget < 10)
         nTarget = 10;
     int nPending = --ms_nPendingAccepts;
-    int nPost = 0;
-    if (nTarget > nPending)
+    for (int nPost = nTarget - nPending; nPost > 0; --nPost)
     {
-        if (g_nNetIoModel == 0)
-            nPost = nTarget - nPending;
-        for (; nPost > 0; --nPost)
-        {
-            if (PostOneAccept(g_pNetEngine) == TRUE)
-                ms_nPendingAccepts += 1;
-        }
+        if (PostOneAccept(g_pNetEngine) == TRUE)
+            ms_nPendingAccepts += 1;
     }
 }
 

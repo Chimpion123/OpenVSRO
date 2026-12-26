@@ -4,11 +4,6 @@
 
 #include "BSNet/NetEngineLog.h"
 
-HANDLE SOCK_OVERLAPPED::GetEventHandle() const
-{
-    return ov.hEvent;
-}
-
 // IOBuffer_Consume
 void SOCK_OVERLAPPED::Consume(int nBytes)
 {

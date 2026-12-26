@@ -79,12 +79,8 @@ void NETENGINE_DATAGRAM::ReleaseSocket()
 BOOL CNetEngineDatagram::RegisterPeerProcessClass(DWORD dwTaskIDArg)
 {
     dwTaskID = dwTaskIDArg;
-    CRuntimeClass* pClass = NULL;
-    if (g_nNetIoModel == 0)
-        pClass = &CPeerProcessIOCP::classCPeerProcessIOCP;
-    else if (g_nNetIoModel == 1)
-        pClass = &CPeerProcessOverlapped::classCPeerProcessOverlapped;
-    return g_pNetEngine->RegisterProactor(g_dwNetDatagramTaskID, NULL, pClass, NULL) != FALSE;
+    return g_pNetEngine->RegisterProactor(g_dwNetDatagramTaskID, NULL,
+                                          &CPeerProcessIOCP::classCPeerProcessIOCP, NULL) != FALSE;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -98,7 +94,6 @@ CNetEngine::CNetEngine()
     g_pNetEngine = this;
     m_dw4 = 0;
     m_pListener = NULL;
-    g_nNetIoModel = OS_IsNotWinNT();
     Security_BuildCrcTable();
 }
 
@@ -156,21 +151,9 @@ BOOL CNetEngine::Initialize(BSNET_INIT_PARAM param)
     if (param.pfnDumpMsgPool)
         m_MsgPool.m_dw4 = (DWORD_PTR)param.pfnDumpMsgPool;
 
-    CRuntimeClass* pListenClass = NULL;
-    CRuntimeClass* pIoClass = NULL;
-    if (g_nNetIoModel == 0)
-    {
-        pIoClass = &CProactorIOCP::classCProactorIOCP;
-        pListenClass = &CProactorIOCP::classCProactorIOCP;
-    }
-    else if (g_nNetIoModel == 1)
-    {
-        pIoClass = &CProactorEvent::classCProactorEvent;
-        pListenClass = &CProactorEvent::classCProactorEvent;
-    }
-
+    CRuntimeClass* pIoClass = &CProactorIOCP::classCProactorIOCP;
     if ((param.dwFlags & BSNET_FLAG_SERVER)
-        && !RegisterProactor(NETENGINE_TASK_LISTEN, NULL, pListenClass, NULL))
+        && !RegisterProactor(NETENGINE_TASK_LISTEN, NULL, pIoClass, NULL))
     {
         return FALSE;
     }
@@ -354,16 +337,9 @@ BOOL CNetEngine::StartProactorWorkers(DWORD dwID, int nCount, int nPriority,
 
     if (nCount <= 0)
     {
-        if (g_nNetIoModel)
-        {
-            nCount = 1;
-        }
-        else
-        {
-            SYSTEM_INFO si;
-            GetSystemInfo(&si);
-            nCount = 2 * si.dwNumberOfProcessors;
-        }
+        SYSTEM_INFO si;
+        GetSystemInfo(&si);
+        nCount = 2 * si.dwNumberOfProcessors;
     }
     if (!pTask->GetJob())
         return FALSE;

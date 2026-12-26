@@ -15,20 +15,19 @@ struct NETENGINE_DATAGRAM;
 class __single_inheritance CSockDatagram;
 
 // UDP socket of the engine. Received datagrams are framed like stream packets (no security);
-// sends go through WSASendTo (completion ports) or the peer process's send queue (event model).
+// sends go through WSASendTo.
 class CSockDatagram : public CBaseSocket
 {
 public:
     typedef int (CSockDatagram::*PFN_IO)(LPOVERLAPPED pOverlapped, DWORD dwBytes);
-    typedef int (CSockDatagram::*PFN_SEND)(const sockaddr* pTo, CMsg* pMsg);
 
     CSockDatagram();
     virtual ~CSockDatagram();                                                   // 0
 
-    // Takes the proactor's send queue, AssociateHandle, first WSARecvFrom.
+    // AssociateHandle, first WSARecvFrom.
     virtual BOOL AttachToProactor(CServiceObjectSock* pProactor, HANDLE hHandle); // 1
     virtual int OnIOCompletion(DWORD dwBytes, LPOVERLAPPED pOverlapped);         // 2
-    // Returns the queued sends, closes the socket and resets the object. 0x8009 for NULL.
+    // Closes the socket and resets the object. 0x8009 for NULL.
     virtual int Close();                                                        // 4
     // Overloads in reverse slot order: GetOverlapped() is slot 6, GetOverlapped(int) slot 5.
     virtual SOCK_OVERLAPPED* GetOverlapped();                                    // 6
@@ -42,16 +41,14 @@ public:
     void ReleaseToPool(IBSNet* pEngine);
 
     // CSockDatagram_OpenAndBind: UDP socket bound to INADDR_ANY:wPort (SO_REUSEADDR for a
-    // non-zero port), event (event model) and callbacks.
+    // non-zero port) and callbacks.
     BOOL Open(WORD wPort);
     void SetTask(CTask* pTask);
 
-    // Session_InvokeCallback248: sends through the installed send function. The socket owns
+    // Session_InvokeCallback248: sends the message. The socket owns
     // the message afterwards (released when the send completed or failed).
     int Send(const sockaddr* pTo, CMsg* pMsg);
 
-    // send functions (+0xF8)
-    int SendTo(const sockaddr* pTo, CMsg* pMsg);
     int PostWSASendTo(const sockaddr* pTo, CMsg* pMsg);
 
     // completion callbacks (+0xCC)
@@ -59,7 +56,6 @@ public:
     int ReleaseSentMsg(LPOVERLAPPED pOverlapped, DWORD dwBytes);
 
 protected:
-    BOOL CreateEventIfOverlapped();
     void InitCallbacks();
     int ParseRecvHeader(WORD* pwSize);
     int DispatchRecvMsg(CMsg* pMsg);
@@ -69,7 +65,6 @@ public:
     CSockIoBlock        m_ovRecv;           // +50  SOCK_IO_RECV
     CMsg*               m_pRecvMsg;         // +94
     CTask*              m_pTask;            // +98  receives the datagrams
-    IQue<CMsg*>*         m_pSendQueue;       // +9C  the peer process's queue (event model)
     int                 m_nRecvMsgOffset;   // +A0
     volatile LONG       m_nPendingSends;    // +A4
     BYTE                m_bOpened;          // +A8
@@ -78,7 +73,6 @@ public:
     int                 m_nFromLen;         // +C8
     PFN_IO              m_apfnIo[10];       // +CC  indexed by 2 * type + dw18
     void*               m_pfnF4;            // +F4  not used
-    PFN_SEND            m_pfnSend;          // +F8
 };
 
 // NETENGINE_DATAGRAM::CreateDatagramSocket / SendDatagram (NetEngine.h) are defined here

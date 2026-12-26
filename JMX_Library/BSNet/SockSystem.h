@@ -49,9 +49,6 @@ extern LPFN_TRANSMITFILE g_pfnTransmitFile;
 // socket, falling back to mswsock.dll exports. FALSE when one is missing.
 BOOL Winsock_LoadAcceptExFuncs();
 
-// 0 on Windows NT (completion ports), 1 on 9x, -1 when GetVersionEx fails.
-int OS_IsNotWinNT();
-
 // inet_addr, then gethostbyname (IPv4 only). 0 for an empty name, INADDR_NONE when the name
 // does not resolve.
 ULONG ResolveHostIPv4(const char* pszHost);

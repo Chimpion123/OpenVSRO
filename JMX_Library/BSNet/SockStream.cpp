@@ -203,10 +203,7 @@ int CSockStream::Close()
 
 void CSockStream::SetupHandlersAndQueue()
 {
-    int nIoModel = g_nNetIoModel;
     DWORD dwMode = NetEngine_GetSocketConfig(g_pNetEngine, m_nRole)->dwSendMode;
-    if (nIoModel == 1)
-        dwMode = 1;
 
     if (dwMode == 0)
     {
@@ -225,33 +222,7 @@ void CSockStream::SetupHandlersAndQueue()
     m_pfnOnMsg = &CSockStream::OnMsgReceivedBeforeHandshake;
 
     if (dwMode == 1 && !m_pSendQueue)
-    {
-        if (nIoModel)
-            m_pSendQueue = new CQueMT9x<CMsg*>;
-        else
-            m_pSendQueue = new CQueMT<CMsg*>;
-    }
-}
-
-// Socket_CreateEvents: the event proactor waits on the events of the send and receive blocks.
-BOOL CSockStream::CreateEvents()
-{
-    if (g_nNetIoModel == 1)
-    {
-        if (!m_ovRecv.ov.hEvent)
-        {
-            m_ovRecv.ov.hEvent = WSACreateEvent();
-            if (!m_ovRecv.ov.hEvent)
-                return FALSE;
-        }
-        if (!m_ovSend.ov.hEvent)
-        {
-            m_ovSend.ov.hEvent = WSACreateEvent();
-            if (!m_ovSend.ov.hEvent)
-                return FALSE;
-        }
-    }
-    return TRUE;
+        m_pSendQueue = new CQueMT<CMsg*>;
 }
 
 DWORD CSockStream::GetOwnerSessionID()
@@ -273,8 +244,6 @@ BOOL CSockStream::Connect(const sockaddr* pBindAddr, const sockaddr* pAddr)
         return FALSE;
     if (pConfig->dw4 == 1 && !Sock_Hook())
         return FALSE;
-    if (!CreateEvents())
-        return FALSE;
 
     SetupHandlersAndQueue();
     m_dwLastRecvTick = GetTickCount();
@@ -287,21 +256,12 @@ BOOL CSockStream::PrepareAccept(SOCKET hListen)
     if (!CreateSocket(SOCK_ROLE_ACCEPTED))
         return FALSE;
 
-    if (g_nNetIoModel)
+    DWORD dwReceived = 0;
+    if (!g_pfnAcceptEx(hListen, m_hSocket, m_ovRecv.pBuffer, 0, 32, 32, &dwReceived, &m_ovRecv.ov)
+        && WSAGetLastError() != WSA_IO_PENDING)
     {
-        if (!CreateEvents())
-            return FALSE;
-    }
-    else
-    {
-        DWORD dwReceived = 0;
-        if (!g_pfnAcceptEx(hListen, m_hSocket, m_ovRecv.pBuffer, 0, 32, 32, &dwReceived,
-                           &m_ovRecv.ov)
-            && WSAGetLastError() != WSA_IO_PENDING)
-        {
-            CBaseSocket::Close();
-            return FALSE;
-        }
+        CBaseSocket::Close();
+        return FALSE;
     }
 
     SetupHandlersAndQueue();
@@ -314,36 +274,23 @@ int CSockStream::AcceptPeer(SOCKET hListen)
     if (hListen == INVALID_SOCKET)
         return SOCK_ERR_FAILED;
 
-    if (g_nNetIoModel == 1)
+    DWORD dwSeconds = 0;
+    if (!GetConnectTime(&dwSeconds))
+        return SOCK_ERR_ACCEPT;
+    DWORD dwMax = NetEngine_GetMaxConnectTime(g_pNetEngine);
+    if (dwMax != 0xFFFFFFFF && dwSeconds > dwMax)
     {
-        CBaseSocket::Close();
-        m_hSocket = accept(hListen, NULL, NULL);
-        if (m_hSocket == INVALID_SOCKET)
-            return SOCK_ERR_FAILED;
-        int nLen = sizeof(m_PeerAddr);
-        if (getpeername(m_hSocket, (sockaddr*)&m_PeerAddr, &nLen) == SOCKET_ERROR)
-            return SOCK_ERR_ACCEPT;
+        m_bGraceful = FALSE;
+        return 1;
     }
-    else if (g_nNetIoModel == 0)
-    {
-        DWORD dwSeconds = 0;
-        if (!GetConnectTime(&dwSeconds))
-            return SOCK_ERR_ACCEPT;
-        DWORD dwMax = NetEngine_GetMaxConnectTime(g_pNetEngine);
-        if (dwMax != 0xFFFFFFFF && dwSeconds > dwMax)
-        {
-            m_bGraceful = FALSE;
-            return 1;
-        }
 
-        sockaddr* pLocal = NULL;
-        sockaddr* pRemote = NULL;
-        int nLocalLen = 0;
-        int nRemoteLen = 0;
-        g_pfnGetAcceptExSockaddrs(m_ovRecv.pBuffer, 0, 32, 32, &pLocal, &nLocalLen, &pRemote,
-                                  &nRemoteLen);
-        memcpy(&m_PeerAddr, pRemote, sizeof(m_PeerAddr));
-    }
+    sockaddr* pLocal = NULL;
+    sockaddr* pRemote = NULL;
+    int nLocalLen = 0;
+    int nRemoteLen = 0;
+    g_pfnGetAcceptExSockaddrs(m_ovRecv.pBuffer, 0, 32, 32, &pLocal, &nLocalLen, &pRemote,
+                              &nRemoteLen);
+    memcpy(&m_PeerAddr, pRemote, sizeof(m_PeerAddr));
 
     if (NetEngine_GetSocketConfig(g_pNetEngine, 0)->dw4 == 1)
         Sock_Hook();

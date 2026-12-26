@@ -94,20 +94,6 @@ failed:
     return FALSE;
 }
 
-int OS_IsNotWinNT()
-{
-    OSVERSIONINFOEXA vi;
-    memset(&vi, 0, sizeof(vi));
-    vi.dwOSVersionInfoSize = sizeof(OSVERSIONINFOEXA);
-    if (!GetVersionExA((LPOSVERSIONINFOA)&vi))
-    {
-        vi.dwOSVersionInfoSize = sizeof(OSVERSIONINFOA);
-        if (!GetVersionExA((LPOSVERSIONINFOA)&vi))
-            return -1;
-    }
-    return vi.dwPlatformId != VER_PLATFORM_WIN32_NT;
-}
-
 ULONG ResolveHostIPv4(const char* pszHost)
 {
     if (!pszHost || !strlen(pszHost))

@@ -13,6 +13,7 @@ IDE projects from here as well.
     build.cmd gfxfilemanager    GFXFileManager.dll
     build.cmd tests             the tests of tests\, built and run
     build.cmd gamemath          the math of SR_GameServer (tests\GameMath.cpp), built and run
+    build.cmd netbench          the network engine under load (tests\NetBench.cpp), built and run
     build.cmd clean             deletes the configuration's output folder
 
 Options are NAME=VALUE arguments of build.cmd (or environment variables, as toolchain\local.cmd
@@ -482,6 +483,9 @@ def describe(b, o):
                       % (expected, TEST + '\\CrtRuntime.txt'),
                       [expected, 'tools\\check_output.py']))
     b.alias('tests', tests)
+
+    # The network engine under load; its output has rates, so it is built and run on demand.
+    b.alias('netbench', test('NetBench', cc(['tests\\NetBench.cpp']) + LIBS + GATEWAY_SYSLIBS))
 
     # The game server with another main: the objects of SR_GameServer.exe and tests\GameMath.cpp.
     gm = b.compiler(CFLAGS + GS_DEFS + ['/ISilkroadOnline\\Server'], TEST_OBJ, {'tests': ''})

@@ -62,14 +62,9 @@ struct SOCK_OVERLAPPED : public BS_OVERLAPPED
         dwBufferCount = 1;
     }
 
-    // Closes the event and frees the buffer.
+    // Frees the buffer.
     void Release()
     {
-        if (ov.hEvent)
-        {
-            WSACloseEvent(ov.hEvent);
-            ov.hEvent = NULL;
-        }
         if (pBuffer)
         {
             operator delete(pBuffer);
@@ -91,8 +86,6 @@ struct SOCK_OVERLAPPED : public BS_OVERLAPPED
     void Reset()
     {
         dw18 = 0;
-        if (ov.hEvent)
-            WSAResetEvent(ov.hEvent);
         nUsed = 0;
         nRead = 0;
     }
@@ -122,7 +115,6 @@ struct SOCK_OVERLAPPED : public BS_OVERLAPPED
 
     // IOBuffer_Consume: a receive block gains nBytes, a send block drops its first nBytes.
     void Consume(int nBytes);
-    HANDLE GetEventHandle() const;
 
     // Buffer8K_GetWritePtr / Obj_GetPair52_56 (BaseSocket.cpp; nothing calls them, the NOREF
     // servers keep them).

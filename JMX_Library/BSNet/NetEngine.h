@@ -26,10 +26,6 @@ extern IBSNet* g_pNetEngine;
 // state reset, sessions are not closed any more and ReleaseMsg does nothing.
 extern BOOL g_bNetEngineShutdown;
 
-// I/O model (0x4F8128) = OS_IsNotWinNT(), set by the CNetEngine constructor: 0 completion ports
-// (NT), 1 event proactor (9x), -1 before the engine exists or when GetVersionEx failed.
-extern int g_nNetIoModel;
-
 // Task ID of the datagram peer process (0x4F841C, NETENGINE_TASK_DATAGRAM).
 extern DWORD g_dwNetDatagramTaskID;
 

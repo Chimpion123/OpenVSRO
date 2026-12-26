@@ -115,9 +115,6 @@ public:
 
     // Registers hHandle so that its completions reach pHandler.
     virtual BOOL AssociateHandle(HANDLE hHandle, CEventHandler* pHandler) = 0;  // 6
-    // Called when a handler has to be closed. dwParam is a reason code (IOCP proactor) or the
-    // wait index of the handler's slot (event proactors).
+    // Called when a handler has to be closed. dwParam is a reason code.
     virtual int CloseHandler(CEventHandler* pHandler, DWORD dwParam) = 0;      // 7
-    // Queue the datagram sockets put their outgoing messages in; NULL here.
-    virtual IQue<CMsg*>* GetSendQueue();                 // 8
 };

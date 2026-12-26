@@ -88,16 +88,15 @@ public:
     // the connect pool. The original does nothing for NULL; the caller (CSession) tests it.
     void CloseAndRelease(IBSNet* pEngine);
 
-    // Client side: optional bind, connect, events, callbacks; stores the peer address.
+    // Client side: optional bind, connect, callbacks; stores the peer address.
     BOOL Connect(const sockaddr* pBindAddr, const sockaddr* pAddr);
-    // Server side: new socket, AcceptEx on hListen (completion port model) or events.
+    // Server side: new socket, AcceptEx on hListen.
     BOOL PrepareAccept(SOCKET hListen);
-    // Takes the accepted connection from hListen (accept() or the AcceptEx result) and stores
+    // Takes the accepted connection from hListen (the AcceptEx result) and stores
     // the peer address. 0 on success.
     int AcceptPeer(SOCKET hListen);
     // getsockopt(SO_CONNECT_TIME).
     BOOL GetConnectTime(DWORD* pdwSeconds);
-    BOOL CreateEvents();
     void SetupHandlersAndQueue();
 
     // TransmitFile(TF_DISCONNECT | TF_REUSE_SOCKET) on the disconnect block. Returns 1 when

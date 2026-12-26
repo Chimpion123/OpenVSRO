@@ -26,14 +26,12 @@ CSockDatagram::CSockDatagram()
 {
     m_nPendingSends = 0;
     m_pRecvMsg = NULL;
-    m_pSendQueue = NULL;
     ResetState();
     m_ovRecv.pOwner = this;
     m_ovRecv.AllocBuffer();
     for (int i = 0; i < 10; ++i)
         m_apfnIo[i] = NULL;
     m_pfnF4 = NULL;
-    m_pfnSend = NULL;
     m_nKind = SOCK_KIND_DATAGRAM;
 }
 
@@ -70,8 +68,6 @@ BOOL CSockDatagram::Open(WORD wPort)
         WSAGetLastError();
         return FALSE;
     }
-    if (!CreateEventIfOverlapped())
-        return FALSE;
     InitCallbacks();
     return TRUE;
 }
@@ -82,17 +78,6 @@ int CSockDatagram::Close()
         return SOCK_ERR_NULL;
 
     CSingleLockBS lock(&m_cs, TRUE);
-    if (m_pSendQueue && g_pNetEngine)
-    {
-        CMsg* pMsg = NULL;
-        m_pSendQueue->Pop(&pMsg, 0, TRUE);
-        while (pMsg)
-        {
-            g_pNetEngine->ReleaseMsg(pMsg);
-            pMsg = NULL;
-            m_pSendQueue->Pop(&pMsg, 0, TRUE);
-        }
-    }
     if (m_hSocket != INVALID_SOCKET)
     {
         closesocket(m_hSocket);
@@ -118,28 +103,11 @@ void CSockDatagram::ResetState()
     }
 }
 
-// SockDatagram_CreateEventIfOverlapped
-BOOL CSockDatagram::CreateEventIfOverlapped()
-{
-    if (g_nNetIoModel == 1 && !m_ovRecv.ov.hEvent)
-    {
-        m_ovRecv.ov.hEvent = WSACreateEvent();
-        if (!m_ovRecv.ov.hEvent)
-            return FALSE;
-    }
-    return TRUE;
-}
-
 // SockDatagram_InitCallbacks
 void CSockDatagram::InitCallbacks()
 {
-    int nIoModel = g_nNetIoModel;
     m_apfnIo[2 * SOCK_IO_SEND] = &CSockDatagram::ReleaseSentMsg;
     m_apfnIo[2 * SOCK_IO_RECV] = &CSockDatagram::OnRecvComplete;
-    if (nIoModel == 0)
-        m_pfnSend = &CSockDatagram::PostWSASendTo;
-    else if (nIoModel == 1)
-        m_pfnSend = &CSockDatagram::SendTo;
 }
 
 // SockDatagram_ParseRecvHeader: datagrams are never encrypted.
@@ -154,27 +122,7 @@ int CSockDatagram::ParseRecvHeader(WORD* pwSize)
 
 int CSockDatagram::Send(const sockaddr* pTo, CMsg* pMsg)
 {
-    return (this->*m_pfnSend)(pTo, pMsg);
-}
-
-// CSockDatagram_SendTo: the event model's peer process sends from its queue.
-int CSockDatagram::SendTo(const sockaddr* pTo, CMsg* pMsg)
-{
-    CSingleLockBS lock(&m_cs, TRUE);
-    // SendOverlapped_ResetIfInvalidSocket
-    if (m_hSocket == INVALID_SOCKET)
-        return SOCK_ERR_FAILED;
-    pMsg->m_dw24 = 0;
-
-    memcpy(&pMsg->m_Addr, pTo, sizeof(pMsg->m_Addr));
-    pMsg->m_WsaBuf.len = pMsg->m_wWritePos;
-    if (m_pSendQueue->Push(pMsg))
-    {
-        InterlockedIncrement(&m_nPendingSends);
-        return 0;
-    }
-    g_pNetEngine->ReleaseMsg(pMsg);
-    return SOCK_ERR_FAILED;
+    return PostWSASendTo(pTo, pMsg);
 }
 
 // SockDatagram_PostWSASendTo
@@ -405,7 +353,6 @@ BOOL CSockDatagram::AttachToProactor(CServiceObjectSock* pProactor, HANDLE hHand
 {
     if (!pProactor)
         return FALSE;
-    m_pSendQueue = pProactor->GetSendQueue();
     if (!pProactor->AssociateHandle(hHandle, this))
         return FALSE;
     return PostRecvFrom() == 0;

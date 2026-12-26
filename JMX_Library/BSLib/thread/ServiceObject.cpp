@@ -84,8 +84,3 @@ CServiceObjectSock::CServiceObjectSock()
 CServiceObjectSock::~CServiceObjectSock()
 {
 }
-
-IQue<CMsg*>* CServiceObjectSock::GetSendQueue()
-{
-    return NULL;
-}

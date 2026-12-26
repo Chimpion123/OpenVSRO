@@ -62,11 +62,12 @@ it, and CI runs that build.
 The compiler generates a function of a container again in every source that uses it, which was more than
 half of the client's code. Two headers avoid that:
 
-- `JMX_Library\BSLib\PointerMap.h` / `PointerList.h`: maps, hash maps and lists of pointers are thin
-  wrappers around one container of `void*`. `LMap`, `LList` and `stdext::hash_map` choose them for pointers.
+- `JMX_Library\BSLib\PointerMap.h` / `PointerList.h`: maps, multimaps, hash maps and lists of pointers are
+  thin wrappers around one container of `void*`. `LMap`, `LList` and `stdext::hash_map` choose them for pointers.
 - `JMX_Library\BSLib\SharedStl.h`: the larger functions of the strings and of the most used maps, sets, lists
-  and vectors, and their memory functions, are compiled once, in `SharedStl.cpp`. A program takes part with `/DBS_SHARED_STL`, the source
-  file and `/IGNORE:4217,4286` for its link (`targets.py`, the client).
+  and vectors, and their memory functions, are compiled once, in `SharedStl.cpp`. The servers, the tools and
+  the client are compiled with `/DBS_SHARED_STL` and link its object (`SHARED_STL`, `SV_CFLAGS` in
+  `targets.py`). The launcher and `GFXFileManager.dll` have containers of their own kind and do not.
 
 ## What differs from VC++ 2005
 

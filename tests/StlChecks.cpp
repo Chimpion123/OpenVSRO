@@ -20,6 +20,8 @@
 #include <string>
 #include <vector>
 
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
 
 namespace
@@ -35,6 +37,13 @@ struct SObject
     std::string                     s;
     stdext::hash_map<int, int>      h;
     std::set<int>                   t;
+    // The functions of these come from SharedStl.cpp (BSLib\SharedStl.h).
+    std::map<DWORD, DWORD>          md;
+    std::set<DWORD>                 td;
+    std::list<DWORD>                ld;
+    CPointerMap<DWORD, int>         mp;
+    CPointerMultiMap<DWORD, int>    mmp;
+    CPointerList<int>               lp;
 };
 
 volatile int    g_nBig = 50;
@@ -103,6 +112,20 @@ const char* Run(int nCase, bool bName)
     CASE("*set.find(), not found", g_nSink = *pObj->t.find(9))
     CASE("hash_map.find()->second, not found", g_nSink = pObj->h.find(9)->second)
     CASE("a failed check in a destructor", SThrowingDestructor x; x.pVector = &pObj->v)
+    CASE("shared map.erase(end())", pObj->md.erase(pObj->md.end()))
+    CASE("shared map.find()->second, not found", g_nSink = (int)pObj->md.find(9)->second)
+    CASE("shared set.erase(end())", pObj->td.erase(pObj->td.end()))
+    CASE("shared list.erase(end())", pObj->ld.erase(pObj->ld.end()))
+    CASE("pointer map.erase(find()), not found", pObj->mp.erase(pObj->mp.find(9)))
+    CASE("pointer map.find()->second, not found", g_nSink = pObj->mp.find(9)->second != NULL)
+    CASE("pointer map.at(), not found", g_nSink = pObj->mp.at(9) != NULL)
+    CASE("pointer multimap.erase(end())", pObj->mmp.erase(pObj->mmp.end()))
+    CASE("pointer list.erase(end())", pObj->lp.erase(pObj->lp.end()))
+    CASE("shared string.insert()", pObj->s.insert(g_nBig, "b"))
+    CASE("shared string.replace()", pObj->s.replace(g_nBig, 1, "b"))
+    CASE("NULL object: shared map.find()", g_nSink = g_pNull->md.find(1) == g_pNull->md.end())
+    CASE("NULL object: pointer list.push_back()", g_pNull->lp.push_back(NULL))
+    CASE("NULL object: string = text", g_pNull->s = "a")
     CASE("NULL object: vector.size()", g_nSink = (int)g_pNull->v.size())
     CASE("NULL object: vector.empty()", g_nSink = g_pNull->v.empty())
     CASE("NULL object: vector[]", g_nSink = g_pNull->v[0])

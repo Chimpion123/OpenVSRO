@@ -29,7 +29,7 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(RepoRoot)build\bin\</OutDir>
     <IntDir>$(RepoRoot)build\obj\ide\$(ProjectName)\$(Configuration)\</IntDir>
-    <NMakePreprocessorDefinitions>$(OpenVsroDefines);_WIN64;_M_X64;_M_AMD64;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakePreprocessorDefinitions>$(OpenVsroDefines);_WIN64;_M_X64;_M_AMD64;BS_SHARED_STL;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)build\stl</NMakeIncludeSearchPath>
   </PropertyGroup>
   <ItemGroup>
@@ -37,7 +37,6 @@
     <ClCompile Include="..\JMX_Library\BSLib\ChunkAllocator.cpp" />
     <ClCompile Include="..\JMX_Library\BSLib\CrashReport.cpp" />
     <ClCompile Include="..\JMX_Library\BSLib\Pch.cpp" />
-    <ClCompile Include="..\JMX_Library\BSLib\PointerContainers.cpp" />
     <ClCompile Include="..\JMX_Library\BSLib\PoolSpinLock.cpp" />
     <ClCompile Include="..\JMX_Library\BSLib\SharedStl.cpp" />
     <ClCompile Include="..\JMX_Library\BSLib\WirePtr.cpp" />
@@ -76,10 +75,6 @@
     <ClInclude Include="..\JMX_Library\BSLib\LockFreeQueue.h" />
     <ClInclude Include="..\JMX_Library\BSLib\Pch.h" />
     <ClInclude Include="..\JMX_Library\BSLib\PointerList.h" />
-    <ClInclude Include="..\JMX_Library\BSLib\PointerList.h" />
-    <ClInclude Include="..\JMX_Library\BSLib\PointerList.h" />
-    <ClInclude Include="..\JMX_Library\BSLib\PointerMap.h" />
-    <ClInclude Include="..\JMX_Library\BSLib\PointerMap.h" />
     <ClInclude Include="..\JMX_Library\BSLib\PointerMap.h" />
     <ClInclude Include="..\JMX_Library\BSLib\PoolAlloc.h" />
     <ClInclude Include="..\JMX_Library\BSLib\PoolAllocator.h" />

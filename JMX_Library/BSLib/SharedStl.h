@@ -88,10 +88,12 @@
 // The functions std::map<K, V> and std::set<K> share. _Tree_val: insertion and removal of a node.
 #define BS_TREE_VAL(M) std::_Tree_val<std::_Tree_simple_types<M::value_type> >
 #define BS_TREE_NODE(M) std::_Tree_node<M::value_type, void*>*
-#define BS_SHARED_TREE(M, TRAITS)                                                                       \
+#define BS_SHARED_TREE_VAL(M)                                                                           \
     BS_SHARED BS_TREE_NODE(M) BS_TREE_VAL(M)::_Insert_node(std::_Tree_id<BS_TREE_NODE(M)>,              \
                                                            BS_TREE_NODE(M)) noexcept;                   \
-    BS_SHARED BS_TREE_NODE(M) BS_TREE_VAL(M)::_Extract(BS_TREE_VAL(M)::_Unchecked_const_iterator) noexcept; \
+    BS_SHARED BS_TREE_NODE(M) BS_TREE_VAL(M)::_Extract(BS_TREE_VAL(M)::_Unchecked_const_iterator) noexcept;
+
+#define BS_SHARED_TREE(M, TRAITS)                                                                       \
     BS_SHARED std::_Tree<TRAITS>::~_Tree() noexcept;                                                    \
     BS_SHARED M::iterator std::_Tree<TRAITS>::find(const M::key_type&);                                 \
     BS_SHARED M::const_iterator std::_Tree<TRAITS>::find(const M::key_type&) const;                     \
@@ -103,6 +105,7 @@
     BS_SHARED void std::_Tree<TRAITS>::clear() noexcept;
 
 #define BS_SHARED_MAP(M)                                                                                \
+    BS_SHARED_TREE_VAL(M)                                                                               \
     BS_SHARED_TREE(M, BS_ARG(std::_Tmap_traits<M::key_type, M::mapped_type, M::key_compare,             \
                                                M::allocator_type, false>))                              \
     BS_SHARED M::iterator std::_Tree<std::_Tmap_traits<M::key_type, M::mapped_type, M::key_compare,     \
@@ -114,6 +117,7 @@
     BS_SHARED M::mapped_type& M::operator[](M::key_type&&);
 
 #define BS_SHARED_SET(M)                                                                                \
+    BS_SHARED_TREE_VAL(M)                                                                               \
     BS_SHARED_TREE(M, BS_ARG(std::_Tset_traits<M::key_type, M::key_compare, M::allocator_type, false>)) \
     BS_SHARED M::set();                                                                                 \
     BS_SHARED M::set(const M&);                                                                         \
@@ -127,6 +131,16 @@
 #define BS_SHARED_POINTER_MAP(M)                                                                        \
     BS_SHARED_MAP(M)                                                                                    \
     BS_SHARED std::pair<M::iterator, bool> M::try_emplace(const M::key_type&, void*&&);
+
+// CPointerMultiMap: a map with the same key has the nodes.
+#define BS_SHARED_POINTER_MULTIMAP(M)                                                                   \
+    BS_SHARED_TREE(M, BS_ARG(std::_Tmap_traits<M::key_type, M::mapped_type, M::key_compare,             \
+                                               M::allocator_type, true>))                               \
+    BS_SHARED M::iterator std::_Tree<std::_Tmap_traits<M::key_type, M::mapped_type, M::key_compare,     \
+                                     M::allocator_type, true> >::erase(M::iterator);                    \
+    BS_SHARED M::multimap();                                                                            \
+    BS_SHARED M::multimap(const M&);                                                                    \
+    BS_SHARED M& M::operator=(const M&);
 
 #define BS_SHARED_LIST(L)                                                                               \
     BS_SHARED L::list();                                                                                \
@@ -178,6 +192,9 @@ typedef std::map<std::wstring, void*>           MapWStringPtr;
 typedef std::map<std::wstring, unsigned long>   MapWStringDword;
 typedef std::map<unsigned char, void*>          MapBytePtr;
 typedef std::map<unsigned short, void*>         MapWordPtr;
+typedef std::map<unsigned __int64, void*>       MapQwordPtr;
+typedef std::multimap<unsigned long, void*>     MultiDwordPtr;      // CPointerMultiMap
+typedef std::multimap<std::string, void*>       MultiStringPtr;
 typedef std::map<unsigned short, unsigned long> MapWordDword;
 typedef std::map<int, unsigned long>            MapIntDword;
 typedef std::map<std::string, unsigned long>    MapStringDword;
@@ -207,6 +224,9 @@ BS_SHARED_POINTER_MAP(shared_stl::MapWStringPtr)
 BS_SHARED_MAP(shared_stl::MapWStringDword)
 BS_SHARED_POINTER_MAP(shared_stl::MapBytePtr)
 BS_SHARED_POINTER_MAP(shared_stl::MapWordPtr)
+BS_SHARED_POINTER_MAP(shared_stl::MapQwordPtr)
+BS_SHARED_POINTER_MULTIMAP(shared_stl::MultiDwordPtr)
+BS_SHARED_POINTER_MULTIMAP(shared_stl::MultiStringPtr)
 BS_SHARED_MAP(shared_stl::MapWordDword)
 BS_SHARED_MAP(shared_stl::MapIntDword)
 BS_SHARED_MAP(shared_stl::MapStringDword)

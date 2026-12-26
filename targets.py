@@ -206,12 +206,15 @@ def describe(b, o):
         # WinMain.
         PEFLAGS = [f.replace('/SUBSYSTEM:WINDOWS', '/SUBSYSTEM:CONSOLE') for f in PEFLAGS] + \
                   ['/ENTRY:WinMainCRTStartup']
+    # LNK4217, LNK4286: a function declared as an import is in the program itself
+    # (BSLib\SharedStl.h).
+    IMPORTS = ['/IGNORE:4217,4286']
     LDFLAGS = ['/nologo', '/DEBUG', '/INCREMENTAL:NO', '/RELEASE'] + PEFLAGS + \
-              ['/OPT:NOREF', '/OPT:NOICF']
+              ['/OPT:NOREF', '/OPT:NOICF'] + IMPORTS
     # A DLL: without the entry point of a NO_UI program.
     DLLFLAGS = [f for f in LDFLAGS if not f.startswith('/ENTRY:')]
     LDFLAGS_ICF = ['/nologo', '/DEBUG', '/INCREMENTAL:NO', '/RELEASE'] + PEFLAGS + \
-                  ['/OPT:REF', '/OPT:ICF']
+                  ['/OPT:REF', '/OPT:ICF'] + IMPORTS
     # Asio needs Windows 7 and defines of its own; no other source sees its headers.
     b.source_flags['JMX_Library\\BSNet\\NetSocket.cpp'] = lambda flags: [
         '/D_WIN32_WINNT=0x0601' if f.startswith('/D_WIN32_WINNT=') else f for f in flags] + [
@@ -235,20 +238,26 @@ def describe(b, o):
     # The common servers and the framework have a PCH with the framework's headers.
     FW_PCH = ('ServerFramework\\Pch.h', 'JMX_ServerFramework\\ServerFramework\\Pch.cpp')
 
+    # BSLib\SharedStl.h: the servers, the tools and the client compile the strings and common
+    # containers in SharedStl.cpp only. It has no PCH: it holds what the headers in there only
+    # declare. Its object comes first in LIBS (an import is not looked up in a library).
+    SHARED_STL = 'JMX_Library\\BSLib\\SharedStl.cpp'
+    SV_CFLAGS = CFLAGS + ['/DBS_SHARED_STL']
+
     def framework(obj, libdir):
-        cc = b.compiler(CFLAGS, obj, {
+        cc = b.compiler(SV_CFLAGS, obj, {
             'JMX_Library\\BSLib': 'BSLib', 'JMX_Library\\BSLib\\thread': 'BSLib',
             'JMX_Library\\BSLib\\file': 'BSLib', 'JMX_Library\\BSLib\\Util': 'BSLib',
             'JMX_Library\\BSLib\\NewSchedule': 'BSLib', 'JMX_Library\\BSLib\\DB': 'BSLib',
             'JMX_Library\\BSNet': 'BSNet', 'JMX_Library\\BSNet\\security': 'BSNet',
             'JMX_ServerFramework\\ServerFramework': 'ServerFramework',
             'Common\\Framework': 'ServerFramework'},
-            pch=lambda src: FW_PCH if src.startswith('JMX_ServerFramework\\') else True)
+            pch=lambda src: FW_PCH if src.startswith('JMX_ServerFramework\\') else src != SHARED_STL)
         libs = [libdir + '\\ServerFramework.lib', libdir + '\\BSNet.lib', libdir + '\\BSLib.lib']
         b.lib(libs[2], cc(BSLIB))
         b.lib(libs[1], cc(BSNET))
         b.lib(libs[0], cc(server_files(SRVFW)))
-        return libs, cc
+        return cc([SHARED_STL]) + libs, cc
 
     LIBS, cc_fw = framework(OBJ, LIBDIR)
     # CertArch, ServerApp and ServerConfig in front of the rest of the program: the order of the
@@ -260,7 +269,7 @@ def describe(b, o):
     # GUI exe like the original; it keeps the framework's NT service code as well (the 12
     # ADVAPI32 service imports of the original). GatewayServer.exe also needs the certification
     # part (GATEWAY_CERT) and the BSLib database layer.
-    cc = b.compiler(CFLAGS, OBJ, {'JMX_CommonServers\\GatewayServer': 'GatewayServer'}, pch=FW_PCH)
+    cc = b.compiler(SV_CFLAGS, OBJ, {'JMX_CommonServers\\GatewayServer': 'GatewayServer'}, pch=FW_PCH)
     # The system libraries in the original's import table order (the linker writes the DLLs in
     # library order).
     GATEWAY_SYSLIBS = server_syslibs(['kernel32.lib', 'user32.lib', 'ws2_32.lib', 'wininet.lib', 'shlwapi.lib',
@@ -274,7 +283,7 @@ def describe(b, o):
     # ------------------------------------------------------------------ DownloadServer
     # Like the original the exe keeps the framework's NT service code (the
     # advapi32 import), although its WinMain runs the window mode.
-    cc = b.compiler(CFLAGS, OBJ, {'JMX_CommonServers\\DownloadServer': 'DownloadServer'}, pch=FW_PCH)
+    cc = b.compiler(SV_CFLAGS, OBJ, {'JMX_CommonServers\\DownloadServer': 'DownloadServer'}, pch=FW_PCH)
     # In the original's import order (also AgentServer's).
     DOWNLOAD_SYSLIBS = server_syslibs(['kernel32.lib', 'iphlpapi.lib', 'ws2_32.lib', 'user32.lib', 'gdi32.lib',
                                        'advapi32.lib', 'ole32.lib', 'comctl32.lib'])
@@ -287,7 +296,7 @@ def describe(b, o):
     # ------------------------------------------------------------------ MachineManager
     # MachineManager reaches the certification server through a keep-alive target. GUI exe
     # like the original; it keeps the framework's NT service code as well.
-    cc = b.compiler(CFLAGS, OBJ, {'JMX_CommonServers\\MachineManager': 'MachineManager'}, pch=FW_PCH)
+    cc = b.compiler(SV_CFLAGS, OBJ, {'JMX_CommonServers\\MachineManager': 'MachineManager'}, pch=FW_PCH)
     MACHINE_SYSLIBS = server_syslibs(['kernel32.lib', 'user32.lib', 'pdh.lib', 'iphlpapi.lib', 'ws2_32.lib',
                                       'gdi32.lib', 'advapi32.lib', 'ole32.lib', 'comctl32.lib'])
     b.link(BIN + '\\MachineManager.exe', LDFLAGS,
@@ -305,7 +314,7 @@ def describe(b, o):
     # itself, and serves the billing pages on its own listener. ServerFrameworkRes.dll
     # (menu and architecture icons) is generated from res\ServerFrameworkRes.rc because the
     # repository carries no resource binary. GUI exe like the originals.
-    cc = b.compiler(CFLAGS, OBJ, {'JMX_CommonServers\\CertificationServer': 'CertificationServer'}, pch=FW_PCH)
+    cc = b.compiler(SV_CFLAGS, OBJ, {'JMX_CommonServers\\CertificationServer': 'CertificationServer'}, pch=FW_PCH)
     CERT_RES = OBJ + '\\CertificationServer\\ServerFrameworkRes.res'
     CERT_RES_SRC = 'JMX_CommonServers\\CertificationServer\\res'
     b.command(CERT_RES, [CERT_RES_SRC + '\\ServerFrameworkRes.rc'] +
@@ -368,7 +377,7 @@ def describe(b, o):
 
     # ------------------------------------------------------------------ FarmManager
     # GUI exe like the original; it keeps the framework's NT service code.
-    cc = b.compiler(CFLAGS, OBJ, {'JMX_CommonServers\\FarmManager': 'FarmManager'}, pch=FW_PCH)
+    cc = b.compiler(SV_CFLAGS, OBJ, {'JMX_CommonServers\\FarmManager': 'FarmManager'}, pch=FW_PCH)
     FARM_SYSLIBS = server_syslibs(['kernel32.lib', 'ws2_32.lib', 'iphlpapi.lib', 'user32.lib', 'gdi32.lib',
                                    'advapi32.lib', 'ole32.lib', 'comctl32.lib'])
     b.link(BIN + '\\FarmManager.exe', LDFLAGS,
@@ -380,7 +389,7 @@ def describe(b, o):
     # GUI exe like the original (ADVAPI32 GDI32 KERNEL32 USER32 WS2_32 iphlpapi ole32); it keeps the
     # framework's NT service code as well.
     agent_app = ['/DAGENT_XTRAP_DETECTION_OFF'] if o.AGENT_XTRAP_DETECTION_OFF is not None else []
-    cc = b.compiler(CFLAGS + agent_app, OBJ,
+    cc = b.compiler(SV_CFLAGS + agent_app, OBJ,
                     {'JMX_CommonServers\\AgentServer': 'AgentServer'}, pch=FW_PCH)
     b.link(BIN + '\\AgentServer.exe', LDFLAGS,
            cc(['JMX_CommonServers\\AgentServer\\WinMain.cpp']) + cc(AGENT) +
@@ -395,7 +404,7 @@ def describe(b, o):
     # functions of GlobalManagerSvcFwd.h) and GLOBAL_BILL: the punishment manager, the user
     # validation history, billing, the slave process with the IP country table and the CAS chat
     # manager. GUI exe like the original; it keeps the framework's NT service code as well.
-    cc = b.compiler(CFLAGS, OBJ, {
+    cc = b.compiler(SV_CFLAGS, OBJ, {
         'JMX_CommonServers\\GlobalManager': 'GlobalManager',
         'JMX_CommonServers\\GlobalManager\\Billing': 'GlobalManager'}, pch=FW_PCH)
     # The DLLs of the original: ADVAPI32 GDI32 KERNEL32 ODBC32 USER32 WS2_32 iphlpapi ole32.
@@ -414,13 +423,13 @@ def describe(b, o):
     # registry imports; with the /INCLUDE 12 service imports more). wininet.lib for CSimpleFTP
     # (crest uploader) and CCgiCallForMuiltiFarmMgr. SR_SHARDMANAGER selects the shard manager's
     # members of the shared ServerCommon headers (the game server's are under SR_GAMESERVER).
-    cc = b.compiler(CFLAGS + ['/DSR_SHARDMANAGER', '/ISilkroadOnline\\Server'], OBJ, {
+    cc = b.compiler(SV_CFLAGS + ['/DSR_SHARDMANAGER', '/ISilkroadOnline\\Server'], OBJ, {
         'SilkroadOnline\\Server\\ServerCommon': 'ServerCommon',
         'SilkroadOnline\\Server\\SR_ShardManager': 'SR_ShardManager'},
         pch=('SR_ShardManager\\Pch.h', 'SilkroadOnline\\Server\\SR_ShardManager\\Pch.cpp'), unity=True)
     # The ServerCommon sources of both programs are compiled once, without either define: the
     # members the defines select are functions the shared sources do not use.
-    cc_common = b.compiler(CFLAGS + ['/ISilkroadOnline\\Server'], OBJ + '\\ServerCommon', {
+    cc_common = b.compiler(SV_CFLAGS + ['/ISilkroadOnline\\Server'], OBJ + '\\ServerCommon', {
         'SilkroadOnline\\Server\\ServerCommon': ''},
         pch=('ServerCommon\\Pch.h', 'SilkroadOnline\\Server\\ServerCommon\\Pch.cpp'))
 
@@ -461,11 +470,11 @@ def describe(b, o):
     GS_DEFS = ['/DSR_GAMESERVER']
     # The game's sources have a PCH with the game's headers, the shared libraries the plain one.
     GS_PCH = ('SR_GameServer\\Pch.h', 'SilkroadOnline\\Server\\SR_GameServer\\Pch.cpp')
-    cc_gs = b.compiler(CFLAGS + GS_DEFS + ['/ISilkroadOnline\\Server'], OBJ + '\\gs',
+    cc_gs = b.compiler(SV_CFLAGS + GS_DEFS + ['/ISilkroadOnline\\Server'], OBJ + '\\gs',
                        pch=lambda src: GS_PCH if src.startswith('SilkroadOnline\\') else True,
                        unity=True)
     # The libraries' objects and those of ServerCommon are shared with the other servers.
-    gs_objs = in_order(server_files(GS), cc_gs, (BSLIB + BSNET + SRVFW, cc_fw),
+    gs_objs = in_order(server_files(GS), cc_gs, (BSLIB + BSNET + SRVFW + [SHARED_STL], cc_fw),
                        (SERVER_COMMON, cc_common))
     lua = b.compiler(CFLAGS + GS_DEFS, OBJ + '\\gs')
     # The DLLs of the original's import table: ADVAPI32 GDI32 iphlpapi KERNEL32 ODBC32 ole32
@@ -485,7 +494,7 @@ def describe(b, o):
     # exes of the same flags and libraries; building the alias runs them (the output of a run is
     # the stamp, so an unchanged test does not run again). docs\MODERNIZE.md.
     TEST_OBJ, TEST = OBJ + '\\tests', out + '\\tests'
-    cc = b.compiler(CFLAGS, TEST_OBJ, {'tests': ''})
+    cc = b.compiler(SV_CFLAGS, TEST_OBJ, {'tests': ''})
     console = [f.replace('/SUBSYSTEM:WINDOWS', '/SUBSYSTEM:CONSOLE') for f in LDFLAGS_ICF]
 
     def test(name, objs, args='', then='', deps=(), link=()):
@@ -510,7 +519,7 @@ def describe(b, o):
     b.alias('netbench', test('NetBench', cc(['tests\\NetBench.cpp']) + LIBS + GATEWAY_SYSLIBS))
 
     # The game server with another main: the objects of SR_GameServer.exe and tests\GameMath.cpp.
-    gm = b.compiler(CFLAGS + GS_DEFS + ['/ISilkroadOnline\\Server'], TEST_OBJ, {'tests': ''})
+    gm = b.compiler(SV_CFLAGS + GS_DEFS + ['/ISilkroadOnline\\Server'], TEST_OBJ, {'tests': ''})
     b.alias('gamemath', test('GameMath', gm(['tests\\GameMath.cpp']) + gs_objs + lua(GS_LUA) +
                              GS_SYSLIBS, TEST + '\\GameMath.txt', link=['/LARGEADDRESSAWARE']))
 
@@ -528,7 +537,7 @@ def describe(b, o):
     # is registered by the host process).
     GFX_SRC, GFX_OBJ = 'JMX_Library\\gfx\\GFXFileManager', OBJ + '\\gfx'
     GFX_CFLAGS = CFLAGS + ['/D_CRT_SECURE_NO_DEPRECATE', '/DOPENVSRO_STL_CHECKS_INVALID_PARAMETER']
-    cc = b.compiler(GFX_CFLAGS, GFX_OBJ, {GFX_SRC: '', 'JMX_Library\\BSLib': ''})
+    cc = b.compiler(GFX_CFLAGS, GFX_OBJ, {GFX_SRC: ''})
     res = GFX_OBJ + '\\GFXFileManager.res'
     b.command(res, [GFX_SRC + '\\GFXFileManager.rc', GFX_SRC + '\\resource.h'],
               'rc /c949 /fo%s %s\\GFXFileManager.rc' % (res, GFX_SRC), 'RC')
@@ -639,7 +648,7 @@ def describe(b, o):
     # smc.exe: GUI exe like the original; no NT service code (the console is not a server). System
     # libraries in the original's import order.
     SMC_OBJ = OBJ + '\\SMC'
-    cc = b.compiler(CFLAGS, SMC_OBJ, {SMC_T + '\\SMC': '', SMC_T + '\\Framework': ''})
+    cc = b.compiler(SV_CFLAGS, SMC_OBJ, {SMC_T + '\\SMC': '', SMC_T + '\\Framework': ''})
     smc_rc(SMC_OBJ + '\\SMC.res', SMC_T + '\\SMC', 'SMC.rc')
     b.link(BIN + '\\smc.exe', LDFLAGS,
            cc([SMC_T + '\\SMC\\WinMain.cpp']) + cc(SMC) + [SMC_OBJ + '\\SMC.res'] + LIBS +
@@ -649,7 +658,7 @@ def describe(b, o):
 
     # CommonGuiControl.dll (6fd40d05): the exported CAlarmWindow (the .def names its ordinals).
     CG_SRC, CG_OBJ = SMC_T + '\\CommonGuiControl', OBJ + '\\CommonGuiControl'
-    cc = b.compiler(CFLAGS, CG_OBJ, {CG_SRC: ''})
+    cc = b.compiler(SV_CFLAGS, CG_OBJ, {CG_SRC: ''})
     smc_rc(CG_OBJ + '\\CommonGuiControl.res', CG_SRC, 'CommonGuiControl.rc')
     CG_DEF = CG_SRC + '\\CommonGuiControl.def'
     b.link(BIN + '\\CommonGuiControl.dll',
@@ -702,7 +711,7 @@ def describe(b, o):
                BIN + '\\MailSender.dll']
     for alias, name, sources, defs, libs, extra, syslibs, rc, manifest in plugins:
         src, pobj = SMC_T + '\\Plugins\\' + name, OBJ + '\\SMPlugins\\' + name
-        cc = b.compiler(CFLAGS + defs, pobj, {
+        cc = b.compiler(SV_CFLAGS + defs, pobj, {
             src: '', SMC_T + '\\Plugins\\Common': '', SMC_T + '\\Framework': '',
             'JMX_ServerFramework\\ServerFramework': ''}, unity=True)
         res = []
@@ -750,14 +759,12 @@ def describe(b, o):
     # zlib 1.1.4 headers for Common\Framework\FileTransMgrFM.cpp (uncompress); the library
     # objects are the launcher's (LN_ZLIB), linked when the client exe is.
     CL_DEFS += CL_VORBIS_INC + CL_JPEG_INC + ['/IThirdParty\\zlib-1.1.4']
-    # BSLib\SharedStl.h: the strings and common containers are compiled in SharedStl.cpp only.
-    CL_DEFS += ['/DBS_SHARED_STL']
+    CL_DEFS += ['/DBS_SHARED_STL']      # SHARED_STL above
     # The game's sources have a PCH with the game's headers, the shared libraries the plain one.
-    # SharedStl.cpp has none: it holds what the headers in there only declare.
     CL_PCH = ('client\\Pch.h', 'SilkroadOnline\\Client\\client\\Pch.cpp')
     cc = b.compiler(CFLAGS + CL_DEFS + ['/ISilkroadOnline\\Client', '/ISilkroadOnline'], CL_OBJ,
                     pch=lambda src: CL_PCH if src.startswith('SilkroadOnline\\') else
-                    src != 'JMX_Library\\BSLib\\SharedStl.cpp',
+                    src != SHARED_STL,
                     unity=True, alone=CLIENT_ALONE)
     ogg = b.compiler(CFLAGS + CL_VORBIS_INC + ['/wd4244', '/wd4267', '/wd4996'], CL_OBJ,
                      {'ThirdParty\\libogg-1.1.3\\src': 'ThirdParty\\libogg-1.1.3\\src'})
@@ -785,8 +792,7 @@ def describe(b, o):
     CL_SYSLIBS = ['kernel32.lib', 'user32.lib', 'gdi32.lib', 'advapi32.lib', 'shell32.lib',
                   'ole32.lib', 'oleaut32.lib', 'winmm.lib', 'ws2_32.lib', 'wininet.lib',
                   'imm32.lib', 'version.lib', 'comctl32.lib', 'shlwapi.lib', 'iphlpapi.lib']
-    # LNK4217, LNK4286: a function declared as an import is in the program itself (SharedStl.h).
-    b.link(BIN + '\\sro_client.exe', LDFLAGS + ['/IGNORE:4217,4286'],
+    b.link(BIN + '\\sro_client.exe', LDFLAGS,
            CL_OBJS + LN_ZLIB + [cl_res] + CL_DXLIBS + CL_SYSLIBS, manifest=1)
     b.alias('client', BIN + '\\sro_client.exe')
 
@@ -830,7 +836,6 @@ BSLIB = files(r"""
     JMX_Library\BSLib\NewSchedule\ScheduleManager.cpp
     JMX_Library\BSLib\NewSchedule\ScheduleExecutor.cpp
     JMX_Library\BSLib\CrashReport.cpp           # not in the original (crash reporting)
-    JMX_Library\BSLib\PointerContainers.cpp     # not in the original
     JMX_Library\BSLib\WirePtr.cpp               # not in the original
 """)
 
@@ -1645,7 +1650,7 @@ GS = files(r"""
     JMX_Library\NavMesh_new\RTNavEdge.cpp
     JMX_Library\BSLib\CrashReport.cpp           # not in the original (crash reporting)
     JMX_Library\BSLib\WirePtr.cpp               # not in the original
-    JMX_Library\BSLib\PointerContainers.cpp     # not in the original
+    JMX_Library\BSLib\SharedStl.cpp                # not in the original
 """)
 
 GS_LUA = files(r"""
@@ -1771,7 +1776,6 @@ GFX = files(r"""
     JMX_Library\gfx\GFXFileManager\CFMFile.cpp
     JMX_Library\gfx\GFXFileManager\FileDialog.cpp
     JMX_Library\gfx\GFXFileManager\GFXFileManager.cpp
-    JMX_Library\BSLib\PointerContainers.cpp     # not in the original
 """)
 
 CLIENT = files(r"""
@@ -2840,7 +2844,6 @@ CLIENT = files(r"""
     SilkroadOnline\Client\client\CStreamingMusicPlayer.cpp
     JMX_Library\BSLib\CrashReport.cpp           # not in the original (crash reporting)
     JMX_Library\BSLib\WirePtr.cpp               # not in the original
-    JMX_Library\BSLib\PointerContainers.cpp     # not in the original
 """)
 
 CL_OGG = files(r"""

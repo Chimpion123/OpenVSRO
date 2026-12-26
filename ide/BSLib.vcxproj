@@ -37,6 +37,7 @@
     <ClCompile Include="..\JMX_Library\BSLib\CrashReport.cpp" />
     <ClCompile Include="..\JMX_Library\BSLib\Pch.cpp" />
     <ClCompile Include="..\JMX_Library\BSLib\PoolSpinLock.cpp" />
+    <ClCompile Include="..\JMX_Library\BSLib\SharedStl.cpp" />
     <ClCompile Include="..\JMX_Library\BSLib\WirePtr.cpp" />
     <ClCompile Include="..\JMX_Library\BSLib\DB\Database.cpp" />
     <ClCompile Include="..\JMX_Library\BSLib\DB\DBQuery.cpp" />
@@ -78,6 +79,7 @@
     <ClInclude Include="..\JMX_Library\BSLib\PoolSpinLock.h" />
     <ClInclude Include="..\JMX_Library\BSLib\PoolStl.h" />
     <ClInclude Include="..\JMX_Library\BSLib\Que.h" />
+    <ClInclude Include="..\JMX_Library\BSLib\SharedStl.h" />
     <ClInclude Include="..\JMX_Library\BSLib\SingletonT.h" />
     <ClInclude Include="..\JMX_Library\BSLib\StdextHash.h" />
     <ClInclude Include="..\JMX_Library\BSLib\Toolset.h" />

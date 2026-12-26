@@ -59,6 +59,15 @@ translation unit is listed in `GS_ALONE` or `CLIENT_ALONE` in `targets.py`.
 Both hide an `#include` that a source forgot. `build.cmd PCH=0 UNITY=0 OUT=build\nopch <targets>` shows
 it, and CI runs that build.
 
+The compiler generates a function of a container again in every source that uses it, which was more than
+half of the client's code. Two headers avoid that:
+
+- `JMX_Library\BSLib\PointerMap.h` / `PointerList.h`: maps, hash maps and lists of pointers are thin
+  wrappers around one container of `void*`. `LMap`, `LList` and `stdext::hash_map` choose them for pointers.
+- `JMX_Library\BSLib\SharedStl.h`: the larger functions of the strings and of the most used maps, lists and
+  vectors are compiled once, in `SharedStl.cpp`. A program takes part with `/DBS_SHARED_STL`, the source
+  file and `/IGNORE:4217,4286` for its link (`targets.py`, the client).
+
 ## What differs from VC++ 2005
 
 | Subject | The originals | Now |

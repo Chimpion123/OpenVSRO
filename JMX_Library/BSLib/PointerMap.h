@@ -134,7 +134,15 @@ public:
     {
         return m_tree.erase(first.m_it, last.m_it);
     }
-    BS_THIN size_type erase(const K& key) { return m_tree.erase(key); }
+    // By find: the function of the library for a key is generated for each comparison again.
+    BS_THIN size_type erase(const K& key)
+    {
+        const typename TTree::iterator it = m_tree.find(key);
+        if (it == m_tree.end())
+            return 0;
+        m_tree.erase(it);
+        return 1;
+    }
 
 private:
     BS_THIN static void* ToVoid(T* p) { return (void*)p; }

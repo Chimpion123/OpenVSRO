@@ -31,6 +31,12 @@
 #include <utility>
 #include <vector>
 
+// Programs that compile the strings and common containers once (targets.py). It only declares
+// functions of the library.
+#ifdef BS_SHARED_STL
+#include "BSLib/SharedStl.h"
+#endif
+
 // The client: Direct3D 9 and D3DX (the include path of targets.py decides which SDK).
 #ifdef SRO_CLIENT
 #include <mmsystem.h>

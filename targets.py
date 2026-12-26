@@ -735,10 +735,14 @@ def describe(b, o):
     # zlib 1.1.4 headers for Common\Framework\FileTransMgrFM.cpp (uncompress); the library
     # objects are the launcher's (LN_ZLIB), linked when the client exe is.
     CL_DEFS += CL_VORBIS_INC + CL_JPEG_INC + ['/IThirdParty\\zlib-1.1.4']
+    # BSLib\SharedStl.h: the strings and common containers are compiled in SharedStl.cpp only.
+    CL_DEFS += ['/DBS_SHARED_STL']
     # The game's sources have a PCH with the game's headers, the shared libraries the plain one.
+    # SharedStl.cpp has none: it holds what the headers in there only declare.
     CL_PCH = ('client\\Pch.h', 'SilkroadOnline\\Client\\client\\Pch.cpp')
     cc = b.compiler(CFLAGS + CL_DEFS + ['/ISilkroadOnline\\Client', '/ISilkroadOnline'], CL_OBJ,
-                    pch=lambda src: CL_PCH if src.startswith('SilkroadOnline\\') else True,
+                    pch=lambda src: CL_PCH if src.startswith('SilkroadOnline\\') else
+                    src != 'JMX_Library\\BSLib\\SharedStl.cpp',
                     unity=True, alone=CLIENT_ALONE)
     ogg = b.compiler(CFLAGS + CL_VORBIS_INC + ['/wd4244', '/wd4267', '/wd4996'], CL_OBJ,
                      {'ThirdParty\\libogg-1.1.3\\src': 'ThirdParty\\libogg-1.1.3\\src'})
@@ -766,7 +770,8 @@ def describe(b, o):
     CL_SYSLIBS = ['kernel32.lib', 'user32.lib', 'gdi32.lib', 'advapi32.lib', 'shell32.lib',
                   'ole32.lib', 'oleaut32.lib', 'winmm.lib', 'ws2_32.lib', 'wininet.lib',
                   'imm32.lib', 'version.lib', 'comctl32.lib', 'shlwapi.lib', 'iphlpapi.lib']
-    b.link(BIN + '\\sro_client.exe', LDFLAGS,
+    # LNK4217, LNK4286: a function declared as an import is in the program itself (SharedStl.h).
+    b.link(BIN + '\\sro_client.exe', LDFLAGS + ['/IGNORE:4217,4286'],
            CL_OBJS + LN_ZLIB + [cl_res] + CL_DXLIBS + CL_SYSLIBS, manifest=1)
     b.alias('client', BIN + '\\sro_client.exe')
 
@@ -1749,6 +1754,7 @@ CLIENT = files(r"""
     SilkroadOnline\Client\client\CGuildManager.cpp
     SilkroadOnline\Client\client\SGuildInfo.cpp
     SilkroadOnline\Client\client\SGuildVote.cpp
+    JMX_Library\BSLib\SharedStl.cpp
     JMX_Library\BSLib\PoolSpinLock.cpp
     JMX_Library\NavMesh_new\IRegionManager.cpp
     JMX_Library\NavMesh_new\MapLoader.cpp

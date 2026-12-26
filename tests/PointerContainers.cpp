@@ -125,6 +125,11 @@ static void TestOrdered()
     CPointerMap<unsigned long, const ITEM> con;
     con.insert(std::make_pair(3UL, &s_aItem[3]));
     CHECK(con.find(3)->second == &s_aItem[3]);
+    con[4] = &s_aItem[4];
+    CHECK(con.at(4) == &s_aItem[4] && Throws([&] { con.at(5); }));
+    CPointerMap<unsigned long, int(int)> fun;   // pointers to functions
+    fun[1] = &abs;
+    CHECK(fun.find(1)->second(-3) == 3 && fun[2] == NULL);
 }
 
 // Entries with the same key stay in the order in which they came.
@@ -219,6 +224,10 @@ static void TestList()
             CHECK(std::equal(ref.begin(), ref.end(), list.begin(), list.end()));
     }
     CHECK(Throws([&] { ++list.end(); }));
+    CPointerList<const ITEM> con;
+    con.push_back(&s_aItem[3]);
+    con.front() = &s_aItem[4];
+    CHECK(*con.begin() == &s_aItem[4] && con.back() == &s_aItem[4]);
 }
 
 int main()

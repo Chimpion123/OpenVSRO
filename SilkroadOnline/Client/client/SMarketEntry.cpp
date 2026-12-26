@@ -15,6 +15,12 @@ SMarketEntry::SMarketEntry()
     // The strings and the item construct empty; the other fields stay as they are (exact).
 }
 
+SMarketEntry::~SMarketEntry() = default;
+SMarketEntry::SMarketEntry(const SMarketEntry& other) = default;
+SMarketEntry::SMarketEntry(SMarketEntry&& other) = default;
+SMarketEntry& SMarketEntry::operator=(const SMarketEntry& other) = default;
+SMarketEntry& SMarketEntry::operator=(SMarketEntry&& other) = default;
+
 // 0x5E9980
 bool SMarketEntry::IsSameSearchResult(const SMarketEntry& other) const
 {

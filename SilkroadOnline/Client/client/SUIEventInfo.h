@@ -31,7 +31,10 @@ struct SUIEventInfo
     // 0x565EC0
     SUIEventInfo();
     // 0x565C70: the text and the entry list (compiler-emitted member destruction).
-    ~SUIEventInfo() {}
+    ~SUIEventInfo();
+    // The copies of the members, generated once in SUIEventInfo.cpp.
+    SUIEventInfo(const SUIEventInfo& other);
+    SUIEventInfo& operator=(const SUIEventInfo& other);
 
     // 0x565DD0: zero every field (+0x7A to 0xFF), empty the entry list and the text.
     void Reset();

@@ -124,24 +124,11 @@ public:
     {
         typedef LVector<STimedEffect*>::Type Base;
     public:
-        TimedEffectVec() {}
-        TimedEffectVec(const TimedEffectVec& other) : Base(other) { AddRefs(); }
-        ~TimedEffectVec() { ReleaseEntries(); }
-        TimedEffectVec& operator=(const TimedEffectVec& other)
-        {
-            if (this != &other)
-            {
-                other.AddRefs();
-                ReleaseEntries();
-                Base::operator=(other);
-            }
-            return *this;
-        }
-        void clear()
-        {
-            ReleaseEntries();
-            Base::clear();
-        }
+        TimedEffectVec();
+        TimedEffectVec(const TimedEffectVec& other);
+        ~TimedEffectVec();
+        TimedEffectVec& operator=(const TimedEffectVec& other);
+        void clear();
         // One holder less; the last one frees the entry.
         static void Release(STimedEffect* pEffect)
         {
@@ -149,16 +136,8 @@ public:
                 free(pEffect);      // allocated with ::operator new (malloc) in SetTimedEffect
         }
     private:
-        void AddRefs() const
-        {
-            for (const_iterator it = begin(); it != end(); ++it)
-                ++(*it)->wRefs;
-        }
-        void ReleaseEntries()
-        {
-            for (iterator it = begin(); it != end(); ++it)
-                Release(*it);
-        }
+        void AddRefs() const;
+        void ReleaseEntries();
     };
 
 public:
@@ -167,6 +146,10 @@ public:
     // 0x8BEDD0 (scalar deleting dtor 0x5D2CB0, slot 2). The members free what they hold,
     // the timed effects included (see TimedEffectVec).
     virtual ~CSOItem();
+    // The copies of the members (0x5D2A80), generated once in CSOItem.cpp: every window with item
+    // slots copies items.
+    CSOItem(const CSOItem& other);
+    CSOItem& operator=(const CSOItem& other);
 
     // --- static helpers on an item record (cdecl in the original) ---
     // 0x8BA600: the record's rarity is 2 or 6.

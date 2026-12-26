@@ -19,6 +19,13 @@ SUIEventInfo::SUIEventInfo()   // entries, strText: compiler-emitted constructio
     Reset();
 }
 
+SUIEventInfo::~SUIEventInfo()
+{
+}
+
+SUIEventInfo::SUIEventInfo(const SUIEventInfo& other) = default;
+SUIEventInfo& SUIEventInfo::operator=(const SUIEventInfo& other) = default;
+
 // 0x565DD0
 void SUIEventInfo::Reset()
 {

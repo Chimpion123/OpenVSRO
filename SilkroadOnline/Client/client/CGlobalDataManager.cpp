@@ -238,6 +238,19 @@ namespace
     {
         return wcscmp(strToken.c_str(), psz) == 0;
     }
+
+    // The row of a table with one record per id: a new record reads the row and is filed under the id
+    // its Read returns. A second row of an id is not filed (the record leaks, as in the original).
+    // Not inline: LoadData has a call for most of its data types.
+    template <class TMap, class TRecord, class TID>
+    __declspec(noinline) TRecord* LoadRecord(TMap& map, TID (TRecord::*pfnRead)(CStringProcessW*, STRING_SEPARATORS_W*),
+                                             CStringProcessW* pLine, STRING_SEPARATORS_W* pSeparators)
+    {
+        TRecord* pRecord = new TRecord;
+        typename TMap::key_type key = (typename TMap::key_type)(pRecord->*pfnRead)(pLine, pSeparators);
+        map.insert(std::make_pair(key, pRecord));
+        return pRecord;
+    }
 }
 
 // 0x4FA1C0 (cdecl; also called by 0x4FAC00): mktime of tm with daylight saving time on.
@@ -447,12 +460,8 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
         switch (nDataType)
         {
         case 0:
-        {
-            CMasteryData* pMastery = new CMasteryData;
-            int nID = pMastery->Read(pLine, &separators);
-            m_mapMastery.insert(std::make_pair((DWORD)nID, pMastery));
+            LoadRecord(m_mapMastery, &CMasteryData::Read, pLine, &separators);
             break;
-        }
 
         case 1:
         case 2:
@@ -517,11 +526,7 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
                     m_mapWorldMapInfo.insert(std::make_pair((DWORD)nID, pInfo));
                 }
                 else if (nSection == 2)
-                {
-                    CWorldMap_DungeonMapInfo* pInfo = new CWorldMap_DungeonMapInfo;
-                    int nID = pInfo->Read(pLine, &separators);
-                    m_mapWorldMapDungeonInfo.insert(std::make_pair((DWORD)nID, pInfo));
-                }
+                    LoadRecord(m_mapWorldMapDungeonInfo, &CWorldMap_DungeonMapInfo::Read, pLine, &separators);
             }
             else
             {
@@ -539,20 +544,14 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
             LWString strService;
             ReadTokenColumn(pLine, &strService, &separators);
             if (_wtol(strService.c_str()))
-            {
-                CWorldMap_LocalInfo* pInfo = new CWorldMap_LocalInfo;
-                int nID = pInfo->Read(pLine, &separators);
-                m_mapWorldMapLocalInfo.insert(std::make_pair((DWORD)nID, pInfo));
-            }
+                LoadRecord(m_mapWorldMapLocalInfo, &CWorldMap_LocalInfo::Read, pLine, &separators);
             break;
         }
 
         case 6:
             if (ReadIntColumn(pLine))
             {
-                CGameGuideData* pGuide = new CGameGuideData;
-                DWORD dwID = pGuide->Read(pLine, &separators);
-                m_mapGameGuide.insert(std::make_pair(dwID, pGuide));
+                CGameGuideData* pGuide = LoadRecord(m_mapGameGuide, &CGameGuideData::Read, pLine, &separators);
                 m_listGameGuide.push_back(pGuide);
             }
             break;
@@ -594,20 +593,12 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
         }
 
         case 8:
-        {
-            CLevelData* pLevel = new CLevelData;
-            BYTE byLevel = pLevel->Read(pLine, &separators);
-            m_mapLevel.insert(std::make_pair(byLevel, pLevel));
+            LoadRecord(m_mapLevel, &CLevelData::Read, pLine, &separators);
             break;
-        }
 
         case 9:
-        {
-            CActionWndData* pAction = new CActionWndData;
-            DWORD dwID = pAction->Read(pLine, &separators);
-            m_mapActionWnd.insert(std::make_pair(dwID, pAction));
+            LoadRecord(m_mapActionWnd, &CActionWndData::Read, pLine, &separators);
             break;
-        }
 
         case 10:
         case 11:
@@ -643,20 +634,12 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
 
         case 15:
             if (ReadIntColumn(pLine))
-            {
-                CShopGroupData* pGroup = new CShopGroupData;
-                int nID = pGroup->Read(pLine, &separators);
-                m_mapShopGroupData.insert(std::make_pair((DWORD)nID, pGroup));
-            }
+                LoadRecord(m_mapShopGroupData, &CShopGroupData::Read, pLine, &separators);
             break;
 
         case 16:
             if (ReadIntColumn(pLine))
-            {
-                CShopTabData* pTab = new CShopTabData;
-                int nID = pTab->Read(pLine, &separators);
-                m_mapShopTabData.insert(std::make_pair((DWORD)nID, pTab));
-            }
+                LoadRecord(m_mapShopTabData, &CShopTabData::Read, pLine, &separators);
             break;
 
         case 17:
@@ -683,11 +666,7 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
 
         case 18:
             if (ReadIntColumn(pLine))
-            {
-                CTeleportData* pTeleport = new CTeleportData;
-                int nID = pTeleport->Read(pLine, &separators);
-                m_mapTeleport.insert(std::make_pair((DWORD)nID, pTeleport));
-            }
+                LoadRecord(m_mapTeleport, &CTeleportData::Read, pLine, &separators);
             break;
 
         case 19:
@@ -755,11 +734,7 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
 
         case 24:
             if (ReadIntColumn(pLine))
-            {
-                CMagicOptionData* pOption = new CMagicOptionData;
-                int nID = pOption->Read(pLine, &separators);
-                m_mapMagicOption.insert(std::make_pair((DWORD)nID, pOption));
-            }
+                LoadRecord(m_mapMagicOption, &CMagicOptionData::Read, pLine, &separators);
             break;
 
         case 25:
@@ -806,20 +781,12 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
         }
 
         case 28:
-        {
-            CDropGoldData* pGold = new CDropGoldData;
-            BYTE byLevel = (BYTE)pGold->Read(pLine, &separators);
-            m_mapDropGold.insert(std::make_pair(byLevel, pGold));
+            LoadRecord(m_mapDropGold, &CDropGoldData::Read, pLine, &separators);
             break;
-        }
 
         case 29:
-        {
-            CNPCPosData* pPos = new CNPCPosData;
-            DWORD dwID = pPos->Read(pLine, &separators);
-            m_mapNPCPos.insert(std::make_pair(dwID, pPos));
+            LoadRecord(m_mapNPCPos, &CNPCPosData::Read, pLine, &separators);
             break;
-        }
 
         case 30:
         {
@@ -842,12 +809,8 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
         }
 
         case 32:
-        {
-            CLevelGoldData* pGold = new CLevelGoldData;
-            BYTE byLevel = pGold->Read(pLine, &separators);
-            m_mapLevelGold.insert(std::make_pair(byLevel, pGold));
+            LoadRecord(m_mapLevelGold, &CLevelGoldData::Read, pLine, &separators);
             break;
-        }
 
         case 33:
         {
@@ -873,29 +836,19 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
 
         case 35:
             if ((BYTE)ReadIntColumn(pLine))
-            {
-                CRefShopdata* pShop = new CRefShopdata;
-                int nID = pShop->ParseRecord(pLine, &separators);
-                m_mapRefShop.insert(std::make_pair((DWORD)nID, pShop));
-            }
+                LoadRecord(m_mapRefShop, &CRefShopdata::ParseRecord, pLine, &separators);
             break;
 
         case 36:
             if ((BYTE)ReadIntColumn(pLine))
-            {
-                CRefShopTabGroupData* pTabGroup = new CRefShopTabGroupData;
-                int nID = pTabGroup->ParseRecord(pLine, &separators);
-                m_mapRefShopTabGroup.insert(std::make_pair((DWORD)nID, pTabGroup));
-            }
+                LoadRecord(m_mapRefShopTabGroup, &CRefShopTabGroupData::ParseRecord, pLine, &separators);
             break;
 
         case 37:
             if ((BYTE)ReadIntColumn(pLine))
             {
                 // Each tab joins its tab group (nRefTabID is the group's id).
-                CRefShopTabData* pTab = new CRefShopTabData;
-                int nID = pTab->Parse(pLine, &separators);
-                m_mapRefShopTab.insert(std::make_pair((DWORD)nID, pTab));
+                CRefShopTabData* pTab = LoadRecord(m_mapRefShopTab, &CRefShopTabData::Parse, pLine, &separators);
                 LMap<DWORD, CRefShopTabGroupData*>::Type::iterator it =
                     m_mapRefShopTabGroup.find((DWORD)pTab->GetData()->nRefTabID);
                 if (it != m_mapRefShopTabGroup.end())
@@ -920,11 +873,7 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
 
         case 39:
             if ((BYTE)ReadIntColumn(pLine))
-            {
-                CRefPackageItemData* pPackage = new CRefPackageItemData;
-                int nID = pPackage->ParseRecord(pLine, &separators);
-                m_mapPackageItem.insert(std::make_pair((DWORD)nID, pPackage));
-            }
+                LoadRecord(m_mapPackageItem, &CRefPackageItemData::ParseRecord, pLine, &separators);
             break;
 
         case 40:
@@ -951,9 +900,7 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
             if ((BYTE)ReadIntColumn(pLine))
             {
                 // An unknown package gets no item (the original does not test the lookup).
-                CRefScrapOfPackageItemData* pScrap = new CRefScrapOfPackageItemData;
-                int nID = pScrap->Parse(pLine, &separators);
-                m_mapScrapOfPackageItem.insert(std::make_pair((DWORD)nID, pScrap));
+                CRefScrapOfPackageItemData* pScrap = LoadRecord(m_mapScrapOfPackageItem, &CRefScrapOfPackageItemData::Parse, pLine, &separators);
                 LMap<DWORD, CRefPackageItemData*>::Type::iterator itPackage =
                     m_mapPackageItem.find((DWORD)pScrap->m_Data.nPackageID);
                 if (itPackage != m_mapPackageItem.end())
@@ -965,9 +912,7 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
             if ((BYTE)ReadIntColumn(pLine))
             {
                 // An unknown package gets no price (the original does not test the lookup).
-                CRefPricePolicyOfItem* pPrice = new CRefPricePolicyOfItem;
-                int nID = pPrice->Parse(pLine, &separators);
-                m_mapPricePolicyOfItem.insert(std::make_pair((DWORD)nID, pPrice));
+                CRefPricePolicyOfItem* pPrice = LoadRecord(m_mapPricePolicyOfItem, &CRefPricePolicyOfItem::Parse, pLine, &separators);
                 LMap<DWORD, CRefPackageItemData*>::Type::iterator itPackage =
                     m_mapPackageItem.find((DWORD)pPrice->GetData()->nPackageID);
                 if (itPackage != m_mapPackageItem.end())
@@ -977,74 +922,42 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
 
         case 43:
             if ((BYTE)ReadIntColumn(pLine))
-            {
-                CRefAccessPermissionOfShop* pRecord = new CRefAccessPermissionOfShop;
-                int nID = pRecord->Parse(pLine, &separators);
-                m_mapAccessPermissionOfShop.insert(std::make_pair((DWORD)nID, pRecord));
-            }
+                LoadRecord(m_mapAccessPermissionOfShop, &CRefAccessPermissionOfShop::Parse, pLine, &separators);
             break;
 
         case 44:
             if ((BYTE)ReadIntColumn(pLine))
-            {
-                CRefTreatItemOfShop* pRecord = new CRefTreatItemOfShop;
-                int nID = pRecord->Parse(pLine, &separators);
-                m_mapTreatItemOfShop.insert(std::make_pair((DWORD)nID, pRecord));
-            }
+                LoadRecord(m_mapTreatItemOfShop, &CRefTreatItemOfShop::Parse, pLine, &separators);
             break;
 
         case 45:
             if ((BYTE)ReadIntColumn(pLine))
-            {
-                CRefRewardPolicyToBuyScrapItem* pRecord = new CRefRewardPolicyToBuyScrapItem;
-                int nID = pRecord->Parse(pLine, &separators);
-                m_mapRewardPolicyToBuyScrapItem.insert(std::make_pair((DWORD)nID, pRecord));
-            }
+                LoadRecord(m_mapRewardPolicyToBuyScrapItem, &CRefRewardPolicyToBuyScrapItem::Parse, pLine, &separators);
             break;
 
         case 46:
             if ((BYTE)ReadIntColumn(pLine))
-            {
-                CRefRewardPolicyToSellPackageItem* pRecord = new CRefRewardPolicyToSellPackageItem;
-                int nID = pRecord->Parse(pLine, &separators);
-                m_mapRewardPolicyToSellPackageItem.insert(std::make_pair((DWORD)nID, pRecord));
-            }
+                LoadRecord(m_mapRewardPolicyToSellPackageItem, &CRefRewardPolicyToSellPackageItem::Parse, pLine, &separators);
             break;
 
         case 47:
             if ((BYTE)ReadIntColumn(pLine))
-            {
-                CRefRewardPolicyToSellScrapItem* pRecord = new CRefRewardPolicyToSellScrapItem;
-                int nID = pRecord->Parse(pLine, &separators);
-                m_mapRewardPolicyToSellScrapItem.insert(std::make_pair((DWORD)nID, pRecord));
-            }
+                LoadRecord(m_mapRewardPolicyToSellScrapItem, &CRefRewardPolicyToSellScrapItem::Parse, pLine, &separators);
             break;
 
         case 48:
             if ((BYTE)ReadIntColumn(pLine))
-            {
-                CRefConditionToSellPackageItem* pRecord = new CRefConditionToSellPackageItem;
-                int nID = pRecord->Parse(pLine, &separators);
-                m_mapConditionToSellPackageItem.insert(std::make_pair((DWORD)nID, pRecord));
-            }
+                LoadRecord(m_mapConditionToSellPackageItem, &CRefConditionToSellPackageItem::Parse, pLine, &separators);
             break;
 
         case 49:
             if ((BYTE)ReadIntColumn(pLine))
-            {
-                CRefConditionToBuyScrapItem* pRecord = new CRefConditionToBuyScrapItem;
-                int nID = pRecord->Parse(pLine, &separators);
-                m_mapConditionToBuyScrapItem.insert(std::make_pair((DWORD)nID, pRecord));
-            }
+                LoadRecord(m_mapConditionToBuyScrapItem, &CRefConditionToBuyScrapItem::Parse, pLine, &separators);
             break;
 
         case 50:
             if ((BYTE)ReadIntColumn(pLine))
-            {
-                CRefConditionToSellScrapItem* pRecord = new CRefConditionToSellScrapItem;
-                int nID = pRecord->Parse(pLine, &separators);
-                m_mapConditionToSellScrapItem.insert(std::make_pair((DWORD)nID, pRecord));
-            }
+                LoadRecord(m_mapConditionToSellScrapItem, &CRefConditionToSellScrapItem::Parse, pLine, &separators);
             break;
 
         case 51:
@@ -1061,9 +974,7 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
             if ((BYTE)ReadIntColumn(pLine))
             {
                 // Filed by its id and by its code name.
-                CRefShopGroupData* pGroup = new CRefShopGroupData;
-                WORD wGroupID = pGroup->ParseRecord(pLine, &separators);
-                m_mapRefShopGroup.insert(std::make_pair((DWORD)wGroupID, pGroup));
+                CRefShopGroupData* pGroup = LoadRecord(m_mapRefShopGroup, &CRefShopGroupData::ParseRecord, pLine, &separators);
                 m_mapRefShopGroupByName.insert(std::make_pair(pGroup->GetData()->strCodeName, pGroup));
             }
             break;
@@ -1088,19 +999,13 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
         {
             if (!ReadIntColumn(pLine))
                 break;
-            SSiegeFortressRecord* pFortress = new SSiegeFortressRecord;
-            DWORD dwID = pFortress->ReadRecord(pLine, &separators);
-            m_mapSiegeFortress.insert(std::make_pair(dwID, pFortress));
+            LoadRecord(m_mapSiegeFortress, &SSiegeFortressRecord::ReadRecord, pLine, &separators);
             break;
         }
 
         case 56:
-        {
-            SGameWorldData* pWorld = new SGameWorldData;
-            WORD wID = pWorld->Read(pLine, &separators);
-            m_mapGameWorld.insert(std::make_pair(wID, pWorld));
+            LoadRecord(m_mapGameWorld, &SGameWorldData::Read, pLine, &separators);
             break;
-        }
 
         case 57:
             ParseStructureVisualRecord(pLine, &separators, &dwStructureState);
@@ -1430,9 +1335,7 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
             {
                 if (!nService)
                     break;
-                CMallItemMenuListData* pMenu = new CMallItemMenuListData;
-                WORD wID = pMenu->Read(pLine, &separators);
-                m_mapMallItemMenu.insert(std::make_pair(wID, pMenu));
+                LoadRecord(m_mapMallItemMenu, &CMallItemMenuListData::Read, pLine, &separators);
             }
             if (s_nMallItemSection == 2 && nService)
             {
@@ -1448,11 +1351,7 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
 
         case 86:
             if ((BYTE)ReadIntColumn(pLine))
-            {
-                CShopItemStockPeriod* pPeriod = new CShopItemStockPeriod;
-                int nID = pPeriod->Parse(pLine, &separators);
-                m_mapStockPeriod.insert(std::make_pair((DWORD)nID, pPeriod));
-            }
+                LoadRecord(m_mapStockPeriod, &CShopItemStockPeriod::Parse, pLine, &separators);
             break;
 
         case 87:
@@ -1561,9 +1460,7 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
         {
             if (!ReadIntColumn(pLine))
                 break;
-            SMagicOptGroupRecord* pGroup = new SMagicOptGroupRecord;
-            DWORD dwID = pGroup->ParseRecord(pLine, &separators);
-            m_mapMagicOptGroup.insert(std::make_pair(dwID, pGroup));
+            LoadRecord(m_mapMagicOptGroup, &SMagicOptGroupRecord::ParseRecord, pLine, &separators);
             break;
         }
 
@@ -1645,12 +1542,8 @@ BOOL CGlobalDataManager::LoadData(IFileManager* pFM, const char* pszPath, int nD
 
         case 95:
         case 101:
-        {
-            CQuestRewardData* pReward = new CQuestRewardData;
-            int nID = pReward->ReadRewardDefinition(pLine, &separators);
-            m_mapQuestReward.insert(std::make_pair((DWORD)nID, pReward));
+            LoadRecord(m_mapQuestReward, &CQuestRewardData::ReadRewardDefinition, pLine, &separators);
             break;
-        }
 
         case 97:
         {
@@ -2208,9 +2101,10 @@ CGlobalDataManager::~CGlobalDataManager()
 
 namespace
 {
-    // Delete every value of a record map, then empty it (most tables of ReleaseAllData).
+    // Delete every value of a record map, then empty it (most tables of ReleaseAllData, which gets
+    // calls instead of 60 copies).
     template <class TMap>
-    void DeleteMapValues(TMap& map)
+    __declspec(noinline) void DeleteMapValues(TMap& map)
     {
         for (typename TMap::iterator it = map.begin(); it != map.end(); ++it)
             delete it->second;
@@ -2219,7 +2113,7 @@ namespace
 
     // The same with the assert of a NULL record (skills, masteries, magic options, quests).
     template <class TMap>
-    void DeleteMapValuesChecked(TMap& map, int nLine, const char* pszExpr)
+    __declspec(noinline) void DeleteMapValuesChecked(TMap& map, int nLine, const char* pszExpr)
     {
         for (typename TMap::iterator it = map.begin(); it != map.end(); ++it)
         {
@@ -2233,7 +2127,7 @@ namespace
 
     // Delete every value of a hash, then empty it.
     template <class THash>
-    void DeleteHashValues(THash& hash)
+    __declspec(noinline) void DeleteHashValues(THash& hash)
     {
         for (typename THash::iterator it = hash.begin(); it != hash.end(); ++it)
             delete it->second;
@@ -2242,7 +2136,7 @@ namespace
 
     // Delete every element of a vector of records, then empty it.
     template <class TVector>
-    void DeleteVectorElements(TVector& vec)
+    __declspec(noinline) void DeleteVectorElements(TVector& vec)
     {
         for (size_t i = 0; i < vec.size(); ++i)
             delete vec[i];

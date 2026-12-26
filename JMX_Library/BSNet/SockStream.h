@@ -54,9 +54,10 @@ enum
 // Receiving: complete packets (6-byte header, size & 0x7FFF payload, encrypted packets padded to 8
 // bytes after the size word) are reassembled from the receive buffer into pooled CMsg objects and
 // passed to the message callback (m_pfnOnMsg).
-// Sending: the messages are queued and copied into the 8 KB send buffer, one send at a time. The
-// original also had a send mode with one WSASend per message (dwSendMode 0); here it only means that
-// the length of the queue has no limit.
+// Sending: a task's thread only queues the message (m_csSend); a thread of the engine copies what
+// is queued into the 8 KB send buffer and sends it, one send at a time. Not in the original, which
+// calls WSASend on the task's thread: that takes some 30 us for each message. Its send mode without a
+// queue (dwSendMode 0) here only means that the length of the queue has no limit.
 // Closing an accepted connection (Disconnect): the queued messages go out, then the peer sees the end
 // of the connection; the session closes when the peer closed too. The original does it with
 // TransmitFile(TF_DISCONNECT | TF_REUSE_SOCKET), which only Windows has.
@@ -123,8 +124,10 @@ protected:
     int DecodeRecvPacket(WORD* pwSize);
     void SetupHandlers();
     int QueueMsg(CMsg* pMsg);
+    int RequestSend();
     int FillSendBuffer();
-    int PostSend();
+    int SendNext();
+    void StopSending();
     int PostRecv();
     int ProcessRecvData(DWORD dwBytes);
     int SendNextFileBlock(DWORD dwBytes);
@@ -134,7 +137,9 @@ protected:
 public:
     CChunkAllocatorMT<CSockStream>* m_pPool;    // where CloseAndRelease puts it
     sockaddr_in         m_PeerAddr;
-    CSockIoBuffer       m_SendBuf;
+    // The queue and what QueueMsg looks at: written under m_cs and m_csSend, in this order.
+    CCriticalSectionBS  m_csSend;
+    CSockIoBuffer       m_SendBuf;              // under m_cs
     CSockIoBuffer       m_RecvBuf;
     DWORD               m_dwLastRecvTick;       // +12C GetTickCount of the last receive
     DWORD               m_dwCloseState;         // +130 disconnect reason, 6 = no more sends
@@ -144,7 +149,7 @@ public:
     CQue<CMsg*>         m_SendQueue;
     int                 m_nSendMsgOffset;       // +144
     int                 m_nRecvMsgOffset;       // +148
-    BOOL                m_bSending;             // a send is under way
+    BOOL                m_bSending;             // a send is requested or under way
     BOOL                m_bReceiving;           // a receive is under way
     BOOL                m_bDisconnecting;       // Disconnect
     CTask*              m_pTask;                // +150 receives the messages after the handshake

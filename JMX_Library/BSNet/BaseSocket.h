@@ -90,10 +90,10 @@ public:
 
 protected:
     // One more / one less pending operation. EndIo is the last thing a handler does with the
-    // socket: it may be in the pool afterwards.
+    // socket: it may be in the pool afterwards. The owner of the socket counts as one, too:
+    // ReleaseWhenIdle calls FreeToPool now or at the last EndIo.
     void BeginIo();
     void EndIo();
-    // FreeToPool now or at the last EndIo.
     void ReleaseWhenIdle();
     virtual void FreeToPool() = 0;
 
@@ -104,6 +104,5 @@ public:
     int                 m_nKind;        // SOCK_KIND_*
 
 private:
-    int                 m_nPendingIo;   // under m_cs
-    BOOL                m_bRelease;     // under m_cs
+    volatile LONG       m_nPendingIo;
 };

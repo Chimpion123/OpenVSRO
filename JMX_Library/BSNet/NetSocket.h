@@ -16,6 +16,7 @@ enum
     NET_IO_ACCEPT   = 0,
     NET_IO_RECV     = 1,
     NET_IO_SEND     = 2,
+    NET_IO_POST     = 3,
 };
 
 class INetIoHandler
@@ -73,6 +74,9 @@ public:
     // handler, when the socket is closed.
     bool AsyncRecv(void* pBuffer, DWORD dwSize, INetIoHandler* pHandler);
     bool AsyncSend(const void* pBuffer, DWORD dwSize, INetIoHandler* pHandler);
+    // Runs the handler on a thread of the context, with NET_IO_POST. One at a time; any thread may
+    // call it without the owner's lock.
+    bool AsyncPost(INetIoHandler* pHandler);
 
 private:
     friend class CNetTcpListener;

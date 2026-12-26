@@ -78,6 +78,7 @@ CSockStream::~CSockStream()
 void CSockStream::ResetState()
 {
     CSingleLockBS lock(&m_cs, TRUE);
+    CSingleLockBS lockSend(&m_csSend, TRUE);
     m_nSendMsgOffset = 0;
     m_nRecvMsgOffset = 0;
     m_SendBuf.Reset();
@@ -127,6 +128,7 @@ BYTE CSockStream::Disconnect(DWORD dwReason)
     if (!m_Socket.IsOpen())
         return 0;
 
+    CSingleLockBS lockSend(&m_csSend, TRUE);
     m_dwCloseState = dwReason;
     m_bDisconnecting = TRUE;
     if (!m_bSending)
@@ -140,6 +142,7 @@ BYTE CSockStream::Disconnect(DWORD dwReason)
 int CSockStream::Close()
 {
     CSingleLockBS lock(&m_cs, TRUE);
+    CSingleLockBS lockSend(&m_csSend, TRUE);
     CMsg* pMsg = NULL;
     while (m_SendQueue.Pop(pMsg))
     {
@@ -215,6 +218,7 @@ sockaddr_in* CSockStream::GetLocalAddr(sockaddr_in* pAddr)
 BOOL CSockStream::SendHandshakeRequest(SECURITY_HANDSHAKE_PARAM* pParam)
 {
     CSingleLockBS lock(&m_cs, TRUE);
+    CSingleLockBS lockSend(&m_csSend, TRUE);
     if (m_nRole == SOCK_ROLE_CONNECTED)
         return TRUE;
 
@@ -405,7 +409,7 @@ int CSockStream::PrepareOutgoingMsg(CMsg** ppMsg)
 
 int CSockStream::QueueMsg(CMsg* pMsg)
 {
-    CSingleLockBS lock(&m_cs, TRUE);
+    CSingleLockBS lock(&m_csSend, TRUE);
     int nResult = PrepareOutgoingMsg(&pMsg);
     if (nResult)
         return nResult;
@@ -422,31 +426,59 @@ int CSockStream::QueueMsg(CMsg* pMsg)
     }
 
     m_SendQueue.Push(pMsg);
-    return m_bSending ? 0 : FillSendBuffer();
+    return RequestSend();
 }
 
-// Sends what the send buffer holds; nothing for an empty one.
-int CSockStream::PostSend()
+// Lets a thread of the engine send the queue (NET_IO_POST). Under m_csSend.
+int CSockStream::RequestSend()
 {
-    if (m_bSending || !m_SendBuf.nUsed)
+    if (m_bSending)
         return 0;
     BeginIo();
     m_bSending = TRUE;
-    if (m_Socket.AsyncSend(m_SendBuf.aData, m_SendBuf.nUsed, this))
+    if (m_Socket.AsyncPost(this))
         return 0;
     m_bSending = FALSE;
     EndIo();
     return SOCK_ERR_FAILED;
 }
 
+// Sends the next part of the queue; m_bSending is FALSE afterwards when there was none. Under m_cs.
+int CSockStream::SendNext()
+{
+    {
+        CSingleLockBS lock(&m_csSend, TRUE);
+        const int nResult = FillSendBuffer();
+        if (nResult || !m_SendBuf.nUsed)
+        {
+            m_bSending = FALSE;
+            return nResult;
+        }
+    }
+    BeginIo();
+    if (m_Socket.AsyncSend(m_SendBuf.aData, m_SendBuf.nUsed, this))
+        return 0;
+    StopSending();
+    EndIo();
+    return SOCK_ERR_FAILED;
+}
+
+void CSockStream::StopSending()
+{
+    CSingleLockBS lock(&m_csSend, TRUE);
+    m_bSending = FALSE;
+}
+
 int CSockStream::SendFile(IFile* pFile, BOOL bSeek)
 {
     CSingleLockBS lock(&m_cs, TRUE);
+    CSingleLockBS lockSend(&m_csSend, TRUE);
     if (pFile && pFile->IsOpen())
     {
         if (bSeek)
             pFile->Seek(GetOwnerSessionID());
-        return SendNextFileBlock(0);
+        int nResult = SendNextFileBlock(0);
+        return nResult ? nResult : RequestSend();
     }
 
     // "... is not a valid file!"
@@ -472,39 +504,46 @@ void CSockStream::OnNetIo(int nOp, void*, bool bOk, DWORD dwBytes)
     DWORD dwReason = 0;
     {
         CSingleLockBS lock(&m_cs, TRUE);
-        if (nOp == NET_IO_SEND)
-            m_bSending = FALSE;
-        else
+        const BOOL bSend = nOp != NET_IO_RECV;      // NET_IO_POST: RequestSend
+        if (!bSend)
             m_bReceiving = FALSE;
+        else
+            m_SendBuf.DropFront(dwBytes);
 
         if (m_bDisconnecting)
         {
             // Disconnect: after the queued messages the peer sees the end, then the receive waits for
             // the end from the peer. What still arrives is dropped.
-            if (nOp == NET_IO_SEND)
+            if (bSend)
             {
-                m_SendBuf.DropFront(dwBytes);
-                if (!bOk || FillSendBuffer() || !m_bSending)
+                if (!bOk)
+                    StopSending();
+                if (!bOk || SendNext() || !m_bSending)
                     m_Socket.ShutdownSend();
             }
             else if (!bOk || !dwBytes || PostRecv())
+            {
                 dwReason = 6;
+            }
         }
         else if (!m_pSession || !m_Socket.IsOpen())
         {
             // closed meanwhile
+            if (bSend)
+                StopSending();
         }
         else if (!bOk)
         {
+            if (bSend)
+                StopSending();
             dwReason = 3;
         }
         else
         {
             int nResult = SOCK_ERR_NO_DATA;
-            if (dwBytes && nOp == NET_IO_SEND)
+            if (bSend)
             {
-                m_SendBuf.DropFront(dwBytes);
-                nResult = FillSendBuffer();
+                nResult = SendNext();
             }
             else if (dwBytes)
             {
@@ -526,7 +565,7 @@ BOOL CSockStream::PeekSendQueue()
     return m_SendQueue.Pop(m_pSendMsg) && m_pSendMsg;
 }
 
-// Copies queued messages into the send buffer and sends it.
+// Copies queued messages into the send buffer. Under m_cs and m_csSend.
 int CSockStream::FillSendBuffer()
 {
     int nNeed = 0;
@@ -572,7 +611,7 @@ int CSockStream::FillSendBuffer()
         }
     }
 
-    return PostSend();
+    return 0;
 }
 
 // _OnFileSent: a block of dwBytes (0: none yet) is on its way; queues the next one of the session's
@@ -622,8 +661,7 @@ int CSockStream::SendNextFileBlock(DWORD dwBytes)
     pMsg->m_wWritePos = pMsg->m_wReadPos;
 
     m_SendQueue.Push(pMsg);
-    // FillSendBuffer calls this too: it goes on with the queue by itself.
-    return dwBytes || m_bSending ? 0 : FillSendBuffer();
+    return 0;
 }
 
 int CSockStream::PostRecv()
@@ -763,6 +801,7 @@ failed:
 
 int CSockStream::OnMsgReceivedBeforeHandshake(CMsg* pMsg)
 {
+    CSingleLockBS lockSend(&m_csSend, TRUE);        // the keys
     int nResult = 0;
     BYTE bDone = 0;
 

@@ -150,7 +150,6 @@ public:
     DWORD                   m_dw4;              // +4    0
     BSNET_INIT_PARAM        m_Config;           // +8
     CCriticalSectionBS      m_csKeepAlive;      // +9C   keep-alive list, session cleanup
-    CCriticalSectionBS      m_csMsg;            // +D8   AllocMsg / ReleaseMsg
     CSockListener*          m_pListener;        // +114
     CSockStreamPool         m_ConnectPool;      // +118
     CSockStreamPool         m_AcceptPool;       // +194

@@ -148,7 +148,7 @@ BOOL CNetEngine::Initialize(BSNET_INIT_PARAM param)
 
     memcpy(&m_Config, &param, sizeof(BSNET_INIT_PARAM));
     if (param.pfnDumpMsgPool)
-        m_MsgPool.m_dw4 = (DWORD_PTR)param.pfnDumpMsgPool;
+        m_MsgPool.m_pfnDump = param.pfnDumpMsgPool;
 
     if ((param.dwFlags & BSNET_FLAG_SERVER)
         && !RegisterProactor(NETENGINE_TASK_LISTEN, NULL, &CProactor::classCProactor, NULL))
@@ -172,7 +172,7 @@ BOOL CNetEngine::Initialize(BSNET_INIT_PARAM param)
             return FALSE;
         InterlockedExchange((volatile LONG*)&m_AcceptPool.m_nItemsPerBlock, 5000);
         InterlockedExchange((volatile LONG*)&m_ConnectPool.m_nItemsPerBlock, 50);
-        InterlockedExchange((volatile LONG*)&m_MsgPool.m_nItemsPerBlock, 3000);
+        InterlockedExchange(&m_MsgPool.m_nItemsPerBlock, 3000);
         // AgentServer 0x46b920: the message pool of a server is named after the parameter.
         m_MsgPool.SetName(param.szMsgPoolName);
     }
@@ -182,7 +182,7 @@ BOOL CNetEngine::Initialize(BSNET_INIT_PARAM param)
             return FALSE;
         InterlockedExchange((volatile LONG*)&m_AcceptPool.m_nItemsPerBlock, 5000);
         InterlockedExchange((volatile LONG*)&m_ConnectPool.m_nItemsPerBlock, 50);
-        InterlockedExchange((volatile LONG*)&m_MsgPool.m_nItemsPerBlock, 500);
+        InterlockedExchange(&m_MsgPool.m_nItemsPerBlock, 500);
     }
 
     SIZE_T dwTotal = 0;
@@ -373,7 +373,7 @@ void CNetEngine::GetStatistics(DWORD dwFlags, NETENGINE_STATISTICS* pStats)
 
     if (dwFlags & BSNET_STAT_MSG_POOL)
     {
-        SockPool_GetCounters(&m_MsgPool, &dwTotal, &dwUsed, &dwFree);
+        m_MsgPool.GetCounters(&dwTotal, &dwUsed, &dwFree);
         pStats->dwMsgTotal = dwTotal;
         pStats->dwMsgUsed = dwUsed;
         pStats->dwMsgFree = dwFree;
@@ -472,7 +472,6 @@ BOOL CNetEngine::StartHandshake(DWORD dwSessionID, SECURITY_HANDSHAKE_PARAM* pPa
 
 CMsg* CNetEngine::AllocMsg(BOOL bEncrypted)
 {
-    CSingleLockBS lock(&m_csMsg, TRUE);
     CMsg* pMsg = m_MsgPool.Alloc();
     if (!pMsg)
         return NULL;
@@ -484,12 +483,20 @@ CMsg* CNetEngine::AllocMsg(BOOL bEncrypted)
 
 LONG CNetEngine::ReleaseMsg(CMsg* pMsg)
 {
-    CSingleLockBS lock(&m_csMsg, TRUE);
-    if (!g_bNetEngineShutdown && pMsg->m_lRefCount > 0)
+    if (g_bNetEngineShutdown)
+        return 0;
+    // A release too many does nothing.
+    LONG nCount = pMsg->m_lRefCount;
+    while (nCount > 0)
     {
-        InterlockedDecrement(&pMsg->m_lRefCount);
-        if (pMsg->m_lRefCount == 0)
-            m_MsgPool.Free(pMsg);
+        const LONG nFound = InterlockedCompareExchange(&pMsg->m_lRefCount, nCount - 1, nCount);
+        if (nFound == nCount)
+        {
+            if (nCount == 1)
+                m_MsgPool.Free(pMsg);
+            break;
+        }
+        nCount = nFound;
     }
     return 0;
 }

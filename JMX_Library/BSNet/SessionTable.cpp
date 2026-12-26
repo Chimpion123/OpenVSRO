@@ -1,7 +1,5 @@
 #include "SessionTable.h"
 
-#include <algorithm>
-
 #include "BSNet/NetEngine.h"
 #include "BSNet/SockStream.h"
 
@@ -12,12 +10,31 @@ typedef CClassLink<CSession> CSessionLink;
 CSessionTable::CSessionTable()
     : m_SessionPool(NULL, 0, 500, "NetEngine::SessionPool")
 {
+    for (int i = 0; i < SEGMENT_COUNT; ++i)
+        m_apSegment[i] = NULL;
 }
 
 // CNetEngine_SessionTable_dtor (0x47fef0).
 CSessionTable::~CSessionTable()
 {
     CloseAll();
+    for (int i = 0; i < SEGMENT_COUNT; ++i)
+        delete[] m_apSegment[i].load();
+}
+
+CSessionTable::SLOT* CSessionTable::GetSlot(DWORD dwID)
+{
+    if (dwID >= SEGMENT_SIZE * SEGMENT_COUNT)
+        return NULL;
+    std::atomic<SLOT*>& segment = m_apSegment[dwID / SEGMENT_SIZE];
+    if (!segment)
+    {
+        SLOT* pSlots = new SLOT[SEGMENT_SIZE];
+        for (int i = 0; i < SEGMENT_SIZE; ++i)
+            pSlots[i] = NULL;
+        segment = pSlots;
+    }
+    return segment + dwID % SEGMENT_SIZE;
 }
 
 // SessionTable_InitLocked (0x47fff0).
@@ -26,31 +43,36 @@ BOOL CSessionTable::Initialize(DWORD dwMaxSessions)
     CSingleLockBS lock(&m_cs, TRUE);
     m_IDPool.m_dwGrowBy = dwMaxSessions;
     m_IDPool.Grow();
-    m_vecSessions.resize(dwMaxSessions);
-    std::fill(m_vecSessions.begin(), m_vecSessions.end(), (CSession*)NULL);
     return TRUE;
 }
 
 // SessionTable_CloseAll (0x47ff90): without the table lock.
 void CSessionTable::CloseAll()
 {
-    for (DWORD i = 0; i < m_vecSessions.size(); ++i)
+    for (DWORD i = 0; i < SEGMENT_SIZE * SEGMENT_COUNT; ++i)
     {
-        CSession* pSession = m_vecSessions[i];
+        SLOT* pSlots = m_apSegment[i / SEGMENT_SIZE];
+        if (!pSlots)
+        {
+            i += SEGMENT_SIZE - 1;
+            continue;
+        }
+        CSession* pSession = pSlots[i % SEGMENT_SIZE].exchange(NULL);
         if (pSession)
         {
             pSession->CloseInternal(4);
             pSession->m_Link.Unlink();
         }
     }
-    m_vecSessions.erase(m_vecSessions.begin(), m_vecSessions.end());
 }
 
 // CNetEngine::FindSession (0x4800c0).
 CSession* CSessionTable::FindSession(DWORD_PTR dwID)
 {
-    CSingleLockBS lock(&m_cs, TRUE);
-    return dwID < m_vecSessions.size() ? m_vecSessions[dwID] : NULL;
+    if (dwID >= SEGMENT_SIZE * SEGMENT_COUNT)
+        return NULL;
+    SLOT* pSlots = m_apSegment[dwID / SEGMENT_SIZE].load(std::memory_order_acquire);
+    return pSlots ? pSlots[dwID % SEGMENT_SIZE].load(std::memory_order_acquire) : NULL;
 }
 
 // SessionTable_CreateNewSession (0x4945e0).
@@ -70,7 +92,8 @@ DWORD CSessionTable::CreateNewSession(CSockStream* pSock, DWORD dwTaskID)
     }
 
     DWORD dwID = m_IDPool.Alloc();
-    if (!dwID)
+    SLOT* pSlot = GetSlot(dwID);
+    if (!dwID || !pSlot)
     {
         // "Session ID allocation failed!"
         NetEngineLog(0x1000000,
@@ -80,14 +103,11 @@ DWORD CSessionTable::CreateNewSession(CSockStream* pSock, DWORD dwTaskID)
         return 0;
     }
 
-    DWORD dwSlots = (DWORD)m_vecSessions.size();
-    if (dwID >= dwSlots)
-        m_vecSessions.resize(dwSlots + m_IDPool.m_dwGrowBy);
-    m_vecSessions[dwID] = pSession;
+    *pSlot = pSession;
 
     if (!pSession->Bind(pSock, dwID, dwTaskID))
     {
-        m_vecSessions[dwID] = NULL;
+        *pSlot = NULL;
         m_IDPool.Free(dwID);
         m_SessionPool.Free(pSession);
         return 0;
@@ -102,9 +122,7 @@ int CSessionTable::Close(DWORD dwSessionID, DWORD dwReason)
         return 1;
 
     CSingleLockBS lock(&m_cs, TRUE);
-    if (dwSessionID >= m_vecSessions.size())
-        return 1;
-    CSession* pSession = m_vecSessions[dwSessionID];
+    CSession* pSession = FindSession(dwSessionID);
     if (!pSession)
         return 1;
 
@@ -118,7 +136,7 @@ int CSessionTable::Close(DWORD dwSessionID, DWORD dwReason)
     }
 
     pSession->m_Link.Unlink();
-    m_vecSessions[dwSessionID] = NULL;
+    *GetSlot(dwSessionID) = NULL;
     pSession->CloseInternal(dwReason);
     m_IDPool.Free(dwSessionID);
     m_SessionPool.Free(pSession);
@@ -144,7 +162,7 @@ int CSessionTable::ReapExpiredSessions(DWORD dwTimeout)
 
         DWORD dwID = pSession->m_dwID;
         pSession->m_Link.Unlink();
-        m_vecSessions[dwID] = NULL;
+        *GetSlot(dwID) = NULL;
         pSession->CloseInternal(2);
         if (dwID)
             m_IDPool.Free(dwID);
@@ -168,7 +186,7 @@ void CSessionTable::ReapClosedSessions()
         pSession->CloseInternal(1);
         pSession->m_Link.Unlink();
         m_SessionPool.Free(pSession);
-        m_vecSessions[dwID] = NULL;
+        *GetSlot(dwID) = NULL;
         if (dwID)
             m_IDPool.Free(dwID);
     }

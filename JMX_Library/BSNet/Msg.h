@@ -2,6 +2,7 @@
 
 #include <winsock2.h>
 #include <windows.h>
+#include <atomic>
 #include <string>
 
 #include "BSLib/BSDebug.h"
@@ -87,7 +88,6 @@ public:
     WORD GetReadPos() const;
     CMsg* RestoreSavedReadCursor();
     DWORD GetSessionID() const;
-    DWORD GetIoType() const;
     LONG GetRefCount() const;
     CMsg* SetOwner(void* pOwner);
     BYTE* PtrAt(int nOffset);
@@ -248,13 +248,11 @@ public:
 
 public:
     OVERLAPPED      m_Overlapped;       // +0
-    DWORD           m_dwIoType;         // +20, 2 after construction
     DWORD           m_dw24;             // +24
-    DWORD           m_dw28;             // +28
-    DWORD           m_dw32;             // +32, 1 after construction
-    WSABUF          m_WsaBuf;           // +36, len set before a send, buf = m_pData
-    DWORD           m_dw44;             // +44
-    DWORD           m_dw48;             // +48
+    // CMsgPool
+    std::atomic<DWORD> m_dwPoolNext;    // number of the next free message
+    DWORD           m_dwPoolNumber;
+    DWORD           m_dwPoolList;       // the free list it goes back to
     BYTE            m_InlineBuf[MSG_INLINE_BUF_SIZE];   // +52
     BYTE*           m_pData;            // +4148 header + payload
     BYTE*           m_pExtBuf;          // +4152 heap buffer for oversized messages

@@ -174,7 +174,7 @@ public:
     BYTE                    m_bReconnecting;    // +158 not initialised; the session is
                                                 //      closed on purpose
     BYTE                    m_bPatchNeeded;     // +159 not initialised
-    CQueMT9x<CMsg*>         m_RecvQueue;        // +15C
+    CQueMT<CMsg*>         m_RecvQueue;        // +15C
     NoticeVector            m_vecNotices;       // +1BC
     DWORD                   m_bUseMsgQueue;     // +1CC not initialised; CClientProcessBase
                                                 //      queues its notifications instead of

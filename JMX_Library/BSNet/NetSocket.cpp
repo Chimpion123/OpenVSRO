@@ -4,6 +4,7 @@
 #include <asio/ip/tcp.hpp>
 #include <asio/ip/udp.hpp>
 #include <asio/executor_work_guard.hpp>
+#include <asio/post.hpp>
 
 #include <memory>
 #include <mutex>
@@ -84,6 +85,11 @@ struct COpHandler
 
     allocator_type get_allocator() const noexcept { return allocator_type(pMemory); }
 
+    void operator()() const
+    {
+        pHandler->OnNetIo(nOp, nullptr, true, 0);
+    }
+
     void operator()(const asio::error_code& ec, size_t nBytes) const
     {
         const bool bEnd = ec == asio::error::eof;
@@ -132,6 +138,7 @@ struct TCP_OPS
 {
     OP_MEMORY recv;
     OP_MEMORY send;
+    OP_MEMORY post;
 };
 
 struct NET_IO_CONTEXT_IMPL
@@ -177,7 +184,7 @@ struct NET_TCP_SOCKET_IMPL
 
     ~NET_TCP_SOCKET_IMPL()
     {
-        if (ops->recv.bUsed || ops->send.bUsed)
+        if (ops->recv.bUsed || ops->send.bUsed || ops->post.bUsed)
         {
             std::lock_guard<std::mutex> lock(io.orphansLock);
             io.orphans.push_back(std::move(ops));
@@ -268,6 +275,15 @@ bool CNetTcpSocket::AsyncSend(const void* pBuffer, DWORD dwSize, INetIoHandler* 
         return false;
     COpHandler handler = { pHandler, NET_IO_SEND, &m_pImpl->ops->send };
     m_pImpl->sock.async_write_some(asio::buffer(pBuffer, dwSize), handler);
+    return true;
+}
+
+bool CNetTcpSocket::AsyncPost(INetIoHandler* pHandler)
+{
+    if (!m_lOpen)
+        return false;
+    COpHandler handler = { pHandler, NET_IO_POST, &m_pImpl->ops->post };
+    asio::post(m_pImpl->io.io, handler);
     return true;
 }
 

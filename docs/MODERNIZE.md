@@ -152,6 +152,8 @@ Without a database (`build.cmd tests gamemath`, also in CI):
 |---|---|
 | `tests\StlChecks.cpp` | every failed container check is an exception that can be caught |
 | `tests\ThreadDep.cpp` | threads of all kinds start with DEP on |
+| `tests\LockFree.cpp` | the message queue and the message pool, used by many threads at once: nothing lost, doubled or out of order |
+| `tests\NetBench.cpp` | the network engine under load (`build.cmd netbench`, not part of `tests`): content and order of every message, and rates for comparing two builds |
 | `tests\CrtRuntime.cpp` | `printf`, `scanf`, sorting and the C library behave as recorded from VC++ 2005 |
 | `tests\GameMath.cpp` | prints parameters, damage and positions (with map data also cells, moves and sight); `tools\compare_math.py` compares two builds |
 | `tools\check_packets.py`, `check_layouts.py` | packet and file types and their fields |

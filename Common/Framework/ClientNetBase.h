@@ -99,7 +99,7 @@ public:
     virtual LONG ReleaseMsg(CMsg* pMsg);                                            // 10
     // Sends to the server session and releases the message; -1 without a session.
     virtual int SendMsg(CMsg* pMsg);                                                // 11
-    virtual CQueMT9x<CMsg*>* GetRecvQueue();                                        // 12
+    virtual CQueMT<CMsg*>* GetRecvQueue();                                        // 12
     virtual PatchFileList* GetPatchFileList();                                      // 13
     virtual FarmList* GetFarmList();                                                // 14
     virtual ShardList* GetShardList();                                              // 15

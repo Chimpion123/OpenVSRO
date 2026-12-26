@@ -253,7 +253,7 @@ int CClientNetBase<TData, TShared>::SendMsg(CMsg* pMsg)
 }
 
 template <class TData, class TShared>
-CQueMT9x<CMsg*>* CClientNetBase<TData, TShared>::GetRecvQueue()
+CQueMT<CMsg*>* CClientNetBase<TData, TShared>::GetRecvQueue()
 {
     return &g_pClientNetData->m_RecvQueue;
 }

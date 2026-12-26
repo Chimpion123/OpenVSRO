@@ -3,10 +3,10 @@
 #include <winsock2.h>
 #include <windows.h>
 
-#include <map>
 #include <vector>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 #include "BSNet/Msg.h"
 #include "SR_GameServer/TrainingCamp.h"
 #include "BSLib/SingletonT.h"
@@ -23,7 +23,7 @@ class CVote;
 // CVote (vftable 0xAFF410, 5 slots, 0x44 bytes, pooled; RTTI CVote): one master vote of a guild.
 // The reset and the slots: chunk 86.
 
-typedef std::map<DWORD, CVoteResult*> VoteResultMap;    // CharID -> ballot
+typedef CPointerMap<DWORD, CVoteResult> VoteResultMap;  // CharID -> ballot
 
 class CVote
 {
@@ -98,7 +98,7 @@ public:
 // CVoteManager (vftable 0xAFF434, 1 slot; g_pVoteManager 0xD6A9A0, the static object
 // 0xD01304): the votes by ID.
 
-typedef std::map<DWORD, CVote*> VoteMap;
+typedef CPointerMap<DWORD, CVote> VoteMap;
 
 class CVoteManager : public CSingletonT<CVoteManager>
 {

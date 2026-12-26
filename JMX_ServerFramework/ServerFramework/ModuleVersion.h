@@ -1,9 +1,9 @@
 #pragma once
 
 #include <windows.h>
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
-#include <list>
-#include <map>
 
 #include "Common/Framework/MassiveMsg.h"
 
@@ -38,12 +38,12 @@ struct MODULE_VERSION_FILE
 
 #pragma pack(pop)
 
-typedef std::list<MODULE_VERSION*>      ModuleVersionList;
-typedef std::list<MODULE_VERSION_FILE*> ModuleVersionFileList;
+typedef CPointerList<MODULE_VERSION>    ModuleVersionList;
+typedef CPointerList<MODULE_VERSION_FILE> ModuleVersionFileList;
 
 extern ModuleVersionList*       g_pModuleVersionList;       // 0x4F9CD4
 extern ModuleVersionFileList*   g_pModuleVersionFileList;   // 0x4F9CD8
-extern std::map<BYTE, MODULE_VERSION*>                      g_mapModuleVersion;     // 0x53B800
+extern CPointerMap<BYTE, MODULE_VERSION>                    g_mapModuleVersion;     // 0x53B800
 extern stdext::hash_map<DWORD, MODULE_VERSION_FILE*>        g_hmapModuleVersionFile; // 0x53B810
 
 // Takes ownership of both lists and indexes them.

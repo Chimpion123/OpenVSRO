@@ -155,7 +155,7 @@ void CGuildCommon::Clear()
     }
     m_vecCandidate.clear();
     m_mapHostile.clear();
-    for (std::list<CInstanceGPHistory*>::iterator it = m_listGPHistory.begin();
+    for (CPointerList<CInstanceGPHistory>::iterator it = m_listGPHistory.begin();
          it != m_listGPHistory.end(); ++it)
     {
         ShardTable(SHARD_DB_TABLE_GPHISTORY)->FreeRecord(*it);

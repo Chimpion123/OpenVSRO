@@ -44,7 +44,7 @@ BYTE AI::CSquad::Init(DWORD_PTR dwTargetID, CSquadManager* pManager)
 BYTE AI::CSquad::RemoveMember(CTactics* pTactics)
 {
     DWORD dwID = pTactics->GetID();
-    std::map<DWORD, CTactics*>::iterator it = m_mapMember.find(dwID);
+    CPointerMap<DWORD, CTactics>::iterator it = m_mapMember.find(dwID);
     if (it == m_mapMember.end())
         return FALSE;
     m_mapMember.erase(it);
@@ -182,7 +182,7 @@ int AI::CSquad::TakePlace(CTactics* pTactics)
 BYTE AI::CSquadManager::ReleaseSquad(CSquad** ppSquad)
 {
     DWORD dwTargetID = (*ppSquad)->m_dwTargetID;
-    std::map<DWORD, CSquad*>::iterator it = m_mapSquad.find(dwTargetID);
+    CPointerMap<DWORD, CSquad>::iterator it = m_mapSquad.find(dwTargetID);
     if (it == m_mapSquad.end())
     {
         BSAssertFail();

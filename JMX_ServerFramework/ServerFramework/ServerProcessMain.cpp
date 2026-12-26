@@ -37,7 +37,7 @@ static const char* NetEngineErrorName(DWORD dwReason)
 
 static SERVER_CORD* FindSessionCord(DWORD dwSessionID)
 {
-    std::map<DWORD, SERVER_CORD*>::iterator it = g_mapSessionCord.find(dwSessionID);
+    CPointerMap<DWORD, SERVER_CORD>::iterator it = g_mapSessionCord.find(dwSessionID);
     if (it == g_mapSessionCord.end())
         return NULL;
     return it->second;
@@ -45,7 +45,7 @@ static SERVER_CORD* FindSessionCord(DWORD dwSessionID)
 
 static CERT_SHARD* FindCertShard(WORD wShardID)
 {
-    std::map<WORD, CERT_SHARD*>::iterator it = g_mapCertShard.find(wShardID);
+    CPointerMap<WORD, CERT_SHARD>::iterator it = g_mapCertShard.find(wShardID);
     if (it == g_mapCertShard.end())
         return NULL;
     return it->second;

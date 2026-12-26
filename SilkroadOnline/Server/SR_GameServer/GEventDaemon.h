@@ -2,11 +2,11 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <map>
 #include <string>
 #include <vector>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 #include "BSNet/Session.h"                  // CClassLink
 #include "SR_GameServer/GObj.h"
 #include "BSNet/ScheduledCallbacker.h"
@@ -104,7 +104,7 @@ public:
 class CEventDaemonMgr : public CSingletonT<CEventDaemonMgr>
 {
 public:
-    typedef std::map<std::string, CGEventDaemon*> DaemonMap;
+    typedef CPointerMap<std::string, CGEventDaemon> DaemonMap;
 
     // sub_6116F0 (the dynamic initializer of the static object 0xD15574): asserted when the
     // singleton is set already; 0xD6A9AC = this, then the map.

@@ -1,4 +1,5 @@
 #include "SR_GameServer/Game.h"
+#include "BSLib/PointerList.h"
 #include "ServerCommon/RefDataTeleport.h"
 
 #include "ServerFramework/MonitorGraph.h"          // MonitorGraph_AddCounterLocked
@@ -790,8 +791,8 @@ int CGame::CountActiveRegions()
     int nCount = 0;
     if (pMap)
     {
-        const std::map<DWORD, CRegion*>* pRegions = &pMap->m_mapRegion;
-        for (std::map<DWORD, CRegion*>::const_iterator it = pRegions->begin();
+        const CPointerMap<DWORD, CRegion>* pRegions = &pMap->m_mapRegion;
+        for (CPointerMap<DWORD, CRegion>::const_iterator it = pRegions->begin();
              it != pRegions->end(); ++it)
         {
             if (it->second->IsActive() == 1)
@@ -1943,7 +1944,7 @@ void CGame::OnShardManagerClosed()
 // for every player, not only for those of the agent server.
 void CGame::OnAgentServerClosed(WORD wAgentServerID)
 {
-    std::list<CGObjPC*> lstPC;
+    CPointerList<CGObjPC> lstPC;
     GamePCMap::iterator it = m_mapPCByJID.begin();
     DWORD dwCount = (DWORD)m_mapPCByJID.size();
     for (DWORD i = 0; i < dwCount; ++i)
@@ -1956,7 +1957,7 @@ void CGame::OnAgentServerClosed(WORD wAgentServerID)
     }
     GetSingleton_CSiegeFortressMgr()->OnServerClosed();
     LogPrintf(0x1000000, "Disconnected to AgentServer, all user connections are closed!!");
-    for (std::list<CGObjPC*>::iterator itPC = lstPC.begin(); itPC != lstPC.end(); ++itPC)
+    for (CPointerList<CGObjPC>::iterator itPC = lstPC.begin(); itPC != lstPC.end(); ++itPC)
         (*itPC)->Disconnect(4);
     lstPC.clear();
     GetSingleton_CLobby()->OnAgentServerClosed(wAgentServerID);

@@ -3,10 +3,10 @@
 #include <winsock2.h>
 #include <windows.h>
 #include <list>
-#include <map>
 
 #include "BSLib/BSDebug.h"
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 #include "BSNet/NetEngineLog.h"
 
 // RefClassFactory.h: AI::CRefClassFactory<T> (RTTI AI::CRefClassFactory<AI::CAIMsg>, vftable
@@ -33,7 +33,7 @@ template <class T>
 class CRefClassFactory
 {
 public:
-    typedef std::map<DWORD, T*>     ObjMap;
+    typedef CPointerMap<DWORD, T>   ObjMap;
     typedef std::list<DWORD>        IDList;
 
     // sub_54D9E0 (__stdcall): the pool (500 per block, no init function), no IDs yet.

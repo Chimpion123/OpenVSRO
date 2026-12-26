@@ -1,5 +1,6 @@
 #pragma once
 
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/ReferenceData.h"
 
 // The AI (hive, tactics, nest), ranking and quest / event reward tables of the reference data
@@ -38,8 +39,8 @@ struct RefRankingContribution
     DWORD            dw24;                       // +24
 };
 
-typedef std::map<DWORD, RefRankingActivity*> RefRankingActivityMap;
-typedef std::map<DWORD, RefRankingContribution*> RefRankingContributionMap;
+typedef CPointerMap<DWORD, RefRankingActivity> RefRankingActivityMap;
+typedef CPointerMap<DWORD, RefRankingContribution> RefRankingContributionMap;
 
 // ---------------------------------------------------------------------------------------------
 // Row readers: the key of the row, 0 for a row that is dropped.

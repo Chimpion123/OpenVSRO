@@ -3,11 +3,11 @@
 #include <windows.h>
 
 #include <list>
-#include <map>
 #include <string>
 #include <vector>
 
 #include "BSLib/NewSchedule/Schedule.h"
+#include "BSLib/PointerMap.h"
 
 // NewSchedule schedule groups and the begin / end event queue (August 2011 library,
 // SR_ShardManager 0x6bf480..0x6c09a0, 0x6c77f0..0x6c8430). The application derives its manager
@@ -96,8 +96,8 @@ public:
 
 public:
     sSchedulePeriod                 m_Period;       // +00 the group's next period
-    std::map<DWORD, ISchedule*>     m_mapSchedule;  // +28 every rule by schedule ID
-    std::map<DWORD, ISchedule*>     m_mapActive;    // +34 rules that have not ended
+    CPointerMap<DWORD, ISchedule>   m_mapSchedule;  // +28 every rule by schedule ID
+    CPointerMap<DWORD, ISchedule>   m_mapActive;    // +34 rules that have not ended
     DWORD                           m_dwDefineID;   // +40
     std::string                     m_strName;      // +44 code name
 

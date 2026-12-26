@@ -5,6 +5,7 @@
 #include <map>
 #include <string>
 #include <vector>
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/SiegeFortressCommon.h"
 #include "BSLib/SingletonT.h"
 
@@ -26,14 +27,14 @@ class CMsgStream;
 class CSiegeFortressMgr : public CSingletonT<CSiegeFortressMgr>
 {
 public:
-    typedef std::map<DWORD, CSiegeFortress*> FortressMap;
+    typedef CPointerMap<DWORD, CSiegeFortress> FortressMap;
     // The siege quests: per quest type (m_vec14, index type - 1) the kill counts by CharID; per
     // victim (key: GetSiegeQuestKey) the damage by attacker (m_map24) and the top attacker
     // (m_map30).
-    typedef std::map<DWORD, sSiegeQuestPCStatus*> SiegeQuestCountMap;
-    typedef std::map<DWORD, sSiegeQuestAccumulateDamage*> SiegeQuestDamageMap;
+    typedef CPointerMap<DWORD, sSiegeQuestPCStatus> SiegeQuestCountMap;
+    typedef CPointerMap<DWORD, sSiegeQuestAccumulateDamage> SiegeQuestDamageMap;
     typedef std::map<__int64, SiegeQuestDamageMap> SiegeQuestVictimMap;
-    typedef std::map<__int64, sSiegeQuestAccumulateDamage*> SiegeQuestTopMap;
+    typedef CPointerMap<__int64, sSiegeQuestAccumulateDamage> SiegeQuestTopMap;
     enum { SIEGE_QUEST_TYPE_COUNT = 7 };
 
     CSiegeFortressMgr();                                                    // 0x62E2B0

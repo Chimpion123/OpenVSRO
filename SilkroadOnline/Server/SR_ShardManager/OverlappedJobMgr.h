@@ -2,10 +2,10 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <map>
 
 #include "BSLib/BSDebug.h"
 #include "BSLib/IDPool.h"
+#include "BSLib/PointerMap.h"
 #include "BSLib/SingletonT.h"
 
 class CMsg;
@@ -50,7 +50,7 @@ private:
 
 public:
     DWORD                           m_dwLastTick;   // +04
-    std::map<DWORD, transaction*>   m_mapJob;       // +08
+    CPointerMap<DWORD, transaction> m_mapJob;       // +08
     CIDPool                         m_IDPool;       // +14
 };
 

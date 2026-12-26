@@ -2,10 +2,10 @@
 
 #include <windows.h>
 
-#include <map>
 #include <string>
 #include <vector>
 
+#include "BSLib/PointerMap.h"
 #include "BSNet/Msg.h"
 #include "ServerCommon/GuildCommon.h"
 #include "ServerCommon/InstanceRecords.h"
@@ -242,7 +242,7 @@ public:
 // ---------------------------------------------------------------------------------------------
 // Camp
 
-typedef std::map<DWORD, TrainingCampMember*> TrainingCampMemberMap;
+typedef CPointerMap<DWORD, TrainingCampMember> TrainingCampMemberMap;
 
 class CTrainingCampCommon
 {
@@ -317,7 +317,7 @@ public:
 // ---------------------------------------------------------------------------------------------
 // Camp manager
 
-typedef std::map<DWORD, CTrainingCampCommon*> TrainingCampMap;
+typedef CPointerMap<DWORD, CTrainingCampCommon> TrainingCampMap;
 
 class CTrainingCampMgrCommon
 {

@@ -2,9 +2,9 @@
 
 #include <windows.h>
 #include <deque>
-#include <map>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 #include "BSLib/thread/SynchObject.h"
 #include "BSLib/thread/Task.h"
 
@@ -140,7 +140,7 @@ public:
     WORD GetTargetBody() const;
 };
 
-typedef std::map<DWORD, COverlapJob*> OverlapJobMap;
+typedef CPointerMap<DWORD, COverlapJob> OverlapJobMap;
 
 // The jobs a server process waits for, by ID.
 class COverlapJobManager

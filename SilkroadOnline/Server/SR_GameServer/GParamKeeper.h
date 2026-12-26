@@ -5,6 +5,7 @@
 #include <map>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 
 class CGObjChar;
 
@@ -30,7 +31,7 @@ struct PARAM_DEF
     int     nNeutral;       // +10 a modifier with this value is not set (CParam::SetModifier)
 };
 
-typedef std::map<WORD, const PARAM_DEF*> ParamDefMap;
+typedef CPointerMap<WORD, const PARAM_DEF> ParamDefMap;
 
 // 0xC64110
 extern const PARAM_DEF g_aParamDef[];

@@ -3,10 +3,10 @@
 #include <winsock2.h>
 #include <windows.h>
 
-#include <map>
 #include <string>
 #include <vector>
 
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/GameServerExtern.h"     // GOBJ_ENTRY_POINT
 #include "SR_GameServer/GameWorld.h"
 
@@ -24,7 +24,7 @@ public:
     // The objects a layer spawned (by layer ID). The vectors come from operator new in
     // AddLayerObject; ReleaseLayerObjects empties and deletes them with their map entries, the
     // destructor only frees the map.
-    typedef std::map<WORD, std::vector<CGObj*>*> LayerObjectMap;
+    typedef CPointerMap<WORD, std::vector<CGObj*> > LayerObjectMap;
 
     // CDataDrivenGameWorld::ctor (0x608370): the base, the map (cleared once more), the
     // defaults of the parameters (6.0 s untouchable, 6 squad members, "UNLIMITED", the level

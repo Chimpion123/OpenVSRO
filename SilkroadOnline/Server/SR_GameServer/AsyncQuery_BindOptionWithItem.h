@@ -3,6 +3,7 @@
 #include <list>
 #include <string>
 
+#include "BSLib/PointerList.h"
 #include "SR_GameServer/AsyncQuery_LogWriter.h"
 
 class CGObjPC;
@@ -26,7 +27,7 @@ class AQ_BindOptionWithItem : public AQ_Base
     AQ_JOB_PARTS(AQ_BindOptionWithItem)
 public:
     typedef std::list<std::string>                      StringList;
-    typedef std::list<CInstanceBindingOptionWithItem*>  OptionList;
+    typedef CPointerList<CInstanceBindingOptionWithItem>  OptionList;
 
     // AQ_BindOptionWithItem::ctor (0x44c9b0): the lists only (m_nType stays -1 until Init).
     AQ_BindOptionWithItem() {}

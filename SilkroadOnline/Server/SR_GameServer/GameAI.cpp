@@ -2,10 +2,10 @@
 
 #include <math.h>
 
-#include <list>
 #include <stdlib.h>
 
 #include "BSLib/BSDebug.h"
+#include "BSLib/PointerList.h"
 #include "ServerCommon/RefDataObj.h"            // RefObjCommon
 #include "ServerCommon/ReferenceData.h"         // RefTacticsRow, RefHiveRow
 #include "ServerFramework/ServerDataExtern.h"   // LogPrintf
@@ -279,7 +279,7 @@ DWORD CGameAI::Update()
     for (std::vector<DWORD>::iterator it = m_vecDeleteTactics.begin();
          it != m_vecDeleteTactics.end(); ++it)
     {
-        std::map<DWORD, AI::CTactics*>::iterator itTactics = m_mapTactics.find(*it);
+        CPointerMap<DWORD, AI::CTactics>::iterator itTactics = m_mapTactics.find(*it);
         if (itTactics == m_mapTactics.end())
         {
             BSAssertFail();
@@ -291,7 +291,7 @@ DWORD CGameAI::Update()
     }
     m_vecDeleteTactics.erase(m_vecDeleteTactics.begin(), m_vecDeleteTactics.end());
 
-    std::map<DWORD, AI::CTactics*>::iterator it = m_mapTactics.begin();
+    CPointerMap<DWORD, AI::CTactics>::iterator it = m_mapTactics.begin();
     while (it != m_mapTactics.end())
     {
         AI::CTactics* pTactics = it->second;
@@ -401,8 +401,8 @@ int CGameAI::CreateHiveSlots(WORD wWorldID, HiveMap* pFirstMap, HiveMap* pAllMap
     if (!pFirst)
         return 0;
     GameWorldInstance_BuildHiveSlots(pFirst, pFirstMap);
-    std::list<CGameWorldLayer*>* pList = pWorld->GetLayerList();
-    for (std::list<CGameWorldLayer*>::iterator it = pList->begin(); it != pList->end(); ++it)
+    CPointerList<CGameWorldLayer>* pList = pWorld->GetLayerList();
+    for (CPointerList<CGameWorldLayer>::iterator it = pList->begin(); it != pList->end(); ++it)
         GameWorldInstance_BuildHiveSlots(*it, pAllMap);
     return 1;
 }

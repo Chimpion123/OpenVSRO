@@ -2966,7 +2966,7 @@ void CGuildCommon::WriteGPHistoryList(CMsg* pMsg)
 {
     BYTE byCount = (BYTE)m_listGPHistory.size();
     pMsg->WriteBytes(&byCount, 1);
-    for (std::list<CInstanceGPHistory*>::iterator it = m_listGPHistory.begin();
+    for (CPointerList<CInstanceGPHistory>::iterator it = m_listGPHistory.begin();
          it != m_listGPHistory.end(); ++it)
     {
         (*it)->WriteToMsgShort(pMsg);
@@ -4213,7 +4213,7 @@ void CGuildCommon::Clear()
     }
     m_vecCandidate.clear();
     m_mapHostile.clear();
-    for (std::list<CInstanceGPHistory*>::iterator it = m_listGPHistory.begin();
+    for (CPointerList<CInstanceGPHistory>::iterator it = m_listGPHistory.begin();
          it != m_listGPHistory.end(); ++it)
     {
         ShardTable(GUILD_TABLE_GPHISTORY)->FreeRecord(*it);

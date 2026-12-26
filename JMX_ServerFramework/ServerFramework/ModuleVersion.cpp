@@ -6,7 +6,7 @@ using ServerFramework::CMassiveMsg;
 
 ModuleVersionList*      g_pModuleVersionList = NULL;
 ModuleVersionFileList*  g_pModuleVersionFileList = NULL;
-std::map<BYTE, MODULE_VERSION*>                 g_mapModuleVersion;
+CPointerMap<BYTE, MODULE_VERSION>               g_mapModuleVersion;
 stdext::hash_map<DWORD, MODULE_VERSION_FILE*>   g_hmapModuleVersionFile;
 
 bool ModuleVersion_StoreAndIndexLists(ModuleVersionFileList* pFiles,
@@ -29,11 +29,11 @@ bool ModuleVersion_StoreAndIndexLists(ModuleVersionFileList* pFiles,
 }
 
 template <class T>
-static void FreeVersionList(std::list<T*>*& pList)
+static void FreeVersionList(CPointerList<T>*& pList)
 {
     if (!pList)
         return;
-    for (typename std::list<T*>::iterator it = pList->begin(); it != pList->end(); ++it)
+    for (typename CPointerList<T>::iterator it = pList->begin(); it != pList->end(); ++it)
         operator delete(*it);
     pList->clear();
     delete pList;
@@ -50,7 +50,7 @@ void ModuleVersion_FreeAllData()
 
 DWORD ModuleVersion_GetLatest(BYTE byModuleID)
 {
-    std::map<BYTE, MODULE_VERSION*>::iterator it = g_mapModuleVersion.find(byModuleID);
+    CPointerMap<BYTE, MODULE_VERSION>::iterator it = g_mapModuleVersion.find(byModuleID);
     if (it == g_mapModuleVersion.end())
         return 0;
     return it->second->dwVersion;

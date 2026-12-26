@@ -5,7 +5,7 @@
 
 #include <string>
 #include <list>
-#include <map>
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
 
 #include "GFXFileManager/FileManager.h"
@@ -270,7 +270,7 @@ public:
     // Locked mode: full path (as LockDirectory cased it) -> position of the file's SPackObj.
     stdext::hash_map<std::string, unsigned __int64>     m_lockCache;        // +4483
     // Free space: size -> positions of free extents of that size (lists allocated with new).
-    std::map<DWORD, std::list<unsigned __int64>*>       m_freeMap;          // +4523
+    CPointerMap<DWORD, std::list<unsigned __int64> >    m_freeMap;          // +4523
     CPageCache                                          m_cache;            // +4535 (m_pOwner at +4591)
     unsigned __int64                                    m_qwCurDirPos;      // +4595 current directory block
     unsigned __int64                                    m_qwIoPos;          // +4603 ReadRaw / WriteRaw position

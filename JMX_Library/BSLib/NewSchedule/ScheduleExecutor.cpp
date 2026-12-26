@@ -5,7 +5,7 @@
 namespace NewSchedule
 {
 
-typedef std::map<DWORD, IScheduleJob*> JobMap;
+typedef CPointerMap<DWORD, IScheduleJob> JobMap;
 
 // SR_ShardManager 0x6c7530
 static void PushJob(ScheduleJobList* pList, IScheduleJob* pJob)

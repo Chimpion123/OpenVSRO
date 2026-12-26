@@ -226,7 +226,7 @@ CWin32PropertyDialog::~CWin32PropertyDialog()
 {
     m_mapFieldText.clear();
     // Entries of a dialog that was never shown.
-    for (std::list<PROPERTY_DIALOG_TEXT*>::iterator it = m_listPending.begin();
+    for (CPointerList<PROPERTY_DIALOG_TEXT>::iterator it = m_listPending.begin();
          it != m_listPending.end(); ++it)
         delete *it;
     m_listPending.clear();
@@ -235,7 +235,7 @@ CWin32PropertyDialog::~CWin32PropertyDialog()
 LRESULT CWin32PropertyDialog::OnInitDialog(WPARAM wParam, LPARAM lParam)
 {
     CWin32Dialog::OnInitDialog(wParam, lParam);
-    for (std::list<PROPERTY_DIALOG_TEXT*>::iterator it = m_listPending.begin();
+    for (CPointerList<PROPERTY_DIALOG_TEXT>::iterator it = m_listPending.begin();
          it != m_listPending.end(); ++it)
     {
         PROPERTY_DIALOG_TEXT* pText = *it;

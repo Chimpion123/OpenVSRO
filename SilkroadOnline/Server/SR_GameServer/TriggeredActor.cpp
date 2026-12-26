@@ -1,4 +1,5 @@
 #include "SR_GameServer/TriggeredActor.h"
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/RefDataTeleport.h"
 #include "EngineCommon/EngineMath.h"
 
@@ -227,7 +228,7 @@ int CTriggeredWaveSpawner::SpawnWave(CTriggerData* pData)
         CGObj* pMonster = SpawnMonster(&pData->m_pActor->m_dw90, (DWORD)pRef->ID, 20.0f, place);
         if (!pMonster)
             return 0;
-        m_mapMonster.insert(std::map<DWORD, CGObj*>::value_type(pMonster->GetGameID(), pMonster));
+        m_mapMonster.insert(CPointerMap<DWORD, CGObj>::value_type(pMonster->GetGameID(), pMonster));
         WaveSpawnerEventHandler::OnDead* pHandler = new WaveSpawnerEventHandler::OnDead;
         pHandler->m_pSpawner = this;
         pMonster->GetEventHandlers()->AddHandler(0, 2, pHandler, &pData->m_Links);
@@ -524,7 +525,7 @@ CFlagWorldMatch* CFlagWorldMatch::SetHolderJID(DWORD dwJID)
 // sub_644CB0. The structure map is walked by its size taken before the loop.
 BOOL CFlagWorldManager::Initialize()
 {
-    typedef std::map<DWORD, const BYTE*> RefStructureMap;
+    typedef CPointerMap<DWORD, const BYTE> RefStructureMap;
     RefStructureMap& mapStruct =
         (RefStructureMap&)GetSingleton_CGameReferenceData()->m_mapEventZone;
     RefStructureMap::iterator it = mapStruct.begin();
@@ -1290,7 +1291,7 @@ int CTriggeredActor::CTriggerDataPrototype::GetParamFloat(const char* pszKey, fl
 // sub_6441D0
 int CTriggeredWaveSpawner::RemoveMonster(DWORD dwGameID)
 {
-    std::map<DWORD, CGObj*>::iterator it = m_mapMonster.find(dwGameID);
+    CPointerMap<DWORD, CGObj>::iterator it = m_mapMonster.find(dwGameID);
     if (it == m_mapMonster.end())
         return 0;
     m_mapMonster.erase(it);

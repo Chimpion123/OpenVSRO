@@ -1,10 +1,10 @@
 #pragma once
 #include <winsock2.h>
 #include <windows.h>
-#include <map>
 #include <string>
 #include <vector>
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/GameTriggerCommon.h"
 #include "SR_GameServer/GameTriggerCondition_2.h"
 #include "SR_GameServer/GameTriggerEvent_WORLD_ENTRANCE.h"
@@ -497,10 +497,10 @@ public:
     // sub_67EB20 (map in eax; CGameWorldLayer::vf05, NoOp_13, the trigger map's destructor
     // sub_5F2590, chunk 111): every trigger of the map is cleared and deleted (the binary only
     // runs Clear and leaks the trigger), then the map is emptied.
-    static void ReleaseTriggers(std::map<DWORD, CGameTrigger*>* pMap);      // 0x67EB20
+    static void ReleaseTriggers(CPointerMap<DWORD, CGameTrigger>* pMap);    // 0x67EB20
     // NoOp_13 (0x67EB00, map in eax; CGameWorldLayer::vf04, sub_5F2530, chunk 111):
     // ReleaseTriggers when the map is not empty. 1.
-    static int ClearTriggerMap(std::map<DWORD, CGameTrigger*>* pMap);       // 0x67EB00
+    static int ClearTriggerMap(CPointerMap<DWORD, CGameTrigger>* pMap);     // 0x67EB00
 
 
     // sub_67E600 (trigger in esi; the ctor): no event map; the events, conditions, actions and
@@ -512,7 +512,7 @@ public:
     // Category, then _RefTriggerCategoryBindTrigger). Load each trigger ID once per layer.
     // Return 0 for a missing event map or reference, allocation failure or failed Load.
     // A failed trigger is deleted before returning.
-    static int LoadTriggers(std::map<DWORD, CGameTrigger*>* pMap, DWORD dwWorldLayer,
+    static int LoadTriggers(CPointerMap<DWORD, CGameTrigger>* pMap, DWORD dwWorldLayer,
                             GameTriggerEventMap* pEventMap);                // 0x67EBD0
 
     // sub_67EAA0 (row in eax, trigger in ecx; the ctor): ID, IsActive, IsRepeat, the world /
@@ -553,7 +553,7 @@ public:
     // sub_67EED0 (__stdcall map, name; sub_5F34D0 with the layer's m_mapTrigger): the first
     // trigger (skipping NULL entries) whose m_strCodeName equals the name (CompareStringA
     // 0x400, flags 0), NULL without one.
-    static CGameTrigger* FindByCodeName(std::map<DWORD, CGameTrigger*>* pMap,
+    static CGameTrigger* FindByCodeName(CPointerMap<DWORD, CGameTrigger>* pMap,
                                         const std::string* pName);          // 0x67EED0
 
 public:

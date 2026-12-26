@@ -1,4 +1,5 @@
 #include "SR_GameServer/GObjCOS.h"
+#include "BSLib/PointerList.h"
 #include "SR_GameServer/AITactics.h"
 
 #include <string.h>
@@ -29,7 +30,6 @@
 #include "SR_GameServer/GameWorldExtern.h"
 
 #include "SR_GameServer/GObjCOS_Pet.h"
-#include <list>
 #include "SR_GameServer/AsyncQuery_LogWriter.h"
 #include "SR_GameServer/AsyncQuery_TimedJob.h"
 #include "SR_GameServer/GObjPC.h"
@@ -746,7 +746,7 @@ CTimedJobManager* CGObjCOS_Pet::vf374()
 
 DWORD CParty::RotateMembers(BYTE* pParty)
 {
-    std::list<void*>& listMember = ((CParty*)pParty)->m_list20;
+    CPointerList<void>& listMember = ((CParty*)pParty)->m_list20;
     if (listMember.empty())
         return 0;
     void* pMember = listMember.front();

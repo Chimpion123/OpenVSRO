@@ -1,8 +1,8 @@
 #pragma once
 
-#include <map>
 #include <string>
 #include <vector>
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
 
 #include "BSLib/ChunkAllocator.h"
@@ -110,7 +110,7 @@ struct PartyRegData : public sPartyMatchEntryData
 // PartyInfo.h.
 
 typedef stdext::hash_map<DWORD, CParty*> PartyHash;
-typedef std::map<DWORD, PartyRegData*> PartyMatchMap;
+typedef CPointerMap<DWORD, PartyRegData> PartyMatchMap;
 
 class CPartyManager : public CSingletonT<CPartyManager>
 {

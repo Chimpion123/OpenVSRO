@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerList.h"
 #include "ServerCommon/ByteStream.h"
 #include "ServerCommon/InstanceRecords.h"
 #include "ServerCommon/PoolObject.h"
@@ -87,7 +88,7 @@ struct ClientConfigOptionB
 #pragma pack(pop)
 
 typedef std::vector<_QuickSlotData*> QuickSlotVector;
-typedef std::list<CInstanceClientConfig*> ClientConfigRecordList;
+typedef CPointerList<CInstanceClientConfig> ClientConfigRecordList;
 typedef std::list<std::string> SqlStatementList;
 
 // Instantiated here with the default packing, before the packed class below.

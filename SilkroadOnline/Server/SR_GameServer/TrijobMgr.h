@@ -3,9 +3,8 @@
 #include <winsock2.h>
 #include <windows.h>
 
-#include <map>
-
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 
 class CGObjCOS;
 class CGObjPC;
@@ -59,7 +58,7 @@ struct Caravan
 extern CChunkAllocatorST<Caravan> g_CaravanPool;
 
 // 0xCC3FC8: the caravans by game ID (dynamic initializer sub_60C550, TrijobMgr.cpp).
-extern std::map<DWORD, Caravan*> g_mapCaravan;
+extern CPointerMap<DWORD, Caravan> g_mapCaravan;
 
 // The trade scale limits (0xC826C0: 0, then TRADESCALE1 .. 5_AMOUNT_MAX) and TRADE_MON_FACTOR
 // (0xC826D8), read by GameInit_60C6C0.

@@ -136,13 +136,13 @@ enum
     DATA_STREAM_USU1 = 0x55535531,      // USU
 };
 
-typedef std::map<std::string, const BYTE*> RefByNameMap;
+typedef CPointerMap<std::string, const BYTE> RefByNameMap;
 
-typedef std::map<DWORD, const BYTE*> RefByIDMap;
+typedef CPointerMap<DWORD, const BYTE> RefByIDMap;
 
 typedef std::multimap<DWORD, const BYTE*> RefByIDMultiMap;
 
-typedef std::map<int, std::vector<DWORD_PTR>*> RefListByIDMap;
+typedef CPointerMap<int, std::vector<DWORD_PTR> > RefListByIDMap;
 
 typedef std::vector<const BYTE*> RefVector;
 

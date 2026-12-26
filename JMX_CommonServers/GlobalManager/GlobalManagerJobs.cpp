@@ -274,7 +274,7 @@ bool COverlapJob_RefreshCommercialUser_Cash::OnComplete()
         sContentUser* pUser = g_ContentUserManager.Find(pRow->Row.dwJID);
         if (!pUser)
             continue;
-        std::map<WORD, CERT_SHARD*>::iterator itShard = g_mapCertShard.find(pUser->wShardID);
+        CPointerMap<WORD, CERT_SHARD>::iterator itShard = g_mapCertShard.find(pUser->wShardID);
         CERT_SHARD* pShard = itShard == g_mapCertShard.end() ? NULL : itShard->second;
         if (!pShard)
         {

@@ -4,6 +4,7 @@
 #include <set>
 #include <string>
 #include <vector>
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
 #include "BSLib/WireCheck.h"
 
@@ -742,7 +743,7 @@ struct RefTacticsRow
     DWORD            dw8C;                       // +8C
     DWORD            dw90;                       // +90
     std::string      str94;                      // +94
-    std::map<DWORD, RefAISkill*> mapAISkill;     // +B0  skill ID -> its _RefAISkill row
+    CPointerMap<DWORD, RefAISkill> mapAISkill;   // +B0  skill ID -> its _RefAISkill row
 
     // sub_6AB1D0 (row in eax, skill ID pushed; AI::CTactics::AddSkill, game server only,
     // AITactics.cpp): the _RefAISkill row of the skill, NULL without one.
@@ -1316,9 +1317,9 @@ enum
 class RefMagicOptTables
 {
 public:
-    typedef CRefOwnerMap<std::map<DWORD, RefDropGold*> > DropGoldMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefDropOptLevelSel*> > DropOptLevelSelMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefDropClassSel*> > DropClassSelMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefDropGold> > DropGoldMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefDropOptLevelSel> > DropOptLevelSelMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefDropClassSel> > DropClassSelMap;
 
     // 0x50eb40.
     RefMagicOptTables();
@@ -1373,7 +1374,7 @@ public:
     DropClassSelMap         m_amapDropClassSel[REF_DROP_CLASS_SEL_COUNT]; // +B4  slots 0x2A..0x33
     RefDropClassSlot        m_aDropClass[REF_DROP_CLASS_SLOT_COUNT]; // +138  slot 0x34
     std::vector<RefMagicOptGroupByName*> m_vecMagicOptGroup; // +5B0  slot 7
-    std::map<WORD, RefMagicOptLevel*> m_mapMagicOptLevel; // +5C0  slot 7, by ID
+    CPointerMap<WORD, RefMagicOptLevel> m_mapMagicOptLevel; // +5C0  slot 7, by ID
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -1398,56 +1399,56 @@ struct GOBJ_HWAN_BONUS;         // SR_GameServer\GObjChar.h
 class CReferenceData : public CReferenceDataInstance
 {
 public:
-    typedef CRefOwnerMap<std::map<DWORD, RefRegionRow*> >        RefRegionMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefRegionRow> >      RefRegionMap;
     typedef std::vector<RefLevelData*>                          RefLevelVector;
-    typedef CRefOwnerMap<std::map<DWORD, RefClimateData*> >      RefClimateMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefClimateData> >    RefClimateMap;
     typedef std::vector<RefInstanceWorldRegionData*>            RefInstanceWorldRegionVector;
     typedef std::vector<RefInstanceWorldStartPosData*>          RefInstanceWorldStartPosVector;
     typedef stdext::hash_map<int, RefObjCommonRow*>             RefObjHashMap;
     typedef stdext::hash_map<std::string, RefObjCommonRow*>     RefObjByCodeNameHashMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefTeleportRow*> >      RefTeleportMap;
-    typedef std::map<std::string, RefTeleportRow*>              RefTeleportByCodeNameMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefEventZoneRow*> >     RefEventZoneMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefEventRow*> >         RefEventMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefDefaultQuestRow*> >  RefDefaultQuestMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefTeleportRow> >    RefTeleportMap;
+    typedef CPointerMap<std::string, RefTeleportRow>            RefTeleportByCodeNameMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefEventZoneRow> >   RefEventZoneMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefEventRow> >       RefEventMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefDefaultQuestRow> >  RefDefaultQuestMap;
     typedef std::vector<RefGachaItemSetRow*>                    RefGachaItemSetVector;
-    typedef CRefOwnerMap<std::map<DWORD, RefGachaItemSetRow*> >  RefWinLoseRewardSetMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefWinLoseRewardSetMap*> > RefWinLoseRewardMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefGachaNpcMapData*> >  RefGachaNpcMapMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefGachaCode*> >        RefGachaCodeMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefGachaItemSetRow> >  RefWinLoseRewardSetMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefWinLoseRewardSetMap> > RefWinLoseRewardMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefGachaNpcMapData> >  RefGachaNpcMapMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefGachaCode> >      RefGachaCodeMap;
     typedef std::vector<RefItemOptLevelRow*>                    RefItemOptLevelVector;
     // Key: RefItemID << 32 | OptLevel (RefAbilityByItemOptLevel::Read).
     typedef std::map<unsigned __int64, RefItemOptLevelVector>   RefItemOptLevelMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefSetItemGroup*> >     RefSetItemGroupMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefShopTabRow*> >       RefShopTabMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefShopRow*> >          RefShopMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefPackageItemRow*> >   RefPackageItemMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefShopGroupRow*> >     RefShopGroupMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefShopTabGroupRow*> >  RefShopTabGroupMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefShopSlot36Row*> >    RefShopSlot36Map;
-    typedef CRefOwnerMap<std::map<DWORD, RefShopItemStockPeriodRow*> > RefShopItemStockPeriodMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefSetItemGroup> >   RefSetItemGroupMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefShopTabRow> >     RefShopTabMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefShopRow> >        RefShopMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefPackageItemRow> > RefPackageItemMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefShopGroupRow> >   RefShopGroupMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefShopTabGroupRow> >  RefShopTabGroupMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefShopSlot36Row> >  RefShopSlot36Map;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefShopItemStockPeriodRow> > RefShopItemStockPeriodMap;
     typedef std::multimap<unsigned __int64, RefScrapItemRuleRow*> RefScrapItemRuleMap;
     typedef std::vector<RefMappingShopGroupRow*>                RefMappingShopGroupVector;
     typedef std::vector<RefMappingShopWithTabRow*>              RefMappingShopWithTabVector;
     // Two-level indexes by an int key, then by code name (FindShopGroup 0x49e870 ...).
-    typedef std::map<int, std::map<std::string, RefShopGroupRow*>*> RefShopGroupByCodeNameMap;
-    typedef std::map<int, std::map<std::string, RefShopRow*>*>  RefShopByCodeNameMap;
-    typedef std::map<int, std::map<std::string, RefPackageItemRow*>*> RefPackageItemByCodeNameMap;
-    typedef std::map<int, std::map<std::string, RefShopTabRow*>*> RefShopTabByCodeNameMap;
-    typedef std::map<int, std::map<std::string, RefShopTabGroupRow*>*>
+    typedef CPointerMap<int, CPointerMap<std::string, RefShopGroupRow> > RefShopGroupByCodeNameMap;
+    typedef CPointerMap<int, CPointerMap<std::string, RefShopRow> >  RefShopByCodeNameMap;
+    typedef CPointerMap<int, CPointerMap<std::string, RefPackageItemRow> > RefPackageItemByCodeNameMap;
+    typedef CPointerMap<int, CPointerMap<std::string, RefShopTabRow> > RefShopTabByCodeNameMap;
+    typedef CPointerMap<int, CPointerMap<std::string, RefShopTabGroupRow> >
         RefShopTabGroupByCodeNameMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefTacticsRow*> >       RefTacticsMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefNestRow*> >          RefNestMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefHiveRow*> >          RefHiveMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefTacticsRow> >     RefTacticsMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefNestRow> >        RefNestMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefHiveRow> >        RefHiveMap;
     typedef std::multimap<DWORD, RefAISkill*>                   RefAISkillMap;
     typedef std::vector<RefMonsterAssignedItemRndDropRow*>      RefMonsterAssignedItemRndDropVector;
     typedef std::map<DWORD, std::vector<RefDropItemGroupRow*> > RefDropItemGroupMap;
     typedef std::vector<RefMagicOptGroup*>                   RefMagicOptGroupVector;
     typedef std::map<DWORD, RefMagicOptGroupVector>             RefMagicOptGroupMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefSkillMasteryRow*> >  RefSkillMasteryMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefSkill*> >            RefSkillMap;
-    typedef std::map<std::string, RefSkill*>                    RefSkillByCodeNameMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefQuest*> >            RefQuestMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefSkillMasteryRow> >  RefSkillMasteryMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefSkill> >          RefSkillMap;
+    typedef CPointerMap<std::string, RefSkill>                  RefSkillByCodeNameMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefQuest> >          RefQuestMap;
     typedef std::vector<RefObjCommonRow*>                       RefObjVector;
     // Monsters by level (140).
     typedef std::vector<RefObjVector>                           RefObjListVector;
@@ -1456,25 +1457,25 @@ public:
     typedef std::vector<RefIdBytePairs*>                        RefHWANLevelVector;
     // Siege guards / guild mercenaries by code name, 140 slots by level.
     typedef stdext::hash_map<std::string, RefObjVector*>        RefObjByLevelHashMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefGameWorld*> >        RefGameWorldMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefGameWorld> >      RefGameWorldMap;
     typedef stdext::hash_map<std::string, RefGameWorld*>        RefGameWorldByCodeNameHashMap;
     typedef std::vector<RefRegionBindAssocServerData*>          RefRegionBindAssocServerVector;
     typedef std::map<std::string, RefObjVector>                 RefObjListByCodeNameMap;
     typedef std::map<DWORD, RefObjVector>                       RefObjListByIDMap;
-    typedef std::map<std::string, RefShardContentConfig*>       RefShardContentConfigMap;
+    typedef CPointerMap<std::string, RefShardContentConfig>     RefShardContentConfigMap;
     typedef std::multimap<std::string, RefUIString*>            RefUIStringMap;
     typedef std::multimap<DWORD, RefTriggerBind*>               RefTriggerBindMap;
-    typedef std::map<DWORD, RefTriggerBind*>                    RefTriggerBindUniqueMap;
-    typedef std::map<DWORD, RefTriggerCategory*>                RefTriggerCategoryMap;
-    typedef std::map<DWORD, RefTrigger*>                        RefTriggerMap;
+    typedef CPointerMap<DWORD, RefTriggerBind>                  RefTriggerBindUniqueMap;
+    typedef CPointerMap<DWORD, RefTriggerCategory>              RefTriggerCategoryMap;
+    typedef CPointerMap<DWORD, RefTrigger>                      RefTriggerMap;
     typedef std::multimap<DWORD, RefTriggerVariable*>           RefTriggerVariableMap;
-    typedef std::map<DWORD, RefTriggerCommon*>                  RefTriggerCommonMap;
-    typedef std::map<DWORD, RefTriggerEvent*>                   RefTriggerEventMap;
-    typedef std::map<DWORD, RefTriggerCondition*>               RefTriggerConditionMap;
-    typedef std::map<DWORD, RefTriggerAction*>                  RefTriggerActionMap;
+    typedef CPointerMap<DWORD, RefTriggerCommon>                RefTriggerCommonMap;
+    typedef CPointerMap<DWORD, RefTriggerEvent>                 RefTriggerEventMap;
+    typedef CPointerMap<DWORD, RefTriggerCondition>             RefTriggerConditionMap;
+    typedef CPointerMap<DWORD, RefTriggerAction>                RefTriggerActionMap;
     typedef std::multimap<std::string, RefTriggerConditionParam*> RefTriggerConditionParamMap;
     typedef std::multimap<std::string, RefTriggerActionParam*>  RefTriggerActionParamMap;
-    typedef std::map<DWORD, RefGameWorldGroup*>                 RefGameWorldGroupMap;
+    typedef CPointerMap<DWORD, RefGameWorldGroup>               RefGameWorldGroupMap;
     typedef std::multimap<std::string, RefGameWorldGroupConfig*> RefGameWorldGroupConfigMap;
     typedef std::vector<RefSiegeFortress*>                      RefSiegeFortressVector;
     typedef std::multimap<DWORD, RefSiegeFortressGuardData*>    RefSiegeFortressGuardMap;
@@ -1482,37 +1483,37 @@ public:
     typedef std::vector<RefSiegeFortressBattleRank*>            RefSiegeFortressBattleRankVector;
     typedef std::vector<RefSiegeStructUpgrade*>                 RefSiegeStructUpgradeVector;
     typedef std::vector<RefSiegeLvlSummonMonsterData*>          RefSiegeSummonByLevelVector;
-    typedef std::map<DWORD, RefSiegeSummonByLevelVector*>       RefSiegeLvlSummonMonsterMap;
+    typedef CPointerMap<DWORD, RefSiegeSummonByLevelVector>     RefSiegeLvlSummonMonsterMap;
     typedef std::multimap<DWORD, RefSiegeFortressRewardsData*>  RefSiegeFortressRewardsMap;
-    typedef std::map<DWORD, RefSiegeBlessBuffData*>             RefSiegeBlessBuffMap;
-    typedef std::map<DWORD, RefSiegeDungeonData*>               RefSiegeDungeonMap;
+    typedef CPointerMap<DWORD, RefSiegeBlessBuffData>           RefSiegeBlessBuffMap;
+    typedef CPointerMap<DWORD, RefSiegeDungeonData>             RefSiegeDungeonMap;
     typedef std::multimap<DWORD, RefSiegeQuest*>                RefSiegeQuestMap;
     typedef std::multimap<DWORD, RefSiegeQuestRewardData*>      RefSiegeQuestRewardMap;
     typedef std::vector<RefGameWorldNPCEntry>                   RefGameWorldNPCVector;
     typedef std::map<std::string, RefGameWorldNPCVector>        RefGameWorldNPCMap;
-    typedef std::map<DWORD, RefObjCharExtraSkill*>              RefObjCharExtraSkillMap;
+    typedef CPointerMap<DWORD, RefObjCharExtraSkill>            RefObjCharExtraSkillMap;
     // A multimap: a group has many values (the readers walk lower_bound .. upper_bound).
     typedef std::multimap<std::string, RefGameWorldConfig*>     RefGameWorldConfigMap;
     typedef std::vector<RefObjCommonRow*>                       RefSpecialItemVector;
     // Per game world: the positions by index.
-    typedef std::map<BYTE, RefGameWorldPositionRow*>            RefGameWorldPositionMap;
+    typedef CPointerMap<BYTE, RefGameWorldPositionRow>          RefGameWorldPositionMap;
     typedef std::vector<RefGameWorldPositionMap>                RefGameWorldPositionVector;
-    typedef std::map<DWORD, RefServerEvent*>                    RefServerEventMap;
-    typedef std::map<DWORD, RefServerEventReward*>              RefServerEventRewardMap;
+    typedef CPointerMap<DWORD, RefServerEvent>                  RefServerEventMap;
+    typedef CPointerMap<DWORD, RefServerEventReward>            RefServerEventRewardMap;
     typedef std::multimap<DWORD, DWORD>                         RefServerEventRewardIdMap;
     typedef stdext::hash_map<std::string, RefRentItem*>         RefRentItemHashMap;
-    typedef std::map<DWORD, RefQuestReward*>                    RefQuestRewardMap;
+    typedef CPointerMap<DWORD, RefQuestReward>                  RefQuestRewardMap;
     // Quest ID -> BYTE -> the items in insertion order.
-    typedef std::map<DWORD, RefQuestRewardItemsRow*>            RefQuestRewardItemList;
-    typedef std::map<BYTE, RefQuestRewardItemList*>             RefQuestRewardItemGroupMap;
-    typedef std::map<DWORD, RefQuestRewardItemGroupMap*>        RefQuestRewardItemsMap;
-    typedef std::map<DWORD, RefEventRewardRow*>                 RefEventRewardMap;
-    typedef std::map<DWORD, RefEventRewardItemsRow*>            RefEventRewardItemList;
-    typedef std::map<DWORD, RefEventRewardItemList*>            RefEventRewardItemsMap;
-    typedef std::map<DWORD, RefCollectionBookTheme*>            RefCollectionBookThemeByIDMap;
-    typedef std::map<std::string, RefCollectionBookTheme*>      RefCollectionBookThemeMap;
-    typedef std::map<std::string, RefCollectionBookItem*>       RefCollectionBookItemMap;
-    typedef CRefOwnerMap<std::map<DWORD, RefOptionalTeleport*> > RefOptionalTeleportMap;
+    typedef CPointerMap<DWORD, RefQuestRewardItemsRow>          RefQuestRewardItemList;
+    typedef CPointerMap<BYTE, RefQuestRewardItemList>           RefQuestRewardItemGroupMap;
+    typedef CPointerMap<DWORD, RefQuestRewardItemGroupMap>      RefQuestRewardItemsMap;
+    typedef CPointerMap<DWORD, RefEventRewardRow>               RefEventRewardMap;
+    typedef CPointerMap<DWORD, RefEventRewardItemsRow>          RefEventRewardItemList;
+    typedef CPointerMap<DWORD, RefEventRewardItemList>          RefEventRewardItemsMap;
+    typedef CPointerMap<DWORD, RefCollectionBookTheme>          RefCollectionBookThemeByIDMap;
+    typedef CPointerMap<std::string, RefCollectionBookTheme>    RefCollectionBookThemeMap;
+    typedef CPointerMap<std::string, RefCollectionBookItem>     RefCollectionBookItemMap;
+    typedef CRefOwnerMap<CPointerMap<DWORD, RefOptionalTeleport> > RefOptionalTeleportMap;
 
     // Static object of the original (dynamic initializer 0x50a9b0; SR_GameServer 0x7158F0, the
     // object 0xD16C80): sets g_pReferenceData.
@@ -1809,7 +1810,7 @@ public:
     const BYTE* GetLevelData(int nLevel);                                           // 0x411130
     const BYTE* FindObj(DWORD dwRefObjID);                                // rewrite helper
     // The region map (m_mapRegion) as the game server's region view.
-    std::map<DWORD, RefRegionData*>& GetRegionMap();                      // rewrite helper
+    CPointerMap<DWORD, RefRegionData>& GetRegionMap();                    // rewrite helper
     // The "FLOAT32" / "INT32" value pszName of the parameter group pParams.
     BOOL GetParamFloat(const char* pszName, const BYTE* pParams, float* pfValue);   // 0x4252B0
     BOOL GetParamInt(const char* pszName, const BYTE* pParams, int* pnValue);       // 0x4255F0

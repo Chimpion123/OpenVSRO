@@ -24,7 +24,7 @@ void* CMemPoolManager::Alloc(size_t nSize)
 {
     size_t nItemSize = nSize + sizeof(CAllocPool*);
     CAllocPool* pPool;
-    std::map<size_t, CAllocPool*>::iterator it = m_mapPool.find(nItemSize);
+    CPointerMap<size_t, CAllocPool>::iterator it = m_mapPool.find(nItemSize);
     if (it == m_mapPool.end())
     {
         // "CMEMPMGR"
@@ -59,7 +59,7 @@ BOOL CMemPoolManager::Free(void* p)
 
 void CMemPoolManager::ClearAll()
 {
-    for (std::map<size_t, CAllocPool*>::iterator it = m_mapPool.begin(); it != m_mapPool.end();
+    for (CPointerMap<size_t, CAllocPool>::iterator it = m_mapPool.begin(); it != m_mapPool.end();
          ++it)
     {
         if (it->second)

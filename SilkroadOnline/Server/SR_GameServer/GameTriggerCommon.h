@@ -4,6 +4,8 @@
 #include <map>
 #include <string>
 
+#include "BSLib/PointerMap.h"
+
 // GameTrigger.h: the game triggers of the game worlds (CGameTriggerCommon 0xB07E4C and its
 // events / conditions / actions, the trigger variables and the parameters of an action). Only
 // the members of the ported chunks are defined; the layouts past the known fields and the
@@ -85,7 +87,7 @@ typedef std::multimap<DWORD, CGameTriggerEvent*> GameTriggerEventMap;
 
 // The trigger variables by CodeName128 (CGameTrigger +0x160, CGameWorldLayer +0xE8, CGameWorld
 // +0x40; CGameTriggerVariable::LoadVariables).
-typedef std::map<std::string, CGameTriggerVariable*> GameTriggerVariableMap;
+typedef CPointerMap<std::string, CGameTriggerVariable> GameTriggerVariableMap;
 
 // The scope test of the variable lookups (CGameWorld::FindTriggerVariable,
 // CGameWorldLayer::FindTriggerVariable): CompareStringA, user default locale (0x400),

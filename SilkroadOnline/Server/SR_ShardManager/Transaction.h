@@ -2,11 +2,11 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <map>
 #include <string>
 #include <vector>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 #include "BSLib/Util/TimeSpan.h"
 #include "ServerCommon/GuildCommon.h"
 #include "ServerCommon/PartyInfo.h"
@@ -225,7 +225,7 @@ public:
     BYTE                                m_bySent;           // +10 requests sent
     BYTE                                m_byAnswered;       // +11
     CDateTime                           m_Time;             // +14
-    std::map<DWORD, sPartySetting*>     m_mapAnswer;        // +3C
+    CPointerMap<DWORD, sPartySetting>   m_mapAnswer;        // +3C
 
     static CChunkAllocatorST<sSummonPartyMemberData> s_Pool;
 };

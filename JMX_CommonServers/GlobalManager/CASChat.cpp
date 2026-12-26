@@ -186,7 +186,7 @@ CCASChatManager::CCASChatManager()
 
 CCASChatManager::~CCASChatManager()
 {
-    for (std::map<DWORD, CASChatSession*>::iterator it = m_mapSession.begin();
+    for (CPointerMap<DWORD, CASChatSession>::iterator it = m_mapSession.begin();
          it != m_mapSession.end(); ++it)
     {
         if (it->second)
@@ -202,7 +202,7 @@ void CCASChatManager::SetProcess(ServerFramework::CServerProcessBase* pProcess)
 
 CASChatSession* CCASChatManager::Find(DWORD dwChatID)
 {
-    std::map<DWORD, CASChatSession*>::iterator it = m_mapSession.find(dwChatID);
+    CPointerMap<DWORD, CASChatSession>::iterator it = m_mapSession.find(dwChatID);
     if (it == m_mapSession.end())
     {
         LogPrintf(0x1000000, "CAS- Chat session[%u] is not exist", dwChatID);
@@ -224,7 +224,7 @@ CASChatSession* CCASChatManager::Create(DWORD dwOwnerKey, WORD wTargetBody, DWOR
 
 void CCASChatManager::Remove(DWORD dwChatID)
 {
-    std::map<DWORD, CASChatSession*>::iterator it = m_mapSession.find(dwChatID);
+    CPointerMap<DWORD, CASChatSession>::iterator it = m_mapSession.find(dwChatID);
     if (it == m_mapSession.end())
     {
         LogPrintf(0x1000000, "CAS- Chat session[%u] is not exist", dwChatID);
@@ -256,7 +256,7 @@ DWORD CCASChatManager::FindChatID(DWORD dwOwnerKey)
 void CCASChatManager::CloseAllOfSession(DWORD dwSessionID)
 {
     std::vector<DWORD> vecChatID;
-    for (std::map<DWORD, CASChatSession*>::iterator it = m_mapSession.begin();
+    for (CPointerMap<DWORD, CASChatSession>::iterator it = m_mapSession.begin();
          it != m_mapSession.end(); ++it)
     {
         if (it->second->dwSessionID == dwSessionID)

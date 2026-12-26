@@ -3,6 +3,7 @@
 #include <winsock2.h>
 #include <windows.h>
 
+#include "BSLib/PointerList.h"
 #include "BSLib/StdextHash.h"
 #include <list>
 #include <map>
@@ -147,7 +148,7 @@ public:
     typedef void (CRegionManagerBody::*PFN_MESH)(CRTNavMesh* pMesh);
 
     // The unused list borrows keys from m_sRegionList until their entries are erased.
-    typedef std::list<const WORD*> UnusedList;
+    typedef CPointerList<const WORD> UnusedList;
 
     struct Entry
     {

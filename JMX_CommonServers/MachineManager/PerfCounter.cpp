@@ -10,7 +10,7 @@ const char* const g_apszPerfCounterPath[2] =
 };
 
 PDH_HQUERY g_hPerfQuery;
-std::map<int, PERF_COUNTER*> g_mapPerfCounter;
+CPointerMap<int, PERF_COUNTER> g_mapPerfCounter;
 
 bool PerfCounter_OpenQuery()
 {
@@ -24,7 +24,7 @@ void PerfCounter_CloseAll()
         PdhCloseQuery(g_hPerfQuery);
         g_hPerfQuery = NULL;
     }
-    for (std::map<int, PERF_COUNTER*>::iterator it = g_mapPerfCounter.begin();
+    for (CPointerMap<int, PERF_COUNTER>::iterator it = g_mapPerfCounter.begin();
          it != g_mapPerfCounter.end(); ++it)
     {
         operator delete(it->second);
@@ -86,7 +86,7 @@ void PerfCounter_CollectAll()
 {
     if (PdhCollectQueryData(g_hPerfQuery) != ERROR_SUCCESS)
         return;
-    for (std::map<int, PERF_COUNTER*>::iterator it = g_mapPerfCounter.begin();
+    for (CPointerMap<int, PERF_COUNTER>::iterator it = g_mapPerfCounter.begin();
          it != g_mapPerfCounter.end(); ++it)
     {
         PERF_COUNTER* p = it->second;
@@ -122,7 +122,7 @@ void PerfCounter_CollectAll()
 
 void PerfCounter_GetValues(int nIndex, LONG* plValue, LONG* plMin, LONG* plMax, LONG* plMean)
 {
-    std::map<int, PERF_COUNTER*>::iterator it = g_mapPerfCounter.find(nIndex);
+    CPointerMap<int, PERF_COUNTER>::iterator it = g_mapPerfCounter.find(nIndex);
     if (it == g_mapPerfCounter.end())
         return;
     PERF_COUNTER* p = it->second;

@@ -10,7 +10,7 @@
 namespace ServerFramework
 {
 
-std::map<HWND, CWindowBase*> g_mapWindow;
+CPointerMap<HWND, CWindowBase> g_mapWindow;
 stdext::hash_map<UINT, WINDOW_GLOBAL_HANDLER> g_hmapWindowHandler;
 
 CWindowBase::CWindowBase()
@@ -74,7 +74,7 @@ bool CWindowBase::DestroyWindowBase()
     HWND hWnd = m_hWnd;
     if (!hWnd)
         return false;
-    std::map<HWND, CWindowBase*>::iterator it = g_mapWindow.find(hWnd);
+    CPointerMap<HWND, CWindowBase>::iterator it = g_mapWindow.find(hWnd);
     if (it == g_mapWindow.end() || it->second != this || !DestroyWindow(hWnd))
         return false;
     // Controls using their own window procedure do not call StaticWndProc.
@@ -210,7 +210,7 @@ LRESULT CALLBACK CWindowBase::StaticWndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
         return lResult;
     }
 
-    std::map<HWND, CWindowBase*>::iterator it = g_mapWindow.find(hWnd);
+    CPointerMap<HWND, CWindowBase>::iterator it = g_mapWindow.find(hWnd);
     if (it == g_mapWindow.end())
     {
         if (uMsg != WM_INITDIALOG)

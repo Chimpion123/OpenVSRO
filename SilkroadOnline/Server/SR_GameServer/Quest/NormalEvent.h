@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/Quest/QuestBase.h"
 #include "SR_GameServer/GObjPC.h"
 
@@ -42,7 +43,7 @@ struct sEventRewardItem
 // The reward of an event (0x20 bytes at +0x4C0, from the _RefEventReward row of the event).
 struct sEventReward
 {
-    typedef std::map<DWORD, sEventRewardItem*> ItemMap;
+    typedef CPointerMap<DWORD, sEventRewardItem> ItemMap;
 
     // sub_92DB70 (__stdcall): the map, then Clear.
     sEventReward();

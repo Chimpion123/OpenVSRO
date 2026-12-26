@@ -44,7 +44,7 @@ COverlappedJobMgr::~COverlappedJobMgr()
 
 void COverlappedJobMgr::DestroyAllJobs()
 {
-    for (std::map<DWORD, transaction*>::iterator it = m_mapJob.begin(); it != m_mapJob.end();
+    for (CPointerMap<DWORD, transaction>::iterator it = m_mapJob.begin(); it != m_mapJob.end();
          ++it)
         it->second->Release();
     m_mapJob.clear();
@@ -56,7 +56,7 @@ void COverlappedJobMgr::Tick()
     DWORD dwElapsed = dwNow - m_dwLastTick;
     m_dwLastTick = dwNow;
     float fSeconds = (float)((double)dwElapsed / 1000.0);
-    std::map<DWORD, transaction*>::iterator it = m_mapJob.begin();
+    CPointerMap<DWORD, transaction>::iterator it = m_mapJob.begin();
     while (it != m_mapJob.end())
     {
         transaction* pJob = it->second;
@@ -116,7 +116,7 @@ int COverlappedJobMgr::OnAuthorizeAck_BC00(DWORD dwJobID, CMsg* pMsg)
 
 transaction* COverlappedJobMgr::FindJob(DWORD dwJobID)
 {
-    std::map<DWORD, transaction*>::iterator it = m_mapJob.find(dwJobID);
+    CPointerMap<DWORD, transaction>::iterator it = m_mapJob.find(dwJobID);
     if (it == m_mapJob.end())
         return NULL;
     return it->second;
@@ -146,7 +146,7 @@ int COverlappedJobMgr::UnregisterJob(DWORD dwJobID)
 {
     if (!dwJobID)
         BSAssertFail();
-    std::map<DWORD, transaction*>::iterator it = m_mapJob.find(dwJobID);
+    CPointerMap<DWORD, transaction>::iterator it = m_mapJob.find(dwJobID);
     if (it == m_mapJob.end())
         return 0;
     transaction* pJob = it->second;

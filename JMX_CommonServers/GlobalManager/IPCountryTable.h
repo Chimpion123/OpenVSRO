@@ -6,6 +6,8 @@
 #include <string>
 #include <vector>
 
+#include "BSLib/PointerMap.h"
+
 // The IP country table of the GlobalManager slave (CGlobalManagerSlave::LoadRIRFiles): a
 // country code file (Server.cfg "CountryCodeFile": first line the number of lines that follow,
 // then "<code>\t<name>" lines) and the delegation files of the regional internet registries
@@ -32,7 +34,7 @@ struct IP_COUNTRY_RECORD
 };
 #pragma pack(pop)
 
-typedef std::map<DWORD, IP_COUNTRY_RECORD*> IPCountryBlockMap;
+typedef CPointerMap<DWORD, IP_COUNTRY_RECORD> IPCountryBlockMap;
 typedef std::map<std::string, std::string> CountryNameMap;
 
 // The table (0x1060 bytes, operator new by GetInstance, pointer 0x558C9C). No constructor or

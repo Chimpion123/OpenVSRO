@@ -2,8 +2,8 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <list>
 
+#include "BSLib/PointerList.h"
 #include "SR_GameServer/sSpot.h"
 
 class CByteStream;
@@ -17,7 +17,7 @@ class CGObjPC;
 class CGObjPC_SpotManager
 {
 public:
-    typedef std::list<sSpot*> SpotList;
+    typedef CPointerList<sSpot> SpotList;
 
     // sub_5796F0: the list; the owner is set later (SetOwner).
     CGObjPC_SpotManager();

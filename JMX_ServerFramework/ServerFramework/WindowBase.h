@@ -1,9 +1,9 @@
 #pragma once
 
 #include <windows.h>
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
 #include <list>
-#include <map>
 #include <string>
 
 // Window classes of the server monitor GUI. Every window object keeps two handler tables:
@@ -107,7 +107,7 @@ public:
 };
 
 // Handle -> object table of StaticWndProc (0x53B9D8).
-extern std::map<HWND, CWindowBase*> g_mapWindow;
+extern CPointerMap<HWND, CWindowBase> g_mapWindow;
 
 // Message handlers that run before any window (0x53B9E4), see WindowHandlerList_Dispatch.
 struct WINDOW_GLOBAL_HANDLER

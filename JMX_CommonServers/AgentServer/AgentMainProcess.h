@@ -1,8 +1,8 @@
 #pragma once
 
-#include <map>
 #include <vector>
 
+#include "BSLib/PointerMap.h"
 #include "ServerFramework/ServerProcessMain.h"
 
 struct sUser;
@@ -61,7 +61,7 @@ struct AGENT_BROADCAST
     std::vector<DWORD>  vecTarget;      // +4
 };
 
-typedef std::map<DWORD, AGENT_BROADCAST*> AgentBroadcastMap;
+typedef CPointerMap<DWORD, AGENT_BROADCAST> AgentBroadcastMap;
 
 // A user move request (0x6207) while it waits for the new body's answer (0x14 bytes, the context
 // of the 0x6208 relay).

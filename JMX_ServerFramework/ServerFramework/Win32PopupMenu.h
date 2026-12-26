@@ -1,7 +1,8 @@
 #pragma once
 
 #include <windows.h>
-#include <list>
+
+#include "BSLib/PointerList.h"
 
 namespace ServerFramework
 {
@@ -26,7 +27,7 @@ public:
 
 public:
     HMENU                                   m_hMenu;        // +4
-    std::list<CWin32Control_PopupMenu*>     m_listSubMenu;  // +8
+    CPointerList<CWin32Control_PopupMenu>   m_listSubMenu;  // +8
 };
 
 } // namespace ServerFramework

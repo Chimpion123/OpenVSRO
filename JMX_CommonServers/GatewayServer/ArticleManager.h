@@ -1,8 +1,8 @@
 #pragma once
 
 #include <windows.h>
-#include <list>
 
+#include "BSLib/PointerList.h"
 #include "Common/Framework/MassiveMsg.h"
 
 // Notices ("articles") shown by the client at login, rows of exec _GetArticleData.
@@ -35,7 +35,7 @@ public:
     int OnArticleRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
 
 public:
-    std::list<ARTICLE*> m_listArticle;  // +4
+    CPointerList<ARTICLE> m_listArticle;  // +4
 };
 
 // 0x53AE00

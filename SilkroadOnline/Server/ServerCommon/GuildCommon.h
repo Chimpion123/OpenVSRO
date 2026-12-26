@@ -2,12 +2,13 @@
 
 #include <windows.h>
 
-#include <list>
 #include <string>
 #include <map>
 #include <vector>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 #include "BSNet/Msg.h"
 #include "ServerCommon/ByteStream.h"
 #include "ServerCommon/InstanceRecords.h"
@@ -133,7 +134,7 @@ struct GUILD_HOSTILE_ENTRY
     CInstanceGuildWar*  pWar;       // +4
 };
 
-typedef std::map<DWORD, GuildMember*> GuildMemberMap;           // CharID -> member
+typedef CPointerMap<DWORD, GuildMember> GuildMemberMap;         // CharID -> member
 typedef std::map<DWORD, GUILD_HOSTILE_ENTRY> GuildHostileMap;     // guild ID -> war
 
 // The member limit per guild level 1..5 (dword_781A88).
@@ -259,7 +260,7 @@ public:
     CInstanceGuild*                 m_pRecord;          // +04
     CInstanceGuildMember*           m_pMasterRecord;    // +08
     GuildMember*                   m_pLockMember;      // +0C
-    std::list<CInstanceGPHistory*>  m_listGPHistory;    // +10
+    CPointerList<CInstanceGPHistory>  m_listGPHistory;  // +10
     GuildMemberMap                  m_mapMember;        // +1C
     DWORD                           m_dwLockCharID;     // +28
     std::vector<CVote*>             m_vecCandidate;     // +2C
@@ -401,9 +402,9 @@ public:
     CInstanceAlliedClan*    m_pRecord;      // +4
 };
 
-typedef std::map<DWORD, CGuildCommon*> GuildMap;
+typedef CPointerMap<DWORD, CGuildCommon> GuildMap;
 typedef std::map<DWORD, CAlliance> AllianceMap;
-typedef std::map<DWORD, CInstanceGuildWar*> GuildWarMap;
+typedef CPointerMap<DWORD, CInstanceGuildWar> GuildWarMap;
 
 // The guild manager base (0x28 bytes).
 class CGuildMgrCommon

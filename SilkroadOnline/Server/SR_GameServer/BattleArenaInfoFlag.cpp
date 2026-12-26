@@ -616,7 +616,7 @@ void CBattleArenaInfoFlag::OnTouchDroppedFlag(CGObj* pPC, CGObj* pFlag)
         SendFlagNotify(pPC, FLAG_NOTIFY_BLOCKED);
         return;
     }
-    std::list<CGObj*>::iterator it = m_listDropped.begin();
+    CPointerList<CGObj>::iterator it = m_listDropped.begin();
     while (it != m_listDropped.end() && *it != pFlag)
         ++it;
     if (it == m_listDropped.end() || !PullToFlag(pPC, pFlag, 10.0f))
@@ -1927,9 +1927,9 @@ WORD CSetMagicOptionOP::Apply(CGObjPC* pOwner, CGItem* pItem)
             RefMagicOptGroup* pRow = vecRow.at(i);
             if (pRow->Type != 2)
                 continue;
-            std::map<WORD, RefMagicOptLevel*>& mapLevel =
+            CPointerMap<WORD, RefMagicOptLevel>& mapLevel =
                 SetMagicOption_GetRefData()->m_MagicOpt.m_mapMagicOptLevel;
-            std::map<WORD, RefMagicOptLevel*>::iterator itLevel =
+            CPointerMap<WORD, RefMagicOptLevel>::iterator itLevel =
                 mapLevel.find((WORD)pRow->MagicOptID);  // ShardMap_LowerBound 0x60B010 is a find
             if (itLevel == mapLevel.end() || !itLevel->second->pDesc)
             {

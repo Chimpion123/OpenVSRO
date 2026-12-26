@@ -18,15 +18,15 @@ CertModuleList*             g_pCertModuleList = NULL;
 IServerBodyStateObserver*   g_pServerBodyStateObserver = NULL;
 HWND                        g_hServerArchView = NULL;
 
-std::map<WORD, CERT_SHARD*>         g_mapCertShard;
-std::map<BYTE, CERT_MODULE*>        g_mapCertModuleByID;
-std::map<WORD, SERVER_BODY*>        g_mapServerBody;
-std::map<DWORD, SERVER_CORD*>       g_mapServerCord;
-std::map<DWORD, CERT_MACHINE*>      g_mapCertMachine;
-std::map<std::string, CERT_MODULE*> g_mapCertModuleByName;
+CPointerMap<WORD, CERT_SHARD>       g_mapCertShard;
+CPointerMap<BYTE, CERT_MODULE>      g_mapCertModuleByID;
+CPointerMap<WORD, SERVER_BODY>      g_mapServerBody;
+CPointerMap<DWORD, SERVER_CORD>     g_mapServerCord;
+CPointerMap<DWORD, CERT_MACHINE>    g_mapCertMachine;
+CPointerMap<std::string, CERT_MODULE> g_mapCertModuleByName;
 stdext::hash_map<WORD, ServerRouteListList*> g_hmapServerRoute2;
 stdext::hash_map<WORD, SERVER_CORD*> g_hmapServerRoute;
-std::map<DWORD, SERVER_CORD*>       g_mapSessionCord;
+CPointerMap<DWORD, SERVER_CORD>     g_mapSessionCord;
 std::set<WORD>                      g_setNotifyBody;
 std::set<DWORD>                     g_setNotifySession;
 
@@ -147,7 +147,7 @@ bool ServerBody_BuildRouteTable()
 
 SERVER_BODY* ServerBodyInfo_Find(WORD wBodyID)
 {
-    std::map<WORD, SERVER_BODY*>::iterator it = g_mapServerBody.find(wBodyID);
+    CPointerMap<WORD, SERVER_BODY>::iterator it = g_mapServerBody.find(wBodyID);
     if (it == g_mapServerBody.end())
         return NULL;
     return it->second;
@@ -187,7 +187,7 @@ SERVER_BODY* SERVER_CORD::FindPeerOfSelf()
 
 SERVER_CORD* ServerCordMap_FindById(DWORD dwCordID)
 {
-    std::map<DWORD, SERVER_CORD*>::iterator it = g_mapServerCord.find(dwCordID);
+    CPointerMap<DWORD, SERVER_CORD>::iterator it = g_mapServerCord.find(dwCordID);
     if (it == g_mapServerCord.end())
         return NULL;
     return it->second;
@@ -195,7 +195,7 @@ SERVER_CORD* ServerCordMap_FindById(DWORD dwCordID)
 
 SERVER_CORD* ServerCordMap_FindBySession(DWORD dwSessionID)
 {
-    std::map<DWORD, SERVER_CORD*>::iterator it = g_mapSessionCord.find(dwSessionID);
+    CPointerMap<DWORD, SERVER_CORD>::iterator it = g_mapSessionCord.find(dwSessionID);
     if (it == g_mapSessionCord.end())
         return NULL;
     return it->second;
@@ -377,7 +377,7 @@ SERVER_CORD* ServerCord_OnEstablished(DWORD dwSessionID, const char* pszModuleNa
             LogPrintf(0x1000000, "server cord already established : discarding session: %d",
                       pCord->dwSessionID);
             g_pBSNet->DisconnectSession(pCord->dwSessionID, 1);
-            std::map<DWORD, SERVER_CORD*>::iterator itSession =
+            CPointerMap<DWORD, SERVER_CORD>::iterator itSession =
                 g_mapSessionCord.find(pCord->dwSessionID);
             if (itSession != g_mapSessionCord.end())
                 g_mapSessionCord.erase(itSession);
@@ -399,7 +399,7 @@ SERVER_CORD* ServerCord_OnEstablished(DWORD dwSessionID, const char* pszModuleNa
 
 SERVER_CORD* ServerCord_OnClosed(DWORD dwSessionID)
 {
-    std::map<DWORD, SERVER_CORD*>::iterator it = g_mapSessionCord.find(dwSessionID);
+    CPointerMap<DWORD, SERVER_CORD>::iterator it = g_mapSessionCord.find(dwSessionID);
     if (it == g_mapSessionCord.end())
         return NULL;
 

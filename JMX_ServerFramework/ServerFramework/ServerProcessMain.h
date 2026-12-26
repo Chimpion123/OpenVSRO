@@ -1,5 +1,6 @@
 #pragma once
 
+#include "BSLib/PointerMap.h"
 #include "ServerFramework/ServerBody.h"
 #include "ServerFramework/ServerProcess.h"
 #include "ServerFramework/Trigger.h"
@@ -9,7 +10,7 @@ namespace ServerFramework
 
 class CServerProcessMain;
 
-typedef std::map<DWORD, CMassiveMsg*> MassiveMsgSessionMap;
+typedef CPointerMap<DWORD, CMassiveMsg> MassiveMsgSessionMap;
 
 // Main process of a server module (task SERVER_TASK_MAIN): session events, the server
 // architecture (cords, certification, status) and the framework packets. Modules derive their

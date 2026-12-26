@@ -2,10 +2,10 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <map>
 #include <vector>
 
 #include "BSLib/BSDebug.h"
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/AISquadManager.h"
 
 struct RefHiveRow;
@@ -150,7 +150,7 @@ public:
 public:
     const RefHiveRow*       m_pRef;                 // +04
     PFN_STEP                m_apfnStep[2];          // +08 SpawnNests, +0C SpawnNestsOverwrite
-    std::map<DWORD, CNest*> m_mapNest;              // +10 by NestID (the size is +18)
+    CPointerMap<DWORD, CNest> m_mapNest;            // +10 by NestID (the size is +18)
     std::vector<CNest*>     m_vecNest;              // +1C the nests of the map, in its order
     DWORD                   m_dwMaxCount;           // +2C the MaxTotalCount of the nests (per
                                                     //     player for KeepMonsterCountType 1)

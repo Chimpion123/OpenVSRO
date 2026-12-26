@@ -1,4 +1,5 @@
 #include "SR_GameServer/Object/GObjPC_MsgHandler.h"
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/AITactics.h"
 #include "SR_GameServer/WorldContextController.h"
 #include "SR_GameServer/GPackageItem.h"          // CGShopAppGroup::SendStockInfo
@@ -83,7 +84,6 @@
 #include "SR_GameServer/Party.h"
 #include <winsock2.h>
 #include <stdlib.h>
-#include <map>
 #include "SR_GameServer/OverlappedJobMgr.h"
 #include "SR_GameServer/GameEventArg.h"
 #include "SR_GameServer/GCharAbnormalStatusMgr.h"
@@ -1096,7 +1096,7 @@ const DWORD QB_BLOCK_TRADE          = 0x100;
 
 const float TRADE_MAX_DISTANCE      = 320.0f;
 
-typedef std::map<DWORD, const BYTE*> RefByIDMap;
+typedef CPointerMap<DWORD, const BYTE> RefByIDMap;
 
 
 inline const std::string& RefParam_Value(const BYTE* pParam)

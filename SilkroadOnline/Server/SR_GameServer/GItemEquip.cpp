@@ -1,9 +1,9 @@
 #include "SR_GameServer/GItemEquip.h"
 
-#include <map>
 #include <string>
 
 #include "BSLib/BSDebug.h"
+#include "BSLib/PointerMap.h"
 #include "BSLib/Util/TimeSpan.h"
 #include "ServerCommon/InstanceRecords.h"
 #include "ServerCommon/RefDataObj.h"
@@ -63,7 +63,7 @@ void ClampLog(double dMin, double dMax, int nLine)
 // The bonuses of the plus and the item abilities
 
 
-typedef std::map<WORD, RefMagicOptLevel*> MagicOptLevelMap;
+typedef CPointerMap<WORD, RefMagicOptLevel> MagicOptLevelMap;
 
 }  // namespace
 

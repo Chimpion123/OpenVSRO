@@ -25,7 +25,7 @@ CERT_MODULE* CertModule_FindByName(const char* pszName)
 {
     std::string strLower;
     StringToLowerMbcs(pszName, strLower);
-    std::map<std::string, CERT_MODULE*>::iterator it = g_mapCertModuleByName.find(strLower);
+    CPointerMap<std::string, CERT_MODULE>::iterator it = g_mapCertModuleByName.find(strLower);
     if (it == g_mapCertModuleByName.end())
         return NULL;
     return it->second;
@@ -35,7 +35,7 @@ CERT_MODULE* CertModule_FindById(BYTE byModuleID)
 {
     if (!g_pCertModuleList)
         BSAssertFail();
-    std::map<BYTE, CERT_MODULE*>::iterator it = g_mapCertModuleByID.find(byModuleID);
+    CPointerMap<BYTE, CERT_MODULE>::iterator it = g_mapCertModuleByID.find(byModuleID);
     if (it == g_mapCertModuleByID.end())
         return NULL;
     return it->second;
@@ -43,7 +43,7 @@ CERT_MODULE* CertModule_FindById(BYTE byModuleID)
 
 CERT_MACHINE* CertMachine_FindById(DWORD dwMachineID)
 {
-    std::map<DWORD, CERT_MACHINE*>::iterator it = g_mapCertMachine.find(dwMachineID);
+    CPointerMap<DWORD, CERT_MACHINE>::iterator it = g_mapCertMachine.find(dwMachineID);
     if (it == g_mapCertMachine.end())
         return NULL;
     return it->second;

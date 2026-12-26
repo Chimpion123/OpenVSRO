@@ -2,10 +2,10 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <map>
 #include <set>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 #include "BSLib/SingletonT.h"
 
 // ServerEvent.h: the game server's server events (CServerEvent_Middleman: static object
@@ -77,8 +77,8 @@ public:
 class CServerEvent_Middleman : public CSingletonT<CServerEvent_Middleman>
 {
 public:
-    typedef std::map<DWORD, ServerEventData*>               EventDataMap;
-    typedef std::map<DWORD, RemainServerEventRewardTime*>   RemainRewardTimeMap;
+    typedef CPointerMap<DWORD, ServerEventData>             EventDataMap;
+    typedef CPointerMap<DWORD, RemainServerEventRewardTime> RemainRewardTimeMap;
 
     // sub_66F170 (the destructor; scalar deleting CServerEvent_Middleman::vf00 0x66F0B0):
     // Clear, the members, then g_pServerEventMiddleman NULL.

@@ -67,7 +67,7 @@ void CGatewayMainProcess::OnMsg_6102(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
         return;
     }
 
-    std::map<WORD, CERT_SHARD*>::iterator itShard = g_mapCertShard.find(wShardID);
+    CPointerMap<WORD, CERT_SHARD>::iterator itShard = g_mapCertShard.find(wShardID);
     CERT_SHARD* pShard = itShard != g_mapCertShard.end() ? itShard->second : NULL;
     sShardCondition* pCondition = ShardMap_Find(wShardID);
     ULONG ulIP = 0;

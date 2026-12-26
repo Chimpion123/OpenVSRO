@@ -2,10 +2,10 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <map>
 #include <string>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 #include "BSLib/Util/TimeSpan.h"
 #include "BSLib/SingletonT.h"
 
@@ -53,7 +53,7 @@ struct UV_PUNISHMENT_CONFIG
     std::string strDescription; // +24
 };
 
-typedef std::map<std::string, UVFailureHistory*> UVFailureHistoryMap;
+typedef CPointerMap<std::string, UVFailureHistory> UVFailureHistoryMap;
 
 // CUserValidationHistoryMgr (0x130 bytes, the static object 0x59B0E8).
 class CUserValidationHistoryMgr : public CSingletonT<CUserValidationHistoryMgr>

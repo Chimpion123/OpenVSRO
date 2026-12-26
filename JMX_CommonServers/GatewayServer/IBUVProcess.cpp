@@ -418,7 +418,7 @@ CIBUVTemporalCertParamMgr::~CIBUVTemporalCertParamMgr()
 
 bool CIBUVTemporalCertParamMgr::Register(DWORD dwSessionID, sCertifyParam* pParam)
 {
-    std::map<DWORD, sCertifyParam*>::iterator it = m_mapParam.find(dwSessionID);
+    CPointerMap<DWORD, sCertifyParam>::iterator it = m_mapParam.find(dwSessionID);
     if (it == m_mapParam.end())
     {
         m_mapParam.insert(std::make_pair(dwSessionID, pParam));
@@ -437,7 +437,7 @@ bool CIBUVTemporalCertParamMgr::Register(DWORD dwSessionID, sCertifyParam* pPara
 
 sCertifyParam* CIBUVTemporalCertParamMgr::FindBySession(DWORD dwSessionID)
 {
-    std::map<DWORD, sCertifyParam*>::iterator it = m_mapParam.find(dwSessionID);
+    CPointerMap<DWORD, sCertifyParam>::iterator it = m_mapParam.find(dwSessionID);
     if (it == m_mapParam.end())
         return NULL;
     return it->second;
@@ -445,7 +445,7 @@ sCertifyParam* CIBUVTemporalCertParamMgr::FindBySession(DWORD dwSessionID)
 
 void CIBUVTemporalCertParamMgr::Remove(DWORD dwSessionID)
 {
-    std::map<DWORD, sCertifyParam*>::iterator it = m_mapParam.find(dwSessionID);
+    CPointerMap<DWORD, sCertifyParam>::iterator it = m_mapParam.find(dwSessionID);
     if (it != m_mapParam.end())
         m_mapParam.erase(it);
 }

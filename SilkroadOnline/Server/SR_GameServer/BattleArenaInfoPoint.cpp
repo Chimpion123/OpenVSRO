@@ -100,7 +100,7 @@ void CBattleArenaInfoPoint::OnMonsterKilled(CGObj* pMonster, CGObj* pKiller)
 {
     if (!pMonster || !pKiller || !pKiller->IsPC())
         return;
-    std::map<CGObj*, const SBattleArenaNPCData*>::iterator it = m_mapMonster.find(pMonster);
+    CPointerMap<CGObj*, const SBattleArenaNPCData>::iterator it = m_mapMonster.find(pMonster);
     if (it == m_mapMonster.end())
     {
         BSAssertFail();
@@ -281,7 +281,7 @@ int CBattleArenaInfoPoint::SpawnMonsters(int nCount, const SBattleArenaNPCData* 
             {
                 pHandlers->AddHandler(0, 2, new BATTLE_ARENA_EVENT_HANDLERS::OnDead_Monster,
                                       NULL);
-                m_mapMonster.insert(std::map<CGObj*, const SBattleArenaNPCData*>::value_type(
+                m_mapMonster.insert(CPointerMap<CGObj*, const SBattleArenaNPCData>::value_type(
                     pMonster, pData));
             }
             else

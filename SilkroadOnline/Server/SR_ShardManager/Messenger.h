@@ -1,10 +1,10 @@
 #pragma once
 
-#include <map>
 #include <string>
 #include <vector>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/PoolObject.h"
 #include "ServerCommon/InstanceRecords.h"
 #include "SR_ShardManager/SocialExtern.h"
@@ -105,7 +105,7 @@ public:
     virtual ~CMessengerCommon() {}
 };
 
-typedef std::map<DWORD, Friend*> FriendMap;     // key: FriendCharID
+typedef CPointerMap<DWORD, Friend> FriendMap;   // key: FriendCharID
 
 // The messenger of one character (40 bytes, pool "CMessenger").
 class CMessenger : public CMessengerCommon
@@ -161,7 +161,7 @@ public:
     static CChunkAllocatorST<CMessenger> s_Pool;
 };
 
-typedef std::map<DWORD, CMessenger*> MessengerMap;   // key: CUser JID
+typedef CPointerMap<DWORD, CMessenger> MessengerMap; // key: CUser JID
 
 // The messenger manager (16 bytes).
 class CMessengerMgr : public CSingletonT<CMessengerMgr>

@@ -1,4 +1,6 @@
 #include "SR_GameServer/GObjPC.h"
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/WorldContextController.h"
 
 #include <string>
@@ -737,7 +739,7 @@ int CalcRegen(CParamKeeper* pParam, WORD wParam, int nMax, int nLine)
 }
 
 // The map +0xB8 of the game reference data (the teleport points, CReferenceData::m_mapTeleport).
-typedef std::map<DWORD, void*> TeleportMapView;
+typedef CPointerMap<DWORD, void> TeleportMapView;
 
 const char s_szAsyncQuerySucceeded[] = "CGObjPC::_AsyncQuerySucceeded";
 
@@ -3091,7 +3093,7 @@ BOOL CGObjPC::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pReco
     if (pData->m_listGameWorldData.size())
     {
         m_WorldContext.AddInstanceData(
-            (std::list<CCharInstanceGameWorldData*>*)&pData->m_listGameWorldData);
+            (CPointerList<CCharInstanceGameWorldData>*)&pData->m_listGameWorldData);
         pData->m_listGameWorldData.clear();
     }
 

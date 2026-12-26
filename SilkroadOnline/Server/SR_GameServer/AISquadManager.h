@@ -1,8 +1,8 @@
 #pragma once
 #include <winsock2.h>
 #include <windows.h>
-#include <map>
 #include <vector>
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
 #include "SR_GameServer/AITactics.h"
 
@@ -46,12 +46,12 @@ public:
     // the target, NULL without one.
     CSquad* FindSquad(DWORD dwTargetID) const
     {
-        std::map<DWORD, CSquad*>::const_iterator it = m_mapSquad.find(dwTargetID);
+        CPointerMap<DWORD, CSquad>::const_iterator it = m_mapSquad.find(dwTargetID);
         return it == m_mapSquad.end() ? NULL : it->second;
     }
 
 public:
-    std::map<DWORD, CSquad*>        m_mapSquad;             // +04 by target ID
+    CPointerMap<DWORD, CSquad>      m_mapSquad;             // +04 by target ID
     // +10 (sub_542950 / sub_5429A0) "AI::CSquad"
     CChunkAllocatorST<CSquad>       m_SquadAlloc;
     Vector3                         m_avPlaceDir[8];        // +6C

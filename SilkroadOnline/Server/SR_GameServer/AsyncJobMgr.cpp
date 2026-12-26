@@ -23,7 +23,7 @@ CAsyncJobMgr::~CAsyncJobMgr()
 
 void CAsyncJobMgr::Clear()
 {
-    for (std::list<AsyncJob*>::iterator it = m_listJob.begin(); it != m_listJob.end(); ++it)
+    for (CPointerList<AsyncJob>::iterator it = m_listJob.begin(); it != m_listJob.end(); ++it)
         (*it)->ReturnToPool();
     m_listJob.clear();
     m_dwLastTick = 0;
@@ -37,7 +37,7 @@ void CAsyncJobMgr::Update()
     DWORD dwElapsed = dwNow - m_dwLastTick;
     m_dwLastTick = dwNow;
     float fElapsed = (float)((double)dwElapsed / 1000.0);
-    std::list<AsyncJob*>::iterator it = m_listJob.begin();
+    CPointerList<AsyncJob>::iterator it = m_listJob.begin();
     while (it != m_listJob.end())
     {
         AsyncJob* pJob = *it;
@@ -62,7 +62,7 @@ void CAsyncJobMgr::AddJob(AsyncJob* pJob)
 
 bool CAsyncJobMgr::RemoveJob(BYTE byType, int nValue, int nParam)
 {
-    for (std::list<AsyncJob*>::iterator it = m_listJob.begin(); it != m_listJob.end(); ++it)
+    for (CPointerList<AsyncJob>::iterator it = m_listJob.begin(); it != m_listJob.end(); ++it)
     {
         AsyncJob* pJob = *it;
         if (!pJob->m_dwLocked && pJob->GetType() == byType && pJob->IsMatch(nValue, nParam) == 1)
@@ -77,7 +77,7 @@ bool CAsyncJobMgr::RemoveJob(BYTE byType, int nValue, int nParam)
 
 AsyncJob* CAsyncJobMgr::FindJob(BYTE byType)
 {
-    for (std::list<AsyncJob*>::iterator it = m_listJob.begin(); it != m_listJob.end(); ++it)
+    for (CPointerList<AsyncJob>::iterator it = m_listJob.begin(); it != m_listJob.end(); ++it)
     {
         if ((*it)->GetType() == byType)
             return *it;

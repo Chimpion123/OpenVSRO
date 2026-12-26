@@ -1,5 +1,6 @@
 #include "SR_GameServer/GObjRelationMgr.h"
 
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/ReferenceData.h"            // CStreamBuffer
 
 #include <math.h>
@@ -26,7 +27,6 @@
 #include <winsock2.h>
 #include <windows.h>
 #include "BSLib/StdextHash.h"
-#include <map>
 #include <string>
 #include <vector>
 #include "SR_GameServer/GameExtern.h"
@@ -73,7 +73,7 @@ void ReleaseRecords(CDBRecordList& list, unsigned int nTable)
     list.clear();
 }
 
-typedef std::map<DWORD, const BYTE*> RefByIDMap;
+typedef CPointerMap<DWORD, const BYTE> RefByIDMap;
 
 }  // namespace
 

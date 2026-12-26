@@ -1,9 +1,9 @@
 #pragma once
 
 #include <windows.h>
-#include <map>
 #include <vector>
 
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/GameSingleton.h"
 #include <winsock2.h>
 #include "BSLib/SingletonT.h"
@@ -15,7 +15,7 @@ class CAINavDataManager;
 #define g_pAINavDataManager (CSingletonT<CAINavDataManager>::ms_pInstance)
 
 // The dungeons by region ID (the key is the region ID widened to a DWORD).
-typedef std::map<DWORD, CRefDungeon*> RefDungeonMap;
+typedef CPointerMap<DWORD, CRefDungeon> RefDungeonMap;
 
 // CAINavDataManager (vftable 0xAF996C, 0x10 bytes; the global object 0xCE21E0, built by the
 // dynamic initializer sub_555F80 and destroyed by sub_AD1FA0): the AI navigation data of the

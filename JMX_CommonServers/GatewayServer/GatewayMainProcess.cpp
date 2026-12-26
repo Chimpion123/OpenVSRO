@@ -410,7 +410,7 @@ void CGatewayMainProcess::OnMsg_6105(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
         WORD wUsers;
         *pMsg >> wShardID;
         *pMsg >> wUsers;
-        std::map<WORD, CERT_SHARD*>::iterator it = g_mapCertShard.find(wShardID);
+        CPointerMap<WORD, CERT_SHARD>::iterator it = g_mapCertShard.find(wShardID);
         if (it == g_mapCertShard.end())     // a shard that is not certified
             continue;
         it->second->w557 = wUsers;

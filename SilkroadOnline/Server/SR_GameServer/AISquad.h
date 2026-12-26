@@ -1,8 +1,8 @@
 #pragma once
 #include <winsock2.h>
 #include <windows.h>
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
-#include <map>
 #include <vector>
 #include "SR_GameServer/AITactics.h"
 
@@ -61,7 +61,7 @@ public:
     DWORD                           m_dwTargetID;           // +08
     int                             m_nPlaceCount;          // +0C
     CSquadManager*                  m_pManager;             // +10
-    std::map<DWORD, CTactics*>      m_mapMember;            // +14 by tactics ID
+    CPointerMap<DWORD, CTactics>    m_mapMember;            // +14 by tactics ID
     CTactics*                       m_apPlace[8];           // +20
 };
 

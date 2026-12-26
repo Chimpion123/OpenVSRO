@@ -1315,7 +1315,7 @@ int CNavObjMeshCache::Release(const std::string* pstrName)
             entry.itUnused = m_listUnused.insert(m_listUnused.end(), &it->first);
             while (m_listUnused.size() >= m_nMaxUnused)
             {
-                std::list<const std::string*>::iterator itOldest = m_listUnused.begin();
+                CPointerList<const std::string>::iterator itOldest = m_listUnused.begin();
                 EntryMap::iterator itMesh = m_mapMesh.find(**itOldest);
                 (m_pOwner->*m_pfnUnload)(itMesh->second.pMesh);
                 m_mapMesh.erase(itMesh);

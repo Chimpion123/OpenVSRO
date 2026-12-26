@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/GameWorldCommon.h"       // sGameWorldCreateParam
 #include "SR_GameServer/AIHive.h"               // AI::AI_HIVE_SLOT
 #include "SR_GameServer/GObj.h"                 // GObjUserMap, CEventHandlers
@@ -100,7 +101,7 @@ public:
     sGameWorldCreateParam           m_Param;            // +78
     CTriggeredActorMgr              m_ActorMgr;         // +A4 (ctor sub_63ED10, dtor sub_63EE20)
     GameTriggerEventMap             m_mapTriggerEvent;  // +D0 the events of the triggers by type
-    std::map<DWORD, CGameTrigger*>  m_mapTrigger;       // +DC the triggers by ID (sub_5F2530,
+    CPointerMap<DWORD, CGameTrigger>  m_mapTrigger;     // +DC the triggers by ID (sub_5F2530,
                                                         //     sub_67EBD0; chunk 96)
     GameTriggerVariableMap          m_mapTriggerVariable;// +E8 the trigger variables ("Layer")
 

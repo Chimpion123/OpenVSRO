@@ -174,7 +174,7 @@ BOOL CGameTriggerCondition::CompareSequence(const CGameTriggerCondition* pLeft,
 // sub_691DB0. The list is walked with checked iterators (STL_list_Xran_195).
 void CGameTriggerConditionComposite::ReleaseConditions()
 {
-    for (std::list<CGameTriggerCondition*>::iterator it = m_listCondition.begin();
+    for (CPointerList<CGameTriggerCondition>::iterator it = m_listCondition.begin();
          it != m_listCondition.end(); ++it)
     {
         (*it)->Release();
@@ -195,7 +195,7 @@ DWORD CGameTriggerConditionComposite::Test(const DWORD* pdwType, CGameEventArg* 
 {
     if (m_listCondition.empty())
         return GAME_TRIGGER_COND_RETURN_TRUE;
-    for (std::list<CGameTriggerCondition*>::iterator it = m_listCondition.begin();
+    for (CPointerList<CGameTriggerCondition>::iterator it = m_listCondition.begin();
          it != m_listCondition.end(); ++it)
     {
         CGameTriggerCondition* pCondition = *it;

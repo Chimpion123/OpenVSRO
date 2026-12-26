@@ -292,7 +292,7 @@ bool CDisplayWindow::Destroy()
         DeleteObject(m_hBitmap);
         m_hBitmap = NULL;
     }
-    for (std::list<DISPLAY_DRAWER*>::iterator it = m_listDrawer.begin();
+    for (CPointerList<DISPLAY_DRAWER>::iterator it = m_listDrawer.begin();
          it != m_listDrawer.end(); ++it)
     {
         delete *it;
@@ -302,7 +302,7 @@ bool CDisplayWindow::Destroy()
     m_listCommand.clear();
     m_mapCommand.clear();
     // The effects go back to their pool (the binary drops them).
-    for (std::list<sDisplayEffect*>::iterator it = m_listEffect.begin();
+    for (CPointerList<sDisplayEffect>::iterator it = m_listEffect.begin();
          it != m_listEffect.end(); ++it)
     {
         sDisplayEffect* pEffect = *it;
@@ -467,7 +467,7 @@ LRESULT CDisplayWindow::OnRButtonDown(WPARAM wParam, LPARAM lParam)
 
     // Drawer: IDs 15 + index.
     UINT uID = 15;
-    std::list<DISPLAY_DRAWER*>::iterator it;
+    CPointerList<DISPLAY_DRAWER>::iterator it;
     for (it = m_listDrawer.begin(); it != m_listDrawer.end(); ++it)
     {
         DISPLAY_DRAWER* pDrawer = *it;
@@ -563,7 +563,7 @@ LRESULT CDisplayWindow::OnRButtonDown(WPARAM wParam, LPARAM lParam)
 
 DISPLAY_DRAWER* CDisplayWindow::GetDrawer(int nIndex)
 {
-    std::list<DISPLAY_DRAWER*>::iterator it = m_listDrawer.begin();
+    CPointerList<DISPLAY_DRAWER>::iterator it = m_listDrawer.begin();
     for (int i = 0; it != m_listDrawer.end() && i < nIndex; ++i)
         ++it;
     if (it == m_listDrawer.end())
@@ -647,7 +647,7 @@ void CDisplayWindow::DrawFrame()
     SelectObject(m_hMemDC, m_hBitmap);
     ServerFramework::Gdi_DrawRectFillOutlineXY(m_hMemDC, 0, 0, m_nWidth, m_nHeight, 0, 0);
     UpdateScale();
-    for (std::list<DISPLAY_DRAWER*>::iterator it = m_listDrawer.begin();
+    for (CPointerList<DISPLAY_DRAWER>::iterator it = m_listDrawer.begin();
          it != m_listDrawer.end(); ++it)
     {
         DISPLAY_DRAWER* pDrawer = *it;
@@ -993,7 +993,7 @@ void CDisplayWindow::DrawAI(DISPLAY_DRAWER* pDrawer)
     // The tactics: the range of the detail level around the owner, its destination and the
     // nearest monsters.
     CGameAI* pAI = GetSingleton_CGameAI();
-    std::map<DWORD, AI::CTactics*>::iterator itTactics = pAI->m_mapTactics.begin();
+    CPointerMap<DWORD, AI::CTactics>::iterator itTactics = pAI->m_mapTactics.begin();
     DWORD dwTactics = (DWORD)pAI->m_mapTactics.size();
     for (DWORD k = 0; k < dwTactics; ++k, ++itTactics)
     {
@@ -1073,7 +1073,7 @@ void CDisplayWindow::DrawAI(DISPLAY_DRAWER* pDrawer)
 void CDisplayWindow::DrawEffects(DWORD dwElapsed)
 {
     float fStep = (float)((double)dwElapsed / 3000.0);
-    std::list<sDisplayEffect*>::iterator it = m_listEffect.begin();
+    CPointerList<sDisplayEffect>::iterator it = m_listEffect.begin();
     while (it != m_listEffect.end())
     {
         sDisplayEffect* pEffect = *it;

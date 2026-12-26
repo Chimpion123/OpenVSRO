@@ -1,9 +1,9 @@
 #include "SR_GameServer/AITactics.h"
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/skill/SkillGlobal.h"     // SKILLPTR_*
 
 #include <stdlib.h>
 #include <string.h>
-#include <map>
 
 #include "BSLib/BSDebug.h"
 #include "BSNet/Msg.h"
@@ -205,7 +205,7 @@ BYTE AI::CSquad::AddTactics(CTactics* pTactics, BYTE bForce)
         return FALSE;
     if (TakePlace(pTactics) == -1)
         return FALSE;
-    m_mapMember.insert(std::map<DWORD, CTactics*>::value_type(pTactics->GetID(), pTactics));
+    m_mapMember.insert(CPointerMap<DWORD, CTactics>::value_type(pTactics->GetID(), pTactics));
     return TRUE;
 }
 
@@ -227,7 +227,7 @@ AI::CSquad* AI::CSquadManager::JoinSquad(DWORD dwTargetID, CTactics* pTactics, B
         return NULL;
     }
 
-    std::map<DWORD, CSquad*>::iterator it = m_mapSquad.find(dwTargetID);
+    CPointerMap<DWORD, CSquad>::iterator it = m_mapSquad.find(dwTargetID);
     if (it != m_mapSquad.end())
     {
         CSquad* pSquad = it->second;
@@ -242,7 +242,7 @@ AI::CSquad* AI::CSquadManager::JoinSquad(DWORD dwTargetID, CTactics* pTactics, B
     }
     if (pSquad->Init(dwTargetID, this) == 1 && pSquad->AddTactics(pTactics, bForce))
     {
-        m_mapSquad.insert(std::map<DWORD, CSquad*>::value_type(dwTargetID, pSquad));
+        m_mapSquad.insert(CPointerMap<DWORD, CSquad>::value_type(dwTargetID, pSquad));
         return pSquad;
     }
     m_SquadAlloc.Free(pSquad);
@@ -1909,7 +1909,7 @@ int AI::CTactics::GetHPGrade()
 // sub_6AB1D0 (RefTacticsRow, ServerCommon/ReferenceData.h; only the game server has it)
 RefAISkill* RefTacticsRow::FindAISkill(DWORD dwSkillID)
 {
-    std::map<DWORD, RefAISkill*>::iterator it = mapAISkill.find(dwSkillID);
+    CPointerMap<DWORD, RefAISkill>::iterator it = mapAISkill.find(dwSkillID);
     if (it == mapAISkill.end())
         return NULL;
     return it->second;

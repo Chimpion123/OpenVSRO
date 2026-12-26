@@ -2,10 +2,10 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <map>
 #include <string>
 #include <vector>
 
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/EventHandlers.h"           // CEVENTHandler (COnDead)
 #include "SR_GameServer/Quest/IQuest.h"
 
@@ -15,7 +15,7 @@ class CGObjPC;
 // vectors are allocated by CQuestBase::RegisterAtRefObj). The global 0xD25CF4 (C63 fix: not
 // 0xD26274, a map CGetHaveQuestID::vf03 reads; 0xD25CF4 is read by CGetHaveQuestID::vf02, chunk
 // 71; its static constructor / destructor are not identified yet).
-typedef std::map<DWORD, std::vector<DWORD>*> RefObjQuestIDMap;
+typedef CPointerMap<DWORD, std::vector<DWORD> > RefObjQuestIDMap;
 extern RefObjQuestIDMap g_mapRefObjQuestIDs;
 // The events registered at a monster reference object (CSummonScrollEvent::RegisterAtMob; read
 // by CGetHaveQuestID::vf00, chunk 71, and CMissionBase::vf20, chunk 68). The global 0xD24E84

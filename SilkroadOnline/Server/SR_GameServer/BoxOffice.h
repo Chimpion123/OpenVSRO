@@ -3,9 +3,9 @@
 #include <winsock2.h>
 #include <windows.h>
 #include <list>
-#include <map>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/GameWorldCommon.h"       // sGameWorldCreateParam
 
 class CGObjChar;
@@ -131,7 +131,7 @@ public:
 class CBoxOffice
 {
 public:
-    typedef std::map<DWORD, CWicket*> WicketMap;
+    typedef CPointerMap<DWORD, CWicket> WicketMap;
 
     virtual ~CBoxOffice() {}                                                // 0
     // 1 (ReturnConst_1 0x455EB0).

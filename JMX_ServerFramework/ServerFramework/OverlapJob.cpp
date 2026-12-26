@@ -1,7 +1,6 @@
 #include "OverlapJob.h"
 
-#include <list>
-
+#include "BSLib/PointerList.h"
 #include "BSNet/Msg.h"
 #include "Common/Framework/MassiveMsg.h"
 #include "ServerFramework/ServerApp.h"
@@ -231,7 +230,7 @@ void COverlapJobManager::ReleaseAll()
 
 void COverlapJobManager::SweepTimedOutJobs()
 {
-    std::list<COverlapJob*> lstTimedOut;
+    CPointerList<COverlapJob> lstTimedOut;
     {
         CSingleLockBS lock(&m_cs, TRUE);
         for (OverlapJobMap::iterator it = m_mapJob.begin(); it != m_mapJob.end(); ++it)
@@ -245,7 +244,7 @@ void COverlapJobManager::SweepTimedOutJobs()
         }
     }
 
-    for (std::list<COverlapJob*>::iterator it = lstTimedOut.begin(); it != lstTimedOut.end();
+    for (CPointerList<COverlapJob>::iterator it = lstTimedOut.begin(); it != lstTimedOut.end();
          ++it)
     {
         COverlapJob_RelayMsg* pJob = static_cast<COverlapJob_RelayMsg*>(*it);

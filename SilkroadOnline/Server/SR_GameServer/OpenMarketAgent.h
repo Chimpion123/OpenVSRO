@@ -4,7 +4,6 @@
 #include <windows.h>
 #include <sqltypes.h>
 
-#include <list>
 #include <map>
 #include <set>
 #include <string>
@@ -13,6 +12,7 @@
 #include "BSLib/BSDebug.h"
 #include "BSLib/ChunkAllocator.h"
 #include "BSLib/DB/Database.h"
+#include "BSLib/PointerList.h"
 #include "SR_GameServer/GameServerExtern.h"
 #include "SR_GameServer/GameSingleton.h"
 #include "SR_GameServer/GStorage.h"
@@ -172,7 +172,7 @@ extern CChunkAllocatorST<OpenMarketContext> g_OpenMarketContextPool;
 class COpenMarketAgent
 {
 public:
-    typedef std::list<openmarket_goods*> GoodsList;
+    typedef CPointerList<openmarket_goods> GoodsList;
 
     // sub_477EA0 (__stdcall; CGObjPC::ctor)
     COpenMarketAgent() {}

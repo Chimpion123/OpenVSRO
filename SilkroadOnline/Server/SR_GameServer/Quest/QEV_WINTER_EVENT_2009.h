@@ -1,11 +1,11 @@
 #pragma once
 #include <winsock2.h>
 #include <windows.h>
-#include <map>
 #include <set>
 #include <string>
 #include <vector>
 
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/Quest/NormalEvent.h"    // CNormalEvent (CEventAType, C136)
 #include "SR_GameServer/Quest/BasicQuest.h"     // CBasicQuest (CQuestAType, C141)
 #include "SR_GameServer/Quest/SummonScrollEvent.h"  // CSummonScrollEvent (CQEV_GUILD_SUPPORT, C140)
@@ -48,8 +48,8 @@ struct sQuestRewardGroupItem
 #pragma pack(push, 1)
 struct sQuestReward
 {
-    typedef std::map<DWORD, sQuestRewardItem*> ItemMap;
-    typedef std::map<DWORD, std::vector<sQuestRewardGroupItem*>*> GroupMap;
+    typedef CPointerMap<DWORD, sQuestRewardItem> ItemMap;
+    typedef CPointerMap<DWORD, std::vector<sQuestRewardGroupItem*> > GroupMap;
 
     // sub_869410 (__stdcall, chunk 88): the string and both maps constructed, the 13 DWORDs
     // zeroed, the string cleared, the BYTEs zeroed, both maps emptied (without freeing), the

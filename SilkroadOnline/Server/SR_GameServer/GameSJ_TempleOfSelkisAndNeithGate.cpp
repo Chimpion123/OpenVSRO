@@ -802,7 +802,7 @@ BOOL CGameSJ_SiegeRequestPeriod::OnEndMsg(CMsg* pMsg, DWORD /*dwArg2*/)
 CGame_ScheduleExecutor::~CGame_ScheduleExecutor()
 {
     // The shared base has no virtual job destructor. Leave empty containers for its cleanup.
-    for (std::map<DWORD, NewSchedule::IScheduleJob*>::iterator it = m_mapJob.begin();
+    for (CPointerMap<DWORD, NewSchedule::IScheduleJob>::iterator it = m_mapJob.begin();
          it != m_mapJob.end(); ++it)
         delete static_cast<IGame_ScheduleJob*>(it->second);
     m_mapJob.clear();

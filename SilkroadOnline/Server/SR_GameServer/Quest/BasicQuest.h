@@ -2,11 +2,11 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <map>
 #include <set>
 #include <string>
 #include <vector>
 
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/EventHandlers.h"           // CEventHandlerLinks
 #include "SR_GameServer/QuestManager.h"            // CQuestScriptHost
 #include "SR_GameServer/Quest/QuestBase.h"
@@ -180,8 +180,8 @@ enum
 class CBasicQuest : public CQuestBase
 {
 public:
-    typedef std::map<DWORD, std::vector<DWORD>*>    ValueListMap;
-    typedef std::map<BYTE, sQuestReward*>           RewardMap;
+    typedef CPointerMap<DWORD, std::vector<DWORD> > ValueListMap;
+    typedef CPointerMap<BYTE, sQuestReward>         RewardMap;
 
     // CBasicQuest::ctor (0x91E200, chunk 122; the code name in edx, the object pushed).
     explicit CBasicQuest(const char* pszCodeName);

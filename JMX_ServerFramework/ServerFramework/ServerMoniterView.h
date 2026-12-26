@@ -1,8 +1,8 @@
 #pragma once
 
 #include <list>
-#include <map>
 
+#include "BSLib/PointerMap.h"
 #include "ServerFramework/MonitorGraph.h"
 #include "ServerFramework/ServerChildWindowBase.h"
 
@@ -46,7 +46,7 @@ public:
     COLORREF            m_clrLine;      // +100
 };
 
-typedef std::map<DWORD, CMoniterGraphData*> MoniterGraphMap;
+typedef CPointerMap<DWORD, CMoniterGraphData> MoniterGraphMap;
 
 // Popup menu command IDs (the menu returns them, TPM_RETURNCMD).
 enum

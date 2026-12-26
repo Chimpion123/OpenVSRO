@@ -141,7 +141,7 @@ CRTNavMesh* CNavObjMeshCache::AcquireEx(const std::string* pstrName, int* pnRef,
         Entry entry;
         entry.nRef = 1;
         entry.pMesh = NULL;
-        entry.itUnused = std::list<const std::string*>::iterator();
+        entry.itUnused = CPointerList<const std::string>::iterator();
         if (!(m_pOwner->*m_pfnLoad)(pstrName, &entry.pMesh))
         {
             *pnRef = -1;

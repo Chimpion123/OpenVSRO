@@ -9,6 +9,7 @@
 
 #include "BSLib/ChunkAllocator.h"
 #include "BSLib/DB/DBQuery.h"
+#include "BSLib/PointerList.h"
 #include "ServerFramework/OverlapJob.h"
 #include "ServerFramework/ServerBody.h"
 #include "ServerFramework/ServerProcessMain.h"
@@ -91,7 +92,7 @@ struct sCU_Cash_Changed
     BYTE                bInUse;     // +16  set by CUCashChangedPool_Alloc
 };
 
-typedef std::list<sCU_Cash_Changed*> CUCashChangedList;
+typedef CPointerList<sCU_Cash_Changed> CUCashChangedList;
 
 // COverlapJob_RefreshCommercialUser_Cash (0x2C bytes): reads the silk changes made on the web
 // (silk DB), deletes them and tells the shard of every logged-in user (0x6A00 relayed to the

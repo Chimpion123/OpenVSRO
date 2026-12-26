@@ -7,6 +7,8 @@
 #include <string>
 #include <vector>
 
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 #include "BSLib/thread/SynchObject.h"
 #include "ServerFramework/ServerChildWindowBase.h"
 #include "ServerFramework/Win32Control.h"
@@ -56,7 +58,7 @@ class CDisplayWindow : public ServerFramework::CServerChildWindowBase,
 {
 public:
     typedef std::map<std::string, DISPLAY_COMMAND> CommandMap;
-    typedef std::map<std::string, DISPLAY_DRAWER*> DrawerMap;
+    typedef CPointerMap<std::string, DISPLAY_DRAWER> DrawerMap;
 
     // CDisplayWindow::ctor (0x5641A0, in esi): the five drawers (Terrain, Character, Item,
     // MainStatus, DrawAI) and their ini values, DrawInterval and the CharDrawOption_* values.
@@ -161,8 +163,8 @@ public:
     float                           m_fScrollY;         // +18C
     std::list<std::string>          m_listCommand;      // +190 nothing in the server adds one
     CommandMap                      m_mapCommand;       // +19C
-    std::list<sDisplayEffect*>      m_listEffect;       // +1A8
-    std::list<DISPLAY_DRAWER*>      m_listDrawer;       // +1B4 the menu order
+    CPointerList<sDisplayEffect>    m_listEffect;       // +1A8
+    CPointerList<DISPLAY_DRAWER>    m_listDrawer;       // +1B4 the menu order
     DrawerMap                       m_mapDrawer;        // +1C0
     // +1CC CharDrawOption_*: Player, Monster, NPC, COS, DrawCharName, DrawGID, DrawNavigation,
     // DrawState (menu IDs 10000 .. 10007).

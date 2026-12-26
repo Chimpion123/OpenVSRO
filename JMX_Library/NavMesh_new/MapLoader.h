@@ -4,6 +4,8 @@
 #include <windows.h>
 
 #include <string.h>
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
 #include <list>
 #include <map>
@@ -163,7 +165,7 @@ public:
     {
         int                                         nRef;       // +00
         CRTNavMesh*                                 pMesh;      // +04
-        std::list<const std::string*>::iterator     itUnused;   // +08 valid while nRef is 0
+        CPointerList<const std::string>::iterator   itUnused;   // +08 valid while nRef is 0
     };
 
     typedef std::map<std::string, Entry> EntryMap;
@@ -187,7 +189,7 @@ public:
     void FlushUnused();
 
 public:
-    std::list<const std::string*>   m_listUnused;   // +00 oldest first
+    CPointerList<const std::string> m_listUnused;   // +00 oldest first
     EntryMap                        m_mapMesh;      // +0C
     CMapLoader*                     m_pOwner;       // +18
     PFN_LOAD                        m_pfnLoad;      // +1C sub_9AA540
@@ -207,7 +209,7 @@ class CMapLoader : public CSingletonT<CMapLoader>
 {
 public:
     typedef std::map<DWORD, SNavObjExtInfo> ObjExtInfoMap;
-    typedef std::map<WORD, SDungeonInfo*> DungeonInfoMap;
+    typedef CPointerMap<WORD, SDungeonInfo> DungeonInfoMap;
     typedef stdext::hash_map<std::string, SDungeonInfo*> DungeonInfoNameMap;
 
     // The static constructor of g_MapLoader (0x9A7BE0, IDA's "CAutoFileManager::ctor"):

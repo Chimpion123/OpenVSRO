@@ -1,10 +1,10 @@
 #pragma once
 
-#include <list>
 #include <vector>
 #include <string>
 
 #include "BSLib/DB/Database.h"
+#include "BSLib/PointerList.h"
 #include "SR_GameServer/AsyncQuery_LogWriter.h"
 #include "SR_GameServer/InstanceCOS.h"
 #include "SR_GameServer/AsyncQuery.h"
@@ -145,7 +145,7 @@ public:
 // What one player of a trade gives (0x40 bytes): the player, a name, the gold and the items.
 struct TRADE_SIDE
 {
-    typedef std::list<trade_item*> ItemList;
+    typedef CPointerList<trade_item> ItemList;
 
     // sub_43C010
     TRADE_SIDE();

@@ -1,10 +1,10 @@
 #pragma once
 #include <winsock2.h>
 #include <windows.h>
-#include <list>
-#include <map>
 #include <string>
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/GameTriggerCommon.h"
 
 // CGameTriggerCondition (vftable 0xB07E78, 0x78 bytes: the leaf conditions keep their pool's
@@ -28,7 +28,7 @@ struct AI_HIVE_SLOT;
 }
 
 // The parameters of a condition by ValueCodeName128 (the values are not deleted by Clear).
-typedef std::map<std::string, CGameTriggerParam*> GameTriggerParamMap;
+typedef CPointerMap<std::string, CGameTriggerParam> GameTriggerParamMap;
 
 // What a condition result leads to (OnTrue / OnFalse of the row).
 enum
@@ -111,7 +111,7 @@ public:
     int AddCondition(CGameTriggerCondition* pCondition);                    // 0x691ED0
 
 public:
-    std::list<CGameTriggerCondition*> m_listCondition;  // +78
+    CPointerList<CGameTriggerCondition> m_listCondition;  // +78
 };
 
 // 2-1-1 / 2-1-2 (vftables 0xB085B0 / 0xB085CC, 0x80 bytes; Create 0x6919E0 / 0x691A30): a

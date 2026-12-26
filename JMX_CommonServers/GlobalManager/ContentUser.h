@@ -2,8 +2,8 @@
 
 #include <winsock2.h>
 #include <windows.h>
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
-#include <map>
 #include <string>
 
 #include "BSLib/ChunkAllocator.h"
@@ -90,7 +90,7 @@ struct sContentUser
     void UpdatePlayTime();
 };
 
-typedef std::map<DWORD, sContentUser*> ContentUserMap;
+typedef CPointerMap<DWORD, sContentUser> ContentUserMap;
 
 // The users of one client address (0x1C bytes, from g_SingleIPContentUserMapPool). The user map
 // is its base (RTTI: std::map<unsigned long, sContentUser*> at +4, after the vftable).
@@ -131,7 +131,7 @@ public:
     BOOL            m_bFranchise;   // +18  address of SK_gamebang_ip
 };
 
-typedef std::map<DWORD, CSingleIPContentUserMap*> ContentUserIPMap;
+typedef CPointerMap<DWORD, CSingleIPContentUserMap> ContentUserIPMap;
 
 // CContentUserManager (0x599E58, g_ContentUserManager).
 class CContentUserManager

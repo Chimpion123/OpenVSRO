@@ -3,11 +3,11 @@
 #include <winsock2.h>
 #include <windows.h>
 #include <list>
-#include <map>
 #include <set>
 #include <string>
 #include <vector>
 
+#include "BSLib/PointerMap.h"
 #include "BSLib/thread/ServiceObject.h"
 #include "ServerCommon/GameWorldCommon.h"
 #include "BSLib/StdextHash.h"
@@ -261,7 +261,7 @@ struct GOBJ_PLACE : public NavPlace
 class CEventHandlers;
 
 // The objects of a game world layer (+8, CGObj slot 152): game ID -> object.
-typedef std::map<DWORD, CGObj*> GObjUserMap;
+typedef CPointerMap<DWORD, CGObj> GObjUserMap;
 
 // ---------------------------------------------------------------------------------------------
 // IGObj (vftable 0xAE78F4, 211 slots): the interface of every game object. The names are the

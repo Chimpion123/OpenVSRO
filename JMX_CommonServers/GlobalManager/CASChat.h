@@ -5,6 +5,7 @@
 #include <map>
 #include <string>
 
+#include "BSLib/PointerMap.h"
 #include "ServerFramework/OverlapJob.h"
 
 namespace ServerFramework
@@ -106,7 +107,7 @@ public:
     ServerFramework::COverlapJobIDPool      m_IDPool;       // +0
     ServerFramework::CServerProcessBase*    m_pProcess;     // +2C  never set
     std::map<DWORD, DWORD>                  m_mapOwner;     // +30  owner key -> chat ID
-    std::map<DWORD, CASChatSession*>        m_mapSession;   // +3C  chat ID -> session
+    CPointerMap<DWORD, CASChatSession>      m_mapSession;   // +3C  chat ID -> session
 };
 
 // 0x59AFD0

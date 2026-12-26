@@ -414,7 +414,7 @@ RECT* CServerArchitectureView::LayoutNodeTree(RECT* pOut, ARCH_VIEW_ENTRY* pEntr
     SetRect(&pEntry->rc, x, y, x + m_nNodeWidth, y + m_nNodeHeight);
     CopyRect(pOut, &pEntry->rc);
     int xChild = m_nNodeWidth + m_nGapX + x;
-    for (std::list<ARCH_VIEW_ENTRY*>::iterator it = pEntry->listChild.begin();
+    for (CPointerList<ARCH_VIEW_ENTRY>::iterator it = pEntry->listChild.begin();
          it != pEntry->listChild.end(); ++it)
     {
         RECT rcChild;

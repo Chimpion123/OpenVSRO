@@ -6,6 +6,7 @@
 #include <set>
 #include <string>
 #include <vector>
+#include "BSLib/PointerList.h"
 #include "ServerCommon/GameWorldCommon.h"
 
 class CCharInstanceGameWorldData;
@@ -33,7 +34,7 @@ public:
     void Clear();
     // sub_484290 (context in ebx; CGObjPC::vf212): takes the records of the list; an activated
     // record whose layer is open becomes the active one.
-    void AddInstanceData(std::list<CCharInstanceGameWorldData*>* pList);
+    void AddInstanceData(CPointerList<CCharInstanceGameWorldData>* pList);
     // sub_484300 (__fastcall; CGObjPC::vf320): the position into the active record (dirty group
     // 3), its UPDATE statement appended to the list.
     void CollectSaveQuery(std::list<std::string>* pList);

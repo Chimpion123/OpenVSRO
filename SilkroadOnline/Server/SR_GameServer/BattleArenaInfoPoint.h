@@ -1,6 +1,7 @@
 #pragma once
 #include <winsock2.h>
 #include <windows.h>
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
 #include <list>
 #include <map>
@@ -83,7 +84,7 @@ public:
 public:
     DWORD                                               m_adwScore[2];      // +60 per team
     std::map<DWORD, DWORD>                              m_mapPoints;        // +68 JID -> points
-    std::map<CGObj*, const SBattleArenaNPCData*>        m_mapMonster;       // +74 the spawned
+    CPointerMap<CGObj*, const SBattleArenaNPCData>      m_mapMonster;       // +74 the spawned
     std::list<RESPAWN>                                  m_listRespawn;      // +80
     TOP_ENTRY                                           m_aTop[5];          // +8C
     BYTE                                                m_byTopCount;       // +B4

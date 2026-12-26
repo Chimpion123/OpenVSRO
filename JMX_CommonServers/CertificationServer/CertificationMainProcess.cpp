@@ -299,7 +299,7 @@ void CCertificationMainProcess::OnMsg_6310(CMsg* pMsg, DWORD dwRelayID, DWORD_PT
 
     bool bOk = false;
     CERT_SHARD* pShard = NULL;
-    std::map<WORD, CERT_SHARD*>::iterator itShard = g_mapCertShard.find(wShard);
+    CPointerMap<WORD, CERT_SHARD>::iterator itShard = g_mapCertShard.find(wShard);
     if (bParsed && itShard != g_mapCertShard.end())
     {
         pShard = itShard->second;

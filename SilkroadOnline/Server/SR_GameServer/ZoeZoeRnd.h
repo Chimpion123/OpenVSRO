@@ -3,8 +3,9 @@
 #include <winsock2.h>
 #include <windows.h>
 #include <map>
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
-#include <list>
 #include <vector>
 #include "BSLib/DB/Database.h"             // CDBRecordList
 #include <string>
@@ -120,7 +121,7 @@ struct SKILL_STATUS_RESIST
     // destructor): both maps are built, then cleared in the constructor body.
     SKILL_STATUS_RESIST();
 
-    std::map<DWORD, Skill::sSkillRecoveryStatus*> mapByLevel;    // +00
+    CPointerMap<DWORD, Skill::sSkillRecoveryStatus> mapByLevel;  // +00
     std::map<CGItem*, DWORD>                    mapByItem;     // +0C (sub_59DEB0)
 
     // sub_5999E0 (resist in eax; out pointers pushed): the highest level of mapByLevel and the
@@ -158,7 +159,7 @@ struct SKILL_SUMMON_INIT
 class CGCharSkillBlock
 {
 public:
-    typedef std::list<Skill::sSkillActor*> ActionList;
+    typedef CPointerList<Skill::sSkillActor> ActionList;
 
     // sub_599F10: the members are built (the 17 resistances by the eh vector constructor), the
     // owner is cleared and the action slots are reset (sub_59A5E0).
@@ -572,15 +573,15 @@ public:
     Skill::sSkillActor*                       m_pAction21C;           // +21C 'dtt'
     Skill::sSkillActor*                       m_pAction220;           // +220 'dttp'
     const RefSkill*                     m_pChainSkill;          // +224 the skill a chain goes on with
-    std::map<DWORD, Skill::sSkill*>     m_mapSkill;             // +228 the learned skills
-    std::map<DWORD, Skill::sSkillMastery*> m_mapMastery;        // +234 by mastery ID
+    CPointerMap<DWORD, Skill::sSkill>   m_mapSkill;             // +228 the learned skills
+    CPointerMap<DWORD, Skill::sSkillMastery> m_mapMastery;      // +234 by mastery ID
                                                                 //      (+0x0C state, +8 ->
                                                                 //      +0x20 the level)
     stdext::hash_map<DWORD, const DWORD*> m_mapParam;           // +240 the active parameters
     ActionList                          m_listBuff;             // +268
-    std::list<Skill::sAfterEngageSkillActor*>      m_listParamStatus;      // +274
-    std::list<Skill::sDamageReturnData*> m_listDamageReturn;    // +280 (Update)
-    std::list<Skill::sTargetHitResult*> m_listReturnedHit;      // +28C
+    CPointerList<Skill::sAfterEngageSkillActor>    m_listParamStatus;      // +274
+    CPointerList<Skill::sDamageReturnData> m_listDamageReturn;  // +280 (Update)
+    CPointerList<Skill::sTargetHitResult> m_listReturnedHit;    // +28C
     std::vector<DWORD>                  m_vecEndedActionID;     // +298 (SendEndedActions)
     std::vector<DWORD>                  m_vecSkillID;           // +2A8 the learned skill IDs
     std::vector<DWORD>                  m_vec2B8;               // +2B8 (element type unknown)

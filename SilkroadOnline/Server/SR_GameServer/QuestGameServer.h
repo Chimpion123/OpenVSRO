@@ -2,11 +2,11 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <list>
 #include <string>
 #include <vector>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerList.h"
 #include "SR_GameServer/GObj.h"                    // GOBJ_PLACE, IGObj
 
 class CGObjChar;
@@ -57,7 +57,7 @@ void Timer_Delete(sTimer** pp);
 class CGameServer
 {
 public:
-    typedef std::list<sTimer*> TimerList;
+    typedef CPointerList<sTimer> TimerList;
 
     // Inlined in the dynamic initializer 0x57A9B0: the list, then g_pQuestGameServer = this.
     // The atexit 0x57AA30 only destroys the list (no virtual destructor).

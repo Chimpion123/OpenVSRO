@@ -4,13 +4,13 @@
 #include <windows.h>
 #include <sqltypes.h>                           // TIMESTAMP_STRUCT
 
-#include <list>
-#include <map>
 #include <set>
 #include <string>
 #include <vector>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/GameWorldCommon.h"       // sGameWorldCreateParam
 
 class AQ_Siege;
@@ -274,12 +274,12 @@ public:
 class CSiegeFortressCommon
 {
 public:
-    typedef std::map<DWORD, CGObjSiegeObject*> ObjectMap;
-    typedef std::map<DWORD, CGObjSiegeStruct*> StructMap;
-    typedef std::list<SiegeFortressItemForge*> ItemForgeList;
-    typedef std::map<DWORD, SiegeFortressRequest*> RequestMap;
-    typedef std::map<DWORD, SiegeFortressBattleRecord*> BattleRecordMap;
-    typedef std::list<SiegeFortressStoneState*> StoneStateList;
+    typedef CPointerMap<DWORD, CGObjSiegeObject> ObjectMap;
+    typedef CPointerMap<DWORD, CGObjSiegeStruct> StructMap;
+    typedef CPointerList<SiegeFortressItemForge> ItemForgeList;
+    typedef CPointerMap<DWORD, SiegeFortressRequest> RequestMap;
+    typedef CPointerMap<DWORD, SiegeFortressBattleRecord> BattleRecordMap;
+    typedef CPointerList<SiegeFortressStoneState> StoneStateList;
 
     // sub_628950 (__stdcall): no record, the DWORD +0x0C 1, the containers empty.
     CSiegeFortressCommon();
@@ -435,8 +435,8 @@ protected:
     StructMap           m_mapStruct;        // +24 by RefEventStructID (size +0x2C)
     ItemForgeList       m_listItemForge;    // +30
     RequestMap          m_mapRequest;       // +3C by guild ID
-    std::list<CInstanceSiegeFortressObject*> m_list48; // +48 the object records (LoadObjects)
-    std::list<CInstanceSiegeFortressStruct*> m_list54; // +54 the structure records (LoadStructs),
+    CPointerList<CInstanceSiegeFortressObject> m_list48; // +48 the object records (LoadObjects)
+    CPointerList<CInstanceSiegeFortressStruct> m_list54; // +54 the structure records (LoadStructs),
                                                        //     asserted empty by Clear
     BattleRecordMap     m_mapBattleRecord;  // +60
     StoneStateList      m_listStoneState;   // +6C

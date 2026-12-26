@@ -7,6 +7,7 @@
 #include <set>
 #include <vector>
 
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/ByteStream.h"
 #include "ServerCommon/ReferenceData.h"
 #include "SR_ShardManager/ServerEvent.h"
@@ -51,10 +52,10 @@ typedef std::priority_queue<CServerEventDelayJob*, std::vector<CServerEventDelay
 class CServerEventMgr : public CSingletonT<CServerEventMgr>
 {
 public:
-    typedef std::map<DWORD, CServerEvent*>          ServerEventMap;
+    typedef CPointerMap<DWORD, CServerEvent>        ServerEventMap;
     typedef std::multimap<DWORD, DWORD>             DetectingTargetMap;
     typedef std::set<DWORD>                         FinishedTargetSet;
-    typedef std::map<DWORD, CServerEventReward*>    ServerEventRewardMap;
+    typedef CPointerMap<DWORD, CServerEventReward>  ServerEventRewardMap;
 
     // CServerEventMgr::DynInit (0x67d540): asserts that there is no other manager.
     CServerEventMgr();

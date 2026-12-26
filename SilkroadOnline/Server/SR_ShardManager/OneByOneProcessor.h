@@ -3,9 +3,9 @@
 #include <winsock2.h>
 #include <windows.h>
 #include <deque>
-#include <map>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 #include "ServerFramework/ServerProcess.h"
 #include "BSLib/SingletonT.h"
 
@@ -169,7 +169,7 @@ public:
     BOOL                                        m_bBusy;            // +400BC
     PFN_JOB                                     m_aStart[ONE_BY_ONE_JOB_TYPE_COUNT];    // +400C0
     PFN_JOB                                     m_aComplete[ONE_BY_ONE_JOB_TYPE_COUNT]; // +400D0
-    std::map<unsigned __int64, _JOB_DATA*>       m_mapJob;           // +400E0
+    CPointerMap<unsigned __int64, _JOB_DATA>     m_mapJob;           // +400E0
     std::deque<unsigned __int64>                m_deqPending;       // +400EC
 
 public:

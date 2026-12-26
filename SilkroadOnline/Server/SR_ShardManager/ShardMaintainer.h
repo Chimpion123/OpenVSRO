@@ -2,12 +2,12 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <list>
-#include <map>
 #include <string>
 #include <vector>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 #include "BSLib/Util/TimeSpan.h"
 #include "ServerCommon/InstanceRecords.h"
 #include "ServerFramework/ServerProcess.h"
@@ -47,7 +47,7 @@ enum
     DELETE_BUCKET_COUNT     = 3,
 };
 
-typedef std::map<int, DeletedChar*> DeletedCharMap;
+typedef CPointerMap<int, DeletedChar> DeletedCharMap;
 
 // Shard maintainer (runtime class 0x781b60, 0x40184 bytes): deletes temporarily deleted
 // characters permanently 7 days after their deletion and restores them on request.
@@ -106,7 +106,7 @@ public:
     CChunkAllocatorST<DeletedChar>     m_EntryPool;        // +400BC
     CDateTime                               m_dtNow;            // +40118
     DeletedCharMap                          m_aBucket[DELETE_BUCKET_COUNT]; // +40140
-    std::list<DeletedChar*>            m_listDelete;       // +40164
+    CPointerList<DeletedChar>          m_listDelete;       // +40164
     CScheduledCallbacker<CShardMaintainer, DWORD> m_Schedule;        // +40170
 
 public:

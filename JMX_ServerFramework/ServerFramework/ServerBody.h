@@ -1,6 +1,8 @@
 #pragma once
 
 #include <windows.h>
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
 #include <list>
 #include <map>
@@ -177,18 +179,18 @@ extern CertModuleList*          g_pCertModuleList;      // 0x4F9CCC
 extern IServerBodyStateObserver* g_pServerBodyStateObserver;   // 0x4F9CD0
 extern HWND                     g_hServerArchView;      // 0x4F9D08 server architecture view
 
-extern std::map<WORD, CERT_SHARD*>          g_mapCertShard;         // 0x53B744
-extern std::map<BYTE, CERT_MODULE*>         g_mapCertModuleByID;    // 0x53B750
-extern std::map<WORD, SERVER_BODY*>         g_mapServerBody;        // 0x53B75C
-extern std::map<DWORD, SERVER_CORD*>        g_mapServerCord;        // 0x53B768 by cord ID
-extern std::map<DWORD, CERT_MACHINE*>       g_mapCertMachine;       // 0x53B774
-extern std::map<std::string, CERT_MODULE*>  g_mapCertModuleByName;  // 0x53B780 lower case
+extern CPointerMap<WORD, CERT_SHARD>        g_mapCertShard;         // 0x53B744
+extern CPointerMap<BYTE, CERT_MODULE>       g_mapCertModuleByID;    // 0x53B750
+extern CPointerMap<WORD, SERVER_BODY>       g_mapServerBody;        // 0x53B75C
+extern CPointerMap<DWORD, SERVER_CORD>      g_mapServerCord;        // 0x53B768 by cord ID
+extern CPointerMap<DWORD, CERT_MACHINE>     g_mapCertMachine;       // 0x53B774
+extern CPointerMap<std::string, CERT_MODULE>  g_mapCertModuleByName;  // 0x53B780 lower case
 // 0x53B790: never filled in GatewayServer; only checked and freed.
-typedef std::list<std::list<void*>*> ServerRouteListList;
+typedef CPointerList<CPointerList<void> > ServerRouteListList;
 extern stdext::hash_map<WORD, ServerRouteListList*> g_hmapServerRoute2;
 // 0x53B7B8: body ID -> cord to send through (direct cord or first hop).
 extern stdext::hash_map<WORD, SERVER_CORD*> g_hmapServerRoute;
-extern std::map<DWORD, SERVER_CORD*>        g_mapSessionCord;       // 0x53B7DC session -> cord
+extern CPointerMap<DWORD, SERVER_CORD>      g_mapSessionCord;       // 0x53B7DC session -> cord
 extern std::set<WORD>                       g_setNotifyBody;        // 0x53B7E8
 extern std::set<DWORD>                      g_setNotifySession;     // 0x53B7F4
 

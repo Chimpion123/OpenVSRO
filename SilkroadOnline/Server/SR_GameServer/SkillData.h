@@ -2,13 +2,13 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <list>
 #include <map>
 #include <string>
 #include <vector>
 
 #include "BSLib/BSDebug.h"
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerList.h"
 #include "EngineCommon/EngineMath.h"             // Vector3
 #include "NavMesh_new/RegionID.h"                // NavPlace
 #include "ServerFramework/ServerDataExtern.h"   // LogPrintf
@@ -634,8 +634,8 @@ struct sTargetHitResult
     DWORD           dw4C;           // +4C
     DWORD           dw50;           // +50
     DWORD           dw54;           // +54 1: a player's attack killed a living target
-    std::list<sSingleHitResult*> listHit;       // +58
-    std::list<sAbnormalStatus*> listStatus;     // +64
+    CPointerList<sSingleHitResult> listHit;     // +58
+    CPointerList<sAbnormalStatus> listStatus;   // +64
     sDamageReturnData* pDamageReturn;           // +70 'dmgr' / 'bldr': back to the attacker
     sDamageReturnData* pLinkShare;              // +74 'lkdr': to the partners of the links
     sDamageReturnData* pPartySplit;             // +78 'lkdd': to the party members nearby
@@ -678,7 +678,7 @@ struct sHitResult
     BYTE            byHitCount;     // +05 hits per target ('mc' kind 2: its +4)
     BYTE            byHit;          // +06 the hit being computed
     BYTE            by07;           // +07
-    std::list<sTargetHitResult*> listTarget;    // +08
+    CPointerList<sTargetHitResult> listTarget;  // +08
 };
 
 }  // namespace Skill

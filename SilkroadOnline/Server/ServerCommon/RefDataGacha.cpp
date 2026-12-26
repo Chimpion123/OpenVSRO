@@ -1,3 +1,4 @@
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/RefDataMisc.h"
 
 #include <math.h>
@@ -177,7 +178,7 @@ struct RefWinLoseRewardSet
 };
 
 typedef std::map<DWORD, DWORD> RefWinLoseWeightMap;
-typedef std::map<DWORD, RefWinLoseRewardSet*> RefWinLoseSetMap;
+typedef CPointerMap<DWORD, RefWinLoseRewardSet> RefWinLoseSetMap;
 
 static const char s_szGachaWin[] = "WIN";
 static const char s_szGachaLose[] = "LOSE";

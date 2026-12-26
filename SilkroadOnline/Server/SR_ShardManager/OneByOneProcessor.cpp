@@ -120,7 +120,7 @@ void COneByOneProcessor::OnCashRequest(CMsg* pMsg)
     else if (byOperation == CASH_OP_CANCEL)
     {
         unsigned __int64 qwJobKey = qwKey;
-        std::map<unsigned __int64, _JOB_DATA*>::iterator it = m_mapJob.find(qwJobKey);
+        CPointerMap<unsigned __int64, _JOB_DATA>::iterator it = m_mapJob.find(qwJobKey);
         if (it != m_mapJob.end() && it->second->m_pParam->dwJID == req.dwSessionID)
             CompleteJob(qwJobKey);
     }
@@ -136,7 +136,7 @@ void COneByOneProcessor::OnCashResult_B91F(CMsg* pMsg)
     unsigned __int64 qwKey = 0;
     *pMsg >> byResult;
     *pMsg >> qwKey;
-    std::map<unsigned __int64, _JOB_DATA*>::iterator it = m_mapJob.find(qwKey);
+    CPointerMap<unsigned __int64, _JOB_DATA>::iterator it = m_mapJob.find(qwKey);
     if (it != m_mapJob.end() && it->second->m_bDispatched &&
         it->second->m_pParam->dwJID == pMsg->m_dwSessionID)
         CompleteJob(qwKey);
@@ -144,7 +144,7 @@ void COneByOneProcessor::OnCashResult_B91F(CMsg* pMsg)
 
 void COneByOneProcessor::CheckJobTimeouts()
 {
-    std::map<unsigned __int64, _JOB_DATA*>::iterator it = m_mapJob.begin();
+    CPointerMap<unsigned __int64, _JOB_DATA>::iterator it = m_mapJob.begin();
     while (it != m_mapJob.end())
     {
         _JOB_DATA* pJob = it->second;
@@ -173,13 +173,13 @@ void COneByOneProcessor::RegisterJob(const unsigned __int64& qwKey, _HISTORY_FOR
         return;
     }
     *pJob = _JOB_DATA(qwKey, pParam);
-    m_mapJob.insert(std::map<unsigned __int64, _JOB_DATA*>::value_type(qwKey, pJob));
+    m_mapJob.insert(CPointerMap<unsigned __int64, _JOB_DATA>::value_type(qwKey, pJob));
     m_deqPending.push_back(qwKey);
 }
 
 void COneByOneProcessor::DispatchJob(const unsigned __int64& qwKey)
 {
-    std::map<unsigned __int64, _JOB_DATA*>::iterator it = m_mapJob.find(qwKey);
+    CPointerMap<unsigned __int64, _JOB_DATA>::iterator it = m_mapJob.find(qwKey);
     if (it == m_mapJob.end())
         return;
     _JOB_DATA* pJob = it->second;
@@ -190,7 +190,7 @@ void COneByOneProcessor::DispatchJob(const unsigned __int64& qwKey)
 
 void COneByOneProcessor::CompleteJob(const unsigned __int64& qwKey)
 {
-    std::map<unsigned __int64, _JOB_DATA*>::iterator it = m_mapJob.find(qwKey);
+    CPointerMap<unsigned __int64, _JOB_DATA>::iterator it = m_mapJob.find(qwKey);
     if (it == m_mapJob.end())
         return;
     _JOB_DATA* pJob = it->second;

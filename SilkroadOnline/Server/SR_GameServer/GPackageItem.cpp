@@ -1426,7 +1426,7 @@ int CGShopAppGroup::SendStockInfo(CGObjPC* pPC)
     pMsg->WriteBytes(&byOne, 1);
     pMsg->WriteBytes(&dwGroupID, 2);
     pMsg->WriteBytes(&byCount, 1);
-    for (std::map<DWORD, CPackageItem*>::iterator it = m_mapStockQuantity.begin();
+    for (CPointerMap<DWORD, CPackageItem>::iterator it = m_mapStockQuantity.begin();
          it != m_mapStockQuantity.end(); ++it)
     {
         CPackageItem* pPackageItem = it->second;

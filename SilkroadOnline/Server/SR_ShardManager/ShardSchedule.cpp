@@ -222,7 +222,7 @@ CShard_ScheduleExecutor::~CShard_ScheduleExecutor()
 {
     // The shared executor deletes through a non-virtual base. Release shard jobs here
     // and leave the empty containers to the base destructor.
-    for (std::map<DWORD, NewSchedule::IScheduleJob*>::iterator it = m_mapJob.begin();
+    for (CPointerMap<DWORD, NewSchedule::IScheduleJob>::iterator it = m_mapJob.begin();
          it != m_mapJob.end(); ++it)
         delete static_cast<IShard_ScheduleJob*>(it->second);
     m_mapJob.clear();

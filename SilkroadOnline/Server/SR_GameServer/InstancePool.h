@@ -2,10 +2,10 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <list>
-#include <map>
 
 #include "BSLib/BSDebug.h"
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 
 // InstancePool.h: AI::CInstancePool<T> (RTTI AI::CInstancePool<AI::CTactics>, vftable 0xAF9694,
 // 0x24 bytes), the tactics of CGameAI (+04): one array of 50000 objects with the IDs 1 .. 50000
@@ -22,8 +22,8 @@ public:
     // The size of the array (a constant in Initialize, also stored in +20).
     enum { INSTANCE_COUNT = 50000 };
 
-    typedef std::list<T*>           FreeList;
-    typedef std::map<DWORD, T*>     UsedMap;
+    typedef CPointerList<T>         FreeList;
+    typedef CPointerMap<DWORD, T>   UsedMap;
 
     // sub_54D4F0 (__stdcall)
     CInstancePool()

@@ -353,17 +353,17 @@ void CGameTrigger::Clear()
 }
 
 // sub_67EB20 (chunk 111; checked iterators in the binary)
-void CGameTrigger::ReleaseTriggers(std::map<DWORD, CGameTrigger*>* pMap)
+void CGameTrigger::ReleaseTriggers(CPointerMap<DWORD, CGameTrigger>* pMap)
 {
     // The binary only clears the triggers (operator new 0x198 in LoadTriggers) and leaks them;
     // the destructor runs the same Clear.
-    for (std::map<DWORD, CGameTrigger*>::iterator it = pMap->begin(); it != pMap->end(); ++it)
+    for (CPointerMap<DWORD, CGameTrigger>::iterator it = pMap->begin(); it != pMap->end(); ++it)
         delete it->second;
     pMap->clear();
 }
 
 // NoOp_13 (chunk 111)
-int CGameTrigger::ClearTriggerMap(std::map<DWORD, CGameTrigger*>* pMap)
+int CGameTrigger::ClearTriggerMap(CPointerMap<DWORD, CGameTrigger>* pMap)
 {
     if (pMap->size() > 0)
         ReleaseTriggers(pMap);
@@ -391,7 +391,7 @@ int CGameTrigger::Reset()
 
 // sub_67EBD0 (chunk 96). The bind maps are the multimaps of the reference data (equal_range),
 // the trigger rows a checked find.
-int CGameTrigger::LoadTriggers(std::map<DWORD, CGameTrigger*>* pMap, DWORD dwWorldLayer,
+int CGameTrigger::LoadTriggers(CPointerMap<DWORD, CGameTrigger>* pMap, DWORD dwWorldLayer,
                                GameTriggerEventMap* pEventMap)
 {
     if (!pEventMap)
@@ -427,7 +427,7 @@ int CGameTrigger::LoadTriggers(std::map<DWORD, CGameTrigger*>* pMap, DWORD dwWor
                 delete pTrigger;
                 return 0;
             }
-            pMap->insert(std::map<DWORD, CGameTrigger*>::value_type(
+            pMap->insert(CPointerMap<DWORD, CGameTrigger>::value_type(
                 (DWORD)pTrigger->m_nRefTriggerID, pTrigger));
         }
     }
@@ -1330,10 +1330,10 @@ void CGameTriggerAction_VARIABLE_ADDITION::Release()
 }
 
 // sub_67EED0: the lengths are taken name first.
-CGameTrigger* CGameTrigger::FindByCodeName(std::map<DWORD, CGameTrigger*>* pMap,
+CGameTrigger* CGameTrigger::FindByCodeName(CPointerMap<DWORD, CGameTrigger>* pMap,
                                            const std::string* pName)
 {
-    for (std::map<DWORD, CGameTrigger*>::iterator it = pMap->begin(); it != pMap->end(); ++it)
+    for (CPointerMap<DWORD, CGameTrigger>::iterator it = pMap->begin(); it != pMap->end(); ++it)
     {
         CGameTrigger* pTrigger = it->second;
         if (!pTrigger)

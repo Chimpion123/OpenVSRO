@@ -3,9 +3,9 @@
 #include <winsock2.h>
 #include <windows.h>
 
-#include <map>
 #include <string>
 
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/TrainingCampCommon.h"
 #include "SR_GameServer/GObjPC.h"
 #include "SR_GameServer/Transaction.h"
@@ -199,7 +199,7 @@ struct TrainingCampBoardRequest
 // transaction answers (Transaction.h, GObjPC_TrainingCampReq.h) are still free functions of
 // later chunks.
 
-typedef std::map<DWORD, CTrainingCampCommon*> TrainingCampCharMap;
+typedef CPointerMap<DWORD, CTrainingCampCommon> TrainingCampCharMap;
 
 class CTrainingCampManager : public CTrainingCampMgrCommon,
                              public CSingletonT<CTrainingCampManager>
@@ -221,7 +221,7 @@ public:
     {
         if (!dwCampID)
             return NULL;
-        std::map<DWORD, void*>::iterator it = m_mapCampByID.find(dwCampID);
+        CPointerMap<DWORD, void>::iterator it = m_mapCampByID.find(dwCampID);
         if (it == m_mapCampByID.end())
             return NULL;
         return (CTrainingCamp*)it->second;
@@ -447,7 +447,7 @@ public:
 
 public:
     // +10 / +11: the CSingletonT base (RTTI mdisp 0x11)
-    std::map<DWORD, void*>  m_mapCampByID;      // +14 camp ID -> CTrainingCamp* (sub_4DDDE0)
+    CPointerMap<DWORD, void>  m_mapCampByID;    // +14 camp ID -> CTrainingCamp* (sub_4DDDE0)
     TrainingCampCharMap     m_mapCampByChar;    // +20 CharID -> camp
     CMsg*                   m_pBoardMsg;        // +2C the 0xB478 payload
 

@@ -1957,7 +1957,7 @@ int CParty::RemoveMember(DWORD dwJID, BYTE byReason)
         pMsg->WriteBytes(&byReason, 1);
         BroadcastToLocalMember(pMsg, 0);
         CallMembersSlot419(3, dwJID);
-        for (std::list<void*>::iterator itOther = m_list20.begin(); itOther != m_list20.end();
+        for (CPointerList<void>::iterator itOther = m_list20.begin(); itOther != m_list20.end();
              ++itOther)
         {
             if (((sPartyMember*)*itOther)->m_Info.m_dwID == dwJID)

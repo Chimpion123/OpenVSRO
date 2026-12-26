@@ -16,7 +16,7 @@ BS_IMPLEMENT_DYNCREATE(CServerProcessOverlap, &CServerProcessBase::classCServerP
 
 static SERVER_CORD* FindSessionCord(DWORD dwSessionID)
 {
-    std::map<DWORD, SERVER_CORD*>::iterator it = g_mapSessionCord.find(dwSessionID);
+    CPointerMap<DWORD, SERVER_CORD>::iterator it = g_mapSessionCord.find(dwSessionID);
     if (it == g_mapSessionCord.end())
         return NULL;
     return it->second;

@@ -1,6 +1,6 @@
 
-#include <list>
 
+#include "BSLib/PointerList.h"
 #include "BSLib/thread/ScriptState.h"           // g_QuestScriptState
 #include "ServerFramework/Trigger.h"            // ServerFramework::CTrigger::OnTrigger
 #include <map>
@@ -2748,7 +2748,7 @@ void Skill::sSingleHitResult::Write(CMsg* pMsg) const
 void Skill::sTargetHitResult::Write(CMsg* pMsg) const
 {
     pMsg->WriteBytes(&dwTargetID, 4);
-    for (std::list<sSingleHitResult*>::const_iterator it = listHit.begin(); it != listHit.end();
+    for (CPointerList<sSingleHitResult>::const_iterator it = listHit.begin(); it != listHit.end();
          ++it)
     {
         (*it)->Write(pMsg);
@@ -2761,7 +2761,7 @@ void Skill::sHitResult::Write(CMsg* pMsg) const
     BYTE byCount = (BYTE)listTarget.size();
     pMsg->WriteBytes(&byHitCount, 1);
     pMsg->WriteBytes(&byCount, 1);
-    for (std::list<sTargetHitResult*>::const_iterator it = listTarget.begin();
+    for (CPointerList<sTargetHitResult>::const_iterator it = listTarget.begin();
          it != listTarget.end(); ++it)
     {
         (*it)->Write(pMsg);
@@ -2787,7 +2787,7 @@ DWORD g_dwEuFortressWeaponSkillID = 0;
 
 DWORD g_dwAutoMobRefObjID = 0;
 
-std::list<RefSkill*> g_listHarmonySkill;
+CPointerList<RefSkill> g_listHarmonySkill;
 
 SKILL_ACTION_ID_POOL g_SkillActionIDPool;
 
@@ -3003,7 +3003,7 @@ void RefSkill::RegisterHarmony()
 // sub_5893E0
 void SkillSystem_Initialize()
 {
-    std::list<RefSkill*> lstGroup;
+    CPointerList<RefSkill> lstGroup;
     memset(g_adwBasicAttackSkillID, 0, sizeof(g_adwBasicAttackSkillID));
 
     for (CReferenceData::RefSkillMap::iterator it = RefSkills().begin(); it != RefSkills().end();
@@ -3035,7 +3035,7 @@ void SkillSystem_Initialize()
             lstGroup.push_back(pSkill);
     }
 
-    for (std::list<RefSkill*>::iterator it = lstGroup.begin(); it != lstGroup.end(); ++it)
+    for (CPointerList<RefSkill>::iterator it = lstGroup.begin(); it != lstGroup.end(); ++it)
     {
         RefSkill* pSkill = *it;
         RefSkill* pRow = SkillRow(pSkill);
@@ -3057,7 +3057,7 @@ void SkillSystem_Initialize()
             if (pChain)
                 SkillRow(pChain)->m_pChainedFrom = pRow;
         }
-        for (std::list<RefSkill*>::iterator itOther = lstGroup.begin();
+        for (CPointerList<RefSkill>::iterator itOther = lstGroup.begin();
              itOther != lstGroup.end(); ++itOther)
         {
             RefSkill* pOther = *itOther;

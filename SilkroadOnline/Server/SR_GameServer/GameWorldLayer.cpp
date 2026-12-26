@@ -302,7 +302,7 @@ BOOL CGameWorldLayer::IsLastEnteredInstance(CGObjPC* pPC)
 // sub_5F32F0
 CGameTrigger* CGameWorldLayer::FindTrigger(DWORD dwTriggerID)
 {
-    std::map<DWORD, CGameTrigger*>::iterator it = m_mapTrigger.find(dwTriggerID);
+    CPointerMap<DWORD, CGameTrigger>::iterator it = m_mapTrigger.find(dwTriggerID);
     if (it == m_mapTrigger.end())
         return NULL;
     return it->second;

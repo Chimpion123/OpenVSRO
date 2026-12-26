@@ -218,9 +218,9 @@ CGObjPC_QuestManager::~CGObjPC_QuestManager()
 // block reset (slot 165).
 BOOL CGObjPC_QuestManager::Init(CGObjPC* pOwner, void* pQuestList)
 {
-    std::list<CInstanceQuest*>* pList = (std::list<CInstanceQuest*>*)pQuestList;
+    CPointerList<CInstanceQuest>* pList = (CPointerList<CInstanceQuest>*)pQuestList;
     m_pOwner = pOwner;
-    for (std::list<CInstanceQuest*>::iterator it = pList->begin(); it != pList->end(); ++it)
+    for (CPointerList<CInstanceQuest>::iterator it = pList->begin(); it != pList->end(); ++it)
     {
         CInstanceQuest* pRecord = *it;
         pRecord->ClearAllDirty();
@@ -545,7 +545,7 @@ BOOL CGObjPC_QuestManager::UpdateStartDataAll(DWORD dwArg1)
     BYTE byMask = 8;
     // The contents are walked with an iterator (the original reads the indexes 1 .. count
     // through operator[], which inserts a NULL contents for a missing index and reads it).
-    for (std::map<BYTE, sQuestContents*>::iterator it = pData->m_mapContents.begin();
+    for (CPointerMap<BYTE, sQuestContents>::iterator it = pData->m_mapContents.begin();
          it != pData->m_mapContents.end(); ++it)
     {
         if (it->second && it->second->m_dwState == 1)

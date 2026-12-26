@@ -503,7 +503,7 @@ void Skill::sTargetHitResult::Release()
 // sub_5AA7A0. The binary checks the iterators (_Xran).
 void Skill::sTargetHitResult::ClearHits()
 {
-    for (std::list<sSingleHitResult*>::iterator it = listHit.begin(); it != listHit.end(); ++it)
+    for (CPointerList<sSingleHitResult>::iterator it = listHit.begin(); it != listHit.end(); ++it)
         Skill::sSingleHitResult::Delete(&*it);
     listHit.clear();
 }
@@ -511,7 +511,7 @@ void Skill::sTargetHitResult::ClearHits()
 // sub_5AA800
 void Skill::sTargetHitResult::ClearStatus()
 {
-    for (std::list<sAbnormalStatus*>::iterator it = listStatus.begin(); it != listStatus.end();
+    for (CPointerList<sAbnormalStatus>::iterator it = listStatus.begin(); it != listStatus.end();
          ++it)
     {
         Skill::sAbnormalStatus::Delete(&*it);

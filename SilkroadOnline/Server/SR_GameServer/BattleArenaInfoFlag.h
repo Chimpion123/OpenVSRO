@@ -1,8 +1,8 @@
 #pragma once
 #include <winsock2.h>
 #include <windows.h>
+#include "BSLib/PointerList.h"
 #include "BSLib/StdextHash.h"
-#include <list>
 #include <map>
 #include <vector>
 #include <string>
@@ -378,7 +378,7 @@ public:
     const RefSkill*         m_pFlagSkill;   // +60 SKILL_BATTLE_ARENA_FLAG_GET_01 (not initialised)
     FlagMap                 m_mapFlag;      // +64
     std::map<DWORD, DWORD>  m_mapCarrier;   // +70 JID -> GetTickCount() of the pick-up
-    std::list<CGObj*>       m_listDropped;  // +7C the dropped flags
+    CPointerList<CGObj>     m_listDropped;  // +7C the dropped flags
     DWORD                   m_dwScoreTick;  // +88 the last score message
     BYTE                    m_bScorePending;// +8C
     WORD                    m_wRedScore;    // +8E

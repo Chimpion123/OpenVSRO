@@ -2,9 +2,9 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <map>
 #include <string>
 
+#include "BSLib/PointerMap.h"
 #include "ServerFramework/OverlapJob.h"
 
 // Login tokens. The GatewayServer hands a certified login over with 0x6203 (relayed): the
@@ -46,7 +46,7 @@ public:
 // 0x56B2D4: the token IDs (the same ID pool class as the framework's overlap job IDs).
 extern ServerFramework::COverlapJobIDPool g_TokenIDPool;
 
-typedef std::map<DWORD, CToken*> AgentTokenMap;
+typedef CPointerMap<DWORD, CToken> AgentTokenMap;
 
 // CTokenManager (0x56B300): the tokens by ID.
 class CTokenManager

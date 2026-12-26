@@ -1,8 +1,8 @@
 #pragma once
 
 #include <windows.h>
-#include <map>
 #include <vector>
+#include "BSLib/PointerMap.h"
 #include "BSLib/SingletonT.h"
 
 class CPackageItem;
@@ -71,8 +71,8 @@ public:
     std::vector<CShopApp*>              m_vecShopApp;           // +08
     // The package items with a stock quantity record (_ShopItemStockQuantity) / a stock
     // period row (_RefShopItemStockPeriod), by _RefPackageItem ID.
-    std::map<DWORD, CPackageItem*>      m_mapStockQuantity;     // +18
-    std::map<DWORD, CPackageItem*>      m_mapStockPeriod;       // +24
+    CPointerMap<DWORD, CPackageItem>    m_mapStockQuantity;     // +18
+    CPointerMap<DWORD, CPackageItem>    m_mapStockPeriod;       // +24
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -151,7 +151,7 @@ public:
 
 public:
     void ReleaseGoods(CShopApp* pShop);
-    typedef std::map<CShopApp*, ShopGoods*> GoodsMap;
+    typedef CPointerMap<CShopApp*, ShopGoods> GoodsMap;
     GoodsMap m_mapGoods;                            // +04
 };
 

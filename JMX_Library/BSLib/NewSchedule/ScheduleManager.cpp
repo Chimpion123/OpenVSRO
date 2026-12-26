@@ -6,7 +6,7 @@
 namespace NewSchedule
 {
 
-typedef std::map<DWORD, ISchedule*> ScheduleMap;
+typedef CPointerMap<DWORD, ISchedule> ScheduleMap;
 typedef std::list<sSchedulePeriod> PeriodList;
 typedef std::list<sScheduleEvent> EventList;
 

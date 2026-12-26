@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 
+#include "BSLib/PointerList.h"
 #include "SR_GameServer/AsyncQuery_LogWriter.h"
 #include <winsock2.h>
 #include <windows.h>
@@ -37,7 +38,7 @@ class AQ_StorageUpdater : public AQ_Base
     AQ_JOB_PARTS(AQ_StorageUpdater)
 public:
     typedef std::list<std::string>                      StringList;
-    typedef std::list<CInstanceBindingOptionWithItem*>  OptionList;
+    typedef CPointerList<CInstanceBindingOptionWithItem>  OptionList;
 
     // AQ_StorageUpdater::ctor (0x4595d0)
     AQ_StorageUpdater();

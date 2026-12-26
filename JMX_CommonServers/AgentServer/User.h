@@ -2,10 +2,10 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <map>
 #include <string>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 #include "XTrap.h"
 
 // The clients logged in to this AgentServer. A client session becomes a user when its 0x6103
@@ -74,7 +74,7 @@ extern CChunkAllocatorST<sUser> g_UserPool;
 // sub_40BAC0 (sweep): a user object from g_UserPool, marked as in use.
 sUser* UserPool_Alloc();
 
-typedef std::map<DWORD, sUser*> AgentUserMap;
+typedef CPointerMap<DWORD, sUser> AgentUserMap;
 
 // CUserManager (0x56B36C): the users by session ID and the traffic filter settings.
 class CUserManager

@@ -2,7 +2,8 @@
 
 #include <windows.h>
 #include <pdh.h>
-#include <map>
+
+#include "BSLib/PointerMap.h"
 
 // Performance counters of the machine, read through PDH (pdh.dll) for the 0x6304 statistics.
 // One query (g_hPerfQuery) with the counters of g_apszPerfCounterPath, each with a ring of the
@@ -36,7 +37,7 @@ extern const char* const g_apszPerfCounterPath[2];
 // 0x4D2484
 extern PDH_HQUERY g_hPerfQuery;
 // 0x513ABC: index -> counter.
-extern std::map<int, PERF_COUNTER*> g_mapPerfCounter;
+extern CPointerMap<int, PERF_COUNTER> g_mapPerfCounter;
 
 // PdhOpenQueryA_wrap (0x421c40): opens g_hPerfQuery (user data 1). True on success.
 bool PerfCounter_OpenQuery();

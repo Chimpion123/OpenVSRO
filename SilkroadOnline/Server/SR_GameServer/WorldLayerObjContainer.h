@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "BSLib/BSDebug.h"
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/GObj.h"                    // GOBJ_PLACE
 #include "SR_GameServer/AINavDataManager.h"
 #include "BSLib/SingletonT.h"
@@ -21,9 +22,9 @@ class CGObjPC;
 // ---------------------------------------------------------------------------------------------
 // The objects of one layer (0x1C bytes): the players, by game ID, and every other object.
 
-typedef std::map<DWORD, CGObjPC*>   LayerPCMap;
+typedef CPointerMap<DWORD, CGObjPC> LayerPCMap;
 
-typedef std::map<DWORD, CGObj*>     LayerObjMap;
+typedef CPointerMap<DWORD, CGObj>   LayerObjMap;
 
 struct WORLD_LAYER_OBJS
 {
@@ -83,9 +84,9 @@ struct GOBJ_PLACE;
 // ---------------------------------------------------------------------------------------------
 // CMap (vftable 0xAF7F88, 0x28 bytes)
 
-typedef std::map<DWORD, CWorldMap*>     WorldMapMap;
+typedef CPointerMap<DWORD, CWorldMap>   WorldMapMap;
 
-typedef std::map<DWORD, CRegion*>       RegionMap;
+typedef CPointerMap<DWORD, CRegion>     RegionMap;
 
 // The regions by climate ID (CWorldMap +0x20; CMap +0x10 is the same type, sub_531460 /
 // sub_530350, not used by CMap).
@@ -195,7 +196,7 @@ struct MAP_DATA_ITEM
 };
 
 // The key is a WORD (the region ID; the lookup sub_53C210 compares WORDs).
-typedef std::map<WORD, MAP_DATA_ENTRY*> MapDataMap;
+typedef CPointerMap<WORD, MAP_DATA_ENTRY> MapDataMap;
 
 // sub_530070: every entry (its items first) deleted, the map emptied.
 void MapData_Clear();

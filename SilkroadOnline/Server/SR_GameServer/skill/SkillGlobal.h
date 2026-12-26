@@ -3,8 +3,8 @@
 #include <winsock2.h>
 #include <windows.h>
 #include <deque>
-#include <list>
 
+#include "BSLib/PointerList.h"
 #include "ServerCommon/RefRecords.h"    // RefSkill
 
 class CGObjChar;
@@ -303,7 +303,7 @@ extern DWORD g_dwEuFortressWeaponSkillID;   // 0xC82630 SKILL_EU_FORTRESSWEAPON
 extern DWORD g_dwAutoMobRefObjID;           // 0xC82628 MOB_AUTOMOB
 
 // 0xCE266C: the skills SKILL_OP_HARMONY_A_01 (sub_589390).
-extern std::list<RefSkill*> g_listHarmonySkill;
+extern CPointerList<RefSkill> g_listHarmonySkill;
 
 // The IDs of the skill actions (0xCE2650; dynamic initializer sub_587310, atexit sub_587390):
 // the free IDs from dwNextID on, grown by dwGrowCount when they run low (sub_5A9420).

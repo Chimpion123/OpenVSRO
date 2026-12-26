@@ -3,11 +3,11 @@
 #include <winsock2.h>
 #include <windows.h>
 
-#include <map>
 #include <utility>
 #include <vector>
 
 #include "BSLib/BSDebug.h"
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/RefDataShop.h"           // RefParam, the condition rows
 #include "SR_GameServer/GObj.h"                    // CGObj::GetTID
 
@@ -47,7 +47,7 @@ public:
 class CServiceConditionMgr
 {
 public:
-    typedef std::map<DWORD, SCGShopFiber*> ConditionMap;
+    typedef CPointerMap<DWORD, SCGShopFiber> ConditionMap;
 
     // sub_61BB60 (the dynamic initializer of 0xD15618): asserts that g_pServiceConditionMgr was
     // NULL and sets it (before the map is built, sub_61BEB0), then Register(0), Register('USLV')

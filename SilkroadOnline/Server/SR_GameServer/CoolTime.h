@@ -2,8 +2,8 @@
 
 #include <winsock2.h>
 #include <windows.h>
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
-#include <map>
 #include <set>
 
 #include "SR_GameServer/CoolTimeInfo.h"
@@ -16,7 +16,7 @@ struct RefSkill;
 // known.
 struct PC_BLOCK_1F40
 {
-    typedef std::map<DWORD, sCoolTimeInfo*>             CoolTimeMap;
+    typedef CPointerMap<DWORD, sCoolTimeInfo>           CoolTimeMap;
     typedef stdext::hash_map<BYTE, sCoolTimeInfo*>      GroupMap;
 
     PC_BLOCK_1F40();                            // sub_64B140

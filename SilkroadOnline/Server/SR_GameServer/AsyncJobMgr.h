@@ -2,11 +2,11 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <list>
 #include <string>
 
 #include "BSLib/BSDebug.h"
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerList.h"
 #include "EngineCommon/EngineMath.h"             // Vector3
 #include "ServerCommon/ReferenceData.h"         // RefTeleportRow
 #include "SR_GameServer/AsyncJob.h"
@@ -38,7 +38,7 @@ public:
 
 public:
     DWORD                   m_dwLastTick;   // +04
-    std::list<AsyncJob*>   m_listJob;      // +08
+    CPointerList<AsyncJob> m_listJob;      // +08
 };
 
 // The kinds of AJStateChanger (m_byType). Kinds 7, 8, 9 and 13 assert.

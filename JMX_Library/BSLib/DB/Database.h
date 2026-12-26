@@ -10,6 +10,7 @@
 #include <string>
 #include <vector>
 
+#include "BSLib/PointerList.h"
 #include "BSLib/thread/ServiceObject.h"
 
 // BSLib ODBC layer (D:\WORK2005\JMX_Library\BSLib\DB\Database.cpp).
@@ -37,7 +38,7 @@ class CDBTableInfo;
 class _record_allocator;
 class __single_inheritance CDBTable;
 
-typedef std::list<CDBRecord*> CDBRecordList;
+typedef CPointerList<CDBRecord> CDBRecordList;
 
 enum
 {

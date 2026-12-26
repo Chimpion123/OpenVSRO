@@ -24,7 +24,7 @@ CArticleManager::~CArticleManager()
 
 void CArticleManager::ClearArticles()
 {
-    for (std::list<ARTICLE*>::iterator it = m_listArticle.begin(); it != m_listArticle.end(); ++it)
+    for (CPointerList<ARTICLE>::iterator it = m_listArticle.begin(); it != m_listArticle.end(); ++it)
         operator delete(*it);
     m_listArticle.clear();
 }
@@ -33,13 +33,13 @@ void CArticleManager::ClearArticles()
 void CArticleManager::WriteArticles(CMassiveMsg* pMsg, BYTE byType)
 {
     BYTE byCount = 0;
-    std::list<ARTICLE*>::iterator it;
+    CPointerList<ARTICLE>::iterator it;
     for (it = m_listArticle.begin(); it != m_listArticle.end() && byCount < 255; ++it)
     {
         if ((*it)->byType == byType)
             ++byCount;
     }
-    const std::list<ARTICLE*>::iterator itEnd = it;
+    const CPointerList<ARTICLE>::iterator itEnd = it;
     pMsg->Write(&byCount, 1);
     for (it = m_listArticle.begin(); it != itEnd; ++it)
     {

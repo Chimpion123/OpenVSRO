@@ -1,9 +1,9 @@
 #pragma once
 #include <winsock2.h>
 #include <windows.h>
-#include <map>
 #include <utility>
 #include <vector>
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
 #include "SR_GameServer/ServiceCondition.h"
 #include "ServerCommon/ShopApp.h"               // CShopAppGroup, CShopApp
@@ -23,7 +23,7 @@ struct RefShopGroup;
 class CShopAppFactory
 {
 public:
-    typedef std::map<DWORD, CShopAppGroup*> ShopAppGroupMap;
+    typedef CPointerMap<DWORD, CShopAppGroup> ShopAppGroupMap;
 
     // sub_6169A0 (inlined in the dynamic initializer of the static CGShopFactory): the
     // vftable and the map.

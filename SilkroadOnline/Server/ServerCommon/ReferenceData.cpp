@@ -667,7 +667,7 @@ int CRefInstanceGenerator::LoadSiegeFortressRewards(CDBRecord* pRecord)
 
 // LoadSiegeBlessBuff (0x4a5170), LoadSiegeDungeon (0x4a5250): unique key in the second column
 // (BlessID / FortressID); a duplicate is freed and fails the build.
-template <class TRec, class T, int T::*pKey, std::map<DWORD, T*> CReferenceData::*pMap>
+template <class TRec, class T, int T::*pKey, CPointerMap<DWORD, T> CReferenceData::*pMap>
 int CRefInstanceGenerator::LoadSiegeUnique(CDBRecord* pRecord)
 {
     CReferenceData* pData = this;
@@ -1693,7 +1693,7 @@ RefMagicOptGroupByName* RefMagicOptTables::FindMagicOptById(DWORD dwParamCode)
 
 RefMagicOptLevel* RefMagicOptTables::FindMagicOptLevelEntry(WORD wID)
 {
-    std::map<WORD, RefMagicOptLevel*>::iterator it = m_mapMagicOptLevel.find(wID);
+    CPointerMap<WORD, RefMagicOptLevel>::iterator it = m_mapMagicOptLevel.find(wID);
     if (it == m_mapMagicOptLevel.end())
         return NULL;
     return it->second;
@@ -1701,7 +1701,7 @@ RefMagicOptLevel* RefMagicOptTables::FindMagicOptLevelEntry(WORD wID)
 
 mfunc_desc* RefMagicOptTables::FindMagicOption(WORD wID, DWORD* pdwMLevel)
 {
-    std::map<WORD, RefMagicOptLevel*>::iterator it = m_mapMagicOptLevel.find(wID);
+    CPointerMap<WORD, RefMagicOptLevel>::iterator it = m_mapMagicOptLevel.find(wID);
     if (it == m_mapMagicOptLevel.end())
         return NULL;
     if (pdwMLevel)

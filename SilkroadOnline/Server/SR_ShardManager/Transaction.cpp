@@ -337,7 +337,7 @@ void sSummonPartyMemberData::Reset()
     m_bySent = 0;
     m_byAnswered = 0;
     m_Time = CDateTime::GetCurrent();
-    for (std::map<DWORD, sPartySetting*>::iterator it = m_mapAnswer.begin();
+    for (CPointerMap<DWORD, sPartySetting>::iterator it = m_mapAnswer.begin();
          it != m_mapAnswer.end(); ++it)
         delete it->second;
     m_mapAnswer.clear();
@@ -439,7 +439,7 @@ void trs_party_job::OnAnswer(CMsg* pMsg, DWORD)
     pOut->WriteBytes(&m_dwRequesterJID, 4);
     pOut->WriteBytes(&byOne, 1);
     pOut->WriteBytes(&byCount, 1);
-    for (std::map<DWORD, sPartySetting*>::iterator it = m_Summon.m_mapAnswer.begin();
+    for (CPointerMap<DWORD, sPartySetting>::iterator it = m_Summon.m_mapAnswer.begin();
          it != m_Summon.m_mapAnswer.end(); ++it)
     {
         sPartySetting* p = it->second;
@@ -540,7 +540,7 @@ void trs_party_job::RemovePending()
         BSAssertFail();
         return;
     }
-    for (std::map<DWORD, sPartySetting*>::iterator it = m_Summon.m_mapAnswer.begin();
+    for (CPointerMap<DWORD, sPartySetting>::iterator it = m_Summon.m_mapAnswer.begin();
          it != m_Summon.m_mapAnswer.end(); ++it)
     {
         if (it->second)

@@ -2,8 +2,8 @@
 
 #include <stdio.h>
 #include <string.h>
-#include <list>
 
+#include "BSLib/PointerList.h"
 #include "User.h"
 #include "Common/Framework/MassiveMsg.h"
 #include "ServerFramework/ServerDataExtern.h"
@@ -120,7 +120,7 @@ void XTrap_BroadcastStep1()
     BYTE abChallenge[1 + XTRAP_PACKET_SIZE];
     abChallenge[0] = 0;
     memset(abChallenge + 1, 0, XTRAP_PACKET_SIZE);
-    std::list<sUser*> listDetected;
+    CPointerList<sUser> listDetected;
     for (AgentUserMap::iterator it = g_UserManager.m_mapUser.begin();
          it != g_UserManager.m_mapUser.end(); ++it)
     {
@@ -152,7 +152,7 @@ void XTrap_BroadcastStep1()
 #endif
     }
 #ifndef AGENT_XTRAP_DETECTION_OFF
-    for (std::list<sUser*>::iterator it = listDetected.begin(); it != listDetected.end(); ++it)
+    for (CPointerList<sUser>::iterator it = listDetected.begin(); it != listDetected.end(); ++it)
     {
         sUser* pUser = *it;
         g_pBSNet->DisconnectSession(pUser->dwSessionID, 1);

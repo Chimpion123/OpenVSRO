@@ -2,12 +2,12 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <list>
-#include <map>
 #include <string>
 #include <vector>
 
 #include "BSLib/BSDebug.h"
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 #include "BSLib/Util/TimeSpan.h"
 #include "BSLib/DB/Database.h"
 #include "ServerCommon/InstanceRecords.h"
@@ -108,7 +108,7 @@ public:
 class CCharacter
 {
 public:
-    typedef std::map<__int64, CDBRecord*> BindingOptionMap;
+    typedef CPointerMap<__int64, CDBRecord> BindingOptionMap;
 
     // CCharacter::ctor (0x42adf0)
     CCharacter();
@@ -179,7 +179,7 @@ enum
 class CUser
 {
 public:
-    typedef std::list<CCharacter*> CharacterList;
+    typedef CPointerList<CCharacter> CharacterList;
 
     // CUser::ctor (0x429500)
     CUser();

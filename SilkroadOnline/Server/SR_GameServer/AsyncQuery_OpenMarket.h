@@ -4,6 +4,7 @@
 #include <string>
 
 #include "BSLib/DB/Database.h"
+#include "BSLib/PointerList.h"
 #include "SR_GameServer/OpenMarketAgent.h"
 #include "SR_GameServer/GObj.h"
 #include "SR_GameServer/AsyncQuery_LogWriter.h"
@@ -37,7 +38,7 @@ class AQ_OpenMarket : public AQ_Base
     AQ_JOB_PARTS(AQ_OpenMarket)
 public:
     typedef std::list<std::string>          StringList;
-    typedef std::list<openmarket_goods*>    GoodsList;
+    typedef CPointerList<openmarket_goods>  GoodsList;
 
     // AQ_OpenMarket::ctor (0x451f20)
     AQ_OpenMarket();

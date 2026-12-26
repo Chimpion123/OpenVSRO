@@ -2,11 +2,11 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <list>
-#include <map>
 #include <vector>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/GameWorldCommon.h"
 #include "SR_GameServer/AIHive.h"
 #include "SR_GameServer/GObj.h"
@@ -65,7 +65,7 @@ class CGameWorld
 {
 public:
     typedef std::vector<CGameWorldLayer*>   LayerVector;
-    typedef std::list<CGameWorldLayer*>     LayerList;
+    typedef CPointerList<CGameWorldLayer>   LayerList;
 
     // sub_5EB360 (__stdcall): the members empty, reference / map / +3C 0 (the controller +38
     // is left as it is).
@@ -273,7 +273,7 @@ public:
 public:
     // Former free functions (R4b, CGameWorld placeholders): the address of each body,
     // "rewrite helper" where the original has no function of its own.
-    std::map<DWORD, CRegion*>* GetRegionMap();              // rewrite helper (RegionMap*)
+    CPointerMap<DWORD, CRegion>* GetRegionMap();            // rewrite helper (RegionMap*)
 };
 
 // ---------------------------------------------------------------------------------------------

@@ -2,9 +2,9 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <list>
 #include <string>
 
+#include "BSLib/PointerList.h"
 #include "ServerCommon/InstanceRecords.h"
 #include "SR_GameServer/GameServerExtern.h"
 #include "BSLib/SingletonT.h"
@@ -152,7 +152,7 @@ struct ASSOCIATION_REPUTATION
 
 // The temple association users of the reputation manager by job (CAssociationReputationMgr +0x2C /
 // +0x38 / +0x44, AssociationReputationMgr.h).
-typedef std::list<CGObjPC*> GuildWarTempleUserList;
+typedef CPointerList<CGObjPC> GuildWarTempleUserList;
 
 // The suspected users (0xD6A964, CUserMsgDumpMgr, UserMsgDumpMgr.h).
 class CUserMsgDumpMgr;

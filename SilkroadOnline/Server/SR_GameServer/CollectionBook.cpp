@@ -1,11 +1,11 @@
 #include "SR_GameServer/CollectionBook.h"
 
 #include <string.h>
-#include <list>
 #include <map>
 #include <string>
 
 #include "BSLib/BSDebug.h"
+#include "BSLib/PointerList.h"
 #include "ServerFramework/ServerDataExtern.h"   // LogPrintf
 #include "ServerCommon/ByteStream.h"
 #include "ServerCommon/InstanceRecords.h"
@@ -100,7 +100,7 @@ PC_BLOCK_22C0::~PC_BLOCK_22C0()
 }
 
 // sub_69E1F0
-BOOL PC_BLOCK_22C0::Init(CGObjPC* pOwner, std::list<CDBRecord*>* pList)
+BOOL PC_BLOCK_22C0::Init(CGObjPC* pOwner, CPointerList<CDBRecord>* pList)
 {
     if (!pOwner)
         return FALSE;
@@ -109,9 +109,9 @@ BOOL PC_BLOCK_22C0::Init(CGObjPC* pOwner, std::list<CDBRecord*>* pList)
 }
 
 // sub_69E2D0
-BOOL PC_BLOCK_22C0::Load(std::list<CDBRecord*>* pList)
+BOOL PC_BLOCK_22C0::Load(CPointerList<CDBRecord>* pList)
 {
-    for (std::list<CDBRecord*>::iterator it = pList->begin(); it != pList->end(); ++it)
+    for (CPointerList<CDBRecord>::iterator it = pList->begin(); it != pList->end(); ++it)
     {
         CInstanceCollectionBook* pRecord = (CInstanceCollectionBook*)*it;
         if (!pRecord)

@@ -1,11 +1,10 @@
 #include "SR_GameServer/TrijobMgr.h"
+#include "BSLib/PointerMap.h"
 #include "EngineCommon/EngineMath.h"
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-#include <map>
 
 #include "BSLib/BSDebug.h"
 #include "BSLib/Util/DateTimeUtil.h"        // GM_GetLocalTimestamp
@@ -159,7 +158,7 @@ BOOL Caravan::GetTrader(CGObjCOS** ppCOS, CGObjPC** ppPC) const
 
 // 0xCC3FC8: the caravans by game ID (dynamic initializer sub_60C550, the map constructor
 // sub_60C810).
-std::map<DWORD, Caravan*> g_mapCaravan;
+CPointerMap<DWORD, Caravan> g_mapCaravan;
 
 // sub_60C5A0
 void Caravan::Add(DWORD dwGameID)
@@ -172,7 +171,7 @@ void Caravan::Add(DWORD dwGameID)
     pCaravan->m_dw10 = 0;
     pCaravan->ResetTime();
     pCaravan->m_dwKey = dwGameID;
-    g_mapCaravan.insert(std::map<DWORD, Caravan*>::value_type(dwGameID, pCaravan));
+    g_mapCaravan.insert(CPointerMap<DWORD, Caravan>::value_type(dwGameID, pCaravan));
 }
 
 // sub_60C6C0
@@ -753,10 +752,10 @@ BOOL Caravan::Update(int nElapsed)
 void Caravan::UpdateAll()
 {
     int nElapsed = (int)((double)g_fGameUpdateElapsed * 1000.0);
-    std::map<DWORD, Caravan*>::iterator it = g_mapCaravan.begin();
+    CPointerMap<DWORD, Caravan>::iterator it = g_mapCaravan.begin();
     while (it != g_mapCaravan.end())
     {
-        std::map<DWORD, Caravan*>::iterator itNext = it;
+        CPointerMap<DWORD, Caravan>::iterator itNext = it;
         ++itNext;                                                          // sub_423D60
         Caravan* pCaravan = it->second;
         if (!pCaravan->Update(nElapsed))

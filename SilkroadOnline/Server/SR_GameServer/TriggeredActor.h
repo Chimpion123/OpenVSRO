@@ -5,6 +5,7 @@
 
 #include <string>
 #include <deque>
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
 #include <list>
 #include <map>
@@ -306,7 +307,7 @@ public:
     int RemoveMonster(DWORD dwGameID);                          // 0x6441D0
 
 public:
-    std::map<DWORD, CGObj*> m_mapMonster;   // +A0 the alive monsters by game ID
+    CPointerMap<DWORD, CGObj> m_mapMonster; // +A0 the alive monsters by game ID
     DWORD                   m_dwAC;         // +AC not initialised
 };
 
@@ -485,7 +486,7 @@ class CTriggeredActorMgr
 {
 public:
     // 0x63F7E5 compares the high DWORD unsigned. Update visits actors in this order.
-    typedef std::map<unsigned __int64, CTriggeredActor*> ActorMap;
+    typedef CPointerMap<unsigned __int64, CTriggeredActor> ActorMap;
 
     // sub_63ED10 (__stdcall this; the layer's constructor): the deque, then the two maps.
     CTriggeredActorMgr() {}

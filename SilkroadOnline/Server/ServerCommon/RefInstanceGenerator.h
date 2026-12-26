@@ -1,5 +1,6 @@
 #pragma once
 
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/ReferenceData.h"
 
 // RefInstanceGenerator.h: CRefInstanceGenerator, the builder of the reference data (original
@@ -202,7 +203,7 @@ public:
     int LoadSiegeLvlSummonMonster(CDBRecord* pRecord);      // SM address at the definition
     int LoadSiegeQuest(CDBRecord* pRecord);                 // SM address at the definition
     int LoadSiegeQuestReward(CDBRecord* pRecord);           // SM address at the definition
-    template <class TRec, class T, int T::*pKey, std::map<DWORD, T*> CReferenceData::*pMap>
+    template <class TRec, class T, int T::*pKey, CPointerMap<DWORD, T> CReferenceData::*pMap>
     int LoadSiegeUnique(CDBRecord* pRecord);                // SM address at the definition
     template <class TRec, class T, std::vector<T*> CReferenceData::*pVector>
     int LoadSiegeVector(CDBRecord* pRecord);                // SM address at the definition

@@ -1,7 +1,8 @@
 #pragma once
 #include <windows.h>
-#include <list>
 #include <map>
+
+#include "BSLib/PointerList.h"
 
 class CGObjChar;
 
@@ -19,7 +20,7 @@ enum
 // CParamKeeper (0x814 bytes, CGObjChar +0x1EC): the parameters of a character by ID and in the
 // order they were made.
 
-typedef std::list<CParam*> ParamList;
+typedef CPointerList<CParam> ParamList;
 
 class CParamKeeper
 {

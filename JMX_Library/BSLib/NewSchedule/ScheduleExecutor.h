@@ -2,11 +2,11 @@
 
 #include <windows.h>
 
-#include <list>
-#include <map>
 #include <string>
 
 #include "BSLib/NewSchedule/ScheduleManager.h"
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 
 // NewSchedule jobs and their executor (August 2011 library, SR_ShardManager 0x6bea60..0x6befc0,
 // 0x6c7510..0x6c7570; IScheduleJob's constructor, destructor and slot 0 lie in the application
@@ -40,7 +40,7 @@ public:
     IScheduleJob*   m_pInstance;    // +6C the running copy (application)
 };
 
-typedef std::list<IScheduleJob*> ScheduleJobList;
+typedef CPointerList<IScheduleJob> ScheduleJobList;
 
 // CScheduleExecutor (vftable 0x795fa4): running jobs by schedule ID and the list of job
 // prototypes the application registers.
@@ -70,7 +70,7 @@ public:
     IScheduleJob* FindRegisteredJob(const std::string& strDefine);              // 0x6bedd0
 
 public:
-    std::map<DWORD, IScheduleJob*>  m_mapJob;       // +04
+    CPointerMap<DWORD, IScheduleJob>  m_mapJob;     // +04
     ScheduleJobList*                m_pJobList;     // +10
 };
 

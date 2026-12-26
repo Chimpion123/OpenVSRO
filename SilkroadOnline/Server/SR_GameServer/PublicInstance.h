@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <map>
 #include <string>
+#include "BSLib/PointerMap.h"
 #include "BSLib/SingletonT.h"
 
 class CGameWorld;
@@ -22,7 +23,7 @@ class CGameWorldLayer;
 class CPublicInstance
 {
 public:
-    typedef std::map<std::string, CPublicInstance*> LinkMap;
+    typedef CPointerMap<std::string, CPublicInstance> LinkMap;
 
     // sub_605640: the string, the map, +0x34 / +0x36 1, +0x2C / +0x30 zero.
     CPublicInstance();
@@ -55,7 +56,7 @@ public:
 class CPublicInstanceWorldMgr : public CSingletonT<CPublicInstanceWorldMgr>
 {
 public:
-    typedef std::map<DWORD, CPublicInstance*> InstanceMap;
+    typedef CPointerMap<DWORD, CPublicInstance> InstanceMap;
     typedef std::map<WORD, WORD> BoundLayerMap;
 
     // sub_606A40 (the dynamic initializer of the static object 0xD1543C): asserted when the

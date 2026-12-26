@@ -223,9 +223,9 @@ CShopDataModel::CShopDataModel()
 CShopDataModel g_ShopDataModel;
 
 // Remove only this owner's entries. Reference data may already be gone at shutdown.
-static void RemoveStockBindings(std::map<DWORD, CPackageItem*>& stock, CShopApp* pShop)
+static void RemoveStockBindings(CPointerMap<DWORD, CPackageItem>& stock, CShopApp* pShop)
 {
-    for (std::map<DWORD, CPackageItem*>::iterator it = stock.begin(); it != stock.end();)
+    for (CPointerMap<DWORD, CPackageItem>::iterator it = stock.begin(); it != stock.end();)
     {
         if (it->second && it->second->m_pOwner == pShop)
             stock.erase(it++);

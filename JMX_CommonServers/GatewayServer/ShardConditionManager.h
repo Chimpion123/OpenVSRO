@@ -2,8 +2,8 @@
 
 #include <windows.h>
 #include <list>
-#include <map>
 
+#include "BSLib/PointerMap.h"
 #include "BSNet/Msg.h"
 #include "ServerFramework/ServerBody.h"
 
@@ -33,7 +33,7 @@ struct sShardCondition
 };
 
 // The shards by ID.
-class CShardConditionManager : public std::map<WORD, sShardCondition*>
+class CShardConditionManager : public CPointerMap<WORD, sShardCondition>
 {
 public:
     // DynInit_CShardConditionManager_53AD84 (0x412400)

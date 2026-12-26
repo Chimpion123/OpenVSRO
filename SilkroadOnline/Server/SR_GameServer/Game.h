@@ -2,6 +2,7 @@
 
 #include <winsock2.h>
 #include <windows.h>
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
 #include <list>
 #include <map>
@@ -60,11 +61,11 @@ class CGItem;
 
 struct LobbyEntry;
 
-typedef std::map<DWORD, CGItem*>                        GameItemMap;
+typedef CPointerMap<DWORD, CGItem>                      GameItemMap;
 
 typedef stdext::hash_map<std::string, CGObjPC*>         GamePCNameMap;
 
-typedef std::map<DWORD, CGObjPC*>                       GamePCMap;
+typedef CPointerMap<DWORD, CGObjPC>                     GamePCMap;
 
 typedef stdext::hash_map<DWORD, CGObj*>                 GameObjectMap;
 

@@ -1,10 +1,10 @@
 #pragma once
 
-#include <map>
 #include <set>
 #include <string>
 #include <vector>
 
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/RefDataMisc.h"
 #include "ServerCommon/ReferenceData.h"
 
@@ -170,7 +170,7 @@ struct RefObjItemRange
 
 struct RefObjItemLinkTables
 {
-    typedef std::map<std::string, sDataStream*> DataStreamMap;
+    typedef CPointerMap<std::string, sDataStream> DataStreamMap;
 
     ~RefObjItemLinkTables();
 

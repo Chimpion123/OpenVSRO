@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/GameSingleton.h"
 #include "SR_GameServer/GameServerExtern.h"        // g_pQuestManager
 #include "SR_GameServer/Quest/QuestBase.h"
@@ -53,8 +54,8 @@ public:
 class CQuestManager : public CSingletonT<CQuestManager>
 {
 public:
-    typedef std::map<DWORD, CQuestBase*>            QuestMap;
-    typedef std::map<std::string, const RefQuest*>  CodeNameMap;
+    typedef CPointerMap<DWORD, CQuestBase>          QuestMap;
+    typedef CPointerMap<std::string, const RefQuest>  CodeNameMap;
     typedef std::map<DWORD, DWORD>                  ValueMap;
 
     // Inlined in the dynamic initializer 0x57FC50.

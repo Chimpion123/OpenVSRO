@@ -1167,7 +1167,7 @@ CRTNavMesh* CNavObjMeshCache::Acquire(const std::string* pstrName)
         Entry entry;
         entry.nRef = 1;
         entry.pMesh = NULL;
-        entry.itUnused = std::list<const std::string*>::iterator();
+        entry.itUnused = CPointerList<const std::string>::iterator();
         if (!(m_pOwner->*m_pfnLoad)(pstrName, &entry.pMesh))
             return NULL;
         m_mapMesh.insert(EntryMap::value_type(*pstrName, entry));

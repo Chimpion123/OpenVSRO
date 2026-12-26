@@ -158,7 +158,7 @@ void CGameWorld::CloseAllLayers()
     }
     m_vecLayer.erase(m_vecLayer.begin(), m_vecLayer.end());
 
-    for (std::list<GameWorldLayer*>::iterator it = m_listFree.begin(); it != m_listFree.end();
+    for (CPointerList<GameWorldLayer>::iterator it = m_listFree.begin(); it != m_listFree.end();
          ++it)
     {
         if (*it)

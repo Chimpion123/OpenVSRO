@@ -2,11 +2,11 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <map>
 #include <string>
 #include <vector>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/InstanceCOS.h"
 #include "SR_GameServer/Positioner.h"
 #include "SR_GameServer/GObjPCTokenMap.h"
@@ -31,9 +31,9 @@ class AQ_COSManipulator;
 class CGObjPC_COSManager
 {
 public:
-    typedef std::map<DWORD, CharData*>  CharDataMap;    // by the COS ID of the record
-    typedef std::map<DWORD, COSData*>   COSDataMap;     // by the game ID of the COS
-    typedef std::map<DWORD, CGObjCOS*>  MonsterMap;     // by slot 1 of the monster
+    typedef CPointerMap<DWORD, CharData>  CharDataMap;  // by the COS ID of the record
+    typedef CPointerMap<DWORD, COSData> COSDataMap;     // by the game ID of the COS
+    typedef CPointerMap<DWORD, CGObjCOS>  MonsterMap;   // by slot 1 of the monster
 
     // sub_4F9B50 (__stdcall)
     CGObjPC_COSManager();

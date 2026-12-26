@@ -2,9 +2,9 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <map>
 
 #include "BSLib/BSDebug.h"
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/GameReferenceData.h"   // GetSingleton_CGameReferenceData
 #include "SR_GameServer/GObj.h"
 #include "SR_GameServer/SiegeFortressCommon.h"    // CSiegeFortressMgr (g_pSiegeFortressMgr)
@@ -198,7 +198,7 @@ ServerFramework::CServerChildWindowBase* DisplayWindow_New();
 // instance sub_404CC0).
 struct RefRegionData;
 
-typedef std::map<DWORD, RefRegionData*> RefRegionDataMap;
+typedef CPointerMap<DWORD, RefRegionData> RefRegionDataMap;
 
 // ---------------------------------------------------------------------------------------------
 // Provided by GS125 (the database object g_pShardDB)

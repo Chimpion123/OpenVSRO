@@ -2,11 +2,11 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <map>
 #include <string>
 #include <vector>
 #include <sql.h>
 
+#include "BSLib/PointerMap.h"
 #include "ServerFramework/ServerProcess.h"
 #include "BSLib/SingletonT.h"
 
@@ -77,7 +77,7 @@ struct IP_STATISTICS_ENTRY
     DWORD   dwCount;        // +4
 };
 
-typedef std::map<std::string, IP_STATISTICS_ENTRY*> IPStatisticsMap;
+typedef CPointerMap<std::string, IP_STATISTICS_ENTRY> IPStatisticsMap;
 
 class CGlobalManagerSlave;
 class CGlobalManagerMainProcess;

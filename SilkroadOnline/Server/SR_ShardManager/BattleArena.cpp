@@ -974,7 +974,7 @@ namespace
 class CArenaCheckBatch
 {
 public:
-    typedef std::map<DWORD, CMsg*> SessionMsgMap;
+    typedef CPointerMap<DWORD, CMsg> SessionMsgMap;
 
     CArenaCheckBatch(BYTE byKind, BYTE byMatch, WORD wLimit)
         : m_byKind(byKind), m_byMatch(byMatch), m_wLimit(wLimit)

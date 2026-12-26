@@ -6,6 +6,7 @@
 #include <map>
 #include <string>
 
+#include "BSLib/PointerMap.h"
 #include "BSLib/thread/SynchObject.h"
 #include "ServerFramework/MonitorGraph.h"
 #include "ServerFramework/ServerApp.h"
@@ -89,7 +90,7 @@ extern DWORD g_dwGatewaySessionLost;
 
 // The certifier processes (0x53ADA8): task ID -> task, the round-robin cursor and the
 // certification time statistics (sum and count, read and reset by the monitor graph).
-typedef std::map<DWORD, CTask*> CertifierTaskMap;
+typedef CPointerMap<DWORD, CTask> CertifierTaskMap;
 
 struct CERTIFIER_PROCESS_POOL
 {

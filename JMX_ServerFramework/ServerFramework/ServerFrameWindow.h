@@ -1,7 +1,6 @@
 #pragma once
 
-#include <list>
-
+#include "BSLib/PointerList.h"
 #include "ServerFramework/Win32SizeRuler.h"
 
 namespace ServerFramework
@@ -43,7 +42,7 @@ enum
     SERVER_LOG_MAX_ITEMS    = 500,
 };
 
-typedef std::list<CServerChildWindowBase*> ServerChildWindowList;
+typedef CPointerList<CServerChildWindowBase> ServerChildWindowList;
 
 // Main window of a server module in window mode: monitor view, main view (architecture view
 // or an added view) and the log list, separated by two splitters.

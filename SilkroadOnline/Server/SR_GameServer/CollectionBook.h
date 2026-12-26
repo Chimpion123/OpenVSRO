@@ -2,8 +2,8 @@
 #include <winsock2.h>
 #include <windows.h>
 #include <list>
-#include <map>
 #include <vector>
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/GObjChar.h"
 
 // The collection book of the player (+0x22C0, 0x10 bytes; members in CollectionBook.cpp): the
@@ -11,7 +11,7 @@
 // data, NULL themes and bad slots are logged; several of them disconnect the player (reason 4).
 struct sThemeData;
 
-typedef std::map<DWORD, sThemeData*> CollectionBookThemeMap;
+typedef CPointerMap<DWORD, sThemeData> CollectionBookThemeMap;
 
 // CollectionBook.h: leaf helpers of the player's collection book (the theme / item code of
 // sub_69E030 "Can't find RefCollectionBook_Theme ID : %u"). The player's book is PC_BLOCK_22C0

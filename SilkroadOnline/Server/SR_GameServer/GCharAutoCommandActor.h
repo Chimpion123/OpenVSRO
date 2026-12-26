@@ -2,9 +2,9 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <list>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerList.h"
 
 class CGObj;
 
@@ -99,7 +99,7 @@ public:
     // The handler of a kind (thiscall; the command and the error out pointer). FALSE ends the
     // command.
     typedef BOOL (CGCharAutoCommandActor::*PFN_HANDLER)(sAutoCommand* pCmd, WORD* pwError);
-    typedef std::list<sAutoCommand*> CommandList;
+    typedef CPointerList<sAutoCommand> CommandList;
 
     // sub_4AC9F0 (__stdcall; the CGObjChar constructor)
     CGCharAutoCommandActor();

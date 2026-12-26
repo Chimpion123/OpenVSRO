@@ -1,9 +1,9 @@
 #pragma once
 
-#include <list>
 #include <map>
 #include <string>
 
+#include "BSLib/PointerList.h"
 #include "ServerFramework/WindowBase.h"
 
 namespace ServerFramework
@@ -88,7 +88,7 @@ public:
 public:
     std::map<UINT, std::string>         m_mapFieldText;     // +124
     BOOL                                m_bRequireAll;      // +136 empty field: message box
-    std::list<PROPERTY_DIALOG_TEXT*>    m_listPending;      // +140
+    CPointerList<PROPERTY_DIALOG_TEXT>  m_listPending;      // +140
 };
 
 BOOL CALLBACK CWin32Dialog_EnumChildProc_SetFont(HWND hWnd, LPARAM lParam);

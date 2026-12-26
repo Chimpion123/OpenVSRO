@@ -467,9 +467,9 @@ void GameWorldContextEX::Clear()
     m_fZ = 0.0f;
 }
 
-void GameWorldContextEX::AddInstanceData(std::list<CCharInstanceGameWorldData*>* pList)
+void GameWorldContextEX::AddInstanceData(CPointerList<CCharInstanceGameWorldData>* pList)
 {
-    for (std::list<CCharInstanceGameWorldData*>::iterator it = pList->begin();
+    for (CPointerList<CCharInstanceGameWorldData>::iterator it = pList->begin();
          it != pList->end(); ++it)
     {
         CCharInstanceGameWorldData* pData = *it;

@@ -1010,7 +1010,7 @@ void CPFileManager::ResetIoPos()
 void CPFileManager::ClearFreeSpaceMap()
 {
     m_bFreeMapDirty = TRUE;
-    for (std::map<DWORD, std::list<unsigned __int64>*>::iterator it = m_freeMap.begin();
+    for (CPointerMap<DWORD, std::list<unsigned __int64> >::iterator it = m_freeMap.begin();
          it != m_freeMap.end(); ++it)
     {
         if (it->second)
@@ -1023,7 +1023,7 @@ void CPFileManager::ClearFreeSpaceMap()
 void CPFileManager::AddFreeSpace(DWORD cb, unsigned __int64 qwPos)
 {
     std::list<unsigned __int64>* pPositions;
-    std::map<DWORD, std::list<unsigned __int64>*>::iterator it = m_freeMap.find(cb);
+    CPointerMap<DWORD, std::list<unsigned __int64> >::iterator it = m_freeMap.find(cb);
     if (it == m_freeMap.end())
     {
         pPositions = new std::list<unsigned __int64>;
@@ -1143,7 +1143,7 @@ unsigned __int64 CPFileManager::AllocateSpace(DWORD cb)
     if (m_bFreeMapDirty)
         RebuildFreeSpaceMap();
 
-    std::map<DWORD, std::list<unsigned __int64>*>::iterator it = m_freeMap.lower_bound(cb);
+    CPointerMap<DWORD, std::list<unsigned __int64> >::iterator it = m_freeMap.lower_bound(cb);
     if (it != m_freeMap.end())
     {
         const DWORD cbFree = it->first;

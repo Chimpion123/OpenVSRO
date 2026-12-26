@@ -2,11 +2,11 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <list>
-#include <map>
 #include <set>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 
 class CGObj;
 
@@ -68,7 +68,7 @@ public:
     // sub_56AD50 (list in eax, handler in edx): removes the handler; 0 when it is not there.
     BYTE Remove(sEventHandler* pHandler);
 
-    std::list<sEventHandler*>   m_listHandler;  // +04
+    CPointerList<sEventHandler> m_listHandler;  // +04
     BYTE                        m_bInUse;       // +10
 
     // 0xCE2328 (NULL, 0, 500, "CEventHandlerList"; the pool's constructor sub_56C190).
@@ -132,7 +132,7 @@ public:
     void* RaiseEventSingle(DWORD_PTR dwHandler, DWORD dwArg2, DWORD_PTR dwArg3);    // 0x56B5A0
 
     typedef std::set<sEventHandler*>                HandlerSet;
-    typedef std::map<DWORD, CEventHandlerList*>     ListMap;
+    typedef CPointerMap<DWORD, CEventHandlerList>   ListMap;
 
     BYTE        m_bInUse;           // +04
     BYTE        m_ab05[3];          // +05

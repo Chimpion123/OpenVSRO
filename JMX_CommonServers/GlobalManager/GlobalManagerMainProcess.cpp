@@ -531,7 +531,7 @@ void CGlobalManagerMainProcess::OnMsg_620C(CMsg*, DWORD dwRelayID, DWORD_PTR, CM
     *pMassive >> wShardID;
     *pMassive >> wCount;
     LogPrintf(0x2000001, "shard id(%d) count(%d)", wShardID, wCount);
-    std::map<WORD, CERT_SHARD*>::iterator itShard = g_mapCertShard.find(wShardID);
+    CPointerMap<WORD, CERT_SHARD>::iterator itShard = g_mapCertShard.find(wShardID);
     CERT_SHARD* pShard = itShard != g_mapCertShard.end() ? itShard->second : NULL;
     if (!pShard)
     {

@@ -106,7 +106,7 @@ int sEventHandler::CanRaise(int nEvent, CGObj* pObj, DWORD_PTR dwID, DWORD_PTR d
 // of CGObj::vf81 through sub_56B540).
 int CEventHandlerList::RaiseAll(CGObj* pObj, int nEvent, DWORD dwFilterID, DWORD_PTR dwArg)
 {
-    std::list<sEventHandler*>::iterator it = m_listHandler.begin();
+    CPointerList<sEventHandler>::iterator it = m_listHandler.begin();
     while (it != m_listHandler.end())
     {
         sEventHandler* pHandler = *it;
@@ -130,7 +130,7 @@ int CEventHandlerList::RaiseAll(CGObj* pObj, int nEvent, DWORD dwFilterID, DWORD
 INT_PTR CEventHandlerList::RaiseOne(CGObj* pObj, sEventHandler* pTarget, DWORD dwArg2,
                                     DWORD_PTR dwArg3)
 {
-    for (std::list<sEventHandler*>::iterator it = m_listHandler.begin();
+    for (CPointerList<sEventHandler>::iterator it = m_listHandler.begin();
          it != m_listHandler.end(); ++it)
     {
         sEventHandler* pHandler = *it;
@@ -157,7 +157,7 @@ void CEventHandlerList::Release()
 
 BYTE CEventHandlerList::Add(sEventHandler* pHandler)
 {
-    for (std::list<sEventHandler*>::iterator it = m_listHandler.begin();
+    for (CPointerList<sEventHandler>::iterator it = m_listHandler.begin();
          it != m_listHandler.end(); ++it)
     {
         if ((*it)->m_dwID == pHandler->m_dwID)
@@ -169,7 +169,7 @@ BYTE CEventHandlerList::Add(sEventHandler* pHandler)
 
 BYTE CEventHandlerList::Remove(sEventHandler* pHandler)
 {
-    for (std::list<sEventHandler*>::iterator it = m_listHandler.begin();
+    for (CPointerList<sEventHandler>::iterator it = m_listHandler.begin();
          it != m_listHandler.end(); ++it)
     {
         if (*it == pHandler)

@@ -2,8 +2,7 @@
 
 #ifdef SRO_CLIENT
 
-#include <map>
-
+#include "BSLib/PointerMap.h"
 #include "EngineCommon/AllocPool.h"
 
 // CMemPoolManager (IMemory.h, sro_client only; RTTI .?AVCMemPoolManager@@, vftable 0xE08E38 with
@@ -34,7 +33,7 @@ public:
 
 public:
     DWORD   m_nFlag;                                // +04 the flag of the pools it creates
-    std::map<size_t, CAllocPool*>   m_mapPool;      // +08 item size (nSize + 4) -> pool
+    CPointerMap<size_t, CAllocPool> m_mapPool;      // +08 item size (nSize + 4) -> pool
 };
 
 extern CMemPoolManager g_MemPoolManager;    // 0xED7CD8

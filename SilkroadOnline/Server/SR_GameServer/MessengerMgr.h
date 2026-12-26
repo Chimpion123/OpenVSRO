@@ -1,9 +1,9 @@
 #pragma once
 #include <winsock2.h>
 #include <windows.h>
-#include <map>
 #include <string>
 #include <vector>
+#include "BSLib/PointerMap.h"
 #include "BSNet/Msg.h"
 #include "ServerCommon/InstanceRecords.h"
 #include "SR_GameServer/TrainingCamp.h"
@@ -25,7 +25,7 @@ struct trs_sm_messengerjob;
 // The constructor / destructor (0x5D6230 / 0x5D6300) are SR_ShardManager's code; the slots and
 // the requests come with chunks 75 / 86 / 107.
 
-typedef std::map<DWORD, Friend*> FriendMap;       // FriendCharID -> friend
+typedef CPointerMap<DWORD, Friend> FriendMap;     // FriendCharID -> friend
 
 class CMessenger : public CMessengerCommon
 {
@@ -147,7 +147,7 @@ public:
 // formerly CManager_D6A998): the messengers of the logged-in players by JID. The constructor,
 // the destructor and the shard manager's messages come with later chunks.
 
-typedef std::map<DWORD, CMessenger*> MessengerMap;      // JID -> messenger
+typedef CPointerMap<DWORD, CMessenger> MessengerMap;    // JID -> messenger
 
 class CMessengerMgr : public CSingletonT<CMessengerMgr>
 {

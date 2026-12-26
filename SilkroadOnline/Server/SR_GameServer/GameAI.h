@@ -2,8 +2,8 @@
 
 #include <winsock2.h>
 #include <windows.h>
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
-#include <map>
 #include <vector>
 
 #include "BSLib/ChunkAllocator.h"
@@ -53,8 +53,8 @@ struct AI_TACTICS_GROUP
 class CGameAI : public CSingletonT<CGameAI>
 {
 public:
-    typedef std::map<DWORD, AI::CAIHive*>                       HiveMap;
-    typedef std::map<WORD, HiveMap*>                            WorldHiveMap;
+    typedef CPointerMap<DWORD, AI::CAIHive>                     HiveMap;
+    typedef CPointerMap<WORD, HiveMap>                          WorldHiveMap;
     typedef stdext::hash_map<DWORD, AI_TACTICS_GROUP*>          TacticsGroupMap;
 
     // sub_54AC20 (the static constructor of the object 0xCE1EC0): the registration, the members,
@@ -127,7 +127,7 @@ public:
     {
         AI::CTactics* pTactics = m_TacticsPool.Alloc();
         if (pTactics)
-            m_mapTactics.insert(std::map<DWORD, AI::CTactics*>::value_type(pTactics->GetID(),
+            m_mapTactics.insert(CPointerMap<DWORD, AI::CTactics>::value_type(pTactics->GetID(),
                                                                           pTactics));
         return pTactics;
     }
@@ -144,7 +144,7 @@ public:
     CChunkAllocatorST<CMsg>             m_MsgPool;              // +40 "AI::CMsg"
     AI::CRefClassFactory<AI::CAIMsg>    m_AIMsgFactory;         // +9C
     WorldHiveMap                        m_mapWorldHive;         // +118 by world ID
-    std::map<DWORD, AI::CTactics*>      m_mapTactics;           // +124 by tactics ID
+    CPointerMap<DWORD, AI::CTactics>    m_mapTactics;           // +124 by tactics ID
     std::vector<DWORD>                  m_vecDeleteTactics;     // +130
     TacticsGroupMap                     m_mapTacticsGroup;      // +140 by RefObjID
     DWORD                               m_dwLastUpdate;         // +168 the AI tick of the last pass

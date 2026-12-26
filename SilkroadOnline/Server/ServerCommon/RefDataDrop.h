@@ -2,10 +2,11 @@
 
 #include <windows.h>
 
-#include <list>
 #include <map>
 #include <string>
 #include <vector>
+
+#include "BSLib/PointerList.h"
 
 // The drop tables of the reference data (part of ServerCommon\ReferenceData.cpp of the
 // original): _RefDropGold, _RefDropOptLevelSel, the ten _RefDropClassSel_* tables,
@@ -232,7 +233,7 @@ struct ITEM_OPTION_BLOCK
 #endif
 };
 
-typedef std::list<CDBRecord*> CDBRecordList;    // as BSLib\DB\Database.h
+typedef CPointerList<CDBRecord> CDBRecordList;  // as BSLib\DB\Database.h
 
 class CRefDropData
 {
@@ -341,7 +342,7 @@ struct RefObjItemRange;
 
 // sub_725820 (__cdecl; sub_725990, sub_726020): the return scroll ITEM_ETC_SCROLL_RETURN_02 as a
 // new item record (Data 1) at the end of the list.
-void ItemDrop_AddReturnScroll(CDBTable* pTable, std::list<CDBRecord*>* pList);    // 0x725820
+void ItemDrop_AddReturnScroll(CDBTable* pTable, CPointerList<CDBRecord>* pList);  // 0x725820
 // sub_728EB0 (__thiscall block; sub_727590): 1 when the block gives no variance, else 0
 // (asserted).
 int ItemOptionBlock_CheckNoVariance(const ITEM_OPTION_BLOCK* pBlock);            // 0x728EB0

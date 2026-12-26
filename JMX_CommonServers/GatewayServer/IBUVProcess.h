@@ -7,6 +7,7 @@
 #include <string>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 #include "BSLib/SingletonT.h"
 #include "ServerFramework/ServerProcess.h"
 #include "CertifyParam.h"
@@ -183,7 +184,7 @@ public:
     void Remove(DWORD dwSessionID);
 
 public:
-    std::map<DWORD, sCertifyParam*> m_mapParam;         // +4
+    CPointerMap<DWORD, sCertifyParam> m_mapParam;       // +4
 };
 
 // 0x53B398 and 0x53B3F0

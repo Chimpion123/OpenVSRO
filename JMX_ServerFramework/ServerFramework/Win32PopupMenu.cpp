@@ -15,7 +15,7 @@ CWin32Control_PopupMenu::CWin32Control_PopupMenu()
 
 CWin32Control_PopupMenu::~CWin32Control_PopupMenu()
 {
-    for (std::list<CWin32Control_PopupMenu*>::iterator it = m_listSubMenu.begin();
+    for (CPointerList<CWin32Control_PopupMenu>::iterator it = m_listSubMenu.begin();
          it != m_listSubMenu.end(); ++it)
     {
         if (*it)

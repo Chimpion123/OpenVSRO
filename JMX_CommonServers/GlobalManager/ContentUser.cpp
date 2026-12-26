@@ -30,7 +30,7 @@ struct FRANCHISE_IP_ROW
 
 static CERT_SHARD* FindCertShard(WORD wShardID)
 {
-    std::map<WORD, CERT_SHARD*>::iterator it = g_mapCertShard.find(wShardID);
+    CPointerMap<WORD, CERT_SHARD>::iterator it = g_mapCertShard.find(wShardID);
     if (it == g_mapCertShard.end())
         return NULL;
     return it->second;

@@ -7,6 +7,8 @@
 #include <vector>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/InstanceItem.h"
 #include "SR_GameServer/PCClientConfig.h"
 #include "SR_GameServer/CoolTime.h"
@@ -203,12 +205,12 @@ struct PC_BLOCK_22C0
 
     // sub_69E1F0 (owner in eax, block in ecx, list pushed; CGObjPC::vf212): with an owner, the
     // owner set and Load; FALSE (the NULL owner) without one.
-    BOOL Init(CGObjPC* pOwner, std::list<CDBRecord*>* pList);
+    BOOL Init(CGObjPC* pOwner, CPointerList<CDBRecord>* pList);
     // sub_69E2D0 (__stdcall block, list): the CInstanceCollectionBook records of the player into
     // their themes (a theme of the reference data is made on its first record; a record of an
     // unknown theme or a slot beyond the theme's CompleteNum is logged and skipped), then the
     // records go back to table 0x37. FALSE for a NULL record or a theme that cannot be made.
-    BOOL Load(std::list<CDBRecord*>* pList);
+    BOOL Load(CPointerList<CDBRecord>* pList);
     // sub_69E210 (block in eax; CGObjPC::vf214, the destructor): owner 0, every theme released
     // (slot 0), the map emptied.
     void Release();
@@ -2124,7 +2126,7 @@ DWORD* SystemTime_Pack(const SYSTEMTIME* pTime, DWORD* pdwOut);
 
 // sub_4F89F0 (map in eax, key pushed; CGObjPC::vf309, CGameWorld_Siege::vf43, sub_4F2B50,
 // sub_6A7460, sub_6B5200, sub_6E3570, sub_6E4960): the value of the key, NULL without one.
-typedef std::map<DWORD, void*> DwordPtrMap;
+typedef CPointerMap<DWORD, void> DwordPtrMap;
 
 void* DwordPtrMap_Find(DwordPtrMap* pMap, DWORD dwKey);
 

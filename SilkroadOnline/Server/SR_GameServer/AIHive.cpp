@@ -86,7 +86,7 @@ int AI::CAIHive::Init(const RefHiveRow* pRef, WORD wWorldID, DWORD dwIndex)
     if (!m_mapNest.size())
         return 0;
     m_vecNest.reserve(m_mapNest.size());
-    for (std::map<DWORD, CNest*>::iterator it = m_mapNest.begin(); it != m_mapNest.end(); ++it)
+    for (CPointerMap<DWORD, CNest>::iterator it = m_mapNest.begin(); it != m_mapNest.end(); ++it)
         m_vecNest.push_back(it->second);
     m_apfnStep[0] = &CAIHive::SpawnNests;
     m_apfnStep[1] = &CAIHive::SpawnNestsOverwrite;
@@ -183,7 +183,7 @@ void AI::CAIHive::Update(AI_HIVE_SLOT* pSlot, WORD wWorldID, WORD wInstanceID)
 DWORD AI::CAIHive::GetNestMaxTotalCount()
 {
     DWORD dwTotal = 0;
-    for (std::map<DWORD, CNest*>::iterator it = m_mapNest.begin(); it != m_mapNest.end(); ++it)
+    for (CPointerMap<DWORD, CNest>::iterator it = m_mapNest.begin(); it != m_mapNest.end(); ++it)
         dwTotal += it->second->m_pRef->MaxTotalCount;
     return dwTotal;
 }
@@ -303,7 +303,7 @@ AI::CNest* AI::CAIHive::GetSlotValue()
 
 AI::CNest* AI::CAIHive::FindNest(DWORD dwNestID)
 {
-    std::map<DWORD, CNest*>::iterator it = m_mapNest.find(dwNestID);
+    CPointerMap<DWORD, CNest>::iterator it = m_mapNest.find(dwNestID);
     if (it == m_mapNest.end())
         return NULL;
     return it->second;

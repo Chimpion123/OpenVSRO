@@ -1,8 +1,9 @@
 #pragma once
 
-#include <list>
 #include <map>
 
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 #include "ServerFramework/ServerBody.h"
 #include "ServerFramework/ServerChildWindowBase.h"
 
@@ -15,13 +16,13 @@ struct ARCH_VIEW_ENTRY
     RECT                            rc;         // +0
     SERVER_BODY*                    pBody;      // +16
     DWORD                           dw20;       // +20 never set
-    std::list<ARCH_VIEW_ENTRY*>     listChild;  // +24 bodies certified by this one
+    CPointerList<ARCH_VIEW_ENTRY>   listChild;  // +24 bodies certified by this one
     // +36 resolved certifying body, or NULL for a root or unavailable parent.
     ARCH_VIEW_ENTRY*                pParent;
 };
 
 typedef std::map<WORD, ARCH_VIEW_ENTRY> ArchViewNodeMap;
-typedef std::map<DWORD, SERVER_CORD*>   ArchViewCordMap;
+typedef CPointerMap<DWORD, SERVER_CORD> ArchViewCordMap;
 
 enum
 {

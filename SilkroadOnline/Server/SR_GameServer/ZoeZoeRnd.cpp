@@ -10,6 +10,8 @@
 #include <map>
 #include <vector>
 #include "BSLib/BSDebug.h"
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 #include "BSNet/Msg.h"
 #include "ServerFramework/ServerDataExtern.h"   // LogPrintf
 #include "ServerCommon/ByteStream.h"
@@ -98,7 +100,7 @@ namespace
 
 typedef CGCharSkillBlock::ActionList SkillBlockList;
 
-typedef std::map<DWORD, Skill::sSkillMastery*> MasteryMap;
+typedef CPointerMap<DWORD, Skill::sSkillMastery> MasteryMap;
 
 typedef std::map<CGItem*, DWORD> SkillItemMap;     // the mapped type is not known yet
 
@@ -128,7 +130,7 @@ struct MasteryLevelGreater
 // Chunk 7c: the buffs of a hit character that answer the hit.
 
 
-typedef std::list<Skill::sTargetHitResult*> SkillHitList;
+typedef CPointerList<Skill::sTargetHitResult> SkillHitList;
 
 
 // The roll kinds (top byte of the flags of CGCharSkillBlock::Roll).
@@ -329,9 +331,9 @@ BOOL HasEquippedRequiredItems(CGObjChar* pChar, const RefSkill* pSkill)
 // sub_5A29E0 / sub_5A2B20 / sub_5A2BE0 (the list in edi; Release) and sub_597990 on the list
 // +0x28C: every element back to its pool, then the list is emptied.
 template <class T>
-void DeleteAllAndClear(std::list<T*>& list, void (*pfnDelete)(T**))
+void DeleteAllAndClear(CPointerList<T>& list, void (*pfnDelete)(T**))
 {
-    for (typename std::list<T*>::iterator it = list.begin(); it != list.end(); ++it)
+    for (typename CPointerList<T>::iterator it = list.begin(); it != list.end(); ++it)
         pfnDelete(&*it);
     list.clear();
 }
@@ -2671,7 +2673,7 @@ DWORD SkillArea_CollectSquad(CGObjChar* pCaster, CGObjChar* pTarget, const RefSk
     DWORD dwCount = (DWORD)pSquad->m_mapMember.size();
     if (!dwCount)
         return (DWORD)(DWORD_PTR)&pSquad->m_mapMember;
-    std::map<DWORD, AI::CTactics*>::iterator it = pSquad->m_mapMember.begin();
+    CPointerMap<DWORD, AI::CTactics>::iterator it = pSquad->m_mapMember.begin();
     for (DWORD n = 0; n < dwCount; ++n, ++it)
     {
         CGObjChar* pMember = it->second->m_pOwner;
@@ -3935,8 +3937,8 @@ void Skill::sSkillActorData::ApplyHitResult(CGObjChar* pCaster,
     if (pResult->byHit)
         pCaster->RollBeserkState(0, pResult->byHit);
 
-    std::list<Skill::sTargetHitResult*>& targets = pResult->listTarget;
-    for (std::list<Skill::sTargetHitResult*>::iterator it = targets.begin(); it != targets.end();
+    CPointerList<Skill::sTargetHitResult>& targets = pResult->listTarget;
+    for (CPointerList<Skill::sTargetHitResult>::iterator it = targets.begin(); it != targets.end();
          ++it)
     {
         Skill::sTargetHitResult* pHit = *it;
@@ -4811,7 +4813,7 @@ void Skill::sSkill::Release()
 void Skill::sTargetHitResult::ApplyStatus(CGObjChar* pTarget)
 {
     BOOL bAdded = FALSE;
-    for (std::list<sAbnormalStatus*>::iterator it = listStatus.begin(); it != listStatus.end();
+    for (CPointerList<sAbnormalStatus>::iterator it = listStatus.begin(); it != listStatus.end();
          ++it)
     {
         if (pTarget->m_AbnormalStatus.AddStatus(*it))
@@ -4864,7 +4866,7 @@ Skill::sTargetHitResult* Skill::sHitResult::NewTarget()
 // sub_597990
 void Skill::sHitResult::ClearTargets()
 {
-    for (std::list<sTargetHitResult*>::iterator it = listTarget.begin(); it != listTarget.end();
+    for (CPointerList<sTargetHitResult>::iterator it = listTarget.begin(); it != listTarget.end();
          ++it)
     {
         Skill::sTargetHitResult::Delete(&*it);
@@ -5700,7 +5702,7 @@ void SKILL_STATUS_RESIST::Query(int* pnItemSum, int* pnLevel, int* pnValue)
     *pnItemSum = 0;
     if (!mapByLevel.empty())
     {
-        std::map<DWORD, Skill::sSkillRecoveryStatus*>::iterator it = mapByLevel.end();
+        CPointerMap<DWORD, Skill::sSkillRecoveryStatus>::iterator it = mapByLevel.end();
         --it;
         *pnLevel = (int)it->first;
         it = mapByLevel.end();
@@ -5990,7 +5992,7 @@ void CGCharSkillBlock::AddReturnedHit(Skill::sTargetHitResult* pHit)
 void SKILL_STATUS_RESIST::Update(DWORD dwActionID, DWORD dwLevel, DWORD dwValue,
                                     BOOL bRemove)
 {
-    std::map<DWORD, Skill::sSkillRecoveryStatus*>::iterator it = mapByLevel.find(dwLevel);
+    CPointerMap<DWORD, Skill::sSkillRecoveryStatus>::iterator it = mapByLevel.find(dwLevel);
     if (!bRemove)
     {
         if (it == mapByLevel.end())
@@ -6115,7 +6117,7 @@ const RefSkill* CGCharSkillBlock::FindUsableSkill(DWORD dwSkillID)
 // sub_59D680
 Skill::sSkill* CGCharSkillBlock::FindLearnedSkill(DWORD dwSkillID)
 {
-    std::map<DWORD, Skill::sSkill*>::iterator it = m_mapSkill.find(dwSkillID);
+    CPointerMap<DWORD, Skill::sSkill>::iterator it = m_mapSkill.find(dwSkillID);
     if (it == m_mapSkill.end())
         return NULL;
     return it->second->byState != 2 ? it->second : NULL;
@@ -6359,7 +6361,7 @@ void CGCharSkillBlock::SendCastStart(Skill::sSkillActorData* pParams, WORD wStat
 // sub_59EAC0
 void CGCharSkillBlock::RemoveSkill(DWORD dwSkillID)
 {
-    std::map<DWORD, Skill::sSkill*>::iterator it = m_mapSkill.find(dwSkillID);
+    CPointerMap<DWORD, Skill::sSkill>::iterator it = m_mapSkill.find(dwSkillID);
     if (it == m_mapSkill.end())
         return;
     Skill::sSkill::Delete(&it->second);
@@ -6370,7 +6372,7 @@ void CGCharSkillBlock::RemoveSkill(DWORD dwSkillID)
 void CGCharSkillBlock::ResetDefaultSkills(CGObjChar* pChar)
 {
     // The skills still in the map go back to their pool before the map is emptied.
-    for (std::map<DWORD, Skill::sSkill*>::iterator itOld = m_mapSkill.begin();
+    for (CPointerMap<DWORD, Skill::sSkill>::iterator itOld = m_mapSkill.begin();
          itOld != m_mapSkill.end(); ++itOld)
         Skill::sSkill::Delete(&itOld->second);
     m_mapSkill.clear();
@@ -6445,7 +6447,7 @@ BOOL CGCharSkillBlock::LearnDefaultSkills(CGObjChar* pChar)
 // taken).
 void CGCharSkillBlock::AddHarmonySkills()
 {
-    for (std::list<RefSkill*>::iterator it = g_listHarmonySkill.begin();
+    for (CPointerList<RefSkill>::iterator it = g_listHarmonySkill.begin();
          it != g_listHarmonySkill.end(); ++it)
     {
         Skill::sSkill* pSkill = Skill::sSkill::New();
@@ -6507,7 +6509,7 @@ void CGCharSkillBlock::OnHeal(CGObjChar* pChar, const RefSkill* pSkill, int nAmo
     DWORD dwCount = (DWORD)pSquad->m_mapMember.size();
     std::vector<CGObjChar*> vecMember;
     vecMember.reserve(dwCount);
-    std::map<DWORD, AI::CTactics*>::iterator it = pSquad->m_mapMember.begin();
+    CPointerMap<DWORD, AI::CTactics>::iterator it = pSquad->m_mapMember.begin();
     for (DWORD n = 0; n < dwCount; ++n, ++it)
     {
         CGObjChar* pMember = it->second->m_pOwner;
@@ -6777,7 +6779,7 @@ WORD CGCharSkillBlock::CheckSkillWithdraw(BYTE byLevel, const char* pszCodeName,
     if (wResult != 0x7800)
         return wResult;
     DWORD dwGroupID = (DWORD)Row(pSkill)->GroupID;
-    for (std::map<DWORD, Skill::sSkill*>::iterator it = m_mapSkill.begin();
+    for (CPointerMap<DWORD, Skill::sSkill>::iterator it = m_mapSkill.begin();
          it != m_mapSkill.end(); ++it)
     {
         const RefSkill* pOther = it->second->pSkill;
@@ -6825,7 +6827,7 @@ WORD CGCharSkillBlock::CheckMasteryWithdraw(const char* pszCodeName, DWORD dwMas
         if (wResult != 0x7800)
             return wResult;
     }
-    for (std::map<DWORD, Skill::sSkill*>::iterator it = m_mapSkill.begin();
+    for (CPointerMap<DWORD, Skill::sSkill>::iterator it = m_mapSkill.begin();
          it != m_mapSkill.end(); ++it)
     {
         const RefSkill* pRow = Row(it->second->pSkill);
@@ -7397,7 +7399,7 @@ int CGCharSkillBlock::PreEngage(Skill::sSkillPreEngageData* pTargetBlock)
 // are walked as plain iterators.
 void CGCharSkillBlock::EngagePassiveSkills()
 {
-    for (std::map<DWORD, Skill::sSkill*>::iterator it = m_mapSkill.begin();
+    for (CPointerMap<DWORD, Skill::sSkill>::iterator it = m_mapSkill.begin();
          it != m_mapSkill.end(); ++it)
     {
         const RefSkill* pSkill = it->second->pSkill;
@@ -7453,7 +7455,7 @@ void CGCharSkillBlock::Update()
 {
     if (m_listParamStatus.size())
     {
-        for (std::list<Skill::sAfterEngageSkillActor*>::iterator it = m_listParamStatus.begin();
+        for (CPointerList<Skill::sAfterEngageSkillActor>::iterator it = m_listParamStatus.begin();
              it != m_listParamStatus.end();)
         {
             Skill::sAfterEngageSkillActor* pStatus = *it;
@@ -7470,7 +7472,7 @@ void CGCharSkillBlock::Update()
 
     if (m_listDamageReturn.size())
     {
-        for (std::list<Skill::sDamageReturnData*>::iterator it = m_listDamageReturn.begin();
+        for (CPointerList<Skill::sDamageReturnData>::iterator it = m_listDamageReturn.begin();
              it != m_listDamageReturn.end();)
         {
             Skill::sDamageReturnData* pData = *it;
@@ -7496,7 +7498,7 @@ void CGCharSkillBlock::Update()
 
     if (m_listReturnedHit.size())
     {
-        for (std::list<Skill::sTargetHitResult*>::iterator it = m_listReturnedHit.begin();
+        for (CPointerList<Skill::sTargetHitResult>::iterator it = m_listReturnedHit.begin();
              it != m_listReturnedHit.end();)
         {
             Skill::sTargetHitResult* pHit = *it;
@@ -7784,7 +7786,7 @@ void CGCharSkillBlock::Release()
 
     CDBRecordList listSkillRecord;
     CDBRecordList listMasteryRecord;
-    for (std::map<DWORD, Skill::sSkill*>::iterator it = m_mapSkill.begin();
+    for (CPointerMap<DWORD, Skill::sSkill>::iterator it = m_mapSkill.begin();
          it != m_mapSkill.end();)
     {
         Skill::sSkill* pSkill = it->second;
@@ -7938,7 +7940,7 @@ void CGCharSkillBlock::RebuildSkillLists()
     }
 
     m_vecSkillID.erase(m_vecSkillID.begin(), m_vecSkillID.end());
-    for (std::map<DWORD, Skill::sSkill*>::iterator it = m_mapSkill.begin();
+    for (CPointerMap<DWORD, Skill::sSkill>::iterator it = m_mapSkill.begin();
          it != m_mapSkill.end(); ++it)
     {
         Skill::sSkill* pLearned = it->second;

@@ -2,11 +2,11 @@
 
 #include <time.h>
 
-#include <map>
 #include <string>
 #include <vector>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/TrainingCampCommon.h"
 #include "SR_ShardManager/SocialExtern.h"
 #include "BSLib/SingletonT.h"
@@ -85,7 +85,7 @@ template <class TCamp, class TData>
 class CRegMatchMgr
 {
 public:
-    typedef std::map<DWORD, TData*> DataMap;
+    typedef CPointerMap<DWORD, TData> DataMap;
 
     // CRegMatchMgr_CTrainingCamp_TrainingCampRegData::ctor (0x45a840)
     explicit CRegMatchMgr(const char* pszPoolName)
@@ -221,7 +221,7 @@ public:
 // Manager
 
 typedef CRegMatchMgr<CTrainingCamp, TrainingCampRegData> TrainingCampRegMgr;
-typedef std::map<DWORD, CTrainingCamp*> TrainingCampCharMap;
+typedef CPointerMap<DWORD, CTrainingCamp> TrainingCampCharMap;
 
 class CTrainingCampManager : public CTrainingCampMgrCommon, public TrainingCampRegMgr,
                              public CSingletonT<CTrainingCampManager>

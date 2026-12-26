@@ -8,6 +8,7 @@
 #include <sql.h>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerMap.h"
 #include "BSLib/thread/Task.h"
 #include "BSNet/Msg.h"
 #include "Common/Framework/MassiveMsg.h"
@@ -96,7 +97,7 @@ struct SM_USER_RECORD
 };
 #pragma pack(pop)
 
-typedef std::map<DWORD, sServiceManagerUser*>   SMUserMap;
+typedef CPointerMap<DWORD, sServiceManagerUser> SMUserMap;
 typedef std::map<DWORD, SM_PATCH_TARGET>        SMPatchTargetMap;
 
 // Handler of an SMC request or of the answer to a relayed request. Requests come as pMsg (or

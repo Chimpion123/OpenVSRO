@@ -3,8 +3,8 @@
 #include <winsock2.h>
 #include <windows.h>
 
+#include "BSLib/PointerList.h"
 #include "BSLib/StdextHash.h"
-#include <list>
 #include <map>
 #include <vector>
 
@@ -62,7 +62,7 @@ class CGObjPC;
 // The members of later chunks keep their placeholders (Party_* / PartyManager_* with void* /
 // BYTE* parties in GObjPC_Party.h, GObjPC_Calls.h, GObjPC_Social.h, GObjCOS_Pet.h, ...).
 
-typedef std::list<sPartyMember*> PartyMemberList;
+typedef CPointerList<sPartyMember> PartyMemberList;
 
 // The party info CGObjPC::GetPartyInfo (slot 76) fills (packed: the vector sits at +0x11).
 #pragma pack(push, 1)
@@ -230,7 +230,7 @@ public:
     DWORD               m_dwMasterJID;      // +0C
     BYTE                m_byType;           // +10 bit 0: 8 members (else 4), bit 1: shared
     PartyMemberList     m_listMember;       // +14
-    std::list<void*>    m_list20;           // +20
+    CPointerList<void>  m_list20;           // +20
     DWORD               m_dwMaxLevel;       // +2C CountMembers
     DWORD               m_dwAvgLevel;       // +30
     PartyShareMap       m_mapShare;         // +34

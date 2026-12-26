@@ -2,9 +2,9 @@
 
 #include <windows.h>
 
-#include <map>
 #include <vector>
 
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/RefRecords.h"
 
 class CMsg;
@@ -84,5 +84,5 @@ public:
     // appends the changed ones (all of them with bForce) to vecChanged; returns its size.
     int UpdateAll(std::vector<CClimate*>& vecChanged, bool bForce);
 
-    std::map<DWORD, CClimate*>  m_mapClimate;           // +4
+    CPointerMap<DWORD, CClimate>  m_mapClimate;         // +4
 };

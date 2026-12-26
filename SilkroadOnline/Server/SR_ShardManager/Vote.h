@@ -1,9 +1,9 @@
 #pragma once
 
-#include <map>
 #include <vector>
 
 #include "BSLib/IDPool.h"
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/PoolObject.h"
 #include "SR_ShardManager/SocialExtern.h"
 #include "BSLib/SingletonT.h"
@@ -50,7 +50,7 @@ public:
     static CChunkAllocatorST<CVoteResult> s_Pool;
 };
 
-typedef std::map<DWORD, CVoteResult*> VoteResultMap;
+typedef CPointerMap<DWORD, CVoteResult> VoteResultMap;
 
 // A vote (0x50 bytes, pooled).
 class CVote
@@ -120,7 +120,7 @@ public:
     static void NotifyResult(DWORD dwVoteID, BYTE byResult, DWORD dwWinner); // 0x4621E0
 };
 
-typedef std::map<DWORD, CVote*> VoteMap;
+typedef CPointerMap<DWORD, CVote> VoteMap;
 
 class CVoteManager : public CSingletonT<CVoteManager>
 {

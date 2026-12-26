@@ -4,9 +4,9 @@
 #include <string.h>
 
 #include "BSLib/BSDebug.h"
+#include "BSLib/PointerMap.h"
 #include <winsock2.h>
 #include <list>
-#include <map>
 #include <vector>
 #include "BSLib/ChunkAllocator.h"
 #include "ServerCommon/GameWorldCommon.h"
@@ -73,9 +73,9 @@ struct sGameWorldCreateParam;
 class CGameWorldMgr : public CSingletonT<CGameWorldMgr>
 {
 public:
-    typedef std::map<DWORD, CGameWorld*> WorldMap;                          // +0x04
+    typedef CPointerMap<DWORD, CGameWorld> WorldMap;                        // +0x04
     typedef stdext::hash_map<std::string, CGameWorld*> WorldByCodeNameMap;  // +0x10
-    typedef std::map<DWORD, void*> WorldMap48;                              // +0x48
+    typedef CPointerMap<DWORD, void> WorldMap48;                            // +0x48
 
     CGameWorldMgr();                                        // sub_5F5950
     virtual ~CGameWorldMgr();                               // sub_5F5AC0 (chunk 75)

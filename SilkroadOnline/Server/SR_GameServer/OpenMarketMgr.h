@@ -2,11 +2,11 @@
 #include <winsock2.h>
 #include <windows.h>
 #include <sqltypes.h>
-#include <list>
-#include <map>
 #include <set>
 #include <string>
 #include <vector>
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/OpenMarketAgent.h"
 #include "BSLib/SingletonT.h"
 
@@ -27,8 +27,8 @@ class CMsg;
 class COpenMarketMgr : public CSingletonT<COpenMarketMgr>
 {
 public:
-    typedef std::map<DWORD, OpenMarketContext*> ContextMap;
-    typedef std::list<openmarket_goods*> GoodsList;
+    typedef CPointerMap<DWORD, OpenMarketContext> ContextMap;
+    typedef CPointerList<openmarket_goods> GoodsList;
 
     // sub_478E30 (the static initializer of 0xCCEE0C)
     COpenMarketMgr();

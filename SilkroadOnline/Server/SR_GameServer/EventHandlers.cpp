@@ -1,3 +1,4 @@
+#include "BSLib/PointerMap.h"
 #include "SR_GameServer/GObj.h"
 #include "SR_GameServer/GObjMob.h"
 
@@ -31,7 +32,7 @@ extern CEventHandlers* g_pGlobalEventHandlers;
 namespace
 {
 
-typedef std::map<DWORD, const BYTE*> RefByIDMap;
+typedef CPointerMap<DWORD, const BYTE> RefByIDMap;
 
 typedef std::multimap<DWORD, const BYTE*> RefByIDMultiMap;
 

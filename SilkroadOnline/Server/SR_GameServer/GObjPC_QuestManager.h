@@ -8,6 +8,8 @@
 #include <vector>
 
 #include "BSLib/ChunkAllocator.h"
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 
 class CByteStream;
 class CGObjPC;
@@ -25,7 +27,7 @@ struct sQuestContents;
 
 // The containers of the packed records, instantiated here with the default packing (a class
 // template is laid out with the packing in effect where it is first instantiated).
-static_assert(sizeof(std::map<BYTE, sQuestContents*>) != 0, "instantiated here: default packing");
+static_assert(sizeof(CPointerMap<BYTE, sQuestContents>) != 0, "instantiated here: default packing");
 static_assert(sizeof(std::vector<DWORD>) != 0, "instantiated here: default packing");
 static_assert(sizeof(std::string) != 0, "instantiated here: default packing");
 
@@ -65,7 +67,7 @@ struct sQuestContents
 // (GObjPC_Requests.h).
 struct sQuestManagerData
 {
-    typedef std::map<BYTE, sQuestContents*> ContentsMap;
+    typedef CPointerMap<BYTE, sQuestContents> ContentsMap;
 
     // sub_56EFB0 (the pool's block constructor): the containers, +99 = 0, then Reset.
     sQuestManagerData();
@@ -170,10 +172,10 @@ struct sEventResult
 class CGObjPC_QuestManager
 {
 public:
-    typedef std::map<DWORD, sQuestManagerData*> QuestMap;
-    typedef std::list<sQuestManagerData*>       QuestList;
-    typedef std::map<DWORD, sEventData*>        EventDataMap;
-    typedef std::map<DWORD, sEventResult*>      EventResultMap;
+    typedef CPointerMap<DWORD, sQuestManagerData> QuestMap;
+    typedef CPointerList<sQuestManagerData>     QuestList;
+    typedef CPointerMap<DWORD, sEventData>      EventDataMap;
+    typedef CPointerMap<DWORD, sEventResult>    EventResultMap;
     typedef std::map<std::string, DWORD>        NpcBlockMap;
     typedef std::map<DWORD, DWORD>              InsDungeonMap;
 

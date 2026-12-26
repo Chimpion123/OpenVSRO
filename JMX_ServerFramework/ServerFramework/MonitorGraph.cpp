@@ -5,6 +5,7 @@
 #include <string>
 
 #include "BSLib/BSDebug.h"
+#include "BSLib/PointerMap.h"
 #include "BSLib/thread/SynchObject.h"
 #include "BSNet/IBSNet.h"
 #include "Common/Framework/MassiveMsg.h"
@@ -20,7 +21,7 @@ ServerFramework::CServerMoniterView* g_pMonitorGraphView = NULL;
 namespace
 {
 
-typedef std::map<DWORD, MONITOR_COUNTER*> CounterMap;
+typedef CPointerMap<DWORD, MONITOR_COUNTER> CounterMap;
 
 CounterMap          s_mapCounter;       // 0x53B878
 CCriticalSectionBS  s_csCounter;        // 0x53B884

@@ -325,14 +325,14 @@ void RefPackageItem::ValidateCost(const RefPricePolicyOfItem& policy)
 // Lookups by country and code name
 
 template <class T>
-static T* RefShop_FindByCodeName(std::map<int, std::map<std::string, T*>*>& index,
+static T* RefShop_FindByCodeName(CPointerMap<int, CPointerMap<std::string, T> >& index,
                                  const std::string& strCodeName, int nCountry)
 {
-    typename std::map<int, std::map<std::string, T*>*>::iterator it = index.find(nCountry);
+    typename CPointerMap<int, CPointerMap<std::string, T> >::iterator it = index.find(nCountry);
     if (it == index.end())
         return NULL;
-    std::map<std::string, T*>* pByCodeName = it->second;
-    typename std::map<std::string, T*>::iterator itRow = pByCodeName->find(strCodeName);
+    CPointerMap<std::string, T>* pByCodeName = it->second;
+    typename CPointerMap<std::string, T>::iterator itRow = pByCodeName->find(strCodeName);
     if (itRow == pByCodeName->end())
         return NULL;
     return itRow->second;
@@ -340,22 +340,22 @@ static T* RefShop_FindByCodeName(std::map<int, std::map<std::string, T*>*>& inde
 
 // The code name map of a country, created when there is none yet.
 template <class T>
-static std::map<std::string, T*>* RefShop_GetCodeNameMap(
-    std::map<int, std::map<std::string, T*>*>& index, int nCountry)
+static CPointerMap<std::string, T>* RefShop_GetCodeNameMap(
+    CPointerMap<int, CPointerMap<std::string, T> >& index, int nCountry)
 {
-    typename std::map<int, std::map<std::string, T*>*>::iterator it = index.find(nCountry);
+    typename CPointerMap<int, CPointerMap<std::string, T> >::iterator it = index.find(nCountry);
     if (it != index.end())
         return it->second;
-    std::map<std::string, T*>* pByCodeName = new std::map<std::string, T*>;
+    CPointerMap<std::string, T>* pByCodeName = new CPointerMap<std::string, T>;
     index.insert(std::make_pair(nCountry, pByCodeName));
     return pByCodeName;
 }
 
 // A code name that is already there asserts; the first row keeps it.
 template <class T>
-static void RefShop_IndexByCodeName(std::map<int, std::map<std::string, T*>*>& index, T* pRow)
+static void RefShop_IndexByCodeName(CPointerMap<int, CPointerMap<std::string, T> >& index, T* pRow)
 {
-    std::map<std::string, T*>* pByCodeName = RefShop_GetCodeNameMap(index, (int)pRow->Country);
+    CPointerMap<std::string, T>* pByCodeName = RefShop_GetCodeNameMap(index, (int)pRow->Country);
     if (pByCodeName->find(pRow->CodeName128) != pByCodeName->end())
         BSAssertFail();
     pByCodeName->insert(std::make_pair(pRow->CodeName128, pRow));
@@ -1014,9 +1014,9 @@ int CRefInstanceGenerator::LoadShopTabAndGoods(CDBRecStream* pRecord, int nTable
             return 0;
         if (!dwKey)
             return 1;
-        std::map<std::string, RefShopTabGroup*>* pByCodeName =
+        CPointerMap<std::string, RefShopTabGroup>* pByCodeName =
             RefShop_GetCodeNameMap(pData->m_mapShopTabGroupByCodeName, (int)pRow->Country);
-        std::map<std::string, RefShopTabGroup*>::iterator it =
+        CPointerMap<std::string, RefShopTabGroup>::iterator it =
             pByCodeName->find(pRow->RefTabGroupCodeName);
         if (it == pByCodeName->end())
             BSAssertFail();

@@ -4,9 +4,8 @@
 #include <string.h>
 #include <strsafe.h>
 
-#include <map>
-
 #include "BSLib/BSDebug.h"
+#include "BSLib/PointerMap.h"
 #include "BSLib/Util/DateTimeUtil.h"        // GM_GetLocalTimestamp
 #include "BSNet/IBSNet.h"
 #include "BSNet/Msg.h"
@@ -1026,7 +1025,7 @@ BOOL CTrainingCampManager::Load()
     m_pBoardMsg->SetOpcode(0xFFFF);
     if (!CTrainingCampMgrCommon::Load() || !PostHonorRankQuery())
         return FALSE;
-    for (std::map<DWORD, void*>::iterator it = m_mapCampByID.begin(); it != m_mapCampByID.end();
+    for (CPointerMap<DWORD, void>::iterator it = m_mapCampByID.begin(); it != m_mapCampByID.end();
          ++it)
     {
         CTrainingCampCommon* pCamp = (CTrainingCampCommon*)it->second;
@@ -1048,7 +1047,7 @@ void CTrainingCampManager::Clear()
         m_pBoardMsg = NULL;
     }
     m_mapCampByChar.clear();
-    for (std::map<DWORD, void*>::iterator it = m_mapCampByID.begin(); it != m_mapCampByID.end();
+    for (CPointerMap<DWORD, void>::iterator it = m_mapCampByID.begin(); it != m_mapCampByID.end();
          ++it)
     {
         CTrainingCamp* pCamp = static_cast<CTrainingCamp*>(it->second);
@@ -1096,7 +1095,7 @@ CTrainingCampCommon* CTrainingCampManager::AddCamp(CInstanceTrainingCamp* pCamp)
     // 0x5A2090 (named STL_tree_LowerBound_3 in the database) is a find.
     if (m_mapCampByID.find(pCamp->ID) != m_mapCampByID.end())
         BSAssertFail();
-    m_mapCampByID.insert(std::map<DWORD, void*>::value_type(pCamp->ID, pNew));
+    m_mapCampByID.insert(CPointerMap<DWORD, void>::value_type(pCamp->ID, pNew));
     return pNew;
 }
 
@@ -1296,7 +1295,7 @@ void CTrainingCampManager::OnMemberValueChanged(CMsg* pMsg)
 void CTrainingCampManager::OnCampDisbanded(CMsg* pMsg)
 {
     DWORD dwCampID = pMsg->ReadForwardOnly<DWORD>();
-    std::map<DWORD, void*>::iterator itCamp = m_mapCampByID.find(dwCampID);
+    CPointerMap<DWORD, void>::iterator itCamp = m_mapCampByID.find(dwCampID);
     if (itCamp == m_mapCampByID.end())
         return;
     CTrainingCamp* pCamp = (CTrainingCamp*)itCamp->second;
@@ -2390,8 +2389,8 @@ void CTrainingCamp::SetHonorRank(BYTE byRank)
 // checked iterators are walked as plain iterators.
 void CTrainingCampManager::UpdateHonorRanks(CDBRecordList* pList)
 {
-    std::map<DWORD, CTrainingCampCommon*> mapRanked;
-    for (std::map<DWORD, void*>::iterator it = m_mapCampByID.begin(); it != m_mapCampByID.end();
+    CPointerMap<DWORD, CTrainingCampCommon> mapRanked;
+    for (CPointerMap<DWORD, void>::iterator it = m_mapCampByID.begin(); it != m_mapCampByID.end();
          ++it)
     {
         CTrainingCampCommon* pCamp = (CTrainingCampCommon*)it->second;
@@ -2403,12 +2402,12 @@ void CTrainingCampManager::UpdateHonorRanks(CDBRecordList* pList)
         CInstanceTrainingCampHonorRank* pRank = (CInstanceTrainingCampHonorRank*)*it;
         DWORD dwCampID = (DWORD)pRank->CampID;
         BYTE byRank = pRank->Rank;
-        std::map<DWORD, CTrainingCampCommon*>::iterator itRanked = mapRanked.find(dwCampID);
+        CPointerMap<DWORD, CTrainingCampCommon>::iterator itRanked = mapRanked.find(dwCampID);
         if (itRanked == mapRanked.end())
         {
             if (dwCampID)
             {
-                std::map<DWORD, void*>::iterator itCamp = m_mapCampByID.find(dwCampID);
+                CPointerMap<DWORD, void>::iterator itCamp = m_mapCampByID.find(dwCampID);
                 if (itCamp != m_mapCampByID.end() && itCamp->second)
                     static_cast<CTrainingCamp*>((CTrainingCampCommon*)itCamp->second)
                         ->SetHonorRank(byRank);
@@ -2422,7 +2421,7 @@ void CTrainingCampManager::UpdateHonorRanks(CDBRecordList* pList)
             mapRanked.erase(itRanked);
         }
     }
-    for (std::map<DWORD, CTrainingCampCommon*>::iterator it = mapRanked.begin();
+    for (CPointerMap<DWORD, CTrainingCampCommon>::iterator it = mapRanked.begin();
          it != mapRanked.end(); ++it)
     {
         CTrainingCampCommon* pCamp = it->second;

@@ -10,8 +10,8 @@ CertDataSettingList*    g_pCertDataSettingList = NULL;
 CertDataGroupIPList*    g_pCertDataGroupIPList = NULL;
 
 stdext::hash_map<BYTE, PrivIPSet*>      g_hmapPrivIP;
-std::map<DWORD, CERT_DATA_SETTING*>     g_mapCertDataSetting;
-std::map<BYTE, CERT_DATA_GROUP*>        g_mapCertDataGroup;
+CPointerMap<DWORD, CERT_DATA_SETTING>   g_mapCertDataSetting;
+CPointerMap<BYTE, CERT_DATA_GROUP>      g_mapCertDataGroup;
 CCriticalSectionBS                      g_csCertData;
 
 template <class T>
@@ -178,7 +178,7 @@ DWORD CertData_GetIgnoreShardMaxUserValue()
 CERT_DATA_SETTING* CertData_FindSettingLocked(DWORD dwID)
 {
     CSingleLockBS lock(&g_csCertData, TRUE);
-    std::map<DWORD, CERT_DATA_SETTING*>::iterator it = g_mapCertDataSetting.find(dwID);
+    CPointerMap<DWORD, CERT_DATA_SETTING>::iterator it = g_mapCertDataSetting.find(dwID);
     if (it == g_mapCertDataSetting.end())
         return NULL;
     return it->second;
@@ -188,7 +188,7 @@ CERT_DATA_SETTING* CertData_FindSettingLocked(DWORD dwID)
 CERT_DATA_GROUP* CertData_FindGroupLocked(BYTE byID)
 {
     CSingleLockBS lock(&g_csCertData, TRUE);
-    std::map<BYTE, CERT_DATA_GROUP*>::iterator it = g_mapCertDataGroup.find(byID);
+    CPointerMap<BYTE, CERT_DATA_GROUP>::iterator it = g_mapCertDataGroup.find(byID);
     if (it == g_mapCertDataGroup.end())
         return NULL;
     return it->second;

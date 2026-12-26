@@ -237,7 +237,7 @@ void CClimateManager::AddClimate(RefClimateData* pRef)
 
 void CClimateManager::Clear()
 {
-    for (std::map<DWORD, CClimate*>::iterator it = m_mapClimate.begin();
+    for (CPointerMap<DWORD, CClimate>::iterator it = m_mapClimate.begin();
          it != m_mapClimate.end(); ++it)
     {
         if (it->second)
@@ -251,7 +251,7 @@ int CClimateManager::UpdateAll(std::vector<CClimate*>& vecChanged, bool bForce)
     if (vecChanged.size())
         BSAssertFail();
     g_dwClimateTick = GetTickCount();
-    for (std::map<DWORD, CClimate*>::iterator it = m_mapClimate.begin();
+    for (CPointerMap<DWORD, CClimate>::iterator it = m_mapClimate.begin();
          it != m_mapClimate.end(); ++it)
     {
         CClimate* pClimate = it->second;

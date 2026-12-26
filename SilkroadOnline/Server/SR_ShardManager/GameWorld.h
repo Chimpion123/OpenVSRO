@@ -2,11 +2,12 @@
 
 #include <windows.h>
 
-#include <list>
 #include <map>
 #include <string>
 #include <vector>
 
+#include "BSLib/PointerList.h"
+#include "BSLib/PointerMap.h"
 #include "ServerCommon/GameWorldCommon.h"
 #include "ServerCommon/RefRecords.h"
 #include "SR_ShardManager/ShardExtern.h"
@@ -36,7 +37,7 @@ struct GameWorldReservation
 struct GameWorldLayer
 {
 public:
-    typedef std::map<DWORD, CUser*>                 MemberMap;
+    typedef CPointerMap<DWORD, CUser>               MemberMap;
     typedef std::map<DWORD, GameWorldReservation>   ReservationMap;
 
     GameWorldLayer(WORD wLayerID);                      // 0x658190
@@ -120,7 +121,7 @@ public:
     RefGameWorld*                               m_pRef;             // +4
     std::vector<RefInstanceWorldStartPosData*>  m_vecStartPos;      // +8
     std::vector<GameWorldLayer*>                m_vecLayer;         // +18
-    std::list<GameWorldLayer*>                  m_listFree;         // +28
+    CPointerList<GameWorldLayer>                m_listFree;         // +28
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -129,7 +130,7 @@ public:
 class CGameWorldMgr : public CSingletonT<CGameWorldMgr>
 {
 public:
-    typedef std::map<DWORD, CGameWorld*>            WorldMap;
+    typedef CPointerMap<DWORD, CGameWorld>          WorldMap;
     typedef std::map<DWORD, DWORD>                  InstanceMap;
     typedef std::map<DWORD, GameWorldReservation>   ReservationMap;
 

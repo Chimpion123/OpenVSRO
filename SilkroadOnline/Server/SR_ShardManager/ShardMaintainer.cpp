@@ -262,7 +262,7 @@ void CShardMaintainer::RebucketHourMap()
 
 void CShardMaintainer::FlushDeleteList()
 {
-    for (std::list<DeletedChar*>::iterator it = m_listDelete.begin();
+    for (CPointerList<DeletedChar>::iterator it = m_listDelete.begin();
          it != m_listDelete.end(); ++it)
     {
         DeletedChar* pEntry = *it;

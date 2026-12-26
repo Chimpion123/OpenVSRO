@@ -1,9 +1,9 @@
 #pragma once
 
 #include <windows.h>
+#include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"
 #include <list>
-#include <map>
 
 #include "BSLib/thread/SynchObject.h"
 #include "Common/Framework/MassiveMsg.h"
@@ -48,8 +48,8 @@ extern CertDataSettingList*     g_pCertDataSettingList;     // 0x4F9CEC
 extern CertDataGroupIPList*     g_pCertDataGroupIPList;     // 0x4F9CF0
 
 extern stdext::hash_map<BYTE, PrivIPSet*>       g_hmapPrivIP;           // 0x53B934
-extern std::map<DWORD, CERT_DATA_SETTING*>      g_mapCertDataSetting;   // 0x53B958
-extern std::map<BYTE, CERT_DATA_GROUP*>         g_mapCertDataGroup;     // 0x53B964
+extern CPointerMap<DWORD, CERT_DATA_SETTING>    g_mapCertDataSetting;   // 0x53B958
+extern CPointerMap<BYTE, CERT_DATA_GROUP>       g_mapCertDataGroup;     // 0x53B964
 extern CCriticalSectionBS                       g_csCertData;           // 0x53B970
 
 // Frees the three lists, the maps and the address sets.

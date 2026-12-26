@@ -1,5 +1,6 @@
 #include "SR_GameServer/GameTime.h"
 
+#include "BSLib/PointerMap.h"
 #include "BSLib/Util/TimeSpan.h"
 #include "BSNet/Msg.h"
 
@@ -74,7 +75,7 @@ void LoadClampedRate(const char* pszName, float& fValue, float fLimit)
         fValue = fLimit;
 }
 
-typedef std::map<DWORD, const BYTE*> RefByIDMap;
+typedef CPointerMap<DWORD, const BYTE> RefByIDMap;
 
 typedef stdext::hash_map<std::string, const BYTE*> RefByNameMap;
 

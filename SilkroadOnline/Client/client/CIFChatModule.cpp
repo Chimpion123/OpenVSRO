@@ -31,7 +31,7 @@ class CStringCheck;
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifchatmodule.txt";
+    const char* const s_szCIFChatModuleLayout = "resinfo\\ifchatmodule.txt";
 
     const UINT  CHAR_ENTER   = 13;
     const UINT  CHAR_ESCAPE  = 27;
@@ -115,7 +115,7 @@ void* CIFChatModule::GetSharedDispatchMetadata()
 char CIFChatModule::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFChatModuleLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
 
     CIFTextBox* pChat = static_cast<CIFTextBox*>(m_resource.FindValueByKey(CONTROL_CHAT, true));

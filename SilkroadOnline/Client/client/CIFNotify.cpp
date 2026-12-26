@@ -13,7 +13,7 @@ SGWndRuntimeClass g_CIFNotifyRuntimeClass("CIFNotify", CIFNotify::CreateObject, 
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifnotify.txt";
+    const char* const s_szCIFNotifyLayout = "resinfo\\ifnotify.txt";
     const DWORD INITIAL_TIME     = 1000;   // ms (ctor)
     const DWORD SHOW_TIME        = 7000;   // ms a notice stays up
     const DWORD FADE_TIME        = 2000;   // ms of fading at the end
@@ -70,7 +70,7 @@ INT_PTR CIFNotify::GetClassMetadataValue()
 // slot 10 (0x7B3FE0)
 char CIFNotify::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFNotifyLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pText = static_cast<CIFStatic*>(m_resource.FindValueByKey(CONTROL_TEXT, true));
     LoadEdgeTextures(LString("interface\\ifcommon\\com_notice_edge2.ddj"),

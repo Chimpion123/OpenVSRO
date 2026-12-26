@@ -103,10 +103,7 @@ BOOL CMsgPool::AllocItemBlock()
             NetEngineLog(0x2000000, "CChunkAllocatorMT_For_CMsg::AllocItemBlock() Failed");
             return FALSE;
         }
-        m_Blocks.push_back(pBlock);
-        for (int i = 0; i < m_nItemsPerBlock; ++i)
-            m_FreeQue.Push(&pBlock[i]);
-        m_nCapacity = m_nItemsPerBlock * (DWORD)m_Blocks.size();
+        AddBlock(pBlock, sizeof(CMsg));
         return TRUE;
     }
     catch (...)
@@ -147,8 +144,7 @@ void CMsgPool::WriteAllocatorExceptionLog()
 
 CMsg* CMsgPool::AllocFromFreeQueue()
 {
-    CMsg* pMsg;
-    m_FreeQue.Pop(pMsg);
+    CMsg* pMsg = static_cast<CMsg*>(TakeFreeItem());
     if (!pMsg)
         return NULL;
 
@@ -157,7 +153,7 @@ CMsg* CMsgPool::AllocFromFreeQueue()
         // AgentServer 0x46fcc0
         NetEngineLog(0x2000001, "someone try to allocate msg which is already in use !!! [0x%x]",
                      *pMsg->m_pOpcode);
-        m_FreeQue.Pop(pMsg);
+        pMsg = static_cast<CMsg*>(TakeFreeItem());
         if (!pMsg)
             return NULL;
     }

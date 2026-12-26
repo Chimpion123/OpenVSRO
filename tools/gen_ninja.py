@@ -2,7 +2,7 @@ r"""Writes the Ninja build file of targets.py, and runs it (the back end of buil
 
     python -I tools\gen_ninja.py [NAME=VALUE ...]
         writes <OUT>\build.ninja and <OUT>\compile_commands.json for that configuration:
-        build\build.ninja, with FAST=1 build\fast\build.ninja (OPTIONS of targets.py)
+        build\build.ninja, with NO_UI=1 build\noui\build.ninja (OPTIONS of targets.py)
     python -I tools\gen_ninja.py --build [NAME=VALUE ...] [target ...]
         what build.cmd runs: "clean" deletes the configuration's output folder; the build file
         is written when it is missing or was written with other options; then
@@ -32,6 +32,8 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from unity import Names, groups as unity_groups     # noqa: E402
 TARGETS = 'targets.py'
 NINJA = os.path.join('toolchain', 'ninja', 'ninja.exe')
 PCH_MIN_SOURCES = 6   # fewer C++ sources than this do not pay for a precompiled header
@@ -86,6 +88,9 @@ class Builder:
         self.aliases = {}    # name -> [targets]
         self.compiles = []   # (source, object, command without /showIncludes)
         self.pch = None      # (header, source) of the precompiled header, None: no PCH
+        self.unity = False   # compiler(..., unity=True) compiles its sources in groups
+        self.names = Names(ROOT, 'build\\unity_names.json')   # tools\unity.py
+        self.unity_files = {}   # path -> text of the generated unity files
         self.pch_sets = {}   # the flags of a compiler -> its C++ objects (finish_pch)
 
     def _add(self, output, edge):
@@ -99,8 +104,42 @@ class Builder:
         self.order.append(output)
         return True
 
-    def compiler(self, flags, obj, folders=None, pch=True):
-        flags = list(flags)
+    def compiler(self, flags, obj, folders=None, pch=True, defines=(),
+                 unity=False, alone=()):
+        base = tuple(flags)
+        flags = list(flags) + list(defines)
+
+        def pch_kind(src):
+            """What the sources of one unity file have in common, None: compiled on its own."""
+            if not src.lower().endswith('.cpp') or src in alone:
+                return None
+            return (pch(src) if callable(pch) else pch) or None
+
+        def compile_unity(sources):
+            objs = []
+            for group in unity_groups(self.names, ROOT, sources, pch_kind):
+                if len(group) == 1:
+                    objs += compile_(group)
+                    continue
+                stem = os.path.splitext(os.path.basename(group[0]))[0]
+                src = '%s\\unity\\%s\\%s_%d.cpp' % (
+                    self.out, os.path.relpath(obj, self.out + '\\obj'), stem, len(group))
+                src = src.replace('\\.\\', '\\')
+                odir = obj + '\\unity'
+                out = '%s\\%s.obj' % (odir, os.path.splitext(os.path.basename(src))[0])
+                self.unity_files[src] = ''.join('#include "%s"\n' % s.replace('\\', '/')
+                                                for s in group)
+                cmd = ' '.join(['cl'] + flags)
+                if self._add(out, {'kind': 'cc', 'out': out, 'ins': [src], 'cmd': '%s /Fo%s /Fd%s\\'
+                                   ' /showIncludes %s' % (cmd, out, odir, src)}):
+                    for s in group:
+                        self.compiles.append((s, out, cmd + ' ' + s))
+                    use = pch(group[0]) if callable(pch) else pch
+                    if self.pch:
+                        key = (base,) + (self.pch if use is True else use)
+                        self.pch_sets.setdefault(key, []).extend([out] * len(group))
+                objs.append(out)
+            return objs
 
         def compile_(sources):
             objs = []
@@ -121,15 +160,16 @@ class Builder:
                     self.compiles.append((src, out, cmd + ' ' + src))
                     use = pch(src) if callable(pch) else pch
                     if use and self.pch and name.lower().endswith('.cpp'):
-                        key = (tuple(flags),) + (self.pch if use is True else use)
+                        key = (base,) + (self.pch if use is True else use)
                         self.pch_sets.setdefault(key, []).append(out)
                 objs.append(out)
             return objs
-        return compile_
+        return compile_unity if unity and self.unity else compile_
 
     def finish_pch(self):
         """One precompiled header for every set of compiler flags that enough C++ sources use (a
-        PCH is only valid for the flags and defines it was made with). The object cl writes along
+        PCH is only valid for the flags and defines it was made with; the "defines" of a compiler
+        are the ones no header in it looks at). The object cl writes along
         with it holds the debug information of its types (/Z7), so it goes into every library
         and link that has one of those sources."""
         owner = {}      # object -> the object of its PCH
@@ -142,7 +182,7 @@ class Builder:
             self._add(pobj, {'kind': 'cc', 'out': pobj, 'ins': [source], 'also': [pch],
                              'cmd': ' '.join(['cl'] + list(flags)) + ' /FI%s /Yc%s /Fp%s /Fo%s /Fd%s\\'
                                     ' /showIncludes %s' % (header, header, pch, pobj, folder, source)})
-            for out in objs:
+            for out in dict.fromkeys(objs):
                 edge = self.edges[out.lower()]
                 edge['cmd'] = edge['cmd'].replace(' /showIncludes ', use + ' /showIncludes ', 1)
                 edge['needs'] = [pch]
@@ -202,6 +242,8 @@ def describe(macros):
     if not b.out or not b.stl:
         fail('targets.py sets no b.out / b.stl')
     b.finish_pch()
+    if b.unity:
+        b.names.save()
     for name, targets in b.aliases.items():
         for t in targets:
             if t not in b.aliases and t.lower() not in b.edges:
@@ -236,7 +278,7 @@ def check_toolchain():
 
 
 def drop_old_objects(b, manifest):
-    """Objects (/GL) and .pdb files of another compiler do not link (C1047, LNK1207); Ninja does
+    """Objects and .pdb files of another compiler may not link (LNK1207); Ninja does
     not see the compiler, so they are deleted when the folder was built with another one or when
     nothing says what it was built with (no build.ninja)."""
     old = stored_key(os.path.join(ROOT, manifest))
@@ -260,10 +302,26 @@ def write_stl(b):
     gen_stl.write(os.environ['VCToolsInstallDir'], os.path.join(ROOT, b.stl))
 
 
+def write_unity(b):
+    """The unity files: each one #includes a few neighbouring sources. Only changed ones are
+    written, so the others are not compiled again."""
+    for path, text in b.unity_files.items():
+        path = os.path.join(ROOT, path)
+        try:
+            with open(path, encoding='latin-1') as f:
+                if f.read() == text:
+                    continue
+        except OSError:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='latin-1', newline='\n') as f:
+            f.write(text)
+
+
 def generate(macros):
     b, changed = describe(macros)
     check_toolchain()
     write_stl(b)
+    write_unity(b)
     manifest = os.path.join(b.out, 'build.ninja')
     regen = ' '.join(subprocess.list2cmdline(['%s=%s' % (n, v)]) for n, v in macros)
     nj = ['# Written by tools\\gen_ninja.py from targets.py. Do not edit.',
@@ -279,7 +337,7 @@ def generate(macros):
           'rule regen', '  command = python -I tools\\gen_ninja.py %s' % ninja_value(regen),
           '  generator = 1', '  description = REGEN $out',
           '',
-          'build %s: regen %s tools\\gen_ninja.py tools\\gen_stl.py' % (ninja_path(manifest), TARGETS),
+          'build %s: regen %s tools\\gen_ninja.py tools\\gen_stl.py tools\\unity.py' % (ninja_path(manifest), TARGETS),
           '']
     for out in b.order:
         e = b.edges[out.lower()]
@@ -363,7 +421,8 @@ def build(args):
         return 1
     check_toolchain()
     manifest = os.path.join(b.out, 'build.ninja')
-    if stored_key(os.path.join(ROOT, manifest)) != config_key(changed):
+    if (stored_key(os.path.join(ROOT, manifest)) != config_key(changed) or
+            not all(os.path.isfile(os.path.join(ROOT, u)) for u in b.unity_files)):
         generate(macros)
     else:
         write_stl(b)

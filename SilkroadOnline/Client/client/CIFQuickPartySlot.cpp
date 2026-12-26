@@ -45,9 +45,9 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout    = "resinfo\\ifquickpartyslot.txt";
+    const char* const s_szCIFQuickPartySlotLayout    = "resinfo\\ifquickpartyslot.txt";
     const char* const s_szFaceFrame = "interface\\quickparty\\qpt_face.ddj";
-    const char* const s_szSourceFile = "IFQuickPartySlot.cpp";
+    const char* const s_szCIFQuickPartySlotSourceFile = "IFQuickPartySlot.cpp";
     const char* const s_szOpenSound  = "prim\\snd\\ui\\uiwinopen.wav";
     const char* const s_szCloseSound = "prim\\snd\\ui\\uiwinclose.wav";
     const char* const s_szHeadBone   = "Bip01 Head";
@@ -174,7 +174,7 @@ void* CIFQuickPartySlot::GetSharedDispatchMetadata()
 // slot 10 (0x6D8890)
 char CIFQuickPartySlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFQuickPartySlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
 
     // The face shows the render buffer, framed by the face picture.
@@ -307,7 +307,7 @@ int CIFQuickPartySlot::OnMessage809(int /*wParam*/, int /*lParam*/)
 int CIFQuickPartySlot::OnDeviceLost(int /*wParam*/, int /*lParam*/)
 {
     if ( !m_pBufRender->ReleaseResources() )
-        if ( !BSAssertDialog(410, s_szSourceFile, "m_pBufRender->Release()") )
+        if ( !BSAssertDialog(410, s_szCIFQuickPartySlotSourceFile, "m_pBufRender->Release()") )
             __debugbreak();
     m_resource.FindValueByKey(CONTROL_FACE, true)->ForgetPrimaryTexture();
     if ( m_faceModel.m_pAnim )

@@ -13,7 +13,7 @@ SGWndRuntimeClass g_CIFJobRankSlotRuntimeClass("CIFJobRankSlot",
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifjobrankslot.txt";
+    const char* const s_szCIFJobRankSlotLayout = "resinfo\\ifjobrankslot.txt";
 }
 
 // 0x74D3F0
@@ -63,7 +63,7 @@ INT_PTR CIFJobRankSlot::GetClassMetadataValue()
 char CIFJobRankSlot::OnCreate(int nParam)
 {
     CIFBarWnd::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFJobRankSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     return 1;
 }

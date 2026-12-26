@@ -1,4 +1,5 @@
 #include "CNIFOpenMarketAlramWnd.h"
+#include "CNIFWnd.h"
 #include "CNIFOpenMarketAlramSlot.h"
 #include "CNIFOpenMarket.h"
 #include "CNIFOpenMarketRegistrationWnd.h"
@@ -33,11 +34,6 @@ END_MSGMAP()
 namespace
 {
     const char s_szFile[] = "D:\\vss-od\\Silkroad\\Client\\client\\NIFOpenMarketAlramWnd.cpp";
-
-    CNIFWnd* ChildWnd(CNIFWnd* pParent, int nControlId)
-    {
-        return static_cast<CNIFWnd*>(pParent->FindChildById(nControlId));
-    }
 
     // The alarm line of a market entry.
     SMarketAlarm MakeAlarm(const SMarketEntry& entry)

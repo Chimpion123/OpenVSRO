@@ -107,17 +107,6 @@
 
 namespace
 {
-    // The text of a UIIT_ / PARAM_ key (g_TextStringManager 0x8C9C30) as a C string.
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
-    // The text of a record key (0x8C9BB0) as a C string.
-    const wchar_t* Text(const LWString& strKey)
-    {
-        return g_TextStringManager.GetText(strKey)->c_str();
-    }
-
     const DWORD kColorWhite          = 0xFFFFFFFF;
     const DWORD kColorMagicCapacity  = 0xFFEFDAA4;
     const DWORD kColorSealRepair     = 0xFFFF75F2;    // a sealed item with a repair parameter

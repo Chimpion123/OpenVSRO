@@ -31,17 +31,13 @@ extern LWString* __cdecl FormatWString(LWString* pOut, const wchar_t* pszFormat,
 
 namespace
 {
-    const char* const s_szLayout     = "resinfo\\iffortresswarapplywndslot.txt";
-    const char* const s_szSourceFile = "D:\\vss-od\\Silkroad\\Client\\client\\IFFortressWarApplyWndSlot.cpp";
+    const char* const s_szCIFFortressWarApplyWndSlotLayout     = "resinfo\\iffortresswarapplywndslot.txt";
+    const char* const s_szCIFFortressWarApplyWndSlotSourceFile = "D:\\vss-od\\Silkroad\\Client\\client\\IFFortressWarApplyWndSlot.cpp";
     const char* const s_szBoxTypeParam = "simple_msgbox_type";
     // The application requests (SUIEventInfo::byType).
     const BYTE        REQUEST_APPLY        = 7;
     const BYTE        REQUEST_APPLY_CANCEL = 8;
 
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 }
 
 // 0x763A60
@@ -104,7 +100,7 @@ void* CIFFortressWarApplyWndSlot::GetSharedDispatchMetadata()
 // slot 10 (0x7638A0)
 char CIFFortressWarApplyWndSlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFFortressWarApplyWndSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pGuildName    = m_resource.FindValueByKey(CONTROL_GUILD_NAME, true);
     m_pFortressName = m_resource.FindValueByKey(CONTROL_FORTRESS_NAME, true);
@@ -120,7 +116,7 @@ void CIFFortressWarApplyWndSlot::CloseMessageBox()
     if ( m_dwMsgBoxId )
     {
         if ( g_pCGInterface->GetSimpleMsgBox(m_dwMsgBoxId) != m_pMsgBox
-             && !BSAssertDialog(302, s_szSourceFile, "pSimpleMsgBox == m_pMsgBox") )
+             && !BSAssertDialog(302, s_szCIFFortressWarApplyWndSlotSourceFile, "pSimpleMsgBox == m_pMsgBox") )
             __debugbreak();
         g_pCGInterface->CloseSimpleMsgBox(m_dwMsgBoxId);
         m_dwMsgBoxId = 0;
@@ -282,10 +278,10 @@ void CIFFortressWarApplyWndSlot::SetApplicationInfo(const SUIEventInfo* pInfo)
 // 0x763B00
 int CIFFortressWarApplyWndSlot::OnSimpleMsgBoxResult(DWORD dwBoxId, int nResult)
 {
-    if ( dwBoxId != m_dwMsgBoxId && !BSAssertDialog(321, s_szSourceFile, "wParam == m_dwSimpleMsgBoxID") )
+    if ( dwBoxId != m_dwMsgBoxId && !BSAssertDialog(321, s_szCIFFortressWarApplyWndSlotSourceFile, "wParam == m_dwSimpleMsgBoxID") )
         __debugbreak();
     if ( g_pCGInterface->GetSimpleMsgBox(dwBoxId) != m_pMsgBox
-         && !BSAssertDialog(323, s_szSourceFile, "pMsgBox == m_pMsgBox") )
+         && !BSAssertDialog(323, s_szCIFFortressWarApplyWndSlotSourceFile, "pMsgBox == m_pMsgBox") )
         __debugbreak();
 
     if ( nResult == 1 )

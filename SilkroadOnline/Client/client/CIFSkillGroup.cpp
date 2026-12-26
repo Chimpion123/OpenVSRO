@@ -18,7 +18,7 @@ SGWndRuntimeClass g_CIFSkillGroupRuntimeClass("CIFSkillGroup", CIFSkillGroup::Cr
 
 namespace
 {
-    const char* const s_szLayout       = "resinfo\\ifskill_group.txt";
+    const char* const s_szCIFSkillGroupLayout       = "resinfo\\ifskill_group.txt";
     const char* const s_szFocusSuffix  = "_focus.ddj";
     const char* const s_szEmptyColumn  = "interface\\skill\\skl_mastery_nothing.ddj";
     const int         COLUMN_STEP      = 36;
@@ -78,7 +78,7 @@ INT_PTR CIFSkillGroup::GetClassMetadataValue()
 // slot 10 (0x69DFF0)
 char CIFSkillGroup::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFSkillGroupLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pIcon = static_cast<CIFSlotWithHelp*>(m_resource.FindValueByKey(CONTROL_ICON, true));
     m_pIcon->SetSlotKind(ICON_SLOT_KIND);

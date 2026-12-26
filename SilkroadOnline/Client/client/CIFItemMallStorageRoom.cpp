@@ -21,7 +21,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout        = "resinfo\\ifitemmallstorageroom.txt";
+    const char* const s_szCIFItemMallStorageRoomLayout        = "resinfo\\ifitemmallstorageroom.txt";
     const char* const s_szExpandIcon    = "interface\\mall\\mall_store_icon.ddj";
     const char* const s_szExpandIconOff = "interface\\mall\\mall_store_icon_disable.ddj";
 
@@ -95,7 +95,7 @@ void* CIFItemMallStorageRoom::GetSharedDispatchMetadata()
 // slot 10 (0x7D3210): CIFWnd's OnCreate is not called.
 char CIFItemMallStorageRoom::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFItemMallStorageRoomLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("ExpandStorageRoom"), this);
 

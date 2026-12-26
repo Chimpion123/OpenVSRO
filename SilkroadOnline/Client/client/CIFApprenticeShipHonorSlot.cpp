@@ -15,7 +15,7 @@ SGWndRuntimeClass g_CIFApprenticeShipHonorSlotRuntimeClass("CIFApprenticeShipHon
 
 namespace
 {
-    const char* const    s_szLayout      = "resinfo\\ifapprenticeshiphonorslot.txt";
+    const char* const    s_szCIFApprenticeShipHonorSlotLayout      = "resinfo\\ifapprenticeshiphonorslot.txt";
     const char* const    s_szHonorIcon   = "interface\\ifcommon\\com_honor_level_%d.ddj";
     const wchar_t* const s_szLevelText   = L"UIIT_STT_LEVEL_LV";    // off_D986C0
     const wchar_t* const s_szNoGuildText = L"UIIT_STT_NO_GUILD";    // off_D92B3C
@@ -69,7 +69,7 @@ INT_PTR CIFApprenticeShipHonorSlot::GetClassMetadataValue()
 char CIFApprenticeShipHonorSlot::OnCreate(int nParam)
 {
     CIFBarWnd::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFApprenticeShipHonorSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pHonorIcon = m_resource.FindValueByKey(CONTROL_HONOR_ICON, true);
     return 1;

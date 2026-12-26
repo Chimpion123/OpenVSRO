@@ -44,7 +44,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout   = "resinfo\\ifcompositeitemwnd.txt";
+    const char* const s_szCIFCompositeItemWndLayout   = "resinfo\\ifcompositeitemwnd.txt";
     const char* const s_szButton   = "interface\\system\\sys_button.ddj";
 
     const int   CONTROL_MAGIC_STATE_BOARD = 22;     // CGInterface panel (0x799860)
@@ -192,7 +192,7 @@ char CIFCompositeItemWnd::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
     m_ppChoices = new CIFButton*[MagicStateBoard()->GetSkillStateMap()->size() + 1];
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFCompositeItemWndLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pFrame = m_resource.FindValueByKey(CONTROL_FRAME, true);
     m_pBody = m_resource.FindValueByKey(CONTROL_BODY, true);

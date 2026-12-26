@@ -1,4 +1,5 @@
 #include "CNIFQuestSlot.h"
+#include "CNIFWnd.h"
 #include "CIFQuestReward.h"
 #include "CNIFQuest.h"
 #include "CNIFCheckBox.h"
@@ -64,10 +65,6 @@ namespace
     const DWORD kColorDone       = 0xFFFF9C68;
     const DWORD kColorTitle      = 0xFFFFFFFF;
 
-    CNIFWnd* ChildWnd(CNIFWnd* pWnd, int nControlId)
-    {
-        return static_cast<CNIFWnd*>(pWnd->FindChildById(nControlId));
-    }
 }
 
 // 0x6E5150

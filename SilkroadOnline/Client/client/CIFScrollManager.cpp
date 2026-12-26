@@ -17,7 +17,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifscrollmanager.txt";
+    const char* const s_szCIFScrollManagerLayout = "resinfo\\ifscrollmanager.txt";
 
     const int SCROLL_BAR_WIDTH  = 16;
     const int SCROLL_BAR_INSET  = 16;   // the bar sits this far inside the right edge and below the top
@@ -90,7 +90,7 @@ void* CIFScrollManager::GetSharedDispatchMetadata()
 char CIFScrollManager::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFScrollManagerLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pScrollBar = static_cast<CIFVerticalScroll*>(m_resource.FindValueByKey(CONTROL_SCROLL_BAR, true));
     ConfigureMargins(0, 0);

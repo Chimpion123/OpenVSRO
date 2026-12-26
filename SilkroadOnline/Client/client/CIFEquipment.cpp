@@ -50,7 +50,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifequipment.txt";
+    const char* const s_szCIFEquipmentLayout = "resinfo\\ifequipment.txt";
 
     // The slot backgrounds (OnCreate acquires them, OnDestroy releases them).
     const char* const s_aszEquipSlotTextures[CIFEquipment::EQUIP_SLOT_COUNT] =
@@ -216,7 +216,7 @@ char CIFEquipment::OnCreateComplete()
 // slot 10 (0x6AC1C0)
 char CIFEquipment::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFEquipmentLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
 
     // Controls 4 and 5 are drawn by DispatchEnabledPhases over the preview.

@@ -1,4 +1,5 @@
 #include "CNIFStallNetwork.h"
+#include "CNIFWnd.h"
 #include "Data/CItemData.h"                     // SItemRecord
 #include "CIFChatViewer.h"
 #include "CNIFStallNetworkSlot.h"
@@ -68,11 +69,6 @@ namespace
 
     // The sort button ids in key order (1 .. 5).
     const int   s_anSortButtonIds[CNIFStallNetwork::SORT_KEY_COUNT] = { 1397, 1393, 1394, 1398, 1395 };
-
-    CNIFWnd* ChildWnd(CNIFWnd* pParent, int nControlId)
-    {
-        return static_cast<CNIFWnd*>(pParent->FindChildById(nControlId));
-    }
 
     CNIFButton* ChildButton(CNIFWnd* pParent, int nControlId)
     {

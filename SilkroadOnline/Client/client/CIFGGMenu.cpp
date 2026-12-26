@@ -39,7 +39,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout       = "resinfo\\ifggmenu.txt";
+    const char* const s_szCIFGGMenuLayout       = "resinfo\\ifggmenu.txt";
     const char* const s_szTabOn        = "interface\\ifcommon\\com_tab_on.ddj";
     const char* const s_szTabOff       = "interface\\ifcommon\\com_tab_off.ddj";
     const wchar_t* const s_apszTabTitles[CIFGGMenu::TAB_COUNT] =
@@ -191,7 +191,7 @@ int CIFGGMenu::ReturnMinusOneForArgument(void* pId)
 char CIFGGMenu::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFGGMenuLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pScroll = static_cast<CIFScrollManager*>(m_resource.FindValueByKey(CONTROL_SCROLL, true));
     m_pScroll->SetKeepItemVisibility(0);

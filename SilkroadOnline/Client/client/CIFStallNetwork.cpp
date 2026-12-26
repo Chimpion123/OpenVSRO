@@ -60,7 +60,7 @@ namespace
     const wchar_t* const s_szTextSearchTip  = L"UIIT_MSG_WARENETWORK_SCAN_TOOLTIP";
     const wchar_t* const s_szTextBuyConfirm = L"UIIT_MSG_WARENETWORK_BUY_CONFIRM";
     const wchar_t* const s_szTextConfirmBox = L"UIIT_STT_CONFIRM_BOX";                // 0xD89140
-    const char*    const s_szLayout         = "resinfo\\ifstallnetwork.txt";
+    const char*    const s_szCIFStallNetworkLayout         = "resinfo\\ifstallnetwork.txt";
     const char*    const s_szSimpleBoxType  = "simplemsg_type";
 
     const int   COMBO_VISIBLE_ROWS = 12;
@@ -144,7 +144,7 @@ void CIFStallNetwork::OnTimer(DWORD dwTimerId)
 char CIFStallNetwork::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFStallNetworkLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("StallSearch"), this);
     m_resource.CreateControlsFromLayout(LString("StallSearchResult"), this);

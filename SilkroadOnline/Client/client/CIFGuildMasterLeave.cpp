@@ -33,7 +33,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifguildmasterleave.txt";
+    const char* const s_szCIFGuildMasterLeaveLayout = "resinfo\\ifguildmasterleave.txt";
 
     const int   ROW_WIDTH        = 196;
     const int   ROW_HEIGHT       = 24;
@@ -126,7 +126,7 @@ void CIFGuildMasterLeave::LayoutControls()
 char CIFGuildMasterLeave::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFGuildMasterLeaveLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("ListWnd"), this);
 

@@ -46,7 +46,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout      = "resinfo\\ifparty.txt";
+    const char* const s_szCIFPartyLayout      = "resinfo\\ifparty.txt";
     const char* const s_szFacePic     = "interface\\party\\pt_face.ddj";
     const char* const s_szHPPic       = "interface\\party\\pt_hp.ddj";
     const char* const s_szMPPic       = "interface\\party\\pt_mp.ddj";
@@ -74,11 +74,6 @@ namespace
     {
         return static_cast<CIFTargetWindow*>(
             g_pCGInterface->m_windows.FindValueByKey(WND_TARGET, true))->m_dwRefObjId;
-    }
-
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
     }
 
     float Ratio(int nValue, int nMax)
@@ -154,7 +149,7 @@ int CIFParty::ReturnMinusOneForArgument(void* pId)
 // slot 10 (0x6D6FC0)
 char CIFParty::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFPartyLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pFace        = reinterpret_cast<CIFSelectableArea*>(m_resource.FindValueByKey(CONTROL_FACE, true));
     m_pLeaveButton = static_cast<CIFButton*>(m_resource.FindValueByKey(CONTROL_LEAVE, true));

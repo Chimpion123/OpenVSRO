@@ -32,7 +32,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\iftradeinfo.txt";
+    const char* const s_szCIFTradeInfoWndLayout = "resinfo\\iftradeinfo.txt";
 
     const int  HEADER_ALIGN_LEFT     = 0;
     const int  HEADER_ALIGN_CENTRE   = 1;
@@ -113,7 +113,7 @@ void CIFTradeInfoWnd::OnTimer(DWORD dwTimerId)
 char CIFTradeInfoWnd::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFTradeInfoWndLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("SlotList"), this);
 

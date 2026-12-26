@@ -290,7 +290,7 @@ namespace
     const int  WND177_CHILD_646        = 646;
     const int  WND177_CHILD_700        = 700;
 
-    const char* const s_szSourceFile   = "D:\\vss-od\\Silkroad\\Client\\client\\GInterface.cpp";
+    const char* const s_szCGInterfaceSourceFile   = "D:\\vss-od\\Silkroad\\Client\\client\\GInterface.cpp";
 
     const int   SYSTEM_MESSAGE_ALPHA   = 0xFF;
     const int   SYSTEM_MESSAGE_NOTICE  = 6;
@@ -1518,7 +1518,7 @@ bool CGInterface::LoadCommandDefinitions()
         pLine->ReadToken(&strName, &separators, true, false);
         pLine->SkipTo(L'"', true);
         if (m_hashCommandIds.find(strName) != m_hashCommandIds.end()
-            && !BSAssertDialog(DUPLICATE_COMMAND_LINE, s_szSourceFile, s_szDuplicateCommand, nId, strName.c_str()))
+            && !BSAssertDialog(DUPLICATE_COMMAND_LINE, s_szCGInterfaceSourceFile, s_szDuplicateCommand, nId, strName.c_str()))
         {
             __debugbreak();
         }
@@ -1649,7 +1649,7 @@ char CGInterface::OnCreate(int nParam)
     m_windows.FindValueByKey(CONTROL_CHAT_VIEWER, true);
     m_pMainPopupWnd = m_windows.FindValueByKey(CONTROL_MAIN_POPUP, true);
     m_pWnd30        = m_windows.FindValueByKey(WND_NPC, true);
-    if (!m_pMainPopupWnd && !BSAssertDialog(MAIN_POPUP_ASSERT_LINE, s_szSourceFile, "Main Popup Window is not made"))
+    if (!m_pMainPopupWnd && !BSAssertDialog(MAIN_POPUP_ASSERT_LINE, s_szCGInterfaceSourceFile, "Main Popup Window is not made"))
         __debugbreak();
     m_pMainPopupWnd->SetVisible(0);
     m_pMessageBox = m_windows.FindValueByKey(CONTROL_MESSAGE_BOX, true);
@@ -1946,7 +1946,7 @@ void CGInterface::CloseSimpleMsgBox(DWORD dwBoxId)
     LMap<DWORD, CGWnd*>::Type::iterator it = m_mapSimpleMsgBox.find(dwBoxId);
     if ( it == m_mapSimpleMsgBox.end() )
     {
-        if ( !BSAssertDialog(5826, s_szSourceFile, "it != m_mapSimpleMsgBox.end()") )
+        if ( !BSAssertDialog(5826, s_szCGInterfaceSourceFile, "it != m_mapSimpleMsgBox.end()") )
             __debugbreak();
     }
     CGWnd::ScheduleWindowDelete(it->second);
@@ -4431,7 +4431,7 @@ CIFMessageBox* CGInterface::CreateSimpleMsgBoxUnder(CGWnd* pParent, LWString str
     pBox->m_dwPayloadWndId = m_dwLastSimpleMsgBoxId;
     CenterWndOnScreen(pBox, 0);
     if ( m_mapSimpleMsgBox.find(m_dwLastSimpleMsgBoxId) != m_mapSimpleMsgBox.end()
-         && !BSAssertDialog(nAssertLine, s_szSourceFile,
+         && !BSAssertDialog(nAssertLine, s_szCGInterfaceSourceFile,
                             "m_mapSimpleMsgBox.find(m_dwLastSimpleMsgBoxID) == m_mapSimpleMsgBox.end()") )
         __debugbreak();
     m_mapSimpleMsgBox.insert(std::make_pair(m_dwLastSimpleMsgBoxId, static_cast<CGWnd*>(pBox)));
@@ -9041,7 +9041,7 @@ void CGInterface::OnTimer(DWORD dwTimerId)
     {
         // The next queued fortress conquest line.
         if ( m_listConquerStrings.empty()
-             && !BSAssertDialog(CONQUER_LIST_ASSERT_LINE, s_szSourceFile, s_szConquerListEmpty) )
+             && !BSAssertDialog(CONQUER_LIST_ASSERT_LINE, s_szCGInterfaceSourceFile, s_szConquerListEmpty) )
         {
             __debugbreak();
         }

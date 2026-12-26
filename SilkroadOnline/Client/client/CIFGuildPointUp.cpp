@@ -25,7 +25,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifguildpointup.txt";
+    const char* const s_szCIFGuildPointUpLayout = "resinfo\\ifguildpointup.txt";
     const int   HEADER_LEFT         = 10;
     const int   HEADER_RIGHT_MARGIN = 21;
     const int   DRAG_AREA_HEIGHT    = 34;
@@ -88,7 +88,7 @@ void* CIFGuildPointUp::GetSharedDispatchMetadata()
 char CIFGuildPointUp::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFGuildPointUpLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
 
     RECT rcWindow;   // {x, y, cx, cy}

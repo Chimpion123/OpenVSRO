@@ -1,4 +1,5 @@
 #include "CNIFOpenMarketSearchWnd.h"
+#include "CNIFWnd.h"
 #include "CIFChatViewer.h"
 #include "CNIFOpenMarketSearchSlot.h"
 #include "CNIFOpenMarketSearchPriceMsgBox.h"
@@ -70,11 +71,6 @@ namespace
     const int   s_anSortButtonIds[CNIFOpenMarketSearchWnd::SORT_KEY_COUNT] = { 40, 41, 43, 44, 45 };
 
     const int   VK_RETURN_KEY = 13;
-
-    CNIFWnd* ChildWnd(CNIFWnd* pParent, int nControlId)
-    {
-        return static_cast<CNIFWnd*>(pParent->FindChildById(nControlId));
-    }
 
     CIFInventory* GetInventory()
     {

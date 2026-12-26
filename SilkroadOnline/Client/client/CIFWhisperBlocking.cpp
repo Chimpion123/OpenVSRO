@@ -33,7 +33,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout   = "resinfo\\ifwhisperblocking.txt";
+    const char* const s_szCIFWhisperBlockingLayout   = "resinfo\\ifwhisperblocking.txt";
     const char* const s_szRowImage = "interface\\guild\\gil_bar02_deselect.ddj";
 
     // The list (CIFScrollManager) of the rows: 312 x 24, 23 pixels apart, 10 visible.
@@ -122,7 +122,7 @@ int CIFWhisperBlocking::ReturnMinusOneForArgument(void* pId)
 char CIFWhisperBlocking::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFWhisperBlockingLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("WhisperBlockingList"), this);
     m_resource.CreateControlsFromLayout(LString("CommandButton"), this);

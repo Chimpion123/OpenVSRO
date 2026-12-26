@@ -86,16 +86,6 @@ namespace
     const DWORD   COLOR_OPERATION_STOP      = 0xFFFF4A4A;
     const DWORD   LANGUAGE_PREFERRED_ACCESS = 4;            // SClientSettings::dwLanguage of the global service
 
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
-
-    const wchar_t* Text(const LWString& strKey)
-    {
-        return g_TextStringManager.GetText(strKey)->c_str();
-    }
-
     // The skills whose tooltip title has no level.
     const wchar_t* const s_aszNoLevelSkills[] =
     {

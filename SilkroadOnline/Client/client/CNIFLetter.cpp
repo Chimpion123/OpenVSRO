@@ -44,11 +44,6 @@ END_MSGMAP()
 
 namespace
 {
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
-
     const char* const kPlainBarTexture    = "interface\\ifcommon\\com_bar01_Left.ddj";
     const char* const kSelectedBarTexture = "interface\\ifcommon\\com_bar01select_Left.ddj";
 

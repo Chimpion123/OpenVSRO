@@ -1,4 +1,5 @@
 #include "CNIFOpenMarketBalanceSlot.h"
+#include "CNIFWnd.h"
 #include "CNIFOpenMarketBalanceWnd.h"           // RegisterSlot, GetGoldAmountColor
 #include "CIFSlotWithHelp.h"                    // the hosted item slot
 #include "CIFSlotWithHelpEx.h"                // CIFSlotWithHelpEx host of the item slot
@@ -30,10 +31,6 @@ namespace
 {
     const char* const s_szBar = "interface\\ifcommon\\com_bar01_left.ddj";
 
-    CNIFWnd* ChildWnd(CNIFWnd* pParent, int nControlId)
-    {
-        return static_cast<CNIFWnd*>(pParent->FindChildById(nControlId));
-    }
 }
 
 // 0x5F4A90

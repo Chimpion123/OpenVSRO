@@ -43,7 +43,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout      = "resinfo\\ifitemmallshopslot.txt";
+    const char* const s_szCIFItemMallShopSlotLayout      = "resinfo\\ifitemmallshopslot.txt";
     const char* const s_szNoPicture   = "";      // 0xE16204
     // 0xDCAC88 (CP949): "item mall normal purchase : item(RefID:%d) %d set".
     const char s_szBuyLog[] =
@@ -131,7 +131,7 @@ int CIFItemMallShopSlot::ReturnMinusOneForArgument(void* pId)
 // slot 10 (0x7CEEA0)
 char CIFItemMallShopSlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFItemMallShopSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("ShopSlotIconForPackage"), this);
     m_pIcon  = static_cast<CIFSlotWithHelpForPackage*>(m_resource.FindValueByKey(CONTROL_ICON, true));

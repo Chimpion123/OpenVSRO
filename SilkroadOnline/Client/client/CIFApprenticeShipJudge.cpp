@@ -24,7 +24,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifapprenticeshipjudge.txt";
+    const char* const s_szCIFApprenticeShipJudgeLayout = "resinfo\\ifapprenticeshipjudge.txt";
     const BYTE  DEFAULT_APPRAISAL      = 3;     // "satisfied"
     const int   DEFAULT_BUTTON         = 1;     // the "satisfied" radio button
     const int   BUTTON_SPACING         = 70;
@@ -32,10 +32,6 @@ namespace
     const int   LABEL_LAYOUT           = 0;
     const int   LABEL_WIDTH            = 80;
 
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 }
 
 // 0x808550
@@ -91,7 +87,7 @@ void* CIFApprenticeShipJudge::GetSharedDispatchMetadata()
 char CIFApprenticeShipJudge::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFApprenticeShipJudgeLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
 
     // Five appraisals in a row, no title; the labels from "very satisfied" down to "very despaired".

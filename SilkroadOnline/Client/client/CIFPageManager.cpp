@@ -31,7 +31,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const  s_szLayout          = "resinfo\\ifpagemanager.txt";
+    const char* const  s_szCIFPageManagerLayout          = "resinfo\\ifpagemanager.txt";
     const DWORD        DEFAULT_NORMAL_COLOR = 0xFFFFFFFF;
     const DWORD        DEFAULT_HIGHLIGHT    = 0xFFFF9951;
     const int          DEFAULT_BUTTON_WIDTH = 20;
@@ -117,7 +117,7 @@ void* CIFPageManager::GetSharedDispatchMetadata()
 // slot 10 (0x649940)
 char CIFPageManager::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFPageManagerLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pPrevButton = static_cast<CIFButton*>(m_resource.FindValueByKey(CONTROL_PREV, true));
     m_pNextButton = static_cast<CIFButton*>(m_resource.FindValueByKey(CONTROL_NEXT, true));

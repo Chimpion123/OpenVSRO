@@ -61,16 +61,6 @@ namespace
     const DWORD COLOR_RARE        = 0xFFFFD953;
     const DWORD COLOR_FOREIGN     = 0xFFFF4A4A;
 
-    // The text of a text key, as a C string.
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
-    const wchar_t* Text(const LWString& strKey)
-    {
-        return g_TextStringManager.GetText(strKey)->c_str();
-    }
-
     // The scrap's item record.
     SItemRecord* ScrapItem(const SRefScrapOfPackageItemData* pScrap)
     {

@@ -34,7 +34,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout   = "resinfo\\ifpartyslot.txt";
+    const char* const s_szCIFPartySlotLayout   = "resinfo\\ifpartyslot.txt";
     const char* const s_szFacePic  = "interface\\party\\pt_face.ddj";
     const int   WND_PLAYER_MINI_INFO = 11;          // CGInterface child: CIFPlayerMiniInfo
     const DWORD COLOR_GREY        = 0xFF999999;
@@ -43,11 +43,6 @@ namespace
     const int   ALIGN_LEFT        = 0;              // CTextBoard::SetLayoutValue1
     const int   ALIGN_CENTRE      = 1;
     const BOOL  KINDRED_ICON_SMALL = 1;             // GetKindredIconPath option
-
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 
     // The fill of a gauge from a value and its maximum (signed, as the member record holds them).
     float Ratio(int nValue, int nMax)
@@ -114,7 +109,7 @@ void* CIFPartySlot::GetSharedDispatchMetadata()
 // slot 10 (0x6D7BE0)
 char CIFPartySlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFPartySlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pName      = static_cast<CIFStatic*>(m_resource.FindValueByKey(CONTROL_NAME, true));
     m_pGuildName = static_cast<CIFStatic*>(m_resource.FindValueByKey(CONTROL_GUILD, true));

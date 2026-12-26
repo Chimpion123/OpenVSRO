@@ -37,7 +37,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout       = "resinfo\\ifitemmallshop.txt";
+    const char* const s_szCIFItemMallShopLayout       = "resinfo\\ifitemmallshop.txt";
     const char* const s_szTabDisabled  = "interface\\ifcommon\\com_tab_disable.ddj";
     const char* const s_szTabOff       = "interface\\ifcommon\\com_tab_off.ddj";
     const char* const s_szTabOn        = "interface\\ifcommon\\com_tab_on.ddj";
@@ -134,7 +134,7 @@ int CIFItemMallShop::ReturnMinusOneForArgument(void* pId)
 // slot 10 (0x7CC790)
 char CIFItemMallShop::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFItemMallShopLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_dwShopGroupId = 0;
     m_byFirstTabWithItems = NO_TAB;

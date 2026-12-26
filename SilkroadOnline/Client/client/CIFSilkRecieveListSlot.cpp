@@ -13,7 +13,7 @@ SGWndRuntimeClass g_CIFSilkRecieveListSlotRuntimeClass("CIFSilkRecieveListSlot",
 
 namespace
 {
-    const char* const s_szLayout     = "resinfo\\ifsilkrecievelistslot.txt";
+    const char* const s_szCIFSilkRecieveListSlotLayout     = "resinfo\\ifsilkrecievelistslot.txt";
     const int         ALIGN_CENTRE   = 1;      // text-board layout value: centred
     const int         YEAR_BASE      = 2000;   // the packed year counts from 2000
 }
@@ -65,7 +65,7 @@ INT_PTR CIFSilkRecieveListSlot::GetClassMetadataValue()
 char CIFSilkRecieveListSlot::OnCreate(int nParam)
 {
     CIFBarWnd::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFSilkRecieveListSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     return 1;
 }

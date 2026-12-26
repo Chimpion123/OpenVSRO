@@ -7,6 +7,11 @@
 #include "ServerFramework/ServerApp.h"
 #include "ServerDataExtern.h"
 
+// The module this file is compiled for (targets.py module_fw).
+#ifndef SERVER_MODULE_NAME
+#define SERVER_MODULE_NAME "GatewayServer"
+#endif
+
 using ServerFramework::CMassiveMsg;
 
 int ServerName_CompareCertification()

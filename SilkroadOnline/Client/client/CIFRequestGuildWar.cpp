@@ -47,12 +47,12 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szSourceFile        = "D:\\vss-od\\Silkroad\\Client\\client\\IFRequestGuildWar.cpp";
+    const char* const s_szCIFRequestGuildWarSourceFile        = "D:\\vss-od\\Silkroad\\Client\\client\\IFRequestGuildWar.cpp";
     const int         ASSERT_LINE_VICTORY   = 375;
     const char* const s_szLayoutRequest     = "resinfo\\ifguildwarrequest.txt";
     const char* const s_szLayoutConfirm     = "resinfo\\ifguildwarconfirm.txt";
     const char* const s_szLayoutAgreement   = "resinfo\\ifguildwaragree.txt";
-    const char* const s_szSectionCreate     = "Create";
+    const char* const s_szCIFRequestGuildWarSectionCreate     = "Create";
     const char* const s_szSectionCondition  = "Condition";
     const char* const s_szSectionMessage    = "Message";
     const char* const s_szSectionInputGuild = "InputGuild";
@@ -345,7 +345,7 @@ BYTE CIFRequestGuildWar::SetDialogMode(BYTE byMode)
 void CIFRequestGuildWar::LoadRequestLayout()
 {
     m_resource.SetResourceNameAndHash(s_szLayoutRequest);
-    m_resource.CreateControlsFromLayout(LString(s_szSectionCreate), this);
+    m_resource.CreateControlsFromLayout(LString(s_szCIFRequestGuildWarSectionCreate), this);
     m_resource.CreateControlsFromLayout(LString(s_szSectionCondition), this);
     m_resource.CreateControlsFromLayout(LString(s_szSectionMessage), this);
     m_resource.CreateControlsFromLayout(LString(s_szSectionInputGuild), this);
@@ -372,7 +372,7 @@ void CIFRequestGuildWar::LoadRequestLayout()
 void CIFRequestGuildWar::LoadConfirmLayout()
 {
     m_resource.SetResourceNameAndHash(s_szLayoutConfirm);
-    m_resource.CreateControlsFromLayout(LString(s_szSectionCreate), this);
+    m_resource.CreateControlsFromLayout(LString(s_szCIFRequestGuildWarSectionCreate), this);
     m_resource.CreateControlsFromLayout(LString(s_szSectionCondition), this);
     m_resource.CreateControlsFromLayout(LString(s_szSectionMessage), this);
     SetPrimaryTextureName(LString(s_szFramePrefix), 0, 0);
@@ -385,7 +385,7 @@ void CIFRequestGuildWar::LoadConfirmLayout()
 void CIFRequestGuildWar::LoadAgreementLayout()
 {
     m_resource.SetResourceNameAndHash(s_szLayoutAgreement);
-    m_resource.CreateControlsFromLayout(LString(s_szSectionCreate), this);
+    m_resource.CreateControlsFromLayout(LString(s_szCIFRequestGuildWarSectionCreate), this);
     m_resource.CreateControlsFromLayout(LString(s_szSectionCondition), this);
     m_resource.CreateControlsFromLayout(LString(s_szSectionMessage), this);
     SetPrimaryTextureName(LString(s_szFramePrefix), 0, 0);
@@ -437,7 +437,7 @@ void CIFRequestGuildWar::SetWarDetails(LWString strGuildName, DWORD dwVictoryPoi
         if ( CIFWnd* pVictoryText = m_resource.FindValueByKey(CONTROL_VICTORY_TEXT, true) )
         {
             if ( m_vecVictoryPoints.size() <= dwVictoryPointId
-                 && !BSAssertDialog(ASSERT_LINE_VICTORY, s_szSourceFile, "m_vecStrVictoryPoint.size() > (DWORD)nPointID") )
+                 && !BSAssertDialog(ASSERT_LINE_VICTORY, s_szCIFRequestGuildWarSourceFile, "m_vecStrVictoryPoint.size() > (DWORD)nPointID") )
                 __debugbreak();
             pVictoryText->SetText(m_vecVictoryPoints.at(dwVictoryPointId).c_str());
         }

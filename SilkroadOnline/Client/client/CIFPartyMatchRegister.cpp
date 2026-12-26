@@ -35,7 +35,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifpartymatchregister.txt";
+    const char* const s_szCIFPartyMatchRegisterLayout = "resinfo\\ifpartymatchregister.txt";
 
     // The purpose buttons (x, y origin, spacing, label offset / width).
     const int   PURPOSE_UNIT_SPACING = 66;
@@ -54,11 +54,6 @@ namespace
     const DWORD EDIT_STYLE_TITLE     = 2;
     const int   MSG_TYPE_ERROR       = 4;
     const DWORD PARTY_SETTING_ON     = 1;           // SPartyInfo dw00 / dw04 / dw08
-
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 
     // The level edits accept 1 .. 110 and clamp to it.
     void SetupLevelEdit(CIFEdit* pEdit, int nValue)
@@ -130,7 +125,7 @@ void* CIFPartyMatchRegister::GetSharedDispatchMetadata()
 char CIFPartyMatchRegister::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFPartyMatchRegisterLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
 
     // The four purpose buttons in a row.

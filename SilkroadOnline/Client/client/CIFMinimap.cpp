@@ -53,7 +53,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char s_szLayout[] = "resinfo\\ifminimap.txt";
+    const char s_szCIFMinimapLayout[] = "resinfo\\ifminimap.txt";
 
     // The sign textures OnCreate loads by name; OnDestroy releases them in this order.
     const char s_szPartyArrowSign[]      = "interface\\minimap\\mm_sign_partyarrow.ddj";
@@ -143,12 +143,6 @@ namespace
     void DrawMarkerQuad(const SMapQuad& quad)
     {
         g_RStateMgr.DrawPrimitiveUP(D3DPT_TRIANGLEFAN, 2, quad.aVertices, sizeof(SIFVertex));
-    }
-
-    // The text pszKey of the text table.
-    const LWString& Text(const wchar_t* pszKey)
-    {
-        return *g_TextStringManager.GetText(pszKey);
     }
 
     // The local player's navigation place.
@@ -287,7 +281,7 @@ char CIFMinimap::OnCreate(int /*nParam*/)
     m_pAnimalTex          = AcquireCachedTextureByName(LString(s_szAnimalSign));
     m_pHuntingPointTex    = AcquireCachedTextureByName(LString(s_szHuntingPointSign));
 
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFMinimapLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
 
     // The mask picture is only a texture source.
@@ -312,7 +306,7 @@ char CIFMinimap::OnCreate(int /*nParam*/)
     m_nRegionY = -1;
     m_nRegionX = -1;
 
-    const LWString strTooltip(Text(L"UIIT_STT_TOGGLE_WORLD_MAP"));
+    const LWString strTooltip(TextRef(L"UIIT_STT_TOGGLE_WORLD_MAP"));
     m_pWorldMapButton->SetTooltipText(&strTooltip);
     m_pWorldMapButton->AddStyle(CIFWnd::STYLE_TOOLTIP);
 

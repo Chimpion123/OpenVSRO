@@ -34,7 +34,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout          = "resinfo\\iftaxmanagement.txt";
+    const char* const s_szCIFTaxManagementLayout          = "resinfo\\iftaxmanagement.txt";
     const char* const s_szSliderThumb     = "interface\\ifcommon\\com_scroll_button.ddj";
     const char* const s_szSliderInc       = "interface\\ifcommon\\com_qst_rightarrow_button.ddj";
     const char* const s_szSliderDec       = "interface\\ifcommon\\com_qst_lefttarrow_button.ddj";
@@ -64,10 +64,6 @@ namespace
     const RECT  s_rcChangeDialog          = { 0, 0, 292, 178 };
     const RECT  s_rcLevyDialog            = { 0, 0, 286, 151 };
 
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 }
 
 // 0x764AC0
@@ -179,7 +175,7 @@ int CIFTaxManagement::OnTaxDialogResult(CIFMessageBox* pBox, int nResult)
 char CIFTaxManagement::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFTaxManagementLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("TexListSlot"), this);
     m_resource.CreateControlsFromLayout(LString("TexChangeSlot"), this);

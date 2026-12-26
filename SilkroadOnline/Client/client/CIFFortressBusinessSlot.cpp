@@ -18,7 +18,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\iffortressbusinessslot.txt";
+    const char* const s_szCIFFortressBusinessSlotLayout = "resinfo\\iffortressbusinessslot.txt";
 }
 
 // 0x7555E0
@@ -73,7 +73,7 @@ void* CIFFortressBusinessSlot::GetSharedDispatchMetadata()
 // slot 10 (0x7557F0)
 char CIFFortressBusinessSlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFFortressBusinessSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     return 1;
 }

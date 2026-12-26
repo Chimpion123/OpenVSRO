@@ -30,7 +30,7 @@
 // its header; the resource/primitive/material record classes and the batch CPU-buffer / cache helpers
 // are not yet ported. Each is reached through a named __thiscall function pointer (VC2005 forbids a
 // free __thiscall declaration, so the ECX receiver is the first pointer parameter) or, for the two
-// __cdecl factory/release helpers, a plain extern. They are unresolved externs in the FAST client_lib
+// __cdecl factory/release helpers, a plain extern. They are unresolved externs in client_lib
 // (a .lib with no exe link) and resolve when their owners land.
 // ==================================================================================================
 

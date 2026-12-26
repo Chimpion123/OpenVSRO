@@ -130,7 +130,7 @@ const int CPSCharacterSelect::s_aRenameMarkerIds[CPSCharacterSelect::CHARACTERS_
 
 namespace
 {
-    const char* const kSourceFile = "D:\\vss-od\\Silkroad\\Client\\client\\PSCharacterSelect.cpp";
+    const char* const kCPSCharacterSelectSourceFile = "D:\\vss-od\\Silkroad\\Client\\client\\PSCharacterSelect.cpp";
 
     // Controls of resinfo\pscharacterselect.txt.
     enum

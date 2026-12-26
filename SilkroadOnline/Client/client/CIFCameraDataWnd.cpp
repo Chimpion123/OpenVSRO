@@ -32,7 +32,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout     = "resinfo\\ifcameradatawnd.txt";
+    const char* const s_szCIFCameraDataWndLayout     = "resinfo\\ifcameradatawnd.txt";
     const int         RIGHT_OFFSET   = 410;   // OnCreate: the window's distance from the screen's right
     const int         BOTTOM_OFFSET  = 280;   // ... and bottom edges
     const int         FIELD_TEXT_LEN = 64;
@@ -101,7 +101,7 @@ void* CIFCameraDataWnd::GetSharedDispatchMetadata()
 // slot 10 (0x5372E0)
 char CIFCameraDataWnd::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFCameraDataWndLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
 
     // The captioned controls, then the input fields.

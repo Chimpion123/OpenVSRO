@@ -30,7 +30,7 @@ namespace
     const int   CURSOR_GRAB    = 10;     // ScrollToCursor: the cursor holds the thumb 10 pixels in
     const float TRACK_SHIFT    = 16.0f;  // DrawPrimaryTexture: the track's lower edge moved down
     const int   DEFAULT_MAX    = 100;    // OnCreate's range 0 .. 100, step 1
-    const char* const s_szLayout       = "resinfo\\ifverticalscroll.txt";
+    const char* const s_szCIFVerticalScrollLayout       = "resinfo\\ifverticalscroll.txt";
     const char* const s_szTrackTexture = "interface\\ifcommon\\com_scroll_bar.ddj";
 }
 
@@ -89,7 +89,7 @@ void* CIFVerticalScroll::GetSharedDispatchMetadata()
 char CIFVerticalScroll::OnCreate(int nParam)
 {
     CIFScrollBar::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFVerticalScrollLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     SetPrimaryTextureName(LString(s_szTrackTexture), 0, 0);
     m_pUpButton = static_cast<CIFButton*>(m_resource.FindValueByKey(CONTROL_UP, true));

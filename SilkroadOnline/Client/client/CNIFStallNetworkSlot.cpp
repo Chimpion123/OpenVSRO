@@ -1,4 +1,5 @@
 #include "CNIFStallNetworkSlot.h"
+#include "CNIFWnd.h"
 #include "CNIFStallNetwork.h"                   // RegisterSlot
 #include "CIFSlotWithHelp.h"                    // the hosted item slot
 #include "CIFSlotWithHelpEx.h"                // CIFSlotWithHelpEx host of the item slot
@@ -34,10 +35,6 @@ namespace
     const DWORD COLOR_NAME              = 0xFFFFFFFF;
     const DWORD COLOR_NAME_UNREPAIRABLE = 0xFFFF4A4A;
 
-    CNIFWnd* ChildWnd(CNIFWnd* pParent, int nControlId)
-    {
-        return static_cast<CNIFWnd*>(pParent->FindChildById(nControlId));
-    }
 }
 
 // 0x6CA910

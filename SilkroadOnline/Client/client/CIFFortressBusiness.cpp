@@ -21,7 +21,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout          = "resinfo\\iffortressbusiness.txt";
+    const char* const s_szCIFFortressBusinessLayout          = "resinfo\\iffortressbusiness.txt";
     const char* const s_szAppliedPicture  = "interface\\guild\\gil_application_on.ddj";
     const char* const s_szNoApplyPicture  = "interface\\guild\\gil_application_off.ddj";
     // The weekday names by SYSTEMTIME::wDayOfWeek (0 = Sunday).
@@ -87,7 +87,7 @@ void* CIFFortressBusiness::GetSharedDispatchMetadata()
 char CIFFortressBusiness::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFFortressBusinessLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     return 1;
 }

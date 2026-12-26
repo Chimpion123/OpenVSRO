@@ -39,9 +39,9 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const    s_szLayout          = "resinfo\\ifcosinfo.txt";
-    const char* const    s_szSectionCreate   = "Create";
-    const char* const    s_szSourceFile      = "D:\\vss-od\\Silkroad\\Client\\client\\IFCOSInfo.cpp";
+    const char* const    s_szCIFCOSInfoLayout          = "resinfo\\ifcosinfo.txt";
+    const char* const    s_szCIFCOSInfoSectionCreate   = "Create";
+    const char* const    s_szCIFCOSInfoSourceFile      = "D:\\vss-od\\Silkroad\\Client\\client\\IFCOSInfo.cpp";
     const int            ASSERT_LINE_MSGBOX  = 617;
     const char* const    s_szParamCosGid     = "cos_gid";
     const char* const    s_szParamString     = "string";
@@ -72,12 +72,6 @@ namespace
     const __int64 MS_PER_DAY            = 86400000;
     const DWORD MS_PER_HOUR             = 3600000;
     const DWORD MS_PER_MINUTE           = 60000;
-
-    // The text of the UIIT_ / PARAM_ key pszKey.
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 
     // The COS dwCosId of the local player (NULL when unknown).
     SCOSInfo* FindCos(DWORD dwCosId)
@@ -157,8 +151,8 @@ void* CIFCOSInfo::GetSharedDispatchMetadata()
 // slot 10 (0x7A48D0)
 char CIFCOSInfo::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
-    m_resource.CreateControlsFromLayout(LString(s_szSectionCreate), this);
+    m_resource.SetResourceNameAndHash(s_szCIFCOSInfoLayout);
+    m_resource.CreateControlsFromLayout(LString(s_szCIFCOSInfoSectionCreate), this);
     SetPetNameText(*g_TextStringManager.GetText(s_szDefaultTitle));
     static_cast<CIFButton*>(m_resource.FindValueByKey(CONTROL_RENAME, true))->SetEnabled(false);
     m_bGrowthPet = 0;
@@ -589,7 +583,7 @@ int CIFCOSInfo::OnRenameInputResult(CIFMessageBox* pBox, int nResult)
 int CIFCOSInfo::OnRenameConfirmed(DWORD wParam, int nResult)
 {
     if ( m_pMsgBox != g_pCGInterface->GetSimpleMsgBox(wParam)
-         && !BSAssertDialog(ASSERT_LINE_MSGBOX, s_szSourceFile, "m_pMsgBox == pMsgBox") )
+         && !BSAssertDialog(ASSERT_LINE_MSGBOX, s_szCIFCOSInfoSourceFile, "m_pMsgBox == pMsgBox") )
         __debugbreak();
 
     if ( nResult == 1 )

@@ -1,4 +1,5 @@
 #include "CNIFOpenMarketSearchSlot.h"
+#include "CNIFWnd.h"
 #include "CNIFOpenMarketSearchWnd.h"            // RegisterSlot
 #include "CNIFOpenMarketBalanceWnd.h"           // GetGoldAmountColor
 #include "CIFSlotWithHelp.h"                    // the hosted item slot
@@ -40,10 +41,6 @@ namespace
     const DWORD SLOT_KIND_MARKET = 15;
     const DWORD SUB_KIND_MARKET  = 190;
 
-    CNIFWnd* ChildWnd(CNIFWnd* pParent, int nControlId)
-    {
-        return static_cast<CNIFWnd*>(pParent->FindChildById(nControlId));
-    }
 }
 
 // 0x5F4920

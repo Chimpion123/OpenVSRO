@@ -25,7 +25,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifprevjobinfo.txt";
+    const char* const s_szCIFPrevJobInfoLayout = "resinfo\\ifprevjobinfo.txt";
 
     const BYTE  COUNTRY_CHINESE   = 0;
     const BYTE  COUNTRY_EUROPEAN  = 1;
@@ -148,7 +148,7 @@ void* CIFPrevJobInfo::GetSharedDispatchMetadata()
 char CIFPrevJobInfo::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFPrevJobInfoLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     return 1;
 }

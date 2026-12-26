@@ -41,7 +41,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifoption.txt";
+    const char* const s_szCIFOptionLayout = "resinfo\\ifoption.txt";
     const char* const s_szTabOff = "interface\\ifcommon\\com_tab_off.ddj";
     const char* const s_szTabOn  = "interface\\ifcommon\\com_tab_on.ddj";
 
@@ -308,7 +308,7 @@ void CIFOption::OnApply()
 char CIFOption::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFOptionLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.FindValueByKey(CONTROL_PAGE_VIDEO, true)->SetVisible(1);
     for ( int nPage = CONTROL_PAGE_AUDIO; nPage <= CONTROL_PAGE_GAME; ++nPage )

@@ -26,7 +26,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifextquickslotoption.txt";
+    const char* const s_szCIFExtQuickSlotOptionLayout = "resinfo\\ifextquickslotoption.txt";
 
     const int CONTROL_TRANSPARENT   = 25;   // check boxes
     const int CONTROL_SLOTS_LOCKED  = 26;
@@ -87,7 +87,7 @@ void* CIFExtQuickSlotOption::GetSharedDispatchMetadata()
 char CIFExtQuickSlotOption::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFExtQuickSlotOptionLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     return 1;
 }

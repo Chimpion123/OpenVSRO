@@ -18,8 +18,8 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout        = "resinfo\\ifvideooptionslot.txt";
-    const char* const s_szSectionCreate = "Create";
+    const char* const s_szCIFVideoOptionSlotLayout        = "resinfo\\ifvideooptionslot.txt";
+    const char* const s_szCIFVideoOptionSlotSectionCreate = "Create";
     const int         COMBO_ROWS        = 5;
     const int         COMBO_TEXT_LAYOUT = 1;
 }
@@ -77,8 +77,8 @@ void* CIFVideoOptionSlot::GetSharedDispatchMetadata()
 // slot 10 (0x6F6FA0)
 char CIFVideoOptionSlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
-    m_resource.CreateControlsFromLayout(LString(s_szSectionCreate), this);
+    m_resource.SetResourceNameAndHash(s_szCIFVideoOptionSlotLayout);
+    m_resource.CreateControlsFromLayout(LString(s_szCIFVideoOptionSlotSectionCreate), this);
     m_pLabel = m_resource.FindValueByKey(CONTROL_LABEL, true);
     m_pCombo = static_cast<CIFComboBox*>(m_resource.FindValueByKey(CONTROL_COMBO, true));
     m_pCombo->SetMaxVisibleItems(COMBO_ROWS);

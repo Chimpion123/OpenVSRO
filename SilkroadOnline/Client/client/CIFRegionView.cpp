@@ -23,7 +23,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifregionview.txt";
+    const char* const s_szCIFRegionViewLayout = "resinfo\\ifregionview.txt";
     // The "none" sub-line text.
     const wchar_t* const s_szNoText = L"xxx";
 
@@ -109,7 +109,7 @@ void* CIFRegionView::GetSharedDispatchMetadata()
 // slot 10 (0x665BE0)
 char CIFRegionView::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFRegionViewLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_bConsumeMouse = 0;
 

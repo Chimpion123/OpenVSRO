@@ -23,14 +23,10 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifnewitemmallconfirmslot.txt";
+    const char* const s_szCIFNewItemMallConfirmSlotLayout = "resinfo\\ifnewitemmallconfirmslot.txt";
     const DWORD kValueEditStyle  = 128;
     const int   kPointCaptionShift = 15;
 
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 }
 
 // 0x7D92D0
@@ -86,7 +82,7 @@ void* CIFNewItemMallConfirmSlot::GetSharedDispatchMetadata()
 // slot 10 (0x7D9880)
 char CIFNewItemMallConfirmSlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFNewItemMallConfirmSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("PointButton"), this);
     m_resource.FindValueByKey(CONTROL_CAPTION, true)->SetVisible(0);

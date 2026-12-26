@@ -30,7 +30,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifpartymatchreqjoin.txt";
+    const char* const s_szCIFPartyMatchReqJoinLayout = "resinfo\\ifpartymatchreqjoin.txt";
     const DWORD STYLE_TOOLTIP_HOVER = 0x80;
     const DWORD REQUEST_TIMEOUT     = 10000;        // ms
     const BYTE  COUNTRY_CHINESE     = 0;
@@ -41,10 +41,6 @@ namespace
     const int   TITLE_HEIGHT        = 12;
     const int   DRAG_AREA_HEIGHT    = 34;
 
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 }
 
 // 0x73FDE0
@@ -110,7 +106,7 @@ void CIFPartyMatchReqJoin::OnTimer(DWORD dwTimerId)
 char CIFPartyMatchReqJoin::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFPartyMatchReqJoinLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
 
     const RECT rcNoMargins = { 0, 0, 0, 0 };

@@ -42,8 +42,8 @@ int  CIFGhaCha::s_nEffectTicks = 0;    // 0x00EEB9D0
 
 namespace
 {
-    const char* const s_szLayout          = "resinfo\\ifghacha.txt";
-    const char* const s_szSectionCreate   = "Create";
+    const char* const s_szCIFGhaChaLayout          = "resinfo\\ifghacha.txt";
+    const char* const s_szCIFGhaChaSectionCreate   = "Create";
     const char* const s_szSectionInventory = "Inventory";
     const char* const s_szSectionPicker   = "GhachaSelect";
     const char* const s_szRollPrefix      = "interface\\game\\gacha_roll";
@@ -196,8 +196,8 @@ int CIFGhaCha::ReturnMinusOneForArgument(void* pId)
 char CIFGhaCha::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
-    m_resource.CreateControlsFromLayout(LString(s_szSectionCreate), this);
+    m_resource.SetResourceNameAndHash(s_szCIFGhaChaLayout);
+    m_resource.CreateControlsFromLayout(LString(s_szCIFGhaChaSectionCreate), this);
     m_resource.CreateControlsFromLayout(LString(s_szSectionInventory), this);
     ShowCategoryPicker(1);
     return 1;

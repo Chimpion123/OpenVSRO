@@ -25,7 +25,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout      = "resinfo\\ifguildlevelup.txt";
+    const char* const s_szCIFGuildLevelUpLayout      = "resinfo\\ifguildlevelup.txt";
     const char* const s_szGuildMark   = "interface\\guild\\gil_mark01.ddj";
 
     const wchar_t* const s_szLevelFormat = L"UIIT_STT_LV_LEVEL";     // 0xD8C838
@@ -125,7 +125,7 @@ void CIFGuildLevelUp::LayoutControls()
 char CIFGuildLevelUp::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFGuildLevelUpLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
 
     RECT rcMargins = { 0, 0, 0, 0 };

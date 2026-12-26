@@ -65,8 +65,8 @@ extern DWORD GetGoldAmountColor(__int64 n64Gold);
 
 namespace
 {
-    const char* const s_szLayout       = "resinfo\\ifinventory.txt";
-    const char* const s_szSourceFile   = "D:\\vss-od\\Silkroad\\Client\\client\\IFInventory.cpp";
+    const char* const s_szCIFInventoryLayout       = "resinfo\\ifinventory.txt";
+    const char* const s_szCIFInventorySourceFile   = "D:\\vss-od\\Silkroad\\Client\\client\\IFInventory.cpp";
     const char* const s_szBlockedSlot  = "interface\\pet\\pt_block.ddj";
     const char* const s_szGoldIcon     = "icon\\mini_gold_icon.ddj";
     const char* const s_szTabOff       = "interface\\ifcommon\\com_tab_off.ddj";
@@ -141,11 +141,6 @@ namespace
     // System messages (text ids of CGInterface::ShowSystemMessage) and their colour.
     const int   SYSMSG_CANNOT_STORE_IN_COS = 6203;
     const DWORD SYSMSG_COLOR               = 0xFFDBC99B;
-
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 
     // The item's name (the text of its name key).
     const wchar_t* ItemName(SItemRecord* pRecord)
@@ -325,7 +320,7 @@ int CIFInventory::ReturnMinusOneForArgument(void* pId)
 // slot 10 (0x6B2440): CIFWnd's OnCreate is not called.
 char CIFInventory::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFInventoryLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pGoldText = static_cast<CIFStatic*>(m_resource.FindValueByKey(CONTROL_GOLD_TEXT, true));
     m_pGoldText->m_dw1EC = (DWORD_PTR)this;     // the gold line reports to the inventory
@@ -1308,7 +1303,7 @@ void CIFInventory::InitializeInventory(BYTE byInventorySize, __int64 n64Gold)
 {
     const BYTE byTabCount = (BYTE)((byInventorySize - 1 <= 0 ? 0 : byInventorySize - 1) / SLOTS_PER_TAB + 1);
     if ( byTabCount > TAB_COUNT_MAX
-         && !BSAssertDialog(167, s_szSourceFile, "byTabNum <= MAX_INVENTORY_TAB_NUM") )
+         && !BSAssertDialog(167, s_szCIFInventorySourceFile, "byTabNum <= MAX_INVENTORY_TAB_NUM") )
         __debugbreak();
 
     // The old items: reset, taken off their slots and deleted; every slot loses its picture.
@@ -1370,7 +1365,7 @@ void CIFInventory::SetSlotCount(BYTE bySlotCount)
 
     const BYTE byTabCount = (BYTE)((bySlotCount - 1 <= 0 ? 0 : bySlotCount - 1) / SLOTS_PER_TAB + 1);
     if ( byTabCount > TAB_COUNT_MAX
-         && !BSAssertDialog(698, s_szSourceFile, "byTabNum <= MAX_INVENTORY_TAB_NUM") )
+         && !BSAssertDialog(698, s_szCIFInventorySourceFile, "byTabNum <= MAX_INVENTORY_TAB_NUM") )
         __debugbreak();
 
     for ( int nTab = (int)m_vecTabs.size(); nTab < byTabCount; ++nTab )

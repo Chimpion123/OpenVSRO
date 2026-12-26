@@ -21,7 +21,7 @@ SGWndRuntimeClass g_CIFPartyJoinProgressRuntimeClass("CIFPartyJoinProgress", CIF
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifpartyjoinprogress.txt";
+    const char* const s_szCIFPartyJoinProgressLayout = "resinfo\\ifpartyjoinprogress.txt";
     const int   WND_PARTY_MATCH     = 130;          // CGInterface panel: CIFPartyMatch (0x799680)
     const int   WND_MENTOR_MATCH    = 153;          // CGInterface panel: the mentor match (0x7996C0)
     const DWORD PROGRESS_INTERVAL   = 200;          // ms
@@ -33,10 +33,6 @@ namespace
     const int   TITLE_HEIGHT        = 12;
     const int   DRAG_AREA_HEIGHT    = 34;
 
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 }
 
 // 0x731E40
@@ -90,7 +86,7 @@ INT_PTR CIFPartyJoinProgress::GetClassMetadataValue()
 char CIFPartyJoinProgress::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFPartyJoinProgressLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
 
     const RECT rcNoMargins = { 0, 0, 0, 0 };

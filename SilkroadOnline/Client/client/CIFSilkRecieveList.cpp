@@ -33,11 +33,6 @@ namespace
     const int   ROW_HEIGHT             = 24;
     const int   LIST_ROW_HEIGHT        = 23;
 
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
-
     // Request 0x711A {byCategory, byPeriod}.
     void SendSilkHistoryRequest(BYTE byCategory, BYTE byPeriod)
     {

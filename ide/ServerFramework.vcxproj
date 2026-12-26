@@ -9,10 +9,6 @@
       <Configuration>Release</Configuration>
       <Platform>x64</Platform>
     </ProjectConfiguration>
-    <ProjectConfiguration Include="Debug|x64">
-      <Configuration>Debug</Configuration>
-      <Platform>x64</Platform>
-    </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
@@ -37,16 +33,7 @@
     <NMakeReBuildCommandLine>$(OpenVsroBuild) clean all</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) clean</NMakeCleanCommandLine>
     <NMakePreprocessorDefinitions>$(OpenVsroDefines);_WIN64;_M_X64;_M_AMD64;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
-    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)build\fast\stl</NMakeIncludeSearchPath>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <OutDir>$(RepoRoot)build\fast\bin\</OutDir>
-    <IntDir>$(RepoRoot)build\obj\ide\$(ProjectName)\$(Configuration)\</IntDir>
-    <NMakeBuildCommandLine>$(OpenVsroBuild) FAST=1 all</NMakeBuildCommandLine>
-    <NMakeReBuildCommandLine>$(OpenVsroBuild) FAST=1 clean all</NMakeReBuildCommandLine>
-    <NMakeCleanCommandLine>$(OpenVsroBuild) FAST=1 clean</NMakeCleanCommandLine>
-    <NMakePreprocessorDefinitions>$(OpenVsroDefines);OPENVSRO_FAST_BUILD;_WIN64;_M_X64;_M_AMD64;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
-    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)build\fast\stl</NMakeIncludeSearchPath>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)build\stl</NMakeIncludeSearchPath>
   </PropertyGroup>
   <ItemGroup>
     <ClCompile Include="..\JMX_ServerFramework\ServerFramework\CertArch.cpp" />
@@ -59,6 +46,7 @@
     <ClCompile Include="..\JMX_ServerFramework\ServerFramework\MonitorGraph.cpp" />
     <ClCompile Include="..\JMX_ServerFramework\ServerFramework\NTService.cpp" />
     <ClCompile Include="..\JMX_ServerFramework\ServerFramework\OverlapJob.cpp" />
+    <ClCompile Include="..\JMX_ServerFramework\ServerFramework\Pch.cpp" />
     <ClCompile Include="..\JMX_ServerFramework\ServerFramework\ServerApp.cpp" />
     <ClCompile Include="..\JMX_ServerFramework\ServerFramework\ServerArchitectureView.cpp" />
     <ClCompile Include="..\JMX_ServerFramework\ServerFramework\ServerBody.cpp" />
@@ -87,6 +75,7 @@
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\MonitorGraph.h" />
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\NTService.h" />
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\OverlapJob.h" />
+    <ClInclude Include="..\JMX_ServerFramework\ServerFramework\Pch.h" />
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\PendingCertList.h" />
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\ServerApp.h" />
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\ServerArchitectureView.h" />

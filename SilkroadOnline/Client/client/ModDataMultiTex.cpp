@@ -1,11 +1,6 @@
 #include "ModDataMultiTex.h"
 #include "GFXFileManager/JArchiveFm.h"   // CJArchiveFm (the archive the SModDataArchive view aliases)
 
-// The SModDataArchive the slots receive is the IModData view of a CJArchiveFm (shared +0x20 cursor /
-// +0x24 end). Reinterpret to the real reader so the per-field moves are its ReadValue/WriteValue and
-// the name goes through the real Write / read-string helper, exactly as the engine does.
-static inline CJArchiveFm* AsArchive(SModDataArchive* ar) { return reinterpret_cast<CJArchiveFm*>(ar); }
-
 extern "C" size_t __cdecl _mbstrlen(const char* s);   // 0xCC8378 (CRT multibyte string length)
 
 

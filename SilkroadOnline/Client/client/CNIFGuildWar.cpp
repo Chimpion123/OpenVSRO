@@ -50,11 +50,6 @@ namespace
         return static_cast<CNIFGuildWnd*>(pGuildWnd)->GetHostileGuildWnd();
     }
 
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
-
     void FormatTimeLeft(wchar_t* pszBuffer, size_t nCount, DWORD dwSeconds)
     {
         swprintf_s(pszBuffer, nCount, kTimeFormat, dwSeconds / 3600, dwSeconds % 3600 / 60,

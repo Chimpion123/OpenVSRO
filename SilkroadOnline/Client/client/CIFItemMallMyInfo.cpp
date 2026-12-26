@@ -31,7 +31,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout      = "resinfo\\ifitemmallmyinfo.txt";
+    const char* const s_szCIFItemMallMyInfoLayout      = "resinfo\\ifitemmallmyinfo.txt";
     const char* const s_szFacePicture = "interface\\playerminiinfo\\pmi_face.ddj";
 
     const int   WND_PLAYER_MINI_INFO  = 11;     // CGInterface child: CIFPlayerMiniInfo
@@ -122,7 +122,7 @@ void* CIFItemMallMyInfo::GetSharedDispatchMetadata()
 // slot 10 (0x7C2640)
 char CIFItemMallMyInfo::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFItemMallMyInfoLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
 
     CGWnd* pMiniInfo = g_pCGInterface->GetChildById(WND_PLAYER_MINI_INFO);

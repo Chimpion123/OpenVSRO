@@ -19,7 +19,7 @@ SGWndRuntimeClass g_CIFNewItemMallShopMainSlotRuntimeClass("CIFNewItemMallShopMa
 
 namespace
 {
-    const char* const s_szLayout     = "resinfo\\ifnewitemmallshopmainslot.txt";
+    const char* const s_szCIFNewItemMallShopMainSlotLayout     = "resinfo\\ifnewitemmallshopmainslot.txt";
     const char* const s_szTabOn      = "interface\\mall\\mall_item_tab_on.ddj";
     const char* const s_szTab        = "interface\\mall\\mall_item_tab.ddj";
     const char* const s_szDisable    = "_disable";
@@ -92,7 +92,7 @@ INT_PTR CIFNewItemMallShopMainSlot::GetClassMetadataValue()
 // slot 10 (0x7DFF00)
 char CIFNewItemMallShopMainSlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFNewItemMallShopMainSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pName = static_cast<CIFStatic*>(m_resource.FindValueByKey(CONTROL_NAME, true));
     m_pIcon = m_resource.FindValueByKey(CONTROL_ICON, true);

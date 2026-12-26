@@ -40,8 +40,8 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout       = "resinfo\\ifsupporterchatwnd.txt";
-    const char* const s_szSourceFile   = "D:\\vss-od\\Silkroad\\Client\\client\\IFSupporterChatWnd.cpp";
+    const char* const s_szCIFSupporterChatWndLayout       = "resinfo\\ifsupporterchatwnd.txt";
+    const char* const s_szCIFSupporterChatWndSourceFile   = "D:\\vss-od\\Silkroad\\Client\\client\\IFSupporterChatWnd.cpp";
     const char* const s_szSizeButton   = "interface\\chattingwnd\\chat_size_button.ddj";
     const char* const s_szScrollDown   = "interface\\chattingwnd\\chat_scroll_down.ddj";
     const char* const s_szScrollUp     = "interface\\chattingwnd\\chat_scroll_up.ddj";
@@ -187,7 +187,7 @@ void CIFSupporterChatWnd::ResizeLayout(int cx, int cy)
     // is logged and kept.
     if ( m_rcWindow.right > MAX_WIDTH )
     {
-        NetEngineLog(CLAMP_LOG_FLAGS, s_szClampLog, (double)m_rcWindow.right, (double)MAX_WIDTH, s_szSourceFile, 209);
+        NetEngineLog(CLAMP_LOG_FLAGS, s_szClampLog, (double)m_rcWindow.right, (double)MAX_WIDTH, s_szCIFSupporterChatWndSourceFile, 209);
         cx = m_rcWindow.right;
     }
     if ( cx < m_rcWindow.right )
@@ -196,7 +196,7 @@ void CIFSupporterChatWnd::ResizeLayout(int cx, int cy)
         cx = MAX_WIDTH;
     if ( m_rcWindow.bottom > MAX_HEIGHT )
     {
-        NetEngineLog(CLAMP_LOG_FLAGS, s_szClampLog, (double)m_rcWindow.bottom, (double)MAX_HEIGHT, s_szSourceFile, 210);
+        NetEngineLog(CLAMP_LOG_FLAGS, s_szClampLog, (double)m_rcWindow.bottom, (double)MAX_HEIGHT, s_szCIFSupporterChatWndSourceFile, 210);
         cy = m_rcWindow.bottom;
     }
     if ( cy < m_rcWindow.bottom )
@@ -333,7 +333,7 @@ char CIFSupporterChatWnd::OnCreate(int nParam)
         const LString strSizeButton(s_szSizeButton);
         CreateResizer(1, 12, 12, -1, -1, &strSizeButton);
     }
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFSupporterChatWndLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pTitle->SetVisible(0);
     m_pCloseButton->SetVisible(0);

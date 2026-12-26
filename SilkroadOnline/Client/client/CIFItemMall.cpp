@@ -70,9 +70,9 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout     = "resinfo\\ifitemmall.txt";
+    const char* const s_szCIFItemMallLayout     = "resinfo\\ifitemmall.txt";
     const char* const s_szNotifyFile = "event\\mall_notify.txt";
-    const char* const s_szSourceFile = "D:\\vss-od\\Silkroad\\Client\\client\\IFItemMall.cpp";
+    const char* const s_szCIFItemMallSourceFile = "D:\\vss-od\\Silkroad\\Client\\client\\IFItemMall.cpp";
 
     const WORD  kOpItemOperationResult = 0xB034;   // the client-side item operation error {2, WORD text}
     const WORD  kTextMallNoSilk        = 0x1880;
@@ -265,7 +265,7 @@ void CIFItemMall::OnTimer(DWORD dwTimerId)
 char CIFItemMall::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFItemMallLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("ShopList"), this);
     m_resource.CreateControlsFromLayout(LString("MyInfo"), this);
@@ -854,7 +854,7 @@ void CIFItemMall::InitializeCharacterPreview()
 {
     SObjectDefinition* pRecord = g_pLocalPlayer->GetEffectiveReferenceData();
     CIFEquipment* pEquipment = g_pCGInterface->GetMainPopup()->GetEquipment();
-    if ( !pEquipment && !BSAssertDialog(402, s_szSourceFile, "pEquip") )
+    if ( !pEquipment && !BSAssertDialog(402, s_szCIFItemMallSourceFile, "pEquip") )
         __debugbreak();
     for ( int i = 0; i < AVATAR_SLOT_COUNT; ++i )
     {

@@ -40,7 +40,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout      = "resinfo\\ifstore.txt";
+    const char* const s_szCIFStoreLayout      = "resinfo\\ifstore.txt";
     const char* const s_szTabOff      = "interface\\ifcommon\\com_short_tab_off.ddj";
     const char* const s_szTabOn       = "interface\\ifcommon\\com_short_tab_on.ddj";
 
@@ -257,7 +257,7 @@ void CIFStore::ShowCurrentPage()
 char CIFStore::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFStoreLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pPurchaseButton1 = m_resource.FindValueByKey(CONTROL_PURCHASE_1, true);
     m_pPurchaseButton2 = m_resource.FindValueByKey(CONTROL_PURCHASE_2, true);

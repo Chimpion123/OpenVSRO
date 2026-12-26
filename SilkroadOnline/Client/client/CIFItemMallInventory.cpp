@@ -31,7 +31,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout          = "resinfo\\ifitemmallinventory.txt";
+    const char* const s_szCIFItemMallInventoryLayout          = "resinfo\\ifitemmallinventory.txt";
     const char* const s_szBlockedSlot     = "interface\\pet\\pt_block.ddj";
     const char* const s_szExpandIcon      = "interface\\mall\\mall_inven_icon.ddj";
     const char* const s_szExpandIconOff   = "interface\\mall\\mall_inven_icon_disable.ddj";
@@ -126,7 +126,7 @@ int CIFItemMallInventory::ReturnMinusOneForArgument(void* pId)
 // slot 10 (0x7D27D0): CIFWnd's OnCreate is not called.
 char CIFItemMallInventory::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFItemMallInventoryLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("ExpandInven"), this);
 

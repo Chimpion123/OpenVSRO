@@ -35,7 +35,7 @@ END_MSGMAP()
 // --- unported callees ---
 class CIFMessageBox;
 
-static const char s_szSourceFile[] = "D:\\vss-od\\Silkroad\\Client\\client\\NIFHostileGuild.cpp";
+static const char s_szCNIFHostileGuildSourceFile[] = "D:\\vss-od\\Silkroad\\Client\\client\\NIFHostileGuild.cpp";
 
 // 0x5BE260
 CNIFHostileGuild::CNIFHostileGuild()   // : CNIFFrame() (0x473600)
@@ -165,7 +165,7 @@ void CNIFHostileGuild::OnButtonClicked()
 int CNIFHostileGuild::OnSimpleMsgBoxResult(DWORD wParam, int nResult)
 {
     CIFMessageBox* pBox = static_cast<CIFMessageBox*>(g_pCGInterface->GetSimpleMsgBox((BYTE)wParam));
-    if ( m_dwSimpleMsgBoxId != wParam && !BSAssertDialog(404, s_szSourceFile, "m_dwSimpleMsgBoxID == wParam") )
+    if ( m_dwSimpleMsgBoxId != wParam && !BSAssertDialog(404, s_szCNIFHostileGuildSourceFile, "m_dwSimpleMsgBoxID == wParam") )
         __debugbreak();
     if ( pBox->GetParam("type") == MSGBOX_KIND_END_WAR && nResult == 1 )
         g_InterfaceNetSender.SendEndGuildWar((DWORD)pBox->GetParam("guildwar_id"));

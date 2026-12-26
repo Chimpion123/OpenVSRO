@@ -42,7 +42,7 @@ LVITEMA s_LogItem;          // 0x53DE18
 char    s_szLogTime[255];   // 0x53DD08
 
 // Not in the original: the one-line footer
-// "x64 | <Release | FAST> | VS 2026 (v145, MSVC <cl version>) | Built <date time>"
+// "x64 | VS 2026 (v145, MSVC <cl version>) | Built <date time>"
 // at the bottom of the window. The compiler version is that of this file
 // (_MSC_VER / _MSC_FULL_VER: MSVC 19.52.37025 is cl 19.52, toolset 14.52); the time is when the
 // module was linked (the TimeDateStamp of its own PE header, in local time), so it is right even
@@ -66,12 +66,7 @@ void CreateBuildInfoFooter(CServerFrameWindow* pFrame, HINSTANCE hInstance)
             strftime(szBuilt, sizeof(szBuilt), "%Y-%m-%d %H:%M:%S", &tmLocal);
     }
     char szText[192];
-    StringCchPrintfA(szText, sizeof(szText), "x64 | %s | VS 2026 (v145, MSVC %d.%02d.%05d) | Built %s",
-#ifdef OPENVSRO_FAST_BUILD
-                     "FAST",
-#else
-                     "Release",
-#endif
+    StringCchPrintfA(szText, sizeof(szText), "x64 | VS 2026 (v145, MSVC %d.%02d.%05d) | Built %s",
                      _MSC_VER / 100, _MSC_VER % 100,
                      (int)(_MSC_FULL_VER % 100000), szBuilt);
 

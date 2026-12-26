@@ -15,7 +15,7 @@ SGWndRuntimeClass g_CIFTradeInfoWndQuotationSlotRuntimeClass("CIFTradeInfoWndQuo
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\iftradeinfoquotationslot.txt";
+    const char* const s_szCIFTradeInfoWndQuotationSlotLayout = "resinfo\\iftradeinfoquotationslot.txt";
 }
 
 // 0x567180
@@ -64,7 +64,7 @@ INT_PTR CIFTradeInfoWndQuotationSlot::GetClassMetadataValue()
 // slot 10 (0x568BE0)
 char CIFTradeInfoWndQuotationSlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFTradeInfoWndQuotationSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     return 1;
 }

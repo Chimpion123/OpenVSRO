@@ -21,7 +21,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifcheckconfirmwnd.txt";
+    const char* const s_szCIFCheckConfirmWndLayout = "resinfo\\ifcheckconfirmwnd.txt";
 
     // A control's rect {x, y, cx, cy} relative to the window, nOffsetY lower.
     RECT RelativeRect(const CGWnd* pWindow, const CGWnd* pControl, int nOffsetY)
@@ -112,7 +112,7 @@ int CIFCheckConfirmWnd::ReturnMinusOneForArgument(void* pId)
 char CIFCheckConfirmWnd::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFCheckConfirmWndLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     return 1;
 }

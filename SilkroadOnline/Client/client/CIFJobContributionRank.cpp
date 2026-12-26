@@ -23,7 +23,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifjobcontributionrank.txt";
+    const char* const s_szCIFJobContributionRankLayout = "resinfo\\ifjobcontributionrank.txt";
 
     const BYTE JOB_TRADER = 1;
     const BYTE JOB_HUNTER = 2;
@@ -91,7 +91,7 @@ void* CIFJobContributionRank::GetSharedDispatchMetadata()
 char CIFJobContributionRank::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFJobContributionRankLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pPage = static_cast<CIFSpinButtonCtrl*>(m_resource.FindValueByKey(CONTROL_PAGE, true));
     for ( int i = 0; i < ROW_COUNT; ++i )

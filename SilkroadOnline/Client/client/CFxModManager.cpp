@@ -44,7 +44,7 @@ static const char s_szFxModManagerFile[] =
 
 // The palette pool, a GLOBAL (not a member): CMemPool<"S00021",CRTModPalette,1000,1> at 0x1114CA8.
 // CRTModPalette is complete, so New()/Delete() re-inline the original's free-list pop/push and the
-// ctor/dtor exactly. Unresolved in the FAST client_lib; resolves to the real global when it lands.
+// ctor/dtor exactly. Unresolved in client_lib; resolves to the real global when it lands.
 CMemPool<0x5330303032310000ui64, CRTModPalette, 1000, 1> g_modPalettePool;   // 0x1114CA8 (static initialiser 0xD7ACB0)
 
 // --------------------------------------------------------------------------------------------------

@@ -22,7 +22,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifcasuseranswer.txt";
+    const char* const s_szCIFCASUserAnswerLayout = "resinfo\\ifcasuseranswer.txt";
 
     const DWORD SUBJECT_EDIT_STYLE  = 0x82;
     const DWORD CONTENTS_EDIT_STYLE = 0xC2;
@@ -89,7 +89,7 @@ void* CIFCASUserAnswer::GetSharedDispatchMetadata()
 char CIFCASUserAnswer::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFCASUserAnswerLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     static_cast<CIFEdit*>(m_resource.FindValueByKey(CONTROL_SUBJECT, true))->AddEditStyle(SUBJECT_EDIT_STYLE);
     CIFEdit* pContents = static_cast<CIFEdit*>(m_resource.FindValueByKey(CONTROL_CONTENTS, true));

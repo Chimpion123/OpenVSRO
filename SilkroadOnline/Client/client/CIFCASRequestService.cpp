@@ -22,7 +22,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout      = "resinfo\\ifcasrequestservice.txt";
+    const char* const s_szCIFCASRequestServiceLayout      = "resinfo\\ifcasrequestservice.txt";
     const char* const s_szTabOn       = "interface\\ifcommon\\com_long_tab_on.ddj";
     const char* const s_szTabOff      = "interface\\ifcommon\\com_long_tab_off.ddj";
     const char* const s_szNoPicture   = "";
@@ -96,7 +96,7 @@ void* CIFCASRequestService::GetSharedDispatchMetadata()
 char CIFCASRequestService::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFCASRequestServiceLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     SetText(g_TextStringManager.GetText(L"UIIT_STT_CAS_CUSTOMER_CENTER")->c_str());
     m_pHelpPage = static_cast<CIFCASRequestHelp*>(m_resource.FindValueByKey(CONTROL_HELP_PAGE, true));

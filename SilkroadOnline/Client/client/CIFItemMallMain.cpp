@@ -15,10 +15,6 @@ namespace
     const int   DESCRIPTION_COLOR_SLOT = 5;
     const DWORD DESCRIPTION_COLOR      = 0xFFF2DDA4;
 
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 }
 
 // 0x7CB0A0

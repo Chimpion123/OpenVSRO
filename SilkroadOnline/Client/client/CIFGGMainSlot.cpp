@@ -22,7 +22,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout       = "resinfo\\ifggmainslot.txt";
+    const char* const s_szCIFGGMainSlotLayout       = "resinfo\\ifggmainslot.txt";
     const char* const s_szRowPicture   = "interface\\guide\\gd_index.ddj";
     const char* const s_szButtonOpen   = "interface\\guide\\gd_index_button_open.ddj";
     const char* const s_szButtonClose  = "interface\\guide\\gd_index_button_close.ddj";
@@ -90,7 +90,7 @@ void* CIFGGMainSlot::GetSharedDispatchMetadata()
 // slot 10 (0x766020)
 char CIFGGMainSlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFGGMainSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pTitle = m_resource.FindValueByKey(CONTROL_TITLE, true);
     m_pExpandButton = m_resource.FindValueByKey(CONTROL_EXPAND_BUTTON, true);

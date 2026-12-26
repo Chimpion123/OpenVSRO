@@ -16,7 +16,7 @@ SGWndRuntimeClass g_CIFLetterSlotRuntimeClass("CIFLetterSlot", CIFLetterSlot::Cr
 
 namespace
 {
-    const char* const    s_szLayout      = "resinfo\\ifletterslot.txt";
+    const char* const    s_szCIFLetterSlotLayout      = "resinfo\\ifletterslot.txt";
     const char* const    s_szRowSelected = "interface\\guild\\gil_bar02_select.ddj";
     const char* const    s_szRowNormal   = "interface\\guild\\gil_bar02_deselect.ddj";
     const wchar_t* const s_szForenoon    = L"UIIT_STT_LETTER_FORENOON";    // off_D93DCC
@@ -74,7 +74,7 @@ INT_PTR CIFLetterSlot::GetClassMetadataValue()
 // slot 10 (0x711C90)
 char CIFLetterSlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFLetterSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pTitle = static_cast<CIFStatic*>(m_resource.FindValueByKey(CONTROL_TITLE, true));
     m_pDate  = static_cast<CIFStatic*>(m_resource.FindValueByKey(CONTROL_DATE, true));

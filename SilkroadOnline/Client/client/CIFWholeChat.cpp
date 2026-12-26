@@ -29,7 +29,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifwholechat.txt";
+    const char* const s_szCIFWholeChatLayout = "resinfo\\ifwholechat.txt";
 
     // The title line and the drag area over the frame's head.
     const int   HEADER_LEFT          = 10;
@@ -105,7 +105,7 @@ void* CIFWholeChat::GetSharedDispatchMetadata()
 char CIFWholeChat::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFWholeChatLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
 
     // The title line and the drag area over the frame's head (x, y, cx, cy).

@@ -818,6 +818,7 @@
     <ClCompile Include="..\SilkroadOnline\Client\client\NetProcessInObject.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\NumberFormat.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\ObjGeneralInfo.cpp" />
+    <ClCompile Include="..\SilkroadOnline\Client\client\Pch.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\PickObjectAtScreenPosition.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\PMLTagPools.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\PointTransform.cpp" />
@@ -1831,6 +1832,7 @@
     <ClInclude Include="..\SilkroadOnline\Client\client\NearestItemSearch.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\NumberFormat.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\ObjGeneralInfo.h" />
+    <ClInclude Include="..\SilkroadOnline\Client\client\Pch.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\PickObjectAtScreenPosition.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\PMLTagPools.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\PointTransform.h" />

@@ -12,7 +12,7 @@ SGWndRuntimeClass g_CIFCheckBoxRuntimeClass("CIFCheckBox", CIFCheckBox::CreateOb
 
 namespace
 {
-    const char* const s_szLayout   = "resinfo\\ifcheckbox.txt";
+    const char* const s_szCIFCheckBoxLayout   = "resinfo\\ifcheckbox.txt";
     const char* const s_szBoxImage = "interface\\ifcommon\\com_checkbutton_off.ddj";
     const BYTE        ALPHA_ENABLED  = 255;
     const BYTE        ALPHA_DISABLED = 128;
@@ -66,7 +66,7 @@ INT_PTR CIFCheckBox::GetClassMetadataValue()
 // slot 10 (0x656F90)
 char CIFCheckBox::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFCheckBoxLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     SetPrimaryTextureName(LString(s_szBoxImage), 0, 0);
     return 1;

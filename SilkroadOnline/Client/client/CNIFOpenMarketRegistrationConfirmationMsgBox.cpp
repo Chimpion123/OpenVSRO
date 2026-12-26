@@ -1,4 +1,5 @@
 #include "CNIFOpenMarketRegistrationConfirmationMsgBox.h"
+#include "CNIFWnd.h"
 #include "CNIFOpenMarket.h"
 #include "CNIFOpenMarketRegistrationWnd.h"
 #include "CNIFStatic.h"
@@ -37,10 +38,6 @@ namespace
     const DWORD NIF_OPEN_MARKET_WND = 190;
     const int   VK_RETURN_KEY       = 13;
 
-    CNIFWnd* ChildWnd(CNIFWnd* pParent, int nControlId)
-    {
-        return static_cast<CNIFWnd*>(pParent->FindChildById(nControlId));
-    }
 }
 
 // 0x5DCD80

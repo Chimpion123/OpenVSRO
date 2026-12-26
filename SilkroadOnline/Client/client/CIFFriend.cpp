@@ -40,7 +40,7 @@ extern SGWndRuntimeClass g_CICUserRuntimeClass;
 
 namespace
 {
-    const char* const s_szLayout      = "resinfo\\iffriend.txt";
+    const char* const s_szCIFFriendLayout      = "resinfo\\iffriend.txt";
     const char* const s_szBarDeselect = "interface\\guild\\gil_bar02_deselect.ddj";
 
     const RECT  kSlotRect             = { 0, 0, 312, 24 };
@@ -144,7 +144,7 @@ int CIFFriend::ReturnMinusOneForArgument(void* pId)
 char CIFFriend::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFFriendLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("FriendList"), this);
     m_resource.CreateControlsFromLayout(LString("CommandButton"), this);

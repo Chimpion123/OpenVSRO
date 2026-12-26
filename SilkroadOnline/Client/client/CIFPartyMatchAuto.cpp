@@ -30,7 +30,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifpartymatchauto.txt";
+    const char* const s_szCIFPartyMatchAutoLayout = "resinfo\\ifpartymatchauto.txt";
 
     // The local character's job kinds (CICharactor::GetObjectKind) that restrict the purpose.
     const BYTE  OBJECT_KIND_TRADER = 1;
@@ -43,11 +43,6 @@ namespace
     const int   MODE_OWN           = 1;             // the experience / item radio: 0 shared, 1 own
     const DWORD PARTY_SETTING_ON   = 1;
     const int   MSG_TYPE_ERROR     = 4;
-
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 
     // A horizontal radio row (purpose / race).
     void CreateRow(CIFRadioButton* pRadio, int nSpacing, int nLabelWidth, int nCount)
@@ -128,7 +123,7 @@ void* CIFPartyMatchAuto::GetSharedDispatchMetadata()
 char CIFPartyMatchAuto::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFPartyMatchAutoLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pPurpose  = static_cast<CIFRadioButton*>(m_resource.FindValueByKey(CONTROL_PURPOSE, true));
     m_pRace     = static_cast<CIFRadioButton*>(m_resource.FindValueByKey(CONTROL_RACE, true));

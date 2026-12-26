@@ -50,13 +50,13 @@ class CNIFWnd;
 
 namespace
 {
-    const char* const s_szLayout       = "resinfo\\ifstall.txt";
+    const char* const s_szCIFStallLayout       = "resinfo\\ifstall.txt";
     const char* const s_szRowPicture   = "interface\\stall\\stl_slot_02.ddj";
     const char* const s_szIconTrading  = "interface\\stall\\stl_condition_icon_01.ddj";
     const char* const s_szIconModify   = "interface\\stall\\stl_condition_icon_02.ddj";
     const char* const s_szTabOff       = "interface\\ifcommon\\com_long_tab_off.ddj";
     const char* const s_szTabOn        = "interface\\ifcommon\\com_long_tab_on.ddj";
-    const char* const s_szSourceFile   = "D:\\vss-od\\Silkroad\\Client\\client\\IFStall.cpp";
+    const char* const s_szCIFStallSourceFile   = "D:\\vss-od\\Silkroad\\Client\\client\\IFStall.cpp";
 
     const DWORD SLOT_KIND_INVENTORY    = 70;
     const int   NIF_ENCHANT            = 168;
@@ -75,11 +75,6 @@ namespace
 
     const int   SYSMSG_TITLE_NOT_ALLOWED = 15416;
     const DWORD SYSMSG_COLOR             = 0xFFDBC99B;
-
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 
     CIFInventory* InventoryWnd()
     {
@@ -362,7 +357,7 @@ void CIFStall::ClearItems()
 // 0x6BA370
 void CIFStall::AddChatUser(DWORD dwGID)
 {
-    CIGIDObject* pObject = CIGIDObject::GetGidObjectChecked(dwGID, s_szSourceFile, 422);
+    CIGIDObject* pObject = CIGIDObject::GetGidObjectChecked(dwGID, s_szCIFStallSourceFile, 422);
     const LWString strName(pObject->m_strName);
     m_pChat->AddUser(&strName);
 }
@@ -646,7 +641,7 @@ int CIFStall::OnInputBoxResult(CIFMessageBox* pBox, int nResult)
 char CIFStall::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFStallLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
 
     m_pChat = static_cast<CIFChatModule*>(m_resource.FindValueByKey(CONTROL_CHAT, true));

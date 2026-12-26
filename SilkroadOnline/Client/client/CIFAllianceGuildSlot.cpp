@@ -13,7 +13,7 @@ SGWndRuntimeClass g_CIFAllianceGuildSlotRuntimeClass("CIFAllianceGuildSlot",
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifallianceguildslot.txt";
+    const char* const s_szCIFAllianceGuildSlotLayout = "resinfo\\ifallianceguildslot.txt";
     const int         CMD_CLICK  = 0;
 }
 
@@ -65,7 +65,7 @@ INT_PTR CIFAllianceGuildSlot::GetClassMetadataValue()
 char CIFAllianceGuildSlot::OnCreate(int nParam)
 {
     CIFBarWnd::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFAllianceGuildSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pMark = m_resource.FindValueByKey(CONTROL_MARK, true);
     m_pName = m_resource.FindValueByKey(CONTROL_NAME, true);

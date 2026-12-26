@@ -23,7 +23,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout         = "resinfo\\ifoption_quit.txt";
+    const char* const s_szCIFOption_QuitLayout         = "resinfo\\ifoption_quit.txt";
     const char* const s_szDisabledButton = "interface\\option\\option_bigbtn_disable.ddj";
     const int   KEY_ESCAPE               = 27;
     const DWORD kDisabledTextColor       = 0xFF808080;
@@ -80,7 +80,7 @@ void* CIFOption_Quit::GetSharedDispatchMetadata()
 // slot 10 (0x6F2BA0)
 char CIFOption_Quit::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFOption_QuitLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     static_cast<CIFButton*>(GetChildById(CONTROL_DISABLED_BUTTON))->SetDisabledTexture(LString(s_szDisabledButton));
     static_cast<CIFButton*>(GetChildById(CONTROL_DISABLED_BUTTON))->SetEnabled(false);

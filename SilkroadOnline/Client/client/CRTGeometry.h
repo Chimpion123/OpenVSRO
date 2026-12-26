@@ -17,7 +17,7 @@
 // fieldNN elsewhere.
 // Methods not reachable through a typed view are reached through the named __thiscall function pointers
 // in CRTGeometry.cpp (VC2005 forbids a free __thiscall declaration, so the receiver is the first pointer
-// parameter). They are unresolved externs in the FAST client_lib and resolve when their owners land.
+// parameter). They are unresolved externs in client_lib and resolve when their owners land.
 
 class CCompoundObj;   // ported (CCompoundObj.cpp); only a borrowed pointer is stored here
 template<class T> class IIndexBuffer;   // IIndexBuffer.h: the resource's per-level index buffers

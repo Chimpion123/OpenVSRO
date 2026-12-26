@@ -1,4 +1,5 @@
 #include "CNIFOpenMarketBalanceWnd.h"
+#include "CNIFWnd.h"
 #include "CNIFOpenMarketBalanceSlot.h"
 #include "CNIFOpenMarket.h"                     // the market's balance page (RemoveEntry)
 #include "CNIFButton.h"
@@ -45,11 +46,6 @@ namespace
     const wchar_t* const s_szTextGold = L"UIIT_STT_GOLD";
 
     const DWORD NIF_OPEN_MARKET_WND = 190;
-
-    CNIFWnd* ChildWnd(CNIFWnd* pParent, int nControlId)
-    {
-        return static_cast<CNIFWnd*>(pParent->FindChildById(nControlId));
-    }
 
     // One total label: the amount (digit groups of 3) and "UIIT_STT_GOLD".
     void SetTotalText(CNIFStatic* pLabel, __int64 n64Amount)

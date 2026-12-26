@@ -40,7 +40,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char s_szSourceFile[] = "D:\\vss-od\\Silkroad\\Client\\client\\NIFEnchantWnd.cpp";
+    const char s_szCNIFSocketWndSourceFile[] = "D:\\vss-od\\Silkroad\\Client\\client\\NIFEnchantWnd.cpp";
 
     const DWORD kErrorColor        = 0xFFDBC99B;   // the error lines of the system messages
     const int   kSystemMessageType = 33;
@@ -215,7 +215,7 @@ void CNIFSocketWnd::SetSocketSlotState(BYTE bySocket, BYTE byState)
         pSlot->SetFlag64(0);
         break;
     default:
-        if ( !BSAssertDialog(3415, s_szSourceFile, "") )
+        if ( !BSAssertDialog(3415, s_szCNIFSocketWndSourceFile, "") )
             __debugbreak();
         break;
     }
@@ -784,7 +784,7 @@ char CNIFSocketWnd::DefaultReject(CGWnd* pSourceWnd, INT_PTR arg2, int /*nDepth*
         ShowError(MSG_SOCKET_TAKEN);
         return 1;
     }
-    if ( (int)pRecord->adwParamType[kSocketCountParam] > SOCKET_COUNT && !BSAssertDialog(3542, s_szSourceFile, "") )
+    if ( (int)pRecord->adwParamType[kSocketCountParam] > SOCKET_COUNT && !BSAssertDialog(3542, s_szCNIFSocketWndSourceFile, "") )
         __debugbreak();
     for ( int i = 0; i < SOCKET_COUNT; ++i )
     {

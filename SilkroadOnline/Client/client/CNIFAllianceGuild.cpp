@@ -37,7 +37,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char s_szSourceFile[] = "D:\\vss-od\\Silkroad\\Client\\client\\NIFAllianceGuild.cpp";
+    const char s_szCNIFAllianceGuildSourceFile[] = "D:\\vss-od\\Silkroad\\Client\\client\\NIFAllianceGuild.cpp";
 
     const wchar_t* const kCountFormat = L"%d/%d";   // 0xD8C6F0
 
@@ -198,7 +198,7 @@ void CNIFAllianceGuild::OnButtonClicked()
 // 0x57AC10
 int CNIFAllianceGuild::OnSimpleMsgBoxResult(DWORD wParam, int nResult)
 {
-    if ( m_dwSimpleMsgBoxId != wParam && !BSAssertDialog(560, s_szSourceFile, "m_dwSimpleMsgBoxID == wParam") )
+    if ( m_dwSimpleMsgBoxId != wParam && !BSAssertDialog(560, s_szCNIFAllianceGuildSourceFile, "m_dwSimpleMsgBoxID == wParam") )
         __debugbreak();
     CIFMessageBox* pBox = static_cast<CIFMessageBox*>(g_pCGInterface->GetSimpleMsgBox((BYTE)wParam));
     const int nKind = (int)pBox->GetParam("type");

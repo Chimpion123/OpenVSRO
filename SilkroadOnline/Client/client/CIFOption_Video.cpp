@@ -36,9 +36,9 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout          = "resinfo\\ifoption_video.txt";
-    const char* const s_szSectionCreate   = "Create";
-    const char* const s_szSourceFile      = "D:\\vss-od\\Silkroad\\Client\\client\\IFOption_Video.cpp";
+    const char* const s_szCIFOption_VideoLayout          = "resinfo\\ifoption_video.txt";
+    const char* const s_szCIFOption_VideoSectionCreate   = "Create";
+    const char* const s_szCIFOption_VideoSourceFile      = "D:\\vss-od\\Silkroad\\Client\\client\\IFOption_Video.cpp";
     const int         ASSERT_LINE_MODE    = 1027;
     const char* const s_szRowFrame        = "interface\\option\\opt_video_control_02.ddj";
     const char* const s_szTabPressed      = "interface\\option\\opt_video_tab_back_press.ddj";
@@ -58,11 +58,6 @@ namespace
     const int   SCROLL_INSERT_APPEND = 1;
     const int   SCROLLBAR_OFFSET_X  = 3;
     const RECT  kRowRect            = { 0, 0, 308, 28 };
-
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 
     // The row labels (rows 1..15; row 14 is never made).
     struct SRowSetup
@@ -188,8 +183,8 @@ int CIFOption_Video::SetVisible(unsigned char bVisible)
 char CIFOption_Video::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
-    m_resource.CreateControlsFromLayout(LString(s_szSectionCreate), this);
+    m_resource.SetResourceNameAndHash(s_szCIFOption_VideoLayout);
+    m_resource.CreateControlsFromLayout(LString(s_szCIFOption_VideoSectionCreate), this);
     m_pResolutionCombo = static_cast<CIFComboBox*>(m_resource.FindValueByKey(CONTROL_RESOLUTION, true));
     m_pBrightnessCombo = static_cast<CIFComboBox*>(m_resource.FindValueByKey(CONTROL_BRIGHTNESS, true));
 
@@ -414,7 +409,7 @@ void CIFOption_Video::SelectVideoProfile(BYTE byProfile)
         StoreRows(&ShownConfig().custom);
     DWORD_PTR dwModeData = 0;
     if ( !m_resolutionList.GetItemData(m_pResolutionCombo->GetSelection(), &dwModeData)
-         && !BSAssertDialog(ASSERT_LINE_MODE, s_szSourceFile, "NULL") )
+         && !BSAssertDialog(ASSERT_LINE_MODE, s_szCIFOption_VideoSourceFile, "NULL") )
         __debugbreak();
     D3DDISPLAYMODE* pMode = reinterpret_cast<D3DDISPLAYMODE*>(dwModeData);
     pMode->RefreshRate = 0;

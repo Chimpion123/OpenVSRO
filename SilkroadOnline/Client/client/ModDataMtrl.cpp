@@ -1,13 +1,6 @@
 #include "ModDataMtrl.h"
 #include "GFXFileManager/JArchiveFm.h"   // CJArchiveFm (the archive the SModDataArchive view aliases)
 
-// The SModDataArchive the slots receive is the IModData view of a CJArchiveFm (shared +0x20 cursor /
-// +0x24 end). Reinterpret to the real reader so the per-field moves are its ReadValue/WriteValue and
-// the block moves go through the real Read/Write, exactly as the engine does. The inlined per-field
-// Flush/Refill paths (both the sub_40EEC0/sub_40EBA0 COMDAT copies and the fully-inlined buffer-grow
-// branch the decompiler shows) are CJArchiveFm::WriteValue/ReadValue, so they collapse into those.
-static inline CJArchiveFm* AsArchive(SModDataArchive* ar) { return reinterpret_cast<CJArchiveFm*>(ar); }
-
 // 0xC09A40: seed the inherited header/payload and all material fields. The two LVector members are
 // default-constructed empty (the original zeroes their first/last/end here); the ctor assigns every
 // scalar directly, matching the original constructor.

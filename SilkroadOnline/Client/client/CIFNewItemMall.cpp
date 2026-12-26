@@ -65,8 +65,8 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout      = "resinfo\\ifnewitemmall.txt";
-    const char* const s_szSourceFile  = "D:\\vss-od\\Silkroad\\Client\\client\\IFNewItemMall.cpp";
+    const char* const s_szCIFNewItemMallLayout      = "resinfo\\ifnewitemmall.txt";
+    const char* const s_szCIFNewItemMallSourceFile  = "D:\\vss-od\\Silkroad\\Client\\client\\IFNewItemMall.cpp";
     const int         ASSERT_LINE_EQUIP = 486;
     const char* const s_szNotifyFile  = "event\\mall_notify.txt";
     const char* const s_szPurchaseHistoryFile = "res_ui\\silksearch.2dt";
@@ -247,7 +247,7 @@ void CIFNewItemMall::OnTimer(DWORD dwTimerId)
 char CIFNewItemMall::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFNewItemMallLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("MyInfo"), this);
 
@@ -737,7 +737,7 @@ void CIFNewItemMall::ClearPreviewItems()
 void CIFNewItemMall::InitializeCharacterPreview()
 {
     CIFEquipment* pEquipment = g_pCGInterface->GetMainPopup()->GetEquipment();
-    if ( !pEquipment && !BSAssertDialog(ASSERT_LINE_EQUIP, s_szSourceFile, "pEquip") )
+    if ( !pEquipment && !BSAssertDialog(ASSERT_LINE_EQUIP, s_szCIFNewItemMallSourceFile, "pEquip") )
         __debugbreak();
     m_nPreviewCharIndex = -1;
     m_nPreviewRightIndex = -1;

@@ -18,7 +18,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout     = "resinfo\\ifspincontrol.txt";
+    const char* const s_szCIFSpinButtonCtrlLayout     = "resinfo\\ifspincontrol.txt";
     const char* const s_szBackground = "interface\\store\\str_slot_02.ddj";
 }
 
@@ -86,7 +86,7 @@ char CIFSpinButtonCtrl::DispatchInputTree(MSG* /*pMsg*/)
 // slot 10 (0x6581A0)
 char CIFSpinButtonCtrl::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFSpinButtonCtrlLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pValueText       = m_resource.FindValueByKey(CONTROL_VALUE, true);
     m_pDecrementButton = m_resource.FindValueByKey(CONTROL_DECREMENT, true);

@@ -30,9 +30,10 @@ namespace AI
 
 
 class CSquadManager;
-struct RefObjCommon;
 
 }  // namespace AI
+
+struct RefObjCommon;
 
 // ---------------------------------------------------------------------------------------------
 // CGameAI (vftable 0xAF968C, 0x16C bytes; the object 0xCE1EC0, 0xD6A96C points to it): the

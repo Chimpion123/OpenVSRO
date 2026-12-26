@@ -89,8 +89,8 @@ class CStringCheck;
 
 namespace
 {
-    const char* const s_szLayout     = "resinfo\\if_npctalk.txt";
-    const char* const s_szSourceFile = "D:\\vss-od\\Silkroad\\Client\\client\\IF_NPCTalk.cpp";
+    const char* const s_szCIF_NPCTalkLayout     = "resinfo\\if_npctalk.txt";
+    const char* const s_szCIF_NPCTalkSourceFile = "D:\\vss-od\\Silkroad\\Client\\client\\IF_NPCTalk.cpp";
 
     // The line colours.
     const DWORD COLOR_WHITE      = 0xFFFFFFFF;
@@ -162,11 +162,6 @@ namespace
     const int  NIF_ARENA_GUILD_USER    = 160;
     const int  WND_STORAGE             = 19;      // CIFStorageRoom
     const DWORD AREA_DEFAULT           = 0x10001;   // CICPlayer::m_dwAreaId outside every special area
-
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 
     CIFWnd* InterfaceWindow(int nId)
     {
@@ -259,7 +254,7 @@ void* CIF_NPCTalk::GetSharedDispatchMetadata()
 char CIF_NPCTalk::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIF_NPCTalkLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.FindValueByKey(CONTROL_11, true)->SetVisible(0);
     m_resource.FindValueByKey(CONTROL_12, true)->SetVisible(0);
@@ -331,7 +326,7 @@ void CIF_NPCTalk::CloseSimpleMsgBox()
     if ( m_dwSimpleMsgBoxId )
     {
         if ( g_pCGInterface->GetSimpleMsgBox(m_dwSimpleMsgBoxId) != m_pSimpleMsgBox
-             && !BSAssertDialog(2946, s_szSourceFile, "pSimpleMsgBox == m_pMsgBox") )
+             && !BSAssertDialog(2946, s_szCIF_NPCTalkSourceFile, "pSimpleMsgBox == m_pMsgBox") )
             __debugbreak();
         g_pCGInterface->CloseSimpleMsgBox(m_dwSimpleMsgBoxId);
         m_dwSimpleMsgBoxId = 0;
@@ -436,10 +431,10 @@ CIFMessageBox* CIF_NPCTalk::CreateSimpleMsgBoxByType(BYTE byType)
 int CIF_NPCTalk::OnSimpleMsgBoxResult(DWORD dwBoxId, int nResult)
 {
     if ( dwBoxId != m_dwSimpleMsgBoxId
-         && !BSAssertDialog(3055, s_szSourceFile, "wParam == m_dwSimpleMsgBoxID") )
+         && !BSAssertDialog(3055, s_szCIF_NPCTalkSourceFile, "wParam == m_dwSimpleMsgBoxID") )
         __debugbreak();
     if ( g_pCGInterface->GetSimpleMsgBox(dwBoxId) != m_pSimpleMsgBox
-         && !BSAssertDialog(3057, s_szSourceFile, "pMsgBox == m_pMsgBox") )
+         && !BSAssertDialog(3057, s_szCIF_NPCTalkSourceFile, "pMsgBox == m_pMsgBox") )
         __debugbreak();
 
     if ( nResult == 1 )
@@ -974,7 +969,7 @@ int CIF_NPCTalk::AddJobMenuOptions(int nIndex, BYTE byJobType)
 
     // The job area NPCs of the Silk Road also offer the shrine reputation.
     CICharactor* pNpc = static_cast<CICharactor*>(
-        CIGIDObject::GetGidObjectChecked(GetNpcWindow()->GetNpcUniqueId(), s_szSourceFile, 3354));
+        CIGIDObject::GetGidObjectChecked(GetNpcWindow()->GetNpcUniqueId(), s_szCIF_NPCTalkSourceFile, 3354));
     const LWString& strCode = pNpc->GetEffectiveReferenceData()->strCodeName;
     if ( strCode == L"NPC_SD_M_AREA_MERCHANT" || strCode == L"NPC_SD_M_AREA_HUNTER" || strCode == L"NPC_SD_T_AREA_THIEF" )
         return AddMenuOption(nIndex, OPTION_SHRINE_REPUTATION, byJobType);
@@ -1202,7 +1197,7 @@ void CIF_NPCTalk::AddFortressOptions(int* pIndex, int nOption, BYTE bySub)
                     pOption->dwType  = OPTION_FORTRESS_MANAGER;
                     pOption->bySub   = bySub;
                     SSkillRecord* pSkillData = g_GlobalDataManager.GetSkillData((*it)->dwValue08);
-                    if ( !pSkillData && !BSAssertDialog(3854, s_szSourceFile, "pSkillData") )
+                    if ( !pSkillData && !BSAssertDialog(3854, s_szCIF_NPCTalkSourceFile, "pSkillData") )
                         __debugbreak();
                     const wchar_t* pszSkill = Text(pSkillData->strUISkillName.c_str());
                     LWString strName;
@@ -1234,7 +1229,7 @@ void CIF_NPCTalk::AddFortressOptions(int* pIndex, int nOption, BYTE bySub)
             // nX of the reward place is the creation limit.
             const int nRemaining = pReward->nX - m_request.abyFieldC4[0];
             SGameWorldData* pGameWorldData = g_GlobalDataManager.FindGameWorldData(pReward->wRegionID);
-            if ( !pGameWorldData && !BSAssertDialog(3894, s_szSourceFile, "pGameWorldData") )
+            if ( !pGameWorldData && !BSAssertDialog(3894, s_szCIF_NPCTalkSourceFile, "pGameWorldData") )
                 __debugbreak();
             const int nMaxUsers = pGameWorldData->wWorldMaxUserCount;
             DWORD dwCreateColor = 0;
@@ -1413,7 +1408,7 @@ BOOL CIF_NPCTalk::HandleFortressOption(const SNPCTalkOption* pOption)
     if ( pOption->dwType == OPTION_FORTRESS_OFFICIAL )
     {
         // The war application: the fortress of the official NPC (its code name names it).
-        CIGIDObject* pObject = CIGIDObject::GetGidObjectChecked(dwNpcId, s_szSourceFile, 4140);
+        CIGIDObject* pObject = CIGIDObject::GetGidObjectChecked(dwNpcId, s_szCIF_NPCTalkSourceFile, 4140);
         if ( pObject )
         {
             if ( SObjectDefinition* pRecord = static_cast<CICharactor*>(pObject)->GetEffectiveReferenceData() )
@@ -1524,7 +1519,7 @@ BOOL CIF_NPCTalk::HandleFortressOption(const SNPCTalkOption* pOption)
                 return TRUE;
             SSiegeBlessBuff* pBuff = g_GlobalDataManager.FindSiegeBlessBuffs(dwFortressId)->at(pOption->dwValue - 1);
             SSkillRecord* pSkillData = g_GlobalDataManager.GetSkillData(pBuff->dwValue08);
-            if ( !pSkillData && !BSAssertDialog(4312, s_szSourceFile, "pSkillData") )
+            if ( !pSkillData && !BSAssertDialog(4312, s_szCIF_NPCTalkSourceFile, "pSkillData") )
                 __debugbreak();
             LWString strText;
             FormatWString(&strText, Text(L"UIIT_STT_FORTRESS_BUFF_NAME"), Text(pSkillData->strUISkillName.c_str()),

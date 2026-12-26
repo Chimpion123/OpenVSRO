@@ -20,10 +20,11 @@ build.cmd NO_UI=1 servers gameserver gfxfilemanager
 | Option | Meaning | Output |
 |---|---|---|
 | | the release build | `build` |
-| `FAST=1` | no link time code generation, for development | `build\fast` |
 | `NO_UI=1` | servers and `GFXFileManager.dll` without window code | `build\noui` |
 | `WIRE_CHECK=1` | writes the packet types into the objects, see [Packets](#packets) | `build\wire` |
-| `PCH=0` | without the precompiled headers, shows a missing `#include` | |
+| `PCH=0` | without the precompiled headers | the same folder, see `OUT` |
+| `UNITY=0` | every source compiled on its own | the same folder, see `OUT` |
+| `OUT=<folder>` | another output folder, for example `OUT=build\nopch` | |
 
 At run time:
 
@@ -38,15 +39,25 @@ A console server writes its log to standard output and takes the commands `help`
 Ctrl+C, `quit`, the stop event of MachineManager and a closed console window all end it the way
 the window does. No message box and no assertion dialog waits there, they go to the log.
 
-## C++20 and precompiled headers
+## C++20, precompiled headers and grouped sources
 
 `/std:c++20` includes `/permissive-`. Under these rules a string literal does not convert to `char*`,
 a name of a dependent base class needs `this->` or a qualifier, and an array passed to an overloaded
 template may pick another overload. The last one changes data without a warning: a `char[N]` went
 out raw instead of as a string. The [packet check](#packets) finds that.
 
-`JMX_Library\BSLib\Pch.h` holds the Windows and C++ library headers, `SR_GameServer\Pch.h` also the
-headers of the game server. `PCH=0` shows an `#include` that is missing without them.
+`JMX_Library\BSLib\Pch.h` holds the Windows and C++ library headers. The framework with the common
+servers, SR_ShardManager, SR_GameServer, the launcher and the client each have a `Pch.h` of their own
+that adds their most expensive headers.
+
+SR_GameServer, SR_ShardManager, the client, the launcher and the plugins of the service manager are
+compiled in groups of up to 12 neighbouring sources (`build\unity`). `tools\unity.py` makes the groups:
+it starts a new one when a file-local name (`static`, unnamed namespace, macro) repeats, and it keeps
+the order of the sources, which is the order of the static constructors. A source that cannot share a
+translation unit is listed in `GS_ALONE` or `CLIENT_ALONE` in `targets.py`.
+
+Both hide an `#include` that a source forgot. `build.cmd PCH=0 UNITY=0 OUT=build\nopch <targets>` shows
+it, and CI runs that build.
 
 ## What differs from VC++ 2005
 

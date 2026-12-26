@@ -30,7 +30,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout   = "resinfo\\ifchattingblocking.txt";
+    const char* const s_szCIFChattingBlockingLayout   = "resinfo\\ifchattingblocking.txt";
     const char* const s_szRowImage = "interface\\guild\\gil_bar02_deselect.ddj";
 
     // The list (CIFScrollManager) of the rows: 312 x 24, 23 pixels apart, 10 visible.
@@ -52,10 +52,6 @@ namespace
 
     const wchar_t WILDCARD          = L'*';
 
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 }
 
 // 0x71F5E0
@@ -183,7 +179,7 @@ void CIFChattingBlocking::ShowDeleteConfirmation(LWString strName)
 char CIFChattingBlocking::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFChattingBlockingLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("ChattingBlockingList"), this);
     m_resource.CreateControlsFromLayout(LString("CommandButton"), this);

@@ -13,7 +13,7 @@ SGWndRuntimeClass g_CIFGrantMagicAttributeSlotRuntimeClass("CIFGrantMagicAttribu
 
 namespace
 {
-    const char* const s_szLayout      = "resinfo\\ifgrantmagicattributeslot.txt";
+    const char* const s_szCIFGrantMagicAttributeSlotLayout      = "resinfo\\ifgrantmagicattributeslot.txt";
     const char* const s_szRowSelected = "interface\\guild\\gil_bar02_select.ddj";
     const char* const s_szRowNormal   = "interface\\guild\\gil_bar02_deselect.ddj";
     const int         CMD_CLICK       = 0;
@@ -65,7 +65,7 @@ INT_PTR CIFGrantMagicAttributeSlot::GetClassMetadataValue()
 // slot 10 (0x808B70)
 char CIFGrantMagicAttributeSlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFGrantMagicAttributeSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pLabel = m_resource.FindValueByKey(CONTROL_LABEL, true);
     m_strAttribute.clear();

@@ -29,15 +29,8 @@ and remove files itself).
 Inside a project the folders mirror the source tree below the project's root; a project with
 several roots gets one top folder per root.
 
-Two configurations of the same build, for x64:
-
-    Release   build.cmd <target>          /O2 /GL + /LTCG, output in build\bin  (what ships)
-    Debug     build.cmd FAST=1 <target>   no /GL, no /LTCG, output in build\fast\bin
-
-FAST=1 is the FAST option of targets.py: the code
-generation runs in the parallel compile instead of the single threaded LTCG link, which turns
-SR_GameServer's 13 minute link into a short one. Both configurations are /Z7 /DEBUG builds with
-a PDB next to the exe, so both can be debugged; Debug is the one to use while working.
+One configuration, Release for x64: build.cmd <target>, output in build\bin. It is optimised and
+has a PDB next to the exe, so it can be debugged.
 """
 import os
 import subprocess
@@ -153,10 +146,10 @@ PROJECTS = [
 
 
 def build_description():
-    """The FAST configuration of targets.py (tools\\gen_ninja.py reads it)."""
+    """The build of targets.py (tools\\gen_ninja.py reads it)."""
     sys.path.insert(0, os.path.join(ROOT, 'tools'))
     import gen_ninja
-    b, _ = gen_ninja.describe([('FAST', '1')])
+    b, _ = gen_ninja.describe([])
     return b
 
 
@@ -203,11 +196,9 @@ def project_settings(b, target, roots, flags_from):
     return output, defines, includes
 
 
-# The configurations: name, the macros build.cmd gets before the target, the build folder.
-CONFIGS = [('Release', '', 'build'), ('Debug', 'FAST=1 ', 'build\\fast')]
+# The configurations: name, the options build.cmd gets before the target, the build folder.
+CONFIGS = [('Release', '', 'build')]
 PLATFORM = 'x64'
-# The define of a FAST build (targets.py; the build type in the server window's footer).
-FAST_DEFINE = 'OPENVSRO_FAST_BUILD'
 # What the compiler defines itself for x64, for IntelliSense.
 X64_DEFINES = ['_WIN64', '_M_X64', '_M_AMD64']
 
@@ -325,9 +316,6 @@ def project_items(out, found):
 def vcxproj(b, folder, name, target, roots, exclude, flags_from):
     found = items(roots, exclude)
     output, defines, includes = project_settings(b, target, roots, flags_from)
-    # The description is the FAST one, so its compiles carry FAST_DEFINE; it belongs only to
-    # that configuration (added back below).
-    defines = [d for d in defines if d != FAST_DEFINE]
 
     out = []
     if target:
@@ -345,7 +333,7 @@ def vcxproj(b, folder, name, target, roots, exclude, flags_from):
 
     for cfg, macro, build in CONFIGS:
         inc = ';'.join(['$(OpenVsroIncludes)'] + includes)
-        extra = ([FAST_DEFINE] if 'FAST=1' in macro else []) + X64_DEFINES
+        extra = X64_DEFINES
         defs = ';'.join(['$(OpenVsroDefines)'] + extra + defines +
                         ['$(NMakePreprocessorDefinitions)'])
         cond = "'$(Configuration)|$(Platform)'=='%s|%s'" % (cfg, PLATFORM)

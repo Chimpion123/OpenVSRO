@@ -28,7 +28,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifcasrequesthelp.txt";
+    const char* const s_szCIFCASRequestHelpLayout = "resinfo\\ifcasrequesthelp.txt";
 
     // The combo entries, CATEGORY_* order.
     const wchar_t* const s_aszCategoryKeys[] =
@@ -63,11 +63,6 @@ namespace
     const DWORD  BOX_SEND_REQUEST     = 300;
     const BYTE   LISTBUTTONS_YES_NO   = 1;
     const int    SYSTEM_MESSAGE_NOTICE = 0;
-
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 
     // The error as a system message and a notification.
     void ShowInputError(const wchar_t* pszKey)
@@ -132,7 +127,7 @@ void* CIFCASRequestHelp::GetSharedDispatchMetadata()
 char CIFCASRequestHelp::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFCASRequestHelpLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
 
     CIFComboBox* pCategory = static_cast<CIFComboBox*>(m_resource.FindValueByKey(CONTROL_CATEGORY, true));

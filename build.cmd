@@ -6,7 +6,6 @@ rem   build.cmd                       the libraries ("all")
 rem   build.cmd gameserver            SR_GameServer.exe
 rem   build.cmd servers               every server exe
 rem   build.cmd client                sro_client.exe (needs toolchain\d3dx, docs\INSTALL.md)
-rem   build.cmd FAST=1 client         the same without /GL /LTCG, below build\fast
 rem   build.cmd NO_UI=1 servers gameserver    servers without any window code, below build\noui
 rem   build.cmd tests                 the tests (tests\*.cpp), run with it
 rem   build.cmd clean                 deletes the output folder of the configuration

@@ -46,7 +46,7 @@ class CSOPackageItem;
 
 namespace
 {
-    const char* const s_szLayout        = "resinfo\\ifcosinventory.txt";
+    const char* const s_szCIFCOSInventoryLayout        = "resinfo\\ifcosinventory.txt";
     const char* const s_szBlockedSlot   = "interface\\pet\\pt_block.ddj";
     const char* const s_szMsgType       = "msg_type";
 
@@ -206,7 +206,7 @@ void CIFCOSInventory::OnTimer(DWORD dwTimerId)
 char CIFCOSInventory::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFCOSInventoryLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pPageLabel = static_cast<CIFStatic*>(m_resource.FindValueByKey(CONTROL_PAGE_LABEL, true));
 

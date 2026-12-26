@@ -4,6 +4,7 @@
 #
 #   build          every program, with the tests and the game math
 #   noui           the servers without any window code
+#   includes       every source on its own, without precompiled headers: shows a missing #include
 #   packets        the packet types and structures are the committed ones (tests/expected)
 #
 # Starting the servers needs databases and the game data, which are not in the repository:
@@ -53,6 +54,10 @@ jobs:
             options: NO_UI=1
             out: build/noui
             targets: servers gameserver gfxfilemanager
+          - config: includes
+            options: PCH=0 UNITY=0
+            out: build
+            targets: servers gameserver gfxfilemanager client launcher replacer smc_all
     name: ${{ matrix.config }}
     steps:
       - uses: actions/checkout@v4
@@ -62,7 +67,7 @@ jobs:
           key: ninja-${{ hashFiles('toolchain/fetch_ninja.ps1') }}
           fail-on-cache-miss: true
       - name: Fetch D3DX for the client (pinned)
-        if: matrix.config == 'build'
+        if: matrix.config != 'noui'
         run: python -I toolchain\fetch_d3dx.py
       - name: Build
         shell: cmd

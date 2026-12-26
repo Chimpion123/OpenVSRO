@@ -1,15 +1,6 @@
 #include "IModData.h"
 #include "GFXFileManager/JArchiveFm.h"
 
-// The serialize/deserialize slots walk a CJArchiveFm (now ported): SModDataArchive is the IModData view
-// of its write/read cursor (m_pCur +0x20) and buffer end (m_pEnd +0x24). The two archive helpers the
-// original called at 0x40EEC0 / 0x40EBA0 are the out-of-line COMDAT copies of CJArchiveFm::Flush (grow
-// the buffer before a store) and CJArchiveFm::Refill (fill the buffer by the missing deficit on a read),
-// so they resolve to those real member symbols. The archive pointer is reinterpreted to CJArchiveFm (the
-// layouts share +0x20/+0x24); Refill's receiver, lost when it was modelled as a bare free function, is
-// restored here.
-static inline CJArchiveFm* AsArchive(SModDataArchive* ar) { return reinterpret_cast<CJArchiveFm*>(ar); }
-
 // 0xC02B30 (base destructor body; scalar deleting thunk is compiler-emitted for vftable slot 0)
 IModData::~IModData()
 {

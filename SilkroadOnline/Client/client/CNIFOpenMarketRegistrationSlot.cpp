@@ -1,4 +1,5 @@
 #include "CNIFOpenMarketRegistrationSlot.h"
+#include "CNIFWnd.h"
 #include "CNIFOpenMarketRegistrationWnd.h"      // RegisterSlot
 #include "CNIFOpenMarketBalanceWnd.h"           // GetGoldAmountColor
 #include "CNIFStatic.h"
@@ -53,10 +54,6 @@ namespace
         STATE_EXPIRED   = 2,
     };
 
-    CNIFWnd* ChildWnd(CNIFWnd* pParent, int nControlId)
-    {
-        return static_cast<CNIFWnd*>(pParent->FindChildById(nControlId));
-    }
 }
 
 // 0x5F49D0

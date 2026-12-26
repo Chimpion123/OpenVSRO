@@ -61,11 +61,6 @@ namespace
     const int   kConfirmBoxOffset = 50;
     const BYTE  kResultError      = 0x80;
 
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
-
     // The manager of page byPage (0x59E390 allocates them with MemCacheAlloc).
     template <class T>
     CAlchemyMgr* NewManager()

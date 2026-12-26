@@ -34,7 +34,7 @@ LWString CIFAlchemyReinforce::s_strStoneOptionName;                             
 
 namespace
 {
-    const char* const s_szLayout        = "resinfo\\ifnewalchemyreinforce.txt";
+    const char* const s_szCIFAlchemyReinforceLayout        = "resinfo\\ifnewalchemyreinforce.txt";
     const char* const s_szSlotClosed    = "interface\\alchemy\\alcm_slot_closed.ddj";
     const char* const s_szEffectPrepare = "interface\\alchemy\\alcm_effect_prepare.ddj";
 
@@ -223,7 +223,7 @@ void CIFAlchemyReinforce::CancelReinforcement(bool bNotify)
 // slot 10 (0x7279B0)
 char CIFAlchemyReinforce::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFAlchemyReinforceLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_ppSlots = static_cast<CIFSlotWithHelp**>(::operator new(SLOT_COUNT * sizeof(CIFSlotWithHelp*)));
     for ( int i = 0; i < SLOT_COUNT; ++i )

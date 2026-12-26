@@ -22,7 +22,7 @@ SGWndRuntimeClass g_CIFEventGatherRuntimeClass("CIFEventGather", CIFEventGather:
 
 namespace
 {
-    const char* const s_szLayout        = "resinfo\\ifeventfestival.txt";
+    const char* const s_szCIFEventGatherLayout        = "resinfo\\ifeventfestival.txt";
     const char* const s_szEffectTexture = "icon\\item\\etc\\chanelring_event_effect.ddj";
     const char* const s_szCompleteSound = "prim\\snd\\ui\\eventcomplete.wav";
 
@@ -300,7 +300,7 @@ int CIFEventGather::DispatchEnabledPhases()
 // slot 10 (0x7FA120)
 char CIFEventGather::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFEventGatherLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     for ( int nLetter = 0; nLetter < LETTER_COUNT; ++nLetter )
         m_items.push_back(SEventGatherItem(LWString(s_aszLetterCodes[nLetter])));

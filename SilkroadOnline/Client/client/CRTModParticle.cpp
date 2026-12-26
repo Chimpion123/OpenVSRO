@@ -19,7 +19,7 @@
 // classes that are not yet ported, so each is modelled as the minimal typed view the recovered bodies
 // touch and its virtuals/accessors are reached through named __thiscall thunks (VC2005 forbids a free
 // __thiscall declaration, so the receiver is the first pointer parameter). They are unresolved externs
-// in the FAST client_lib (a .lib with no exe link) and resolve when their owners land.
+// in client_lib (a .lib with no exe link) and resolve when their owners land.
 // ==================================================================================================
 
 // (foreign-subsystem views live at file scope, as in CRTModDriver.cpp)

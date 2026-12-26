@@ -24,7 +24,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifapprenticeshiphonorranking.txt";
+    const char* const s_szCIFApprenticeShipHonorRankingLayout = "resinfo\\ifapprenticeshiphonorranking.txt";
 }
 
 // 0x807430
@@ -81,7 +81,7 @@ void* CIFApprenticeShipHonorRanking::GetSharedDispatchMetadata()
 char CIFApprenticeShipHonorRanking::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFApprenticeShipHonorRankingLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("RankingListBtn"), this);
     m_resource.CreateControlsFromLayout(LString("RankingSlotList"), this);

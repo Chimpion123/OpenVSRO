@@ -40,11 +40,6 @@ namespace
     const DWORD BOX_DELETE_REQUEST  = 300;
     const BYTE  LISTBUTTONS_YES_NO  = 1;
 
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
-
     // The rows of a sort, by their key (equal keys kept in list order).
     typedef LMultiMap<LWString, CIFCASResultSlot*>::Type SortedSlots;
 }

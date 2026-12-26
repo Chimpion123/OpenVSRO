@@ -28,7 +28,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout     = "resinfo\\iffortressmakeitemwndslot.txt";
+    const char* const s_szCIFFortressMakeItemWndSlotLayout     = "resinfo\\iffortressmakeitemwndslot.txt";
     const DWORD       SLOT_KIND_ITEM = 0x130;   // the icon slot's window kind
 }
 
@@ -99,7 +99,7 @@ void* CIFFortressMakeItemWndSlot::GetSharedDispatchMetadata()
 // slot 10 (0x75BB60)
 char CIFFortressMakeItemWndSlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFFortressMakeItemWndSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pIconSlot   = static_cast<CIFSlotWithHelp*>(m_resource.FindValueByKey(CONTROL_ICON, true));
     m_pName       = m_resource.FindValueByKey(CONTROL_NAME, true);

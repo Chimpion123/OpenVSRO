@@ -24,7 +24,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifnewitemmallmyinfo.txt";
+    const char* const s_szCIFNewItemMallMyInfoLayout = "resinfo\\ifnewitemmallmyinfo.txt";
 }
 
 // 0x7DD320
@@ -86,7 +86,7 @@ void* CIFNewItemMallMyInfo::GetSharedDispatchMetadata()
 // slot 10 (0x7DD710)
 char CIFNewItemMallMyInfo::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFNewItemMallMyInfoLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     g_pCGInterface->GetChildById(CHILD_FOCUS);   // the original looks the window up and drops it
     m_pName = static_cast<CIFStatic*>(m_resource.FindValueByKey(CONTROL_NAME, true));

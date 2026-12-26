@@ -50,16 +50,6 @@ namespace
         L"SN_SKILL_MALL_PET_GROWTH_POTION",
     };
 
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
-
-    const wchar_t* Text(const LWString& strKey)
-    {
-        return g_TextStringManager.GetText(strKey)->c_str();
-    }
-
     bool IsNoLevelSkill(const LWString& strName)
     {
         if ( strName == L"SN_SKILL_ASSAULTING_SOILDER" )

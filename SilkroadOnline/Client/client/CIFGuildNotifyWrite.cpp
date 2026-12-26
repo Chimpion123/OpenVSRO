@@ -26,7 +26,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifguildnotifywrite.txt";
+    const char* const s_szCIFGuildNotifyWriteLayout = "resinfo\\ifguildnotifywrite.txt";
 
     const int   KEY_TAB                 = 9;
     const DWORD TEXT_EDIT_STYLE         = 0x42;     // CIFEdit::AddEditStyle: multi-line with a scroll bar
@@ -118,7 +118,7 @@ void CIFGuildNotifyWrite::LayoutControls()
 char CIFGuildNotifyWrite::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFGuildNotifyWriteLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
 
     RECT rcMargins = { 0, 0, 0, 0 };

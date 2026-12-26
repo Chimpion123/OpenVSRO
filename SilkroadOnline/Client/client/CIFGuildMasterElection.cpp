@@ -30,7 +30,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifguildmasterelection.txt";
+    const char* const s_szCIFGuildMasterElectionLayout = "resinfo\\ifguildmasterelection.txt";
     const int   HEADER_LEFT         = 10;
     const int   HEADER_RIGHT_MARGIN = 21;
     const int   TITLE_TOP           = 12;
@@ -42,11 +42,6 @@ namespace
     const int   LIST_VISIBLE_ROWS   = 7;
     const int   BUTTON_MASK_SLOT    = 5;
     const DWORD MS_PER_MINUTE       = 60000;
-
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 
     // The title / drag area setup of OnCreate.
     void SetupHeaderControl(CIFWnd* pWnd)
@@ -116,7 +111,7 @@ void* CIFGuildMasterElection::GetSharedDispatchMetadata()
 char CIFGuildMasterElection::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFGuildMasterElectionLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("ListWnd"), this);
 

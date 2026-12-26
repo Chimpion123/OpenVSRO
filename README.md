@@ -29,7 +29,7 @@ and the command line, Visual Studio, Rider and CLion builds -- is in
 ```bat
 build.cmd
 build.cmd servers
-build.cmd FAST=1 gameserver
+build.cmd gameserver
 build.cmd NO_UI=1 servers gameserver gfxfilemanager
 build.cmd tests gamemath
 ```
@@ -38,7 +38,7 @@ build.cmd tests gamemath
 the server exes (`gateway download machine farm agent global shard`), `build.cmd gameserver`
 SR_GameServer.exe. [`targets.py`](targets.py) is the build description: every target, flag set,
 define set and source list (in link order), with the reasons behind them. `tools\gen_ninja.py`
-turns it into `build\build.ninja` (`FAST=1`: `build\fast\build.ninja`) and `build.cmd` runs it
+turns it into `build\build.ninja` and `build.cmd` runs it
 with [Ninja](https://ninja-build.org/) (`toolchain\ninja`, fetched by `tools\setup.ps1`): one
 compile per object with `/showIncludes`, so a changed header or a changed define / flag rebuilds
 exactly what it affects, the targets compile in parallel and a build with nothing to do takes a
@@ -51,7 +51,8 @@ what was tested with each are in [docs/MODERNIZE.md](docs/MODERNIZE.md), the way
 [docs/LINUX.md](docs/LINUX.md).
 
 Compiler and linker options follow the original binaries (PE headers, Rich headers, code
-patterns): `/O2 /GL /EHa /GS /MT`, link `/LTCG /DEBUG /INCREMENTAL:NO /RELEASE`, `/OPT:NOREF
+patterns), without their link time code generation: `/O2 /EHa /GS /MT`, link
+`/DEBUG /INCREMENTAL:NO /RELEASE`, `/OPT:NOREF
 /OPT:NOICF` for the 2007-project servers and `/OPT:REF /OPT:ICF` for SR_ShardManager and
 SR_GameServer (plus `/LARGEADDRESSAWARE`), system libraries in the original import order and the
 manifest embedded with `mt.exe` (without UAC settings, like the originals'). See the comments in

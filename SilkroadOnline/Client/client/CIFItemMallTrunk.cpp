@@ -12,7 +12,7 @@ SGWndRuntimeClass g_CIFItemMallTrunkRuntimeClass("CIFItemMallTrunk", CIFItemMall
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifitemmalltrunk.txt";
+    const char* const s_szCIFItemMallTrunkLayout = "resinfo\\ifitemmalltrunk.txt";
 }
 
 // 0x7D33F0
@@ -62,7 +62,7 @@ INT_PTR CIFItemMallTrunk::GetClassMetadataValue()
 // slot 10 (0x7D3520)
 char CIFItemMallTrunk::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFItemMallTrunkLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("Inventory"), this);
     m_resource.CreateControlsFromLayout(LString("StorageRoom"), this);

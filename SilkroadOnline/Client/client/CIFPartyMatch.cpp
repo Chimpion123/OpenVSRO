@@ -56,7 +56,7 @@ BYTE CIFPartyMatch::s_bDeleteForReRegister = 0;
 
 namespace
 {
-    const char* const s_szLayout      = "resinfo\\ifpartymatch.txt";
+    const char* const s_szCIFPartyMatchLayout      = "resinfo\\ifpartymatch.txt";
     const int   MESSAGE_TYPE_NOTICE   = 4;          // CGInterface::ShowSystemMessageByType
     const int   DEFAULT_MIN_LEVEL     = 1;
     const int   DEFAULT_MAX_LEVEL     = 110;
@@ -72,11 +72,6 @@ namespace
     const int   MSG_TYPE_DELETE       = 1;          // the "type" param of the delete confirmation
     const int   RESULT_OK             = 1;
     const BYTE  MODE_EXP_SHARED       = 0x01;       // SPartyRegEntry::byPartyMode
-
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 
     CPartyRegDataMgr& PartyReg()
     {
@@ -250,7 +245,7 @@ void CIFPartyMatch::OnTimer(DWORD dwTimerId)
 char CIFPartyMatch::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFPartyMatchLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("SearchInfo"), this);
     m_resource.CreateControlsFromLayout(LString("SlotListButton"), this);

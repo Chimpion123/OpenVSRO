@@ -54,7 +54,7 @@ BYTE CIFMentorMatch::s_byPullDeleteKind = 0;
 
 namespace
 {
-    const char* const s_szLayout      = "resinfo\\ifmentormatch.txt";
+    const char* const s_szCIFMentorMatchLayout      = "resinfo\\ifmentormatch.txt";
     // The "state" parameter of the registration box: the address of the literal (the original stores
     // the pointer in the DWORD parameter and compares the text it points to).
     const char* const s_szStateRegister = "register";
@@ -72,11 +72,6 @@ namespace
     const int   REGISTER_BOX_HEIGHT   = 215;
     const BYTE  GRADE_GUARDIAN        = 1;          // CCharacterDependentData::IsCategoryFull
     const BYTE  GRADE_STUDENT         = 2;
-
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 
     CMentorRegDataMgr& MentorReg()
     {
@@ -239,7 +234,7 @@ void CIFMentorMatch::OnTimer(DWORD dwTimerId)
 char CIFMentorMatch::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFMentorMatchLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("SearchInfo"), this);
     m_resource.CreateControlsFromLayout(LString("SlotListButton"), this);

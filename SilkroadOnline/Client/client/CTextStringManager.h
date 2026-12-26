@@ -63,3 +63,24 @@ private:
 
 // 0x00EEDE90: the UI text table.
 extern CTextStringManager g_TextStringManager;
+
+// Shorthands for the lookups the windows make all the time.
+inline const wchar_t* Text(const wchar_t* pszKey)
+{
+    return g_TextStringManager.GetText(pszKey)->c_str();
+}
+
+inline const wchar_t* Text(const LWString& strKey)
+{
+    return g_TextStringManager.GetText(strKey)->c_str();
+}
+
+inline const LWString* TextPtr(const wchar_t* pszKey)
+{
+    return g_TextStringManager.GetText(pszKey);
+}
+
+inline const LWString& TextRef(const wchar_t* pszKey)
+{
+    return *g_TextStringManager.GetText(pszKey);
+}

@@ -9,7 +9,7 @@
 // CTextBoard is now complete: the leaf hooks/flags/alpha (above) plus the constructor, destructor, the
 // x87 fade chain, Render, the layout-value setters and every texture setter below. Foreign callees
 // (the embedded CGFontTexture, the texture-cache manager, the render device) are modelled as exact
-// typed externs; unresolved in the FAST client_lib, resolved by their owners. The pooled narrow/wide
+// typed externs; unresolved in client_lib, resolved by their owners. The pooled narrow/wide
 // names are the real LString / LWString, so their ctor/dtor/assign/clear are the inlined pool ops.
 
 // COM-style Release through the texture resource's vtable slot +0x08 (stdcall, pointer on the stack).

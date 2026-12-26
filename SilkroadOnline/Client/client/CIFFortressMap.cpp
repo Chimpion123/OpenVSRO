@@ -40,7 +40,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\iffortressmap.txt";
+    const char* const s_szCIFFortressMapLayout = "resinfo\\iffortressmap.txt";
 
     const int    MSGBOX_ANSWER_YES      = 1;
     // The repair cost ratio (the structure NPC's repair cost per HP) is clamped to [1, 1e38].
@@ -146,7 +146,7 @@ void CIFFortressMap::OnTimer(DWORD dwTimerId)
 char CIFFortressMap::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFFortressMapLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("StructureInfo"), this);
     m_pWorldMap = static_cast<CIFWorldMap*>(m_resource.FindValueByKey(CONTROL_WORLD_MAP, true));

@@ -30,7 +30,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout        = "resinfo\\ifeventgate.txt";
+    const char* const s_szCIFEventGateLayout        = "resinfo\\ifeventgate.txt";
     const char* const s_szEventFiles[]  =
     {
         "event\\event_interface.txt",          // EVENT_NORMAL
@@ -101,7 +101,7 @@ void* CIFEventGate::GetSharedDispatchMetadata()
 // slot 10 (0x65D970)
 char CIFEventGate::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFEventGateLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pTitle = m_resource.FindValueByKey(CONTROL_TITLE, true);
     m_pText = static_cast<CIFTextBox*>(m_resource.FindValueByKey(CONTROL_TEXT, true));

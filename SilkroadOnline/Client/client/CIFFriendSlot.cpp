@@ -15,7 +15,7 @@ SGWndRuntimeClass g_CIFFriendSlotRuntimeClass("CIFFriendSlot", CIFFriendSlot::Cr
 
 namespace
 {
-    const char* const s_szLayout      = "resinfo\\iffriendslot.txt";
+    const char* const s_szCIFFriendSlotLayout      = "resinfo\\iffriendslot.txt";
     const char* const s_szOnline      = "interface\\guild\\gil_contact_on.ddj";
     const char* const s_szOffline     = "interface\\guild\\gil_contact_off.ddj";
     const char* const s_szBarSelect   = "interface\\guild\\gil_bar02_select.ddj";
@@ -78,7 +78,7 @@ INT_PTR CIFFriendSlot::GetClassMetadataValue()
 // slot 10 (0x711520)
 char CIFFriendSlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFFriendSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pState = m_resource.FindValueByKey(CONTROL_STATE, true);
     m_pName = static_cast<CIFStatic*>(m_resource.FindValueByKey(CONTROL_NAME, true));

@@ -28,8 +28,8 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout        = "resinfo\\ifoption_game.txt";
-    const char* const s_szSectionCreate = "Create";
+    const char* const s_szCIFOption_GameLayout        = "resinfo\\ifoption_game.txt";
+    const char* const s_szCIFOption_GameSectionCreate = "Create";
     const char* const s_szRowFrame      = "interface\\option\\opt_key02.ddj";
 
     const int   KEY_ESCAPE              = 27;
@@ -159,8 +159,8 @@ void* CIFOption_Game::GetSharedDispatchMetadata()
 char CIFOption_Game::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
-    m_resource.CreateControlsFromLayout(LString(s_szSectionCreate), this);
+    m_resource.SetResourceNameAndHash(s_szCIFOption_GameLayout);
+    m_resource.CreateControlsFromLayout(LString(s_szCIFOption_GameSectionCreate), this);
     m_pViewList = static_cast<CIFScrollManager*>(m_resource.FindValueByKey(CONTROL_VIEW_LIST, true));
     m_pGameList = static_cast<CIFScrollManager*>(m_resource.FindValueByKey(CONTROL_GAME_LIST, true));
     SetupList(m_pViewList);

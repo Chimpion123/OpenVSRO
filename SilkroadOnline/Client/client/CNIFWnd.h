@@ -273,3 +273,9 @@ extern SGWndRuntimeClass g_CNIFWndRuntimeClass;
 
 // 0x00E15F38: the CNIFWnd message map (CNIFWnd.cpp), the base map of its derived classes' maps.
 extern SMsgMap g_CNIFWndMessageMap;
+
+// The child window nControlId of pParent, NULL when there is none.
+inline CNIFWnd* ChildWnd(CNIFWnd* pParent, int nControlId)
+{
+    return static_cast<CNIFWnd*>(pParent->FindChildById(nControlId));
+}

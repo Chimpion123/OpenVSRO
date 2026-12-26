@@ -12,7 +12,7 @@ SGWndRuntimeClass g_CIFQuestInfoSlotRuntimeClass("CIFQuestInfoSlot", CIFQuestInf
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifquestinfoslot.txt";
+    const char* const s_szCIFQuestInfoSlotLayout = "resinfo\\ifquestinfoslot.txt";
 }
 
 // 0x731C00
@@ -61,7 +61,7 @@ INT_PTR CIFQuestInfoSlot::GetClassMetadataValue()
 // slot 10 (0x731DD0)
 char CIFQuestInfoSlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFQuestInfoSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     return 1;
 }

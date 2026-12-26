@@ -21,7 +21,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szSourceFile = "D:\\vss-od\\Silkroad\\Client\\client\\IFSkillMasteryWndManager.cpp";
+    const char* const s_szCIFSkillMasteryWndManagerSourceFile = "D:\\vss-od\\Silkroad\\Client\\client\\IFSkillMasteryWndManager.cpp";
     const int         ASSERT_LINE_NO_ACTIVE = 125;
     const int         CONTROL_TAB_BASE = 100;
     const int         TAB_WIDTH        = 68;
@@ -145,7 +145,7 @@ void CIFSkillMasteryWndManager::SelectMastery(DWORD dwMasteryId)
     if ( !dwMasteryId )
     {
         dwMasteryId = m_dwCurActiveMasteryId;
-        if ( !dwMasteryId && !BSAssertDialog(ASSERT_LINE_NO_ACTIVE, s_szSourceFile, "m_dwCurActiveMasteryID") )
+        if ( !dwMasteryId && !BSAssertDialog(ASSERT_LINE_NO_ACTIVE, s_szCIFSkillMasteryWndManagerSourceFile, "m_dwCurActiveMasteryID") )
             __debugbreak();
     }
     int nIndex = 0;

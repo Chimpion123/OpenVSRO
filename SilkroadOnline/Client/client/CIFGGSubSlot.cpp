@@ -16,7 +16,7 @@ SGWndRuntimeClass g_CIFGGSubSlotRuntimeClass("CIFGGSubSlot",
 
 namespace
 {
-    const char* const s_szLayout        = "resinfo\\ifggsubslot.txt";
+    const char* const s_szCIFGGSubSlotLayout        = "resinfo\\ifggsubslot.txt";
     const char* const s_szLampPicture   = "interface\\guide\\gd_contents_lamp.ddj";
     const char* const s_szEventPicture  = "interface\\guide\\gd_contents_event.ddj";
     const char* const s_szEntryPicture  = "interface\\guide\\gd_contents.ddj";
@@ -84,7 +84,7 @@ INT_PTR CIFGGSubSlot::GetClassMetadataValue()
 // slot 10 (0x768F20)
 char CIFGGSubSlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFGGSubSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pTitle = m_resource.FindValueByKey(CONTROL_TITLE, true);
     m_pLamp = m_resource.FindValueByKey(CONTROL_LAMP, true);

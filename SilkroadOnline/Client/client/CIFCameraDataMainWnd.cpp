@@ -26,7 +26,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout   = "resinfo\\ifcameradatamainwnd.txt";
+    const char* const s_szCIFCameraDataMainWndLayout   = "resinfo\\ifcameradatamainwnd.txt";
     const int         RIGHT_OFFSET  = 160;   // OnCreate: the window's distance from the screen's right
     const int         BOTTOM_OFFSET = 400;   // ... and bottom edges
 }
@@ -84,7 +84,7 @@ void* CIFCameraDataMainWnd::GetSharedDispatchMetadata()
 // slot 10 (0x535BA0)
 char CIFCameraDataMainWnd::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFCameraDataMainWndLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.FindValueByKey(CONTROL_NEXT, true)->SetText(L"Next");
     m_resource.FindValueByKey(CONTROL_PREVIOUS, true)->SetText(L"Previous");

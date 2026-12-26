@@ -11,7 +11,7 @@ SGWndRuntimeClass g_CIFChattingBlockingSlotRuntimeClass("CIFChattingBlockingSlot
 
 namespace
 {
-    const char* const s_szLayout      = "resinfo\\ifchattingblockingslot.txt";
+    const char* const s_szCIFChattingBlockingSlotLayout      = "resinfo\\ifchattingblockingslot.txt";
     const char* const s_szRowSelected = "interface\\guild\\gil_bar02_select.ddj";
     const char* const s_szRowNormal   = "interface\\guild\\gil_bar02_deselect.ddj";
     const char* const s_szContactIcon = "interface\\guild\\gil_contact_off.ddj";
@@ -65,7 +65,7 @@ INT_PTR CIFChattingBlockingSlot::GetClassMetadataValue()
 // slot 10 (0x71F940)
 char CIFChattingBlockingSlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFChattingBlockingSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pIcon = m_resource.FindValueByKey(CONTROL_ICON, true);
     m_pName = m_resource.FindValueByKey(CONTROL_NAME, true);

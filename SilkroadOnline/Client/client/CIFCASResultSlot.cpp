@@ -12,7 +12,7 @@ SGWndRuntimeClass g_CIFCASResultSlotRuntimeClass("CIFCASResultSlot", CIFCASResul
 
 namespace
 {
-    const char* const s_szLayout      = "resinfo\\ifcasresultslot.txt";
+    const char* const s_szCIFCASResultSlotLayout      = "resinfo\\ifcasresultslot.txt";
     const char* const s_szBarSelect   = "interface\\guild\\gil_bar02_select.ddj";
     const char* const s_szBarDeselect = "interface\\guild\\gil_bar02_deselect.ddj";
 }
@@ -63,7 +63,7 @@ INT_PTR CIFCASResultSlot::GetClassMetadataValue()
 // slot 10 (0x7F66A0)
 char CIFCASResultSlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFCASResultSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pText = m_resource.FindValueByKey(CONTROL_TEXT, true);
     m_pDate = m_resource.FindValueByKey(CONTROL_DATE, true);

@@ -27,8 +27,8 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout        = "resinfo\\ifoption_input.txt";
-    const char* const s_szSectionCreate = "Create";
+    const char* const s_szCIFOption_InputLayout        = "resinfo\\ifoption_input.txt";
+    const char* const s_szCIFOption_InputSectionCreate = "Create";
     const char* const s_szKeyRowTexture = "interface\\option\\opt_key.ddj";
     const int         KEY_ESCAPE        = 27;
 
@@ -325,8 +325,8 @@ int CIFOption_Input::AssignSelectedKey(int nKey, int /*nParam2*/, int /*nParam3*
 char CIFOption_Input::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
-    m_resource.CreateControlsFromLayout(LString(s_szSectionCreate), this);
+    m_resource.SetResourceNameAndHash(s_szCIFOption_InputLayout);
+    m_resource.CreateControlsFromLayout(LString(s_szCIFOption_InputSectionCreate), this);
     m_pMouseMode = static_cast<CIFRadioButton*>(m_resource.FindValueByKey(CONTROL_MOUSE_MODE, true));
     m_pKeyList = static_cast<CIFScrollManager*>(m_resource.FindValueByKey(CONTROL_KEY_LIST, true));
 

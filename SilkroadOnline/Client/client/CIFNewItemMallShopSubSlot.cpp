@@ -20,7 +20,7 @@ SGWndRuntimeClass g_CIFNewItemMallShopSubSlotRuntimeClass("CIFNewItemMallShopSub
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifnewitemmallshopsubslot.txt";
+    const char* const s_szCIFNewItemMallShopSubSlotLayout = "resinfo\\ifnewitemmallshopsubslot.txt";
     const char* const s_szButton = "interface\\mall\\mall_item_sub_button.ddj";
 
     const DWORD kHighlightColor = 0xFFFFFF00;
@@ -84,7 +84,7 @@ INT_PTR CIFNewItemMallShopSubSlot::GetClassMetadataValue()
 // slot 10 (0x7E62D0)
 char CIFNewItemMallShopSubSlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFNewItemMallShopSubSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pLabel = static_cast<CIFStatic*>(m_resource.FindValueByKey(CONTROL_LABEL, true));
     return 1;

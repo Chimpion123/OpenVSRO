@@ -138,7 +138,6 @@ build.cmd client              sro_client.exe
 build.cmd smc_all             SMC: smc.exe, CommonGuiControl.dll, VerData.dll, MailSender.dll, SMPlugins\*.dll
 build.cmd clean               delete build\
 build.cmd clean gameserver    a clean SR_GameServer.exe
-build.cmd FAST=1 client       without /GL and /LTCG, into build\fast\bin
 ```
 
 `build.cmd` puts the Visual Studio 2026 toolchain on `PATH` for that one call
@@ -146,12 +145,11 @@ build.cmd FAST=1 client       without /GL and /LTCG, into build\fast\bin
 Ninja (`toolchain\ninja\ninja.exe`, fetched by `tools\setup.ps1` or `toolchain\fetch_ninja.ps1`).
 The build description is `targets.py` in the repository root: per target its compile flags and
 defines, its source files in link order, libraries, resources and link options, with the
-reasons. `tools\gen_ninja.py` turns it into `build\build.ninja` (`FAST=1`:
-`build\fast\build.ninja`) and `build\compile_commands.json`: one compile per object with
+reasons. `tools\gen_ninja.py` turns it into `build\build.ninja` and `build\compile_commands.json`: one compile per object with
 `/showIncludes`, so Ninja knows every header each object includes. A changed header, define or
 flag rebuilds exactly the objects it affects; the build file writes itself again when
-`targets.py` changes, and `build.cmd` writes it again when its options (`FAST=1`,
-`CLIENT_UI_LANGUAGE=...`, ...) or the ones of `toolchain\local.cmd` change.
+`targets.py` changes, and `build.cmd` writes it again when its options
+(`CLIENT_UI_LANGUAGE=...`, ...) or the ones of `toolchain\local.cmd` change.
 Everything lands in `build\bin`.
 
 `build.cmd` is the only entry point; `toolchain\env.cmd` alone puts the toolchain on `PATH` of
@@ -210,23 +208,11 @@ itself, it runs `build.cmd`, which uses the same Visual Studio 2026 compiler. In
 the toolset's own headers plus the include paths and defines in `ide\OpenVSRO.props` and the
 projects.
 
-### The two configurations
+### The configuration
 
-Both of them are the same build, with the `FAST` option of `targets.py` as the difference:
-
-| Configuration | Runs | Code generation | Output |
-|---|---|---|---|
-| `Release` | `build.cmd <target>` | `/O2 /GL` + `/LTCG` | `build\bin` |
-| `Debug` | `build.cmd FAST=1 <target>` | `/O2`, no `/GL`, no `/LTCG` | `build\fast\bin` |
-
-`Release` is the build to ship, with the originals' code generation options. Its
-single-threaded LTCG link is the slow part, above all for `SR_GameServer.exe`. `Debug` moves the
-code generation into the parallel compile instead, which makes the link short; use it while
-working. Neither is a `/MD` + `_DEBUG` build (there is no debug CRT here, the originals are `/MT`
-release builds), and **both** are `/Z7 /DEBUG` builds with a PDB next to the exe, so you can set
-breakpoints and get a real call stack in either one.
-
-The two trees are separate, so switching configuration does not invalidate the other build.
+There is one, `Release | x64`: it runs `build.cmd <target>` and the output is in `build\bin`. The
+build is optimised (`/O2 /MT`; there is no debug CRT here, the originals are `/MT` release builds)
+and has a PDB next to every exe, so you can set breakpoints and get a real call stack.
 
 ### Regenerating the project files
 
@@ -250,7 +236,7 @@ file to a project is only for navigation; what actually gets compiled is the sou
 1. Install the components of [step 1](#visual-studio-2026). The projects use the v145 toolset
    and open without retargeting.
 2. `File > Open > Project/Solution` → `OpenVSRO.sln`.
-3. Pick `Debug | x64` or `Release | x64` in the toolbar (see the table above), then
+3. Pick `Release | x64` in the toolbar, then
    `Build > Build Solution`, or right-click a single project → `Build`.
 4. Solution Explorer shows each project as its source folders (`GatewayServer`, `ServerCommon`,
    `SR_GameServer`, `client` ...) — the same tree Rider shows. `Ctrl+,` searches all of them.
@@ -264,7 +250,7 @@ file to a project is only for navigation; what actually gets compiled is the sou
    Visual Studio 2026 are enough, no full VS install.
 2. `File > Open` → `OpenVSRO.sln`. Rider loads the same MSBuild Makefile projects, with the same folders
    and the same two configurations.
-3. Pick `Debug | x64` or `Release | x64` in the configuration dropdown and press
+3. Pick `Release | x64` in the configuration dropdown and press
    `Build Solution`.
 4. The projects that produce an exe come with their debugger command set, so Rider's generated
    run configuration starts the right binary. `Run > Edit Configurations` → an *Executable*
@@ -559,7 +545,7 @@ interface).
 | `'cl' is not recognized` | `toolchain\env.cmd` was not called in that shell — use `build.cmd`, or call `toolchain\env.cmd` first |
 | `No Visual Studio 2026 with the MSVC v145 x64/x86 build tools found` | install Visual Studio 2026 or its Build Tools with the *Desktop development with C++* workload ([step 1](#visual-studio-2026)) |
 | `Cannot open include file: 'afxwin.h'` (launcher) | the *C++ MFC for latest v145 build tools (x86 & x64)* component is not installed |
-| `fatal error C1900` / `LNK1257` / `LNK1000` after a Visual Studio update | objects of the previous compiler version with `/GL`: `build.cmd clean <target>` |
+| `fatal error C1900` / `LNK1257` / `LNK1000` after a Visual Studio update | objects of the previous compiler version: `build.cmd clean <target>` |
 | `Cannot open include file: 'd3dx9.h'` (client) | `toolchain\d3dx` is missing: `python -I toolchain\fetch_d3dx.py` |
 | `the silk data key ... was not found` (or another generator's "not found") | the file is not the module the script reads (e.g. GatewayServer.exe given to the silk script), or a build whose code has a different shape |
 | *Failed to getting silk data: received md5 string is invalid* | `SilkDataHashKey` is missing from the `SR_GameServer` block of `Server.cfg`, or it differs from the billing side's key |

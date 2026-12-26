@@ -7,4 +7,7 @@
 #include "ServerCommon/ReferenceData.h"
 #include "ServerCommon/InstanceRecords.h"
 #include "ServerCommon/ShardDB.h"
+#include "ServerCommon/GuildCommon.h"
 #include "SR_ShardManager/MainProcess.h"
+#include "SR_ShardManager/SocialExtern.h"
+#include "SR_ShardManager/Transaction.h"

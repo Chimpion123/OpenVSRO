@@ -17,6 +17,13 @@ struct SModDataArchive
     int* end;      // +0x24: one-past-the-last writable/readable position
 };
 
+// The archive behind that view (GFXFileManager/JArchiveFm.h).
+class CJArchiveFm;
+inline CJArchiveFm* AsArchive(SModDataArchive* ar)
+{
+    return reinterpret_cast<CJArchiveFm*>(ar);
+}
+
 struct IModData
 {
     // vftable slot 0: scalar deleting destructor (compiler-emitted). The six vptr-reset emissions in

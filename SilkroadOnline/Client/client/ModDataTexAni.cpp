@@ -3,8 +3,6 @@
 
 #include <string.h>   // memset
 
-static inline CJArchiveFm* AsArchive(SModDataArchive* ar) { return reinterpret_cast<CJArchiveFm*>(ar); }
-
 // 0xC04330: seed the inherited header/payload and the animation fields.
 ModDataTexAni::ModDataTexAni()
 {

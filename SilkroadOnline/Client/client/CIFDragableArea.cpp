@@ -15,7 +15,7 @@ SGWndRuntimeClass g_CIFDragableAreaRuntimeClass("CIFDragableArea",
 
 namespace
 {
-    const char* const s_szSourceFile = "D:\\vss-od\\Silkroad\\Client\\client\\IFDragableArea.cpp";
+    const char* const s_szCIFDragableAreaSourceFile = "D:\\vss-od\\Silkroad\\Client\\client\\IFDragableArea.cpp";
 }
 
 // 0x6A18A0
@@ -105,7 +105,7 @@ int CIFDragableArea::StubReturnZero29(int /*nFlags*/, int /*x*/, int /*y*/)
 char CIFDragableArea::DispatchInputTree(MSG* pMsg)
 {
     CIFWnd* pParent = static_cast<CIFWnd*>(GetParent());
-    if ( !pParent && !BSAssertDialog(76, s_szSourceFile, "") )
+    if ( !pParent && !BSAssertDialog(76, s_szCIFDragableAreaSourceFile, "") )
         __debugbreak();
 
     switch ( pMsg->message )

@@ -27,11 +27,6 @@ END_MSGMAP()
 
 namespace
 {
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
-
     const DWORD kNoticeColor = 0xFF000000;
 }
 

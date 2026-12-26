@@ -7,6 +7,12 @@
 #include "BSNet/IBSNet.h"
 #include "ServerFramework/ServerConsole.h"
 
+// Name of the module's own block in Server.cfg (besides "common"): the module this file is
+// compiled for (targets.py module_fw).
+#ifndef SERVER_CONFIG_MODULE_NAME
+#define SERVER_CONFIG_MODULE_NAME   "GatewayServer"
+#endif
+
 // StrCmpI_Locale (0x41f430, server application layer): 0 when the strings are equal.
 int StrCmpI_Locale(const char* psz1, const char* psz2);
 

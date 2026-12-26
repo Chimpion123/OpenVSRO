@@ -13,7 +13,7 @@ SGWndRuntimeClass g_CIFSkillWithdrawalRuntimeClass("CIFSkillWithdrawal", CIFSkil
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifskillwithdrawal.txt";
+    const char* const s_szCIFSkillWithdrawalLayout = "resinfo\\ifskillwithdrawal.txt";
 }
 
 // 0x7BCD80
@@ -63,7 +63,7 @@ INT_PTR CIFSkillWithdrawal::GetClassMetadataValue()
 char CIFSkillWithdrawal::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFSkillWithdrawalLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pSkill = static_cast<CIFSkill*>(m_resource.FindValueByKey(CONTROL_SKILL, true));
     return 1;

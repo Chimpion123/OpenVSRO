@@ -32,8 +32,8 @@ extern LWString* FormatInt64Grouped(LWString* pOut, __int64 nValue, int nGroupDi
 
 namespace
 {
-    const char* const s_szLayout         = "resinfo\\ifguildwar.txt";
-    const char* const s_szSectionCreate  = "Create";
+    const char* const s_szCIFGuildWarLayout         = "resinfo\\ifguildwar.txt";
+    const char* const s_szCIFGuildWarSectionCreate  = "Create";
     const char* const s_szSectionHostile = "HostileGuildList";
     const char* const s_szSectionContrib = "Contribution";
     const char* const s_szSectionState   = "WarStateInfo";
@@ -58,11 +58,6 @@ namespace
                                        CIFGuildWar::CONTROL_SCORE_MINE, CIFGuildWar::CONTROL_SCORE_OTHER,
                                        100, 101, 102, CIFGuildWar::CONTROL_PRIZE_LEVEL,
                                        CIFGuildWar::CONTROL_PRIZE_GOLD, CIFGuildWar::CONTROL_TIME_LEFT };
-
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 
     SHostileGuildWar* FindWar(DWORD dwWarId)
     {
@@ -178,8 +173,8 @@ void CIFGuildWar::OnTimer(DWORD dwTimerId)
 // slot 10 (0x718C80)
 char CIFGuildWar::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
-    m_resource.CreateControlsFromLayout(LString(s_szSectionCreate), this);
+    m_resource.SetResourceNameAndHash(s_szCIFGuildWarLayout);
+    m_resource.CreateControlsFromLayout(LString(s_szCIFGuildWarSectionCreate), this);
     m_resource.CreateControlsFromLayout(LString(s_szSectionHostile), this);
     m_resource.CreateControlsFromLayout(LString(s_szSectionContrib), this);
     m_resource.CreateControlsFromLayout(LString(s_szSectionState), this);

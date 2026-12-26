@@ -32,7 +32,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifcosstatus.txt";
+    const char* const s_szCIFCOSStatusLayout = "resinfo\\ifcosstatus.txt";
 
     // The COS types (SCOSInfo::byType) with their own panel.
     const BYTE  COS_TYPE_ATTACK_PET     = 3;    // the hunger gauge
@@ -127,7 +127,7 @@ void* CIFCOSStatus::GetSharedDispatchMetadata()
 // slot 10 (0x7A8C60)
 char CIFCOSStatus::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFCOSStatusLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pHPGauge = static_cast<CIFGauge*>(m_resource.FindValueByKey(CONTROL_HP_GAUGE, true));
     m_pHungerGauge = static_cast<CIFGauge*>(m_resource.FindValueByKey(CONTROL_HUNGER_GAUGE, true));

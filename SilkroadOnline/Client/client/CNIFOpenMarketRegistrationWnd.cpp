@@ -1,4 +1,5 @@
 #include "CNIFOpenMarketRegistrationWnd.h"
+#include "CNIFWnd.h"
 #include "CNIFOpenMarketRegistrationSlot.h"
 #include "CNIFOpenMarketRegistrationPriceMsgBox.h"
 #include "CNIFOpenMarketRegistrationCancelMsgBox.h"
@@ -63,11 +64,6 @@ namespace
     const int   SYSMSG_CASH_ITEM        = 28682;    // text id: a cash item cannot be registered
     const int   SYSMSG_TYPE_NOT_TRADABLE = 1;
     const int   SYSMSG_TYPE_CASH_ITEM   = 34;
-
-    CNIFWnd* ChildWnd(CNIFWnd* pParent, int nControlId)
-    {
-        return static_cast<CNIFWnd*>(pParent->FindChildById(nControlId));
-    }
 
     CIFInventory* GetInventory()
     {

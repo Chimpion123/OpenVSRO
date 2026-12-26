@@ -14,7 +14,7 @@ SGWndRuntimeClass g_CNIFDragableAreaRuntimeClass("CNIFDragableArea",
 
 namespace
 {
-    const char* const s_szSourceFile = "D:\\vss-od\\JMX_Library\\sriflib\\sriflib\\NIFDraggableArea.cpp";
+    const char* const s_szCNIFDragableAreaSourceFile = "D:\\vss-od\\JMX_Library\\sriflib\\sriflib\\NIFDraggableArea.cpp";
 }
 
 // (inlined into 0x482660)
@@ -102,7 +102,7 @@ int CNIFDragableArea::StubReturnZero29(int /*nFlags*/, int /*x*/, int /*y*/)
 char CNIFDragableArea::DispatchInputTree(MSG* pMsg)
 {
     CNIFWnd* pParent = static_cast<CNIFWnd*>(GetParent());
-    if ( !pParent && !BSAssertDialog(66, s_szSourceFile, "") )     // byte_E1869C: an empty text
+    if ( !pParent && !BSAssertDialog(66, s_szCNIFDragableAreaSourceFile, "") )     // byte_E1869C: an empty text
         __debugbreak();
 
     switch ( pMsg->message )

@@ -21,7 +21,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifguildnotifycontents.txt";
+    const char* const s_szCIFGuildNotifyContentsLayout = "resinfo\\ifguildnotifycontents.txt";
 
     const short TRACK_IN_CAMP       = 92;     // the scroll track inside the training camp window
     const short TRACK_STANDALONE    = 75;
@@ -84,7 +84,7 @@ void* CIFGuildNotifyContents::GetSharedDispatchMetadata()
 char CIFGuildNotifyContents::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFGuildNotifyContentsLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pScroll = static_cast<CIFVerticalScroll*>(m_resource.FindValueByKey(CONTROL_SCROLL, true));
     m_pText   = static_cast<CIFTextBox*>(m_resource.FindValueByKey(CONTROL_TEXT, true));

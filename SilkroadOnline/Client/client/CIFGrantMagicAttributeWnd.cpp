@@ -38,7 +38,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout     = "resinfo\\ifgrantmagicattributewnd.txt";
+    const char* const s_szCIFGrantMagicAttributeWndLayout     = "resinfo\\ifgrantmagicattributewnd.txt";
     const char* const s_szRowBar     = "interface\\guild\\gil_bar02_deselect.ddj";
 
     const int   CONTROL_ITEM_SLOT    = 8;      // CIFSlotWithHelp
@@ -64,10 +64,6 @@ namespace
     const BYTE  AVATAR_DRESS         = 2;
     const BYTE  AVATAR_ATTACHMENT    = 3;
 
-    const wchar_t* Text(const wchar_t* pszKey)
-    {
-        return g_TextStringManager.GetText(pszKey)->c_str();
-    }
 }
 
 // 0x80AC40
@@ -192,7 +188,7 @@ void CIFGrantMagicAttributeWnd::ClearAttributeSlots()
 char CIFGrantMagicAttributeWnd::OnCreate(int nParam)
 {
     CIFMainFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFGrantMagicAttributeWndLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_resource.CreateControlsFromLayout(LString("OptionList"), this);
 

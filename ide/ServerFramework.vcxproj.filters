@@ -18,6 +18,7 @@
     <ClCompile Include="..\JMX_ServerFramework\ServerFramework\MonitorGraph.cpp"><Filter>ServerFramework</Filter></ClCompile>
     <ClCompile Include="..\JMX_ServerFramework\ServerFramework\NTService.cpp"><Filter>ServerFramework</Filter></ClCompile>
     <ClCompile Include="..\JMX_ServerFramework\ServerFramework\OverlapJob.cpp"><Filter>ServerFramework</Filter></ClCompile>
+    <ClCompile Include="..\JMX_ServerFramework\ServerFramework\Pch.cpp"><Filter>ServerFramework</Filter></ClCompile>
     <ClCompile Include="..\JMX_ServerFramework\ServerFramework\ServerApp.cpp"><Filter>ServerFramework</Filter></ClCompile>
     <ClCompile Include="..\JMX_ServerFramework\ServerFramework\ServerArchitectureView.cpp"><Filter>ServerFramework</Filter></ClCompile>
     <ClCompile Include="..\JMX_ServerFramework\ServerFramework\ServerBody.cpp"><Filter>ServerFramework</Filter></ClCompile>
@@ -46,6 +47,7 @@
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\MonitorGraph.h"><Filter>ServerFramework</Filter></ClInclude>
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\NTService.h"><Filter>ServerFramework</Filter></ClInclude>
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\OverlapJob.h"><Filter>ServerFramework</Filter></ClInclude>
+    <ClInclude Include="..\JMX_ServerFramework\ServerFramework\Pch.h"><Filter>ServerFramework</Filter></ClInclude>
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\PendingCertList.h"><Filter>ServerFramework</Filter></ClInclude>
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\ServerApp.h"><Filter>ServerFramework</Filter></ClInclude>
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\ServerArchitectureView.h"><Filter>ServerFramework</Filter></ClInclude>

@@ -30,7 +30,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout      = "resinfo\\ifsystemmessage.txt";
+    const char* const s_szCIFSystemMessageLayout      = "resinfo\\ifsystemmessage.txt";
 
     const int   kRightMargin          = 357;    // the window's left edge from the screen's right edge
     const int   kTopMargin            = 375;    // its top at the full height, from the screen's bottom
@@ -104,7 +104,7 @@ void* CIFSystemMessage::GetSharedDispatchMetadata()
 // slot 10 (0x7BC150)
 char CIFSystemMessage::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFSystemMessageLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pFilterButton = m_resource.FindValueByKey(CONTROL_FILTER_BUTTON, true);
     m_pSizeButton = m_resource.FindValueByKey(CONTROL_SIZE_BUTTON, true);

@@ -22,7 +22,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifcaschatview.txt";
+    const char* const s_szCIFCASChatViewLayout = "resinfo\\ifcaschatview.txt";
     const int   HEADER_LEFT         = 10;
     const int   HEADER_RIGHT_MARGIN = 21;
     const int   TITLE_TOP           = 12;
@@ -97,7 +97,7 @@ void* CIFCASChatView::GetSharedDispatchMetadata()
 char CIFCASChatView::OnCreate(int nParam)
 {
     CIFFrame::OnCreate(nParam);
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFCASChatViewLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
 
     RECT rcWindow;   // {x, y, cx, cy}

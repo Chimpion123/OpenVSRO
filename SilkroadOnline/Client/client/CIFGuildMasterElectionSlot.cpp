@@ -16,7 +16,7 @@ END_MSGMAP()
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifguildmasterelectionslot.txt";
+    const char* const s_szCIFGuildMasterElectionSlotLayout = "resinfo\\ifguildmasterelectionslot.txt";
 }
 
 // 0x709720
@@ -74,7 +74,7 @@ void* CIFGuildMasterElectionSlot::GetSharedDispatchMetadata()
 // slot 10 (0x709990)
 char CIFGuildMasterElectionSlot::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFGuildMasterElectionSlotLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pName     = m_resource.FindValueByKey(CONTROL_NAME, true);
     m_pVotes    = static_cast<CIFStatic*>(m_resource.FindValueByKey(CONTROL_VOTES, true));

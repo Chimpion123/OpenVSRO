@@ -46,7 +46,7 @@
 //   StartSecondAfterimage 0xC30D20, UpdateAfterimageChannel 0xC328A0, UpdateAfterimages 0xC331F0,
 //   LoadCompoundArchive 0xC2FA70, SaveCompoundArchive 0xC2CBB0.
 // Their foreign callees (resource-manager cache loader, animation mixer, spline helpers, general-info
-// writer) stay typed __thiscall externs, unresolved in the FAST client_lib until their owners land.
+// writer) stay typed __thiscall externs, unresolved in client_lib until their owners land.
 // ==================================================================================================
 
 // --------------------------------------------------------------------------------------------------
@@ -106,7 +106,7 @@ CMemPool<0x5330303030350000ui64, CRTModDriver,  1000, 1> g_modDriverPool;  // 0x
 
 // --------------------------------------------------------------------------------------------------
 // Other foreign bindings (typed __thiscall function pointers; the raw pool-return/manager helpers are
-// reached by their address). The FAST client_lib leaves them unresolved; they resolve when the owners
+// reached by their address). client_lib leaves them unresolved; they resolve when the owners
 // land. Exact calling conventions are a runtime concern, not a build one.
 // --------------------------------------------------------------------------------------------------
 

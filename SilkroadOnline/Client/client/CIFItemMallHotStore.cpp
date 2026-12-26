@@ -31,11 +31,6 @@ namespace
         L"UIIT_STT_SILKMALL_EVENT",
     };
 
-    const LWString& Text(const wchar_t* pszKey)
-    {
-        return *g_TextStringManager.GetText(pszKey);
-    }
-
     // A pending goods entry carries its CMallItemData in the pair's second value.
     CMallItemData* PendingItem(const SGInterfaceValuePair& entry)
     {
@@ -46,7 +41,7 @@ namespace
     void ShowTabDescription(CIFWnd* pDescription, BYTE byTab)
     {
         if ( byTab < CIFItemMallHotStore::TAB_COUNT )
-            pDescription->SetText(Text(s_apszTabText[byTab]).c_str());
+            pDescription->SetText(TextRef(s_apszTabText[byTab]).c_str());
     }
 }
 
@@ -112,14 +107,14 @@ char CIFItemMallHotStore::OnCreate(int nParam)
     for ( int i = 0; i < SLOT_COUNT; ++i )
     {
         ppSlots[i] = static_cast<CIFItemMallShopSlot*>(m_resource.FindValueByKey(CONTROL_SLOT_FIRST + i, true));
-        ppSlots[i]->SetActionLabels(Text(L"UIIT_STT_SILKMALL_PUT_ON"), Text(L"UIIT_STT_SILKMALL_BUY"),
-                                    Text(L"UIIT_STT_SILKMALL_PRESENT"), Text(L"UIIT_STT_SILKMALL_ZZIM"),   // 0xD9B5D8
-                                    Text(L"UIIT_STT_SILKMALL_BOOK_MARK"));
+        ppSlots[i]->SetActionLabels(TextRef(L"UIIT_STT_SILKMALL_PUT_ON"), TextRef(L"UIIT_STT_SILKMALL_BUY"),
+                                    TextRef(L"UIIT_STT_SILKMALL_PRESENT"), TextRef(L"UIIT_STT_SILKMALL_ZZIM"),   // 0xD9B5D8
+                                    TextRef(L"UIIT_STT_SILKMALL_BOOK_MARK"));
         ppSlots[i]->SetDefaultActionStates(ACTION_STATES_HOT);
     }
 
-    CreateLabeledTabs(TAB_COUNT, Text(s_apszTabText[TAB_NEW_ITEM]).c_str(), Text(s_apszTabText[TAB_FAVORITE]).c_str(),
-                      Text(s_apszTabText[TAB_EVENT]).c_str());
+    CreateLabeledTabs(TAB_COUNT, TextRef(s_apszTabText[TAB_NEW_ITEM]).c_str(), TextRef(s_apszTabText[TAB_FAVORITE]).c_str(),
+                      TextRef(s_apszTabText[TAB_EVENT]).c_str());
     SPageState page = { 0, 0 };
     for ( int i = 0; i < TAB_COUNT; ++i )
         m_vecPages.push_back(page);

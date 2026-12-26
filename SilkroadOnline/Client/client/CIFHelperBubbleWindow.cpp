@@ -20,7 +20,7 @@ SGWndRuntimeClass g_CIFHelperBubbleWindowRuntimeClass("CIFHelperBubbleWindow",
 
 namespace
 {
-    const char* const s_szLayout = "resinfo\\ifhelpbubblewindow.txt";
+    const char* const s_szCIFHelperBubbleWindowLayout = "resinfo\\ifhelpbubblewindow.txt";
 
     const unsigned char BUBBLE_ALPHA_CREATE = 0x80;
     const unsigned char BUBBLE_ALPHA_SHOWN  = 196;
@@ -92,7 +92,7 @@ INT_PTR CIFHelperBubbleWindow::GetClassMetadataValue()
 // slot 10 (0x776EA0)
 char CIFHelperBubbleWindow::OnCreate(int /*nParam*/)
 {
-    m_resource.SetResourceNameAndHash(s_szLayout);
+    m_resource.SetResourceNameAndHash(s_szCIFHelperBubbleWindowLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     SetAlpha(BUBBLE_ALPHA_CREATE);
 

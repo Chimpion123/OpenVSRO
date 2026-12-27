@@ -48,7 +48,10 @@ BOOL FailErrno()
 namespace
 {
 
-const size_t MAX_HANDLES = 65536;
+// A handle has 31 bits, as code that keeps one in an int expects (GFXFileManager): 2 are zero, 16
+// say which slot, 13 how often the slot was used.
+const size_t MAX_HANDLES = 65536 - 1;
+const DWORD MAX_COUNT = 0x1FFF;
 
 struct HandleSlot
 {
@@ -75,12 +78,12 @@ HandleTable& Handles()
 HandleSlot* LockSlot(HANDLE hObject, std::unique_lock<std::mutex>& lock)
 {
     ULONG_PTR n = (ULONG_PTR)hObject;
-    size_t nSlot = (n & 0xFFFFFFFF) / 4 - 1;
-    if (n == 0 || (n & 3) != 0 || nSlot >= MAX_HANDLES)
+    size_t nSlot = ((n >> 2) & 0xFFFF) - 1;
+    if (n > 0x7FFFFFFF || (n & 3) != 0 || nSlot >= MAX_HANDLES)
         return NULL;
     HandleSlot& slot = Handles().slots[nSlot];
     lock = std::unique_lock<std::mutex>(slot.lock);
-    if (!slot.pObject || slot.nCount != (DWORD)(n >> 32))
+    if (!slot.pObject || slot.nCount != (DWORD)(n >> 18))
         return NULL;
     return &slot;
 }
@@ -109,8 +112,8 @@ HANDLE NewHandle(std::shared_ptr<CHandleObject> pObject)
     HandleSlot& slot = table.slots[nSlot];
     std::lock_guard<std::mutex> lock(slot.lock);
     slot.pObject = std::move(pObject);
-    slot.nCount = (slot.nCount + 1) & 0x7FFFFFFF;
-    return (HANDLE)(((ULONG_PTR)slot.nCount << 32) | ((nSlot + 1) * 4));
+    slot.nCount = (slot.nCount + 1) & MAX_COUNT;
+    return (HANDLE)(ULONG_PTR)((slot.nCount << 18) | ((nSlot + 1) << 2));
 }
 
 std::shared_ptr<CHandleObject> FindHandle(HANDLE hObject)
@@ -139,7 +142,7 @@ BOOL CloseHandle(HANDLE hObject)
     }
     HandleTable& table = Handles();
     std::lock_guard<std::mutex> lock(table.lock);
-    table.freeSlots.push_back((DWORD)((ULONG_PTR)hObject & 0xFFFFFFFF) / 4 - 1);
+    table.freeSlots.push_back((DWORD)(((ULONG_PTR)hObject >> 2) & 0xFFFF) - 1);
     return TRUE;
 }
 
@@ -152,6 +155,25 @@ DWORD WaitForSingleObject(HANDLE hObject, DWORD dwMilliseconds)
         return WAIT_FAILED;
     }
     return p->Wait(dwMilliseconds);
+}
+
+DWORD WaitForMultipleObjects(DWORD nCount, const HANDLE* phObject, BOOL bAll, DWORD dwMilliseconds)
+{
+    if (!bAll)
+    {
+        SetLastError(ERROR_INVALID_PARAMETER);
+        return WAIT_FAILED;
+    }
+    ULONGLONG nStart = GetTickCount64();
+    for (DWORD i = 0; i < nCount; ++i)
+    {
+        ULONGLONG nGone = GetTickCount64() - nStart;
+        DWORD dwLeft = dwMilliseconds == INFINITE ? INFINITE : nGone < dwMilliseconds ? (DWORD)(dwMilliseconds - nGone) : 0;
+        DWORD dwResult = WaitForSingleObject(phObject[i], dwLeft);
+        if (dwResult != WAIT_OBJECT_0)
+            return dwResult;
+    }
+    return WAIT_OBJECT_0;
 }
 
 // ---------------------------------------------------------------------------------- events ...
@@ -192,6 +214,13 @@ struct Event : Waitable
 struct Semaphore : Waitable
 {
     LONG lCount, lMaximum;
+    int  fdName = -1;
+
+    virtual ~Semaphore()
+    {
+        if (fdName != -1)
+            close(fdName);
+    }
 
     virtual DWORD Wait(DWORD dwMilliseconds)
     {
@@ -273,7 +302,8 @@ BOOL ResetEvent(HANDLE hEvent)
     return TRUE;
 }
 
-HANDLE CreateSemaphoreA(LPSECURITY_ATTRIBUTES, LONG lInitial, LONG lMaximum, LPCSTR)
+// A name only tells whether another process has one of it; the count is not shared.
+HANDLE CreateSemaphoreA(LPSECURITY_ATTRIBUTES, LONG lInitial, LONG lMaximum, LPCSTR pszName)
 {
     if (lMaximum <= 0 || lInitial < 0 || lInitial > lMaximum)
     {
@@ -283,8 +313,12 @@ HANDLE CreateSemaphoreA(LPSECURITY_ATTRIBUTES, LONG lInitial, LONG lMaximum, LPC
     std::shared_ptr<Semaphore> p = std::make_shared<Semaphore>();
     p->lCount = lInitial;
     p->lMaximum = lMaximum;
-    SetLastError(ERROR_SUCCESS);
-    return NewHandle(p);
+    if (pszName)
+        p->fdName = BSTakeName(pszName);
+    HANDLE hSemaphore = NewHandle(p);
+    if (hSemaphore)
+        SetLastError(pszName && p->fdName == -1 ? ERROR_ALREADY_EXISTS : ERROR_SUCCESS);
+    return hSemaphore;
 }
 
 BOOL ReleaseSemaphore(HANDLE hSemaphore, LONG lCount, LPLONG plPrevious)
@@ -558,6 +592,30 @@ void GetLocalTime(SYSTEMTIME* pst)
     tm t;
     localtime_r(&ts.tv_sec, &t);
     TmToSystemTime(t, (int)(ts.tv_nsec / 1000000), pst);
+}
+
+BOOL SetLocalTime(const SYSTEMTIME* pst)
+{
+    tm t = {};
+    t.tm_year = pst->wYear - 1900;
+    t.tm_mon = pst->wMonth - 1;
+    t.tm_mday = pst->wDay;
+    t.tm_hour = pst->wHour;
+    t.tm_min = pst->wMinute;
+    t.tm_sec = pst->wSecond;
+    t.tm_isdst = -1;
+    timespec ts = { mktime(&t), pst->wMilliseconds * 1000000L };
+    if (clock_settime(CLOCK_REALTIME, &ts) == 0)
+        return TRUE;
+    SetLastError(errno == EPERM ? ERROR_PRIVILEGE_NOT_HELD : ERROR_INVALID_PARAMETER);
+    return FALSE;
+}
+
+LONG CompareFileTime(const FILETIME* a, const FILETIME* b)
+{
+    ULONGLONG x = ((ULONGLONG)a->dwHighDateTime << 32) | a->dwLowDateTime;
+    ULONGLONG y = ((ULONGLONG)b->dwHighDateTime << 32) | b->dwLowDateTime;
+    return x < y ? -1 : x > y;
 }
 
 void GetSystemTime(SYSTEMTIME* pst)

@@ -1,6 +1,7 @@
 // Files of the Windows API on Linux (include\windows.h).
 
 #include <windows.h>
+#include <direct.h>
 
 #include <dirent.h>
 #include <fcntl.h>
@@ -175,9 +176,30 @@ DWORD Attributes(const struct stat& st)
 
 } // namespace
 
+// A handle that owns the open file fd, and the file of a handle (-1: none).
+HANDLE BSFileHandle(int fd)
+{
+    if (fd == -1)
+        return INVALID_HANDLE_VALUE;
+    std::shared_ptr<File> p = std::make_shared<File>();
+    p->fd = fd;
+    HANDLE hFile = NewHandle(p);
+    return hFile ? hFile : INVALID_HANDLE_VALUE;
+}
+
+int BSFileOf(HANDLE hFile)
+{
+    std::shared_ptr<File> p = GetHandleObject<File>(hFile);
+    return p ? p->fd : -1;
+}
+
 HANDLE CreateFileA(LPCSTR pszPath, DWORD dwAccess, DWORD, LPSECURITY_ATTRIBUTES, DWORD dwCreation,
                    DWORD, HANDLE)
 {
+    if (strcmp(pszPath, "CONOUT$") == 0)
+        return BSFileHandle(dup(1));
+    if (strcmp(pszPath, "CONIN$") == 0)
+        return BSFileHandle(dup(0));
     int nFlags = O_CLOEXEC;
     if ((dwAccess & GENERIC_WRITE) && (dwAccess & GENERIC_READ))
         nFlags |= O_RDWR;
@@ -206,11 +228,9 @@ HANDLE CreateFileA(LPCSTR pszPath, DWORD dwAccess, DWORD, LPSECURITY_ATTRIBUTES,
             SetLastError(ERROR_FILE_EXISTS);
         return INVALID_HANDLE_VALUE;
     }
-    std::shared_ptr<File> p = std::make_shared<File>();
-    p->fd = fd;
-    HANDLE hFile = NewHandle(p);
-    if (!hFile)
-        return INVALID_HANDLE_VALUE;
+    HANDLE hFile = BSFileHandle(fd);
+    if (hFile == INVALID_HANDLE_VALUE)
+        return hFile;
     SetLastError(bExists && (dwCreation == CREATE_ALWAYS || dwCreation == OPEN_ALWAYS)
                      ? ERROR_ALREADY_EXISTS : ERROR_SUCCESS);
     return hFile;
@@ -234,6 +254,9 @@ BOOL ReadFile(HANDLE hFile, LPVOID pData, DWORD nBytes, LPDWORD pnRead, LPOVERLA
         if (n == 0)
             break;
         nDone += (DWORD)n;
+        // A terminal or a pipe gives what there is; only a file is read to the end.
+        if (nDone < nBytes && lseek(p->fd, 0, SEEK_CUR) == -1)
+            break;
     }
     if (pnRead)
         *pnRead = nDone;
@@ -638,4 +661,100 @@ DWORD GetCurrentDirectoryA(DWORD cch, LPSTR psz)
 BOOL SetCurrentDirectoryA(LPCSTR pszPath)
 {
     return chdir(BSPath(pszPath).c_str()) == 0 || FailErrno();
+}
+
+char* _getcwd(char* psz, int cch)
+{
+    return GetCurrentDirectoryA(cch, psz) - 1 < (DWORD)cch - 1 ? psz : NULL;
+}
+
+// The value of a key; the first section and key of the name count. Spaces and one pair of quotes
+// around it are not part of it.
+DWORD GetPrivateProfileStringA(LPCSTR pszSection, LPCSTR pszKey, LPCSTR pszDefault, LPSTR psz, DWORD cch, LPCSTR pszFile)
+{
+    std::string strValue = pszDefault ? pszDefault : "";
+    FILE* pFile = fopen(BSPath(pszFile).c_str(), "r");
+    char* pszLine = NULL;
+    size_t nLine = 0;
+    bool bSection = false;
+    auto trim = [](std::string str)
+    {
+        size_t nFirst = str.find_first_not_of(" \t\r\n");
+        return nFirst == std::string::npos ? "" : str.substr(nFirst, str.find_last_not_of(" \t\r\n") - nFirst + 1);
+    };
+    while (pFile && getline(&pszLine, &nLine, pFile) > 0)
+    {
+        std::string str = trim(pszLine);
+        if (str[0] == '[')
+        {
+            if (bSection)
+                break;
+            bSection = strcasecmp(str.substr(1, str.find(']') - 1).c_str(), pszSection) == 0;
+            continue;
+        }
+        size_t nEqual = str.find('=');
+        if (!bSection || str[0] == ';' || nEqual == std::string::npos
+            || strcasecmp(trim(str.substr(0, nEqual)).c_str(), pszKey) != 0)
+        {
+            continue;
+        }
+        strValue = trim(str.substr(nEqual + 1));
+        size_t n = strValue.size();
+        if (n >= 2 && (strValue[0] == '"' || strValue[0] == '\'') && strValue[n - 1] == strValue[0])
+            strValue = strValue.substr(1, n - 2);
+        break;
+    }
+    free(pszLine);
+    if (pFile)
+        fclose(pFile);
+    if (cch == 0)
+        return 0;
+    size_t n = strValue.copy(psz, cch - 1);
+    psz[n] = 0;
+    return (DWORD)n;
+}
+
+UINT GetPrivateProfileIntA(LPCSTR pszSection, LPCSTR pszKey, INT nDefault, LPCSTR pszFile)
+{
+    char sz[64];
+    return GetPrivateProfileStringA(pszSection, pszKey, "", sz, sizeof(sz), pszFile) ? (UINT)strtol(sz, NULL, 0) : nDefault;
+}
+
+BOOL SetFileAttributesA(LPCSTR pszPath, DWORD dwAttributes)
+{
+    std::string strPath = BSPath(pszPath);
+    struct stat st;
+    if (stat(strPath.c_str(), &st) != 0)
+        return FailErrno();
+    mode_t nMode = dwAttributes & FILE_ATTRIBUTE_READONLY ? st.st_mode & ~0222 : st.st_mode | 0200;
+    return nMode == st.st_mode || chmod(strPath.c_str(), nMode & 07777) == 0 || FailErrno();
+}
+
+BOOL RemoveDirectoryA(LPCSTR pszPath)
+{
+    return rmdir(BSPath(pszPath).c_str()) == 0 || FailErrno();
+}
+
+// Linux has no time of creation to set.
+BOOL SetFileTime(HANDLE hFile, const FILETIME*, const FILETIME* pAccess, const FILETIME* pWrite)
+{
+    int fd = BSFileOf(hFile);
+    auto time = [](const FILETIME* pft)
+    {
+        timespec ts = { 0, UTIME_OMIT };
+        if (pft)
+        {
+            long long n = (long long)(((ULONGLONG)pft->dwHighDateTime << 32) | pft->dwLowDateTime) - 116444736000000000LL;
+            ts.tv_sec = n / 10000000;
+            ts.tv_nsec = n % 10000000 * 100;
+        }
+        return ts;
+    };
+    timespec ats[2] = { time(pAccess), time(pWrite) };
+    return futimens(fd, ats) == 0 || FailErrno();
+}
+
+int _access(const char* pszPath, int nMode)
+{
+    return access(BSPath(pszPath).c_str(), nMode);
 }

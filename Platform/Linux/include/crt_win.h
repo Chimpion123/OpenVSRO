@@ -4,10 +4,12 @@
 
 // First, so that these do not undefine the names replaced below.
 #ifdef __cplusplus
+#include <algorithm>
 #include <cctype>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <climits>
 #include <cstring>
 #include <ctime>
 #include <cwchar>
@@ -33,6 +35,32 @@ typedef long long   __time64_t;
 // ------------------------------------------------------------------ text
 #define _stricmp        strcasecmp
 #define _strnicmp       strncasecmp
+// long has 32 bits there, and atoi, atol and strtol stop at the largest number.
+inline LONG BS_strtol(const char* psz, char** ppszEnd, int nBase)
+{
+    long n = strtol(psz, ppszEnd, nBase);
+    return n > INT_MAX ? INT_MAX : n < INT_MIN ? INT_MIN : (LONG)n;
+}
+inline DWORD BS_strtoul(const char* psz, char** ppszEnd, int nBase)
+{
+    // A negative number is taken by its bits.
+    long long n = strtoll(psz, ppszEnd, nBase);
+    return n > (long long)UINT_MAX || n < -(long long)UINT_MAX ? UINT_MAX : (DWORD)n;
+}
+#define strtol(psz, ppszEnd, nBase)     BS_strtol(psz, ppszEnd, nBase)
+#define strtoul(psz, ppszEnd, nBase)    BS_strtoul(psz, ppszEnd, nBase)
+#define atol(psz)                       BS_strtol((psz), NULL, 10)
+#define atoi(psz)                       BS_strtol((psz), NULL, 10)
+// The numbers are 0 to 32767, as the sources expect (rand() / 32767.0), and each thread has a
+// sequence and a strtok text of its own.
+int   BS_rand();
+void  BS_srand(unsigned nSeed);
+char* BS_strtok(char* psz, const char* pszDelimiters);
+#undef  RAND_MAX
+#define RAND_MAX                        0x7FFF
+#define rand()                          BS_rand()
+#define srand(nSeed)                    BS_srand(nSeed)
+#define strtok(psz, pszDelimiters)      BS_strtok(psz, pszDelimiters)
 #define _atoi64(s)      strtoll((s), NULL, 10)
 #define _strtoi64       strtoll
 #define _strtoui64      strtoull
@@ -52,6 +80,14 @@ errno_t strncpy_s(char* pszDst, size_t cch, const char* pszSrc, size_t nCount);
 errno_t strcat_s(char* pszDst, size_t cch, const char* pszSrc);
 errno_t wcscpy_s(wchar_t* pwszDst, size_t cch, const wchar_t* pwszSrc);
 errno_t _strlwr_s(char* psz, size_t cch);
+char* _strlwr(char* psz);
+char* _strupr(char* psz);
+int _access(const char* pszPath, int nMode);
+int _vsnprintf(char* psz, size_t cch, const char* pszFormat, va_list args);     // -1: does not fit, not ended
+#define _splitpath(pszPath, pszDrive, pszDir, pszName, pszExt) \
+    _splitpath_s(pszPath, pszDrive, _MAX_DRIVE, pszDir, _MAX_DIR, pszName, _MAX_FNAME, pszExt, _MAX_EXT)
+#define _makepath(pszPath, pszDrive, pszDir, pszName, pszExt) \
+    _makepath_s(pszPath, _MAX_PATH, pszDrive, pszDir, pszName, pszExt)
 errno_t _itoa_s(int n, char* psz, size_t cch, int nRadix);
 errno_t _i64toa_s(long long n, char* psz, size_t cch, int nRadix);
 errno_t _dupenv_s(char** ppsz, size_t* pcch, const char* pszName);
@@ -124,5 +160,10 @@ typedef int (*_onexit_t)();
 _onexit_t _onexit(_onexit_t pfn);
 typedef void (*_invalid_parameter_handler)(const wchar_t*, const wchar_t*, const wchar_t*, unsigned int, uintptr_t);
 inline _invalid_parameter_handler _set_invalid_parameter_handler(_invalid_parameter_handler) { return NULL; }
+#define _OUT_TO_STDERR      1
+#define _WRITE_ABORT_MSG    1
+#define _CALL_REPORTFAULT   2
+inline int _set_error_mode(int n)                                   { return n; }
+inline unsigned _set_abort_behavior(unsigned nFlags, unsigned)      { return nFlags; }
 #define _ReturnAddress()    __builtin_return_address(0)
 #endif // __cplusplus

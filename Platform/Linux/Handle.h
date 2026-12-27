@@ -30,3 +30,8 @@ template <class T> std::shared_ptr<T> GetHandleObject(HANDLE hObject)
 
 // Sets the last error from errno.
 BOOL FailErrno();
+
+// Files (Win32File.cpp), names (Win32Process.cpp).
+HANDLE BSFileHandle(int fd);
+int    BSFileOf(HANDLE hFile);
+int    BSTakeName(const char* pszName);

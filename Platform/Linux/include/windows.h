@@ -42,6 +42,8 @@
 #define OUT
 #define VOID            void
 #define __single_inheritance
+#define __multiple_inheritance
+#define __virtual_inheritance
 #define YieldProcessor() __builtin_ia32_pause()
 #define ALREADY_HAVE_WINDOWS_TYPE           // for the ODBC headers, which then leave out these two
 #define SQL_API
@@ -176,6 +178,8 @@ typedef struct tagPOINT { LONG x, y; } POINT;
 typedef struct tagSIZE { LONG cx, cy; } SIZE;
 typedef struct tagRECT { LONG left, top, right, bottom; } RECT, *LPRECT;
 typedef struct _GUID { DWORD Data1; WORD Data2, Data3; BYTE Data4[8]; } GUID;
+typedef const GUID& REFCLSID;
+typedef const GUID& REFIID;
 typedef struct tagMSG
 {
     HWND hwnd; UINT message; WPARAM wParam; LPARAM lParam; DWORD time; POINT pt;
@@ -196,7 +200,10 @@ typedef struct tagMSG
 #define ERROR_INVALID_PARAMETER     87
 #define ERROR_INSUFFICIENT_BUFFER   122
 #define ERROR_BUFFER_OVERFLOW       111
+#define ERROR_MOD_NOT_FOUND         126
 #define ERROR_ALREADY_EXISTS        183
+#define ERROR_BAD_EXE_FORMAT        193
+#define ERROR_PRIVILEGE_NOT_HELD    1314
 #define ERROR_IO_PENDING            997
 DWORD GetLastError();
 void  SetLastError(DWORD dwError);
@@ -222,6 +229,8 @@ typedef struct _SECURITY_ATTRIBUTES
 typedef DWORD (*LPTHREAD_START_ROUTINE)(LPVOID);
 BOOL   CloseHandle(HANDLE hObject);
 DWORD  WaitForSingleObject(HANDLE hObject, DWORD dwMilliseconds);
+DWORD  WaitForMultipleObjects(DWORD nCount, const HANDLE* phObject, BOOL bAll, DWORD dwMilliseconds);  // bAll only
+inline BOOL TerminateThread(HANDLE, DWORD)      { return FALSE; }       // not possible: it runs on
 HANDLE CreateEventA(LPSECURITY_ATTRIBUTES, BOOL bManualReset, BOOL bInitialState, LPCSTR pszName);
 BOOL   SetEvent(HANDLE hEvent);
 BOOL   ResetEvent(HANDLE hEvent);
@@ -248,6 +257,7 @@ void   DebugBreak();
 BOOL   IsDebuggerPresent();
 #define SEM_FAILCRITICALERRORS  1
 #define SEM_NOGPFAULTERRORBOX   2
+#define SEM_NOOPENFILEERRORBOX  0x8000
 inline UINT SetErrorMode(UINT)  { return 0; }
 void   OutputDebugStringA(LPCSTR psz);
 #define CreateEvent     CreateEventA
@@ -269,6 +279,17 @@ inline LONG InterlockedExchangeAdd(volatile LONG* p, LONG n) { return __sync_fet
 inline LONG InterlockedCompareExchange(volatile LONG* p, LONG n, LONG c) { return __sync_val_compare_and_swap(p, c, n); }
 inline PVOID InterlockedExchangePointer(PVOID volatile* p, PVOID v)     { return __atomic_exchange_n(p, v, __ATOMIC_SEQ_CST); }
 inline PVOID InterlockedCompareExchangePointer(PVOID volatile* p, PVOID v, PVOID c) { return __sync_val_compare_and_swap(p, c, v); }
+
+// A queue between threads (Win32.cpp); no file or socket can be connected to it.
+typedef struct _OVERLAPPED { ULONG_PTR Internal, InternalHigh; DWORD Offset, OffsetHigh; HANDLE hEvent; } OVERLAPPED, *LPOVERLAPPED;
+HANDLE CreateIoCompletionPort(HANDLE hFile, HANDLE hPort, ULONG_PTR ulKey, DWORD nThreads);
+BOOL   PostQueuedCompletionStatus(HANDLE hPort, DWORD dwBytes, ULONG_PTR ulKey, LPOVERLAPPED p);
+BOOL   GetQueuedCompletionStatus(HANDLE hPort, LPDWORD pdwBytes, ULONG_PTR* pulKey, LPOVERLAPPED* pp, DWORD dwMilliseconds);
+
+typedef void (*WAITORTIMERCALLBACK)(PVOID pParam, BOOLEAN bTimer);
+BOOL   CreateTimerQueueTimer(HANDLE* phTimer, HANDLE hQueue, WAITORTIMERCALLBACK pfn, PVOID pParam,
+                             DWORD dwDue, DWORD dwPeriod, ULONG ulFlags);
+BOOL   DeleteTimerQueueTimer(HANDLE hQueue, HANDLE hTimer, HANDLE hEvent);
 
 // ------------------------------------------------------------------ faults (Fault.cpp)
 #define EXCEPTION_ACCESS_VIOLATION          0xC0000005u
@@ -305,6 +326,8 @@ void  GetSystemTimeAsFileTime(FILETIME* pft);
 BOOL  GetProcessTimes(HANDLE hProcess, FILETIME* pCreation, FILETIME* pExit, FILETIME* pKernel, FILETIME* pUser);
 BOOL  FileTimeToSystemTime(const FILETIME* pft, SYSTEMTIME* pst);
 BOOL  SystemTimeToFileTime(const SYSTEMTIME* pst, FILETIME* pft);
+LONG  CompareFileTime(const FILETIME* a, const FILETIME* b);
+BOOL  SetLocalTime(const SYSTEMTIME* pst);       // for root (CAP_SYS_TIME)
 BOOL  FileTimeToLocalFileTime(const FILETIME* pft, FILETIME* pftLocal);
 BOOL  LocalFileTimeToFileTime(const FILETIME* pftLocal, FILETIME* pft);
 DWORD GetTickCount();
@@ -342,7 +365,6 @@ BOOL  QueryPerformanceFrequency(LARGE_INTEGER* p);
 #define FILE_MAP_WRITE          2
 #define FILE_MAP_READ           4
 #define FILE_MAP_ALL_ACCESS     0xF001F
-typedef struct _OVERLAPPED { ULONG_PTR Internal, InternalHigh; DWORD Offset, OffsetHigh; HANDLE hEvent; } OVERLAPPED, *LPOVERLAPPED;
 typedef struct _WIN32_FILE_ATTRIBUTE_DATA
 {
     DWORD dwFileAttributes; FILETIME ftCreationTime, ftLastAccessTime, ftLastWriteTime;
@@ -367,6 +389,11 @@ BOOL   SetFilePointerEx(HANDLE hFile, LARGE_INTEGER nDistance, LARGE_INTEGER* pN
 DWORD  GetFileSize(HANDLE hFile, LPDWORD pdwHigh);
 BOOL   GetFileSizeEx(HANDLE hFile, LARGE_INTEGER* pSize);
 BOOL   GetFileTime(HANDLE hFile, FILETIME* pCreation, FILETIME* pAccess, FILETIME* pWrite);
+BOOL   SetFileTime(HANDLE hFile, const FILETIME* pCreation, const FILETIME* pAccess, const FILETIME* pWrite);
+BOOL   SetFileAttributesA(LPCSTR pszPath, DWORD dwAttributes);      // FILE_ATTRIBUTE_READONLY
+BOOL   RemoveDirectoryA(LPCSTR pszPath);
+inline void* IntToPtr(int n)            { return (void*)(INT_PTR)n; }
+inline int   PtrToInt(const void* p)    { return (int)(INT_PTR)p; }
 HANDLE CreateFileMappingA(HANDLE hFile, LPSECURITY_ATTRIBUTES, DWORD dwProtect, DWORD dwSizeHigh,
                           DWORD dwSizeLow, LPCSTR pszName);
 LPVOID MapViewOfFile(HANDLE hMapping, DWORD dwAccess, DWORD dwOffsetHigh, DWORD dwOffsetLow, SIZE_T nBytes);
@@ -406,6 +433,8 @@ BOOL   SetCurrentDirectoryA(LPCSTR pszPath);
 int  lstrlenA(LPCSTR psz);
 int  lstrlenW(LPCWSTR psz);
 int  lstrcmpA(LPCSTR a, LPCSTR b);
+inline LPSTR lstrcpyA(LPSTR a, LPCSTR b)    { return strcpy(a, b); }
+LPSTR lstrcpynA(LPSTR pszDst, LPCSTR pszSrc, int cch);
 int  lstrcmpiA(LPCSTR a, LPCSTR b);
 int  CompareStringA(LCID, DWORD dwFlags, LPCSTR a, int cchA, LPCSTR b, int cchB);
 BOOL IsDBCSLeadByte(BYTE by);
@@ -449,11 +478,59 @@ inline LONG RegSetValueExA(HKEY, LPCSTR, DWORD, DWORD, const BYTE*, DWORD)      
 inline LONG RegQueryValueExA(HKEY, LPCSTR, LPDWORD, LPDWORD, BYTE*, LPDWORD)    { return ERROR_INVALID_HANDLE; }
 void GlobalMemoryStatus(MEMORYSTATUS* pStatus);
 
+// Processes (Win32Process.cpp).
+#define SYNCHRONIZE             0x00100000
+#define PROCESS_TERMINATE       1
+#define CREATE_NEW_CONSOLE      0x10
+typedef struct { DWORD cb; DWORD dwFlags; WORD wShowWindow; } STARTUPINFOA;
+typedef struct { HANDLE hProcess, hThread; DWORD dwProcessId, dwThreadId; } PROCESS_INFORMATION;
+HANDLE OpenProcess(DWORD dwAccess, BOOL bInherit, DWORD dwProcessID);
+BOOL   TerminateProcess(HANDLE hProcess, UINT nCode);
+BOOL   CreateProcessA(LPCSTR pszProgram, LPSTR pszCmdLine, LPSECURITY_ATTRIBUTES pProcess, LPSECURITY_ATTRIBUTES pThread,
+                      BOOL bInherit, DWORD dwFlags, LPVOID pEnvironment, LPCSTR pszDir, STARTUPINFOA* pStart,
+                      PROCESS_INFORMATION* pInfo);
+
+// .ini files (Win32File.cpp).
+DWORD GetPrivateProfileStringA(LPCSTR pszSection, LPCSTR pszKey, LPCSTR pszDefault, LPSTR psz, DWORD cch, LPCSTR pszFile);
+UINT  GetPrivateProfileIntA(LPCSTR pszSection, LPCSTR pszKey, INT nDefault, LPCSTR pszFile);
+
+// <name>.dll is lib<name>.so next to the program.
+HMODULE LoadLibraryA(LPCSTR pszFile);
+inline HMODULE GetModuleHandleA(LPCSTR)      { return NULL; }     // no library of Windows is loaded
+FARPROC GetProcAddress(HMODULE hModule, LPCSTR pszName);
+BOOL    FreeLibrary(HMODULE hModule);
+int     WinMain(HINSTANCE hInstance, HINSTANCE hPrevious, LPSTR pszCmdLine, int nShow);     // Main.cpp
+
+// The console: the terminal, or what the standard input and output are. SIGINT and SIGTERM are
+// Ctrl+C.
+#define STD_INPUT_HANDLE        ((DWORD)-10)
+#define STD_OUTPUT_HANDLE       ((DWORD)-11)
+#define FILE_TYPE_UNKNOWN       0
+#define FILE_TYPE_DISK          1
+#define FILE_TYPE_CHAR          2
+#define FILE_TYPE_PIPE          3
+#define CTRL_C_EVENT            0
+#define CTRL_BREAK_EVENT        1
+#define ENABLE_PROCESSED_INPUT  1
+#define ENABLE_LINE_INPUT       2
+#define ENABLE_ECHO_INPUT       4
+typedef BOOL (*PHANDLER_ROUTINE)(DWORD dwCtrlType);
+HANDLE GetStdHandle(DWORD nWhich);
+DWORD  GetFileType(HANDLE hFile);
+BOOL   SetConsoleTextAttribute(HANDLE hFile, WORD wColor);
+BOOL   SetConsoleTitleA(LPCSTR pszTitle);
+BOOL   SetConsoleCtrlHandler(PHANDLER_ROUTINE pfn, BOOL bAdd);
+inline BOOL AllocConsole()                                      { return FALSE; }
+inline BOOL SetConsoleOutputCP(UINT)                            { return TRUE; }
+inline BOOL SetConsoleMode(HANDLE, DWORD)                       { return TRUE; }
+inline BOOL SetEnvironmentVariableA(LPCSTR pszName, LPCSTR psz) { return (psz ? setenv(pszName, psz, 1) : unsetenv(pszName)) == 0; }
+
 #define MB_OK                   0
 #define MB_OKCANCEL             1
 #define MB_YESNOCANCEL          3
 #define MB_YESNO                4
 #define MB_TYPEMASK             0xF
+#define MB_ICONHAND             0x10
 #define MB_ICONERROR            0x10
 #define MB_ICONSTOP             0x10
 #define MB_ICONEXCLAMATION      0x30

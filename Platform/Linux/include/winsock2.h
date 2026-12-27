@@ -35,7 +35,8 @@ inline int  WSAStartup(WORD wVersion, WSADATA* p)   { p->wVersion = p->wHighVers
 inline int  WSACleanup()                            { return 0; }
 inline int  WSAGetLastError()                       { return errno; }
 inline void WSASetLastError(int nError)             { errno = nError; }
-inline int  closesocket(SOCKET s)                   { return close(s); }
+// Closing a socket ends a recvfrom or accept another thread waits in; close() alone does not.
+inline int  closesocket(SOCKET s)                   { ::shutdown(s, SHUT_RDWR); return close(s); }
 inline int  ioctlsocket(SOCKET s, unsigned long nCommand, unsigned long* p)
 {
     int n = (int)*p;

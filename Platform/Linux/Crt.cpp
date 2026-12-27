@@ -102,6 +102,14 @@ int BS_printf(const char* pszFormat, ...)                           { BS_FORWARD
 int sprintf_s(char* psz, size_t cch, const char* pszFormat, ...)    { BS_FORWARD(vsprintf_s(psz, cch, pszFormat, args)); }
 int _snprintf_s(char* psz, size_t cch, size_t nCount, const char* pszFormat, ...) { BS_FORWARD(_vsnprintf_s(psz, cch, nCount, pszFormat, args)); }
 
+int _vsnprintf(char* psz, size_t cch, const char* pszFormat, va_list args)
+{
+    std::string str(cch + 1, 0);
+    int n = BS_vsnprintf(&str[0], cch + 1, pszFormat, args);
+    memcpy(psz, str.data(), n < 0 || (size_t)n >= cch ? cch : n + 1);
+    return n < 0 || (size_t)n > cch ? -1 : n;
+}
+
 int _vsnprintf_s(char* psz, size_t cch, size_t nCount, const char* pszFormat, va_list args)
 {
     if (!psz || cch == 0 || !pszFormat)
@@ -245,6 +253,40 @@ errno_t _strlwr_s(char* psz, size_t cch)
         if (*psz >= 'A' && *psz <= 'Z')
             *psz += 'a' - 'A';
     return 0;
+}
+
+// The generator of the Microsoft library.
+static thread_local unsigned s_nRandom = 1;
+
+int BS_rand()
+{
+    s_nRandom = s_nRandom * 214013 + 2531011;
+    return (s_nRandom >> 16) & 0x7FFF;
+}
+
+void BS_srand(unsigned nSeed)
+{
+    s_nRandom = nSeed;
+}
+
+char* BS_strtok(char* psz, const char* pszDelimiters)
+{
+    static thread_local char* s_pNext;
+    return strtok_r(psz, pszDelimiters, &s_pNext);
+}
+
+char* _strlwr(char* psz)
+{
+    _strlwr_s(psz, SIZE_MAX);
+    return psz;
+}
+
+char* _strupr(char* psz)
+{
+    for (char* p = psz; *p; ++p)
+        if (*p >= 'a' && *p <= 'z')
+            *p -= 'a' - 'A';
+    return psz;
 }
 
 errno_t _i64toa_s(long long n, char* psz, size_t cch, int nRadix)
@@ -519,6 +561,14 @@ int lstrlenW(LPCWSTR psz)
 }
 
 static int Sign(int n) { return (n > 0) - (n < 0); }
+
+LPSTR lstrcpynA(LPSTR pszDst, LPCSTR pszSrc, int cch)
+{
+    size_t n = strnlen(pszSrc, cch - 1);
+    memmove(pszDst, pszSrc, n);
+    pszDst[n] = 0;
+    return pszDst;
+}
 
 int lstrcmpA(LPCSTR a, LPCSTR b)
 {

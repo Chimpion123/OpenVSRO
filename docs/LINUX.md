@@ -115,8 +115,9 @@ that sets the clock of the machine is refused.
 |---|---|
 | Build | all nine servers and GFXFileManager; the packet structures are those of Windows |
 | BSLib, BSNet | tests pass |
-| Run | each server starts, takes commands and stops; not yet tried as a farm |
-| ODBC | not yet tried with a database |
+| Run | the nine servers run as a farm; a client logs in, makes a character, walks, talks and uses items (`tests/world_client.py`, part of `tests/world_play.py`) |
+| ODBC | unixODBC 2.3.12 and FreeTDS 1.3.17 with the vSRO databases |
+| Game rules | `GameMath`: equal to Windows line by line |
 | `ImageTrans`, `XTrap4Server` | missing; the servers run without them |
 
 Linux and Windows servers can work in one farm: the packets between them are the same.

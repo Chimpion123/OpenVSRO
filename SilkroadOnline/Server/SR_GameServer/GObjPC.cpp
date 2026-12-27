@@ -8521,7 +8521,7 @@ WORD CGObjPC::GetQuestAchievementCount(DWORD dwArg1)
 INT_PTR CGObjPC::GetQuestEndDate(DWORD_PTR dwArg1, DWORD dwArg2)
 {
     m_QuestManager.GetQuestEndDate(dwArg2, (void*)dwArg1);
-    return (int)dwArg1;
+    return (INT_PTR)dwArg1;
 }
 
 // 107 (0x4ECFE0)

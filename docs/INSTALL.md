@@ -214,6 +214,10 @@ There is one, `Release | x64`: it runs `build.cmd <target>` and the output is in
 build is optimised (`/O2 /MT`; there is no debug CRT here, the originals are `/MT` release builds)
 and has a PDB next to every exe, so you can set breakpoints and get a real call stack.
 
+While you work on the code, `build.cmd OPTIMIZE=0 <target>` is faster: it does not optimise and links
+incrementally, and the debugger shows every variable. Its programs are in `build\dev\bin`; they run
+slower, so do not measure or publish them.
+
 ### Regenerating the project files
 
 `ide\*.vcxproj` lists every source file, and `ide\*.vcxproj.filters` puts it in a folder that

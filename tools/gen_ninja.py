@@ -89,6 +89,7 @@ class Builder:
         self.compiles = []   # (source, object, command without /showIncludes)
         self.pch = None      # (header, source) of the precompiled header, None: no PCH
         self.unity = False   # compiler(..., unity=True) compiles its sources in groups
+        self.dev = False     # programs for working on the code: linked incrementally
         self.names = Names(ROOT, 'build\\unity_names.json')   # tools\unity.py
         self.unity_files = {}   # path -> text of the generated unity files
         self.pch_sets = {}   # the flags of a compiler -> its C++ objects (finish_pch)
@@ -224,6 +225,14 @@ class Builder:
         self._tool(path, 'lib', ['/nologo', '/out:' + path] + objs, objs)
 
     def link(self, path, flags, inputs, manifest=None, deps=()):
+        if self.dev:
+            # The linker changes the program of the last build instead of writing a new one, so
+            # it embeds the manifest itself: mt would change the file behind its back.
+            flags = [f for f in flags if not f.startswith(('/OPT:', '/INCREMENTAL', '/RELEASE'))
+                     ] + ['/INCREMENTAL', '/OPT:NOREF', '/OPT:NOICF']
+            if manifest:
+                flags = [f for f in flags if f != '/MANIFEST'] + ['/MANIFEST:EMBED,ID=%d' % manifest]
+                manifest = None
         post = ['mt /nologo /manifest %s.manifest /outputresource:%s;%d' % (path, path, manifest)
                 ] if manifest else []
         ins = [i for i in inputs if i.lower() in self.edges] + list(deps)

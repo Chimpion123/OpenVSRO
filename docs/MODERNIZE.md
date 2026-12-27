@@ -20,6 +20,7 @@ build.cmd NO_UI=1 servers gameserver gfxfilemanager
 | Option | Meaning | Output |
 |---|---|---|
 | | the release build | `build` |
+| `OPTIMIZE=0` | the build for working on the code: not optimised, linked incrementally; it builds in about half the time, the programs run slower | `build\dev` |
 | `NO_UI=1` | servers and `GFXFileManager.dll` without window code | `build\noui` |
 | `WIRE_CHECK=1` | writes the packet types into the objects, see [Packets](#packets) | `build\wire` |
 | `PCH=0` | without the precompiled headers | the same folder, see `OUT` |

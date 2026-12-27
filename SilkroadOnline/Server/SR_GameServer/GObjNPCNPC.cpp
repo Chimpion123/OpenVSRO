@@ -520,10 +520,9 @@ void CGObjNPCNPC::LoadQuotations()
             BSAssertFail();
         if (!g_pGameReferenceData)
             BSAssertFail();
-        // A missing reference item is not checked (the original reads +0x9C of NULL).
+        // A missing reference item is not checked (the original reads the price of NULL).
         DWORD dwRefPrice =
-            *(const DWORD*)((const BYTE*)((CReferenceData*)(g_pGameReferenceData))->FindRefObj(pRecord->RefItemID)
-                            + 0x9C);
+            (DWORD)((CReferenceData*)(g_pGameReferenceData))->FindRefObj(pRecord->RefItemID)->Price;
 
         NPC_ITEM_QUOTATION quot;
         quot.pRecord = pRecord;

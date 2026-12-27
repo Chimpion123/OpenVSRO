@@ -8523,7 +8523,7 @@ WORD CGObjPC::GetQuestAchievementCount(DWORD dwArg1)
 INT_PTR CGObjPC::GetQuestEndDate(DWORD_PTR dwArg1, DWORD dwArg2)
 {
     m_QuestManager.GetQuestEndDate(dwArg2, (void*)dwArg1);
-    return (int)dwArg1;
+    return (INT_PTR)dwArg1;
 }
 
 // 107 (0x4ECFE0)
@@ -11744,13 +11744,6 @@ void CGObjPC::CreateItemByCodeName(int nArg1, const char* pszCodeName, int nCoun
 DWORD CGObjPC::GetC0C()
 {
     return m_SkillBlock.m_pShieldBuff != NULL;
-}
-
-// (moved from GameExtern.h: the class is incomplete there)
-// +0x1CF0 of a player and sub_4C8B90 (__stdcall): the 10 minute job of the player.
-DWORD CGObjPC::Field1CF0()
-{
-    return (DWORD)this->m_COSManager.m_Positioner.m_nCount;
 }
 
 // (moved from GameServerExtern.h: the class is incomplete there)

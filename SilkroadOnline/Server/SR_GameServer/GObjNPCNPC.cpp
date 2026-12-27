@@ -560,7 +560,7 @@ void CGObjNPCNPC::LoadQuotations()
     // Every item of the reference set +0x22C needs a quotation unless the shop lists it.
     if (!g_pGameReferenceData)
         BSAssertFail();
-    const std::set<DWORD>& setItem = g_pGameReferenceData->m_set22C;
+    const std::set<DWORD>& setItem = g_pGameReferenceData->m_setSpecialtyShopItemIDs;
     std::set<DWORD>::const_iterator itItem = setItem.begin();
     if (!g_pGameReferenceData)
         BSAssertFail();

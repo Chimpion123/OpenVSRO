@@ -81,7 +81,28 @@ private:
 
 int BS_vsnprintf(char* psz, size_t cch, const char* pszFormat, va_list args)
 {
-    return vsnprintf(psz, cch, CFormat(pszFormat), args);
+    // The target may be an argument too: sprintf(sz, "%s,%s", sz, ...) is how the servers put their
+    // SQL together. The Microsoft functions write it in place; vsnprintf empties the target first.
+    CFormat format(pszFormat);
+    char szText[1024];
+    va_list args2;
+    va_copy(args2, args);
+    int n = vsnprintf(szText, sizeof(szText), format, args2);
+    va_end(args2);
+    if (n < 0 || cch == 0)
+        return n;
+    std::string str;
+    const char* pszText = szText;
+    if ((size_t)n >= sizeof(szText))
+    {
+        str.resize(n);
+        vsnprintf(&str[0], (size_t)n + 1, format, args);
+        pszText = str.c_str();
+    }
+    size_t nCopy = (size_t)n < cch ? n : cch - 1;
+    memmove(psz, pszText, nCopy);
+    psz[nCopy] = 0;
+    return n;
 }
 
 int BS_vfprintf(FILE* pFile, const char* pszFormat, va_list args)
@@ -205,14 +226,19 @@ errno_t strncpy_s(char* pszDst, size_t cch, const char* pszSrc, size_t nCount)
 {
     if (!pszDst || cch == 0)
         return EINVAL;
-    pszDst[0] = 0;
     if (!pszSrc)
+    {
+        pszDst[0] = 0;
         return EINVAL;
+    }
     size_t nLength = strnlen(pszSrc, nCount == _TRUNCATE ? cch : nCount);
     if (nLength >= cch)
     {
         if (nCount != _TRUNCATE)
+        {
+            pszDst[0] = 0;
             return ERANGE;
+        }
         memcpy(pszDst, pszSrc, cch - 1);
         pszDst[cch - 1] = 0;
         return 80;      // STRUNCATE
@@ -253,6 +279,25 @@ errno_t _strlwr_s(char* psz, size_t cch)
         if (*psz >= 'A' && *psz <= 'Z')
             *psz += 'a' - 'A';
     return 0;
+}
+
+char* BS_strcpy(char* pszDst, const char* pszSrc)
+{
+    return (char*)memmove(pszDst, pszSrc, strlen(pszSrc) + 1);
+}
+
+char* BS_strcat(char* pszDst, const char* pszSrc)
+{
+    BS_strcpy(pszDst + strlen(pszDst), pszSrc);
+    return pszDst;
+}
+
+char* BS_strncpy(char* pszDst, const char* pszSrc, size_t nCount)
+{
+    size_t nLength = strnlen(pszSrc, nCount);
+    memmove(pszDst, pszSrc, nLength);
+    memset(pszDst + nLength, 0, nCount - nLength);
+    return pszDst;
 }
 
 // The generator of the Microsoft library.

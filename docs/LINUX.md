@@ -33,7 +33,20 @@ to the program. Differences:
   a terminal does not read commands.
 - `OPENVSRO_CODEPAGE` is the ANSI code page of the texts (default 1252). On Windows it is a setting of
   the system.
-- The connection strings name the ODBC driver of the machine, as `/etc/odbcinst.ini` has it.
+- The connection strings (`Server.cfg` and the certification database) name the ODBC driver as
+  `/etc/odbcinst.ini` has it. With an entry `[SQL Server]` for FreeTDS (`tdsodbc`) those of Windows
+  work as they are:
+
+  ```
+  [SQL Server]
+  Driver=/usr/lib/x86_64-linux-gnu/odbc/libtdsodbc.so
+  ```
+
+  A failed connection prints the text of the driver to the standard error output.
+
+  `Platform/Linux/Odbc.cpp` gives the results of the Windows driver where FreeTDS answers in another
+  way. One difference stays: a procedure whose first statement changes no row (without `SET NOCOUNT
+  ON`) gives `SQL_NO_DATA` and no return value on Windows, and its return value here.
 - `IBUVEnabled "0"` in the GatewayServer block: there is no `ImageTrans` library yet.
 - An uncaught fault writes `<module>_[time].txt` with the call stack next to the program, instead of a
   minidump. There is no crash report to a server.
@@ -73,6 +86,25 @@ handler throws the C++ exception (`Fault.cpp`). For that
 
 `tests/StlChecks.cpp` has the cases. The one gap: `*end()` of a `std::deque` is not caught.
 
+**What the sources may take for granted.** The Microsoft compiler and library allow more than the
+standard does, and the sources use it. `Platform/Linux` and the compiler flags give the same for
+
+- a target that is also a source: `sprintf(sz, "%s,%s", sz, ...)`, `strcpy(sz, sz + 1)`, `memcpy` of
+  overlapping memory,
+- values written into memory before an object is made in it or after its end (`-fno-lifetime-dse`),
+- signed overflow, casts between pointers of any type.
+
+Two things they cannot give, so the sources have to avoid them:
+
+- The members of a derived class start at `sizeof(base)` only when the base does not end with padding.
+  The table records depend on it; `SR_IMPLEMENT_RECORD` checks their bases.
+- A virtual call through a member goes to the declared class of the member, also when another object
+  was made in its place: use `std::launder` (`CRTNavEdge::EdgePart`).
+
+`tests/GameMath.cpp` runs the formulas, positions and navigation meshes of the game server
+(`ninja -f build/linux/build.ninja gamemath`); `tools/compare_math.py` compares its output with that of
+the Windows build.
+
 **Not the same as on Windows.** `printf` rounds a number halfway between two others to the even one.
 A thread cannot be ended from outside (`TerminateThread` fails). Without `CAP_SYS_TIME` the message
 that sets the clock of the machine is refused.
@@ -85,6 +117,6 @@ that sets the clock of the machine is refused.
 | BSLib, BSNet | tests pass |
 | Run | each server starts, takes commands and stops; not yet tried as a farm |
 | ODBC | not yet tried with a database |
-| `ImageTrans`, `XTrap4Server` | missing |
+| `ImageTrans`, `XTrap4Server` | missing; the servers run without them |
 
 Linux and Windows servers can work in one farm: the packets between them are the same.

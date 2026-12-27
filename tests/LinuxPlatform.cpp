@@ -117,6 +117,19 @@ static void TestCrt()
     srand(1);
     for (int n : s_anFirst)
         CHECK(rand() == n);
+    // The target is an argument too, below and above the size of the stack buffer.
+    char sz[4000] = "SELECT ";
+    StringCchPrintfA(sz, sizeof(sz), "%s%s,", sz, "a");
+    CHECK(!strcmp(sz, "SELECT a,"));
+    sprintf_s(sz, "%sFROM %s", sz, "t");
+    CHECK(!strcmp(sz, "SELECT a,FROM t"));
+    for (int i = 0; i < 300; ++i)
+        StringCchPrintfA(sz, sizeof(sz), "%s%08d,", sz, i);
+    CHECK(strlen(sz) == 15 + 300 * 9 && !strncmp(sz, "SELECT a,FROM t00000000,00000001,", 33));
+    CHECK(StringCchPrintfA(sz, 10, "%s", sz) == STRSAFE_E_INSUFFICIENT_BUFFER && !strcmp(sz, "SELECT a,"));
+    strcpy(sz, sz + 7);
+    CHECK(!strcmp(sz, "a,"));
+    CHECK(strcpy_s(sz, sz) == 0 && !strcmp(sz, "a,"));
     int nOther = 0;
     std::thread([&] { nOther = rand(); }).join();
     CHECK(nOther == 41);

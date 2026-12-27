@@ -51,6 +51,18 @@ inline DWORD BS_strtoul(const char* psz, char** ppszEnd, int nBase)
 #define strtoul(psz, ppszEnd, nBase)    BS_strtoul(psz, ppszEnd, nBase)
 #define atol(psz)                       BS_strtol((psz), NULL, 10)
 #define atoi(psz)                       BS_strtol((psz), NULL, 10)
+// The target may overlap the source, as it may there in practice.
+char* BS_strcpy(char* pszDst, const char* pszSrc);
+char* BS_strcat(char* pszDst, const char* pszSrc);
+char* BS_strncpy(char* pszDst, const char* pszSrc, size_t nCount);
+#undef  memcpy
+#define memcpy                          memmove
+#undef  strcpy
+#define strcpy(pszDst, pszSrc)          BS_strcpy(pszDst, pszSrc)
+#undef  strcat
+#define strcat(pszDst, pszSrc)          BS_strcat(pszDst, pszSrc)
+#undef  strncpy
+#define strncpy(pszDst, pszSrc, nCount) BS_strncpy(pszDst, pszSrc, nCount)
 // The numbers are 0 to 32767, as the sources expect (rand() / 32767.0), and each thread has a
 // sequence and a strtok text of its own.
 int   BS_rand();

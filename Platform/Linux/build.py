@@ -16,7 +16,7 @@ import targets  # noqa: E402
 OUT = 'build/linux'
 CXX = os.environ.get('CXX', 'g++-14')
 FLAGS = ('-std=gnu++20 -O2 -g -pthread -fshort-wchar -fno-strict-aliasing -fwrapv -fno-enforce-eh-specs '
-         '-fnon-call-exceptions -fasynchronous-unwind-tables -fno-delete-null-pointer-checks '
+         '-fnon-call-exceptions -fasynchronous-unwind-tables -fno-delete-null-pointer-checks -fno-lifetime-dse '
          '-D_GLIBCXX_EXTERN_TEMPLATE=0 -D_GLIBCXX_ASSERTIONS -I%s/stl '
          '-DNDEBUG -DOPENVSRO_NO_UI -finput-charset=latin1 '
          '-fexec-charset=latin1 -IPlatform/Linux/include -IJMX_Library -IJMX_ServerFramework -IJMX_CommonServers '
@@ -141,19 +141,24 @@ def main():
     common = posix(targets.SERVER_COMMON)
     common_objs = dict(zip(common, n.cc(common, game, pch=n.pch('common', 'ServerCommon/Pch.h', game))))
 
-    def game_exe(name, define, sources):
+    def game_objs(name, define, sources):
         # What is in the libraries comes from there. The objects keep their order, which is the
         # order their static objects are made in.
         sources = [s for s in server(sources) if s not in in_libs]
         own = [s for s in sources if s not in common_objs]
         flags = '-D%s %s' % (define, game)
         objs = dict(zip(own, n.cc(own, flags, 'obj/' + name, n.pch(name, name + '/Pch.h', flags))))
-        return exe(name, [objs.get(s) or common_objs[s] for s in sources])
+        return [objs.get(s) or common_objs[s] for s in sources]
 
     in_libs = set(server(targets.BSLIB + targets.BSNET + targets.SRVFW + targets.FW_MODULE))
-    servers.append(game_exe('SR_ShardManager', 'SR_SHARDMANAGER', [
-        'SilkroadOnline/Server/SR_ShardManager/WinMain.cpp'] + sum((lst for _, lst in targets.SHARD_PARTS), [])))
-    servers.append(game_exe('SR_GameServer', 'SR_GAMESERVER', targets.GS + targets.GS_LUA))
+    servers.append(exe('SR_ShardManager', game_objs('SR_ShardManager', 'SR_SHARDMANAGER', [
+        'SilkroadOnline/Server/SR_ShardManager/WinMain.cpp'] + sum((lst for _, lst in targets.SHARD_PARTS), []))))
+    gs_objs = game_objs('SR_GameServer', 'SR_GAMESERVER', targets.GS + targets.GS_LUA)
+    servers.append(exe('SR_GameServer', gs_objs))
+    # The game server with another main; tests/GameMath.cpp says how to use it.
+    math = n.build('link', OUT + '/tests/GameMath',
+                   n.cc(['tests/GameMath.cpp'], '-DSR_GAMESERVER ' + game) + gs_objs + main_objs[:1] + base + ['|'] + libs,
+                   libs=group)
     # A library the game server loads by name. The functions of the platform come from the program.
     exports = OUT + '/pch/GFXFileManager.map'
     write(exports, '{ global: GFXDllCreateObject; GFXDllReleaseObject; GFXFMInfo; local: *; };\n')
@@ -162,7 +167,7 @@ def main():
                            ldflags='-shared -pthread -Wl,-Bsymbolic -Wl,--wrap=__gxx_personality_v0 '
                                    '-Wl,--version-script=' + exports))
     n.lines += ['build servers: phony ' + ' '.join(servers), 'build lib: phony ' + ' '.join(libs + base), 'build tests: phony ' + ' '.join(tests),
-                'build netbench: phony ' + bench,
+                'build netbench: phony ' + bench, 'build gamemath: phony ' + math,
                 'default lib']
     write(OUT + '/build.ninja', '\n'.join(n.lines) + '\n')
 

@@ -4898,14 +4898,6 @@ WORD CGObjPC::CheckCreateCamp(DWORD* pdwOut)
     return 0x681C;
 }
 
-// Rewrite helper (LINKGAP pass 3; GObjPCProvidedB.h): CDateTime::GetCurrent (0x4B51D0) into the
-// GS_DATETIME view of the quest code.
-void GS_DATETIME::GetCurrent()
-{
-    static_assert(sizeof(GS_DATETIME) == sizeof(CDateTime), "one is read as the other");
-    *(CDateTime*)this = CDateTime::GetCurrent();
-}
-
 // sub_4E4780 (player in esi, out pushed; sub_519120): busy / not alive, no camp (3), not its
 // leader (0x6816); *pdwOut gets sub_5DD350 of the camp, 0x681D when it is set, else 1.
 WORD CGObjPC::CheckCampLeaderRequest(DWORD* pdwOut)

@@ -281,7 +281,7 @@ void RefPrice::SetCost(int nCurrency, __int64 nCost)
     RefPrice& price = *this;
     if (nCurrency >= REF_PRICE_CURRENCY_COUNT)
         BSAssertFail();
-    if (nCost == 0x7FFFFFFFFFFFFFFFi64)
+    if (nCost == 0x7FFFFFFFFFFFFFFFLL)
         BSAssertFail();
     const int* pTable = RefPrice::GetCurrencyTypeTable();
     if (nCurrency >= REF_PRICE_CURRENCY_COUNT)

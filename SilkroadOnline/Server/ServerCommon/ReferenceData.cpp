@@ -1995,8 +1995,11 @@ CDBRecStream* CReferenceData::FindRowInTable(unsigned int nSlot, DWORD dwKey)
         switch (nSlot)
         {
         case 3:
+            if (static_cast<CRefRegion*>(pRow)->m_adw30[0] == dwKey)
+                return pRow;
+            break;
         case 17:
-            if (*(const DWORD*)(pRow + 1) == dwKey)
+            if (static_cast<CRefAbilityByItemOptLevel*>(pRow)->m_adw30[0] == dwKey)
                 return pRow;
             break;
         case 12:

@@ -7,8 +7,9 @@
 USE [SRO_VT_ACCOUNT]
 GO
 
+-- A procedure of that name that is already there stays: it may be Joymax's own.
 IF OBJECT_ID(N'[dbo].[_CertifyTB_User_Portal]', N'P') IS NOT NULL
-    DROP PROCEDURE [dbo].[_CertifyTB_User_Portal];
+    SET NOEXEC ON;
 GO
 
 CREATE PROCEDURE [dbo].[_CertifyTB_User_Portal]
@@ -49,4 +50,7 @@ BEGIN
 
     SELECT CONVERT(TINYINT, 0), @nUserJID, @sec_primary, @sec_content;
 END
+GO
+
+SET NOEXEC OFF;
 GO

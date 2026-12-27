@@ -5,8 +5,9 @@
 USE [SRO_VT_SHARD]
 GO
 
+-- A procedure of that name that is already there stays: it may be Joymax's own.
 IF OBJECT_ID(N'[dbo].[_InsertSchedule_AllShard]', N'P') IS NOT NULL
-    DROP PROCEDURE [dbo].[_InsertSchedule_AllShard];
+    SET NOEXEC ON;
 GO
 
 CREATE PROCEDURE [dbo].[_InsertSchedule_AllShard]
@@ -90,4 +91,7 @@ BEGIN
 
     SELECT @nScheduleIdx, @nScheduleDefineIdx;
 END
+GO
+
+SET NOEXEC OFF;
 GO

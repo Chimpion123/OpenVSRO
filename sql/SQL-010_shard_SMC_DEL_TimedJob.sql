@@ -5,8 +5,9 @@
 USE [SRO_VT_SHARD]
 GO
 
+-- A procedure of that name that is already there stays: it may be Joymax's own.
 IF OBJECT_ID(N'[dbo].[_SMC_DEL_TimedJob]', N'P') IS NOT NULL
-    DROP PROCEDURE [dbo].[_SMC_DEL_TimedJob];
+    SET NOEXEC ON;
 GO
 
 CREATE PROCEDURE [dbo].[_SMC_DEL_TimedJob]
@@ -38,4 +39,7 @@ BEGIN
 
     SELECT 1;
 END
+GO
+
+SET NOEXEC OFF;
 GO

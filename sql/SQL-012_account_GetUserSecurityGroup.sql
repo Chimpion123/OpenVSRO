@@ -5,8 +5,9 @@
 USE [SRO_VT_ACCOUNT]
 GO
 
+-- A procedure of that name that is already there stays: it may be Joymax's own.
 IF OBJECT_ID(N'[dbo].[_GetUserSecurityGroup]', N'P') IS NOT NULL
-    DROP PROCEDURE [dbo].[_GetUserSecurityGroup];
+    SET NOEXEC ON;
 GO
 
 CREATE PROCEDURE [dbo].[_GetUserSecurityGroup]
@@ -32,4 +33,7 @@ BEGIN
 
     SELECT @sec_primary, @sec_content;
 END
+GO
+
+SET NOEXEC OFF;
 GO
